@@ -7,7 +7,7 @@ const {chromium}=await import(pathToFileURL(resolve(process.env.CYCLOCOACH_PLAYW
 const old='https://sancho-svg.github.io/cyclocoach-test/',next='https://cyclocoach-ai-sancho.github.io/',root=fileURLToPath(new URL('../',import.meta.url));
 const browser=await chromium.launch({headless:true});
 try{
- const ctx=await browser.newContext({viewport:{width:360,height:740},serviceWorkers:'block',acceptDownloads:true});let outside=0,fragmentRequests=0,staleReader=false,staleNewReader=false,comparisonFixture=false;
+ const ctx=await browser.newContext({viewport:{width:360,height:740},serviceWorkers:'block',acceptDownloads:true});let outside=0,fragmentRequests=0,staleReader=false,staleNewReader=false,comparisonFixture=false,blockDemandModule=false;
  await ctx.route('**/*',async r=>{
   const u=new URL(r.request().url());if(u.hash)fragmentRequests++;
   let path;
@@ -15,6 +15,7 @@ try{
   else if(u.href.startsWith(next))path=u.pathname.slice(1);
   else{outside++;return r.abort()}
   const p=resolve(root,path);if(relative(root,p).startsWith('..')||(u.search&&!(u.search==='?rev=r24c'&&path==='climb-catalog/catalog.mjs'))||!['.mjs','.js','.html'].some(x=>p.endsWith(x))){outside++;return r.abort()}
+  if(blockDemandModule&&path==='climb-catalog/catalog-evidence-r24d.mjs')return r.fulfill({status:404});
   try{let body=path==='patch/seed.html'?'<html><title>Synthetic seed</title></html>':await readFile(p);if((staleReader&&path==='supplement/history-reader-q.mjs')||(staleNewReader&&path==='supplement/history-reader-q-r23f2.mjs'))body=body.toString().replace('...(includeAnalytics===true?{analytics:raw}:{})','');if(comparisonFixture&&path==='climb-comparisons/worker.mjs')body=`
 import {geometryBlocks,candidatesFromBlocks} from '../climb-catalog/segments-v2.mjs';
 import {groupPassages} from '../climb-catalog/catalog.mjs';
@@ -246,6 +247,20 @@ self.onmessage=({data})=>{if(data.type==='read'){self.postMessage({type:'groups'
  assert.ok((await p.locator('#pairs').textContent()).includes('Aucun passage antérieur'));
  comparisonFixture=false;
  assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ blockDemandModule=true;
+ await p.goto(next+'climb-demand/index.html');
+ await p.getByRole('button',{name:'Ouvrir la difficulté relative'}).click();
+ await p.getByText('R24D · REVIEW-MODULE-CATALOGUE · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
+ blockDemandModule=false;
+ await p.goto(next+'climb-demand/index.html');
+ await p.getByRole('button',{name:'Ouvrir la difficulté relative'}).click();
+ await p.getByText('R24D · SOLLICITATION-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
+ assert.ok((await p.locator('#counts').textContent()).includes('0Classes descriptives'));
+ assert.ok((await p.locator('#view').textContent()).includes('difficulté personnelle non évaluée'));
+ await p.locator('#filter').selectOption('classified');
+ assert.ok(await p.locator('#mount').isDisabled());
+ assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ console.log('RESULT-UI R24D named-module failure diagnostic, retry success, no invented relative class or difficulty, unchanged copies and no outside requests');
  console.log('RESULT-UI R24C positive synthetic geolocated catalogue, two prior passages, reference selection, extrema and no prior explicit');
  console.log('RESULT-UI R24C shared catalogue with versioned evidence, no fabricated comparable passages, empty state explicit, unchanged copies and no outside requests');
  console.log('RESULT-UI R24B whole primary catalogue, unlocated candidates preserved, no invented geographic groups, filters, unchanged copies and no outside requests');

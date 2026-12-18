@@ -1,0 +1,22 @@
+const $=id=>document.getElementById(id),go=$('go'),info=$('info'),result=$('result');
+const allowed=location.origin==='https://cyclocoach-ai-sancho.github.io'&&location.pathname==='/climb-demand/index.html'&&isSecureContext&&window.top===window.self&&!navigator.serviceWorker?.controller;
+const n=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:2}),fmt=(x,u='')=>x===null?'—':n.format(x)+(u?' '+u:'');
+const labels={'DATES-INSUFFISANTES':'Moins de trois dates admissibles','OBSERVATIONS-VARIABLES':'Variabilité des observations trop importante','BASE-INSUFFISANTE':'Moins de quatre montées de référence','ECART-INSUFFISANT':'Écart trop faible pour attribuer une classe','ADMISSIBLE':'Classe descriptive disponible'};
+let data=null,w=null,t=null,visible=[],limit=12,lastStage='DEMARRAGE';
+const el=(tag,txt)=>{const a=document.createElement(tag);a.textContent=txt;return a};
+function metric(label,v){const d=document.createElement('div');d.append(el('strong',v),el('span',label));return d}
+function action(label,fn){go.textContent=label;go.disabled=!fn;go.onclick=fn??null}
+function finish(code,msg){clearTimeout(t);w?.terminate();w=null;result.textContent='R24D · '+code+' · NON-ACTIVE';info.textContent=msg;action('Copier le résultat',async()=>{try{await navigator.clipboard.writeText(result.textContent);action('Résultat copié',null)}catch{info.textContent='Copie la ligne par appui long.'}})}
+function detail(){
+ const g=data.entries[Number($('mount').value)];$('detail').replaceChildren();if(!visible.length||!g){$('detail').append(el('p','Aucune montée dans cette sélection.'));$('more').hidden=true;return}
+ $('detail').append(el('h3','Sollicitation observée : '+(g.observedClass??'non classée')),el('p',labels[g.status]+' · '+g.qualifiedDates+' dates admissibles sur '+g.totalPassages+' passages candidats.'),el('p','Durée médiane '+fmt(g.medianMinutes,'min')+' · FC médiane '+fmt(g.medianHeart,'bpm')+' · cadence médiane '+fmt(g.medianCadence,'rpm')),el('p','Dispersion FC '+fmt(g.heartSpread,'bpm')+' · cadence '+fmt(g.cadenceSpread,'rpm')+' · rapport durée max/min '+fmt(g.durationRatio)),el('p','Indice descriptif '+fmt(g.burden,'min équiv.')+' · difficulté personnelle : non évaluée.'));
+ for(const p of g.sources.slice(0,limit)){const a=document.createElement('article');a.append(el('strong',p.date),el('p',fmt(p.seconds/60,'min')+' · '+fmt(p.heart,'bpm')+' · '+fmt(p.cadence,'rpm')));$('detail').append(a)}
+ $('more').hidden=g.sources.length<=limit;
+}
+function render(){
+ limit=12;visible=data.entries.map((g,i)=>({g,i})).filter(({g})=>$('filter').value==='all'||($('filter').value==='classified'?g.observedClass!==null:g.observedClass===null)).sort((a,b)=>b.g.qualifiedDates-a.g.qualifiedDates||a.i-b.i);
+ $('mount').replaceChildren(...visible.map(({g,i})=>{const o=el('option','Montée candidate '+(i+1)+' · '+fmt(g.meters/1000,'km')+' · '+fmt(g.grade,'%'));o.value=String(i);return o}));$('mount').disabled=!visible.length;detail();
+}
+function show(v){if(v?.schema!=='R24D-demand-v1'||v.activationAuthorized!==false||v.difficultyEstimated!==false)throw Error();data=v;$('counts').replaceChildren(metric('Groupes localisés',fmt(v.groups)),metric('Montées admissibles',fmt(v.eligibleGroups)),metric('Classes descriptives',fmt(v.classified)),metric('Sorties route',fmt(v.roadCount)));$('filter').onchange=render;$('mount').onchange=()=>{limit=12;detail()};$('more').onclick=()=>{limit+=12;detail()};render();$('view').hidden=false}
+function load(){try{action('Interrompre',()=>finish('INTERROMPU','Lecture interrompue ; aucune écriture.'));info.textContent='Vérification locale…';w=new Worker('./worker.mjs',{type:'module'});w.onmessage=({data:r})=>{if(r.progress){if(/^[A-Z-]{1,40}$/.test(r.stage))lastStage=r.stage;info.textContent=r.progress;return}if(r.status==='OK'){try{show(r.view);finish('SOLLICITATION-OK','Comparaison descriptive terminée ; difficulté non évaluée.')}catch{$('view').hidden=true;finish('REVIEW-AFFICHAGE','Conserve les copies.')}}else finish('REVIEW-'+(/^[A-Z-]{1,40}$/.test(r.reason)?r.reason:'INCONNU'),'Conserve les copies.')};w.onerror=()=>finish('REVIEW-WORKER-'+lastStage,'Lecture indisponible.');w.onmessageerror=()=>finish('REVIEW-TRANSFERT','Lecture indisponible.');t=setTimeout(()=>finish('TIMEOUT','Conserve les copies.'),300000);w.postMessage('read')}catch{finish('REVIEW-DEMARRAGE','Lecture indisponible.')}}
+if(allowed)action('Ouvrir la difficulté relative',load);else{info.textContent='Adresse non autorisée ou cache actif.';action('Indisponible',null)}
