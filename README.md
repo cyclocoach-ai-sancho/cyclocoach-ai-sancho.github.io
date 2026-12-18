@@ -77,3 +77,7 @@ Ordre DB (13 positions) et sources historiques :
 13. R18X traces privées — banc-r18x-fantome-capture-prospective/store.mjs
 
 Les ressources cartographiques et caches sont distincts des données sportives. Ne jamais recopier globalement les bases de banc, sessions, caches ou données inconnues ; sélectionner les exportateurs versionnés nécessaires après inventaire, valider leur schéma, copier sans écraser et conserver les originaux. Le client COROS reste en quarantaine.
+
+### R22F — résultat Android réel du 18 décembre 2026
+
+DB-1011111111100 · MAP-0 · FIX-0 · AUTRES-514 · LS-30 · SS-0 · CACHE-301. Présence des bases CycloCoach, R8F, R9F, R9I, R9K, R9O, R9P, R10O, R10S et R11N. Absence des trois noms exacts CycloCoachRoutes, R16B et R18X ; absence de noms identifiés par les motifs MAP/FIX retenus, non preuve d'absence de routes, rendez-vous, cartes ou bancs sous d'autres noms. 514 noms non classés et 301 caches : ne jamais les assimiler automatiquement à du fictif ni les copier/supprimer en masse. Les 30 entrées localStorage ne sont ni ouvertes ni classées. CI ancienne origine run 50327488924, job 155246123165 : 3/3 tests et Chromium ; Pages 50327487732 réussie. Prochaine priorité : R10O (confirmations), R10S (sensations) et R11N (disponibilités), lecture exacte, export local protégé, restauration isolée nouvelle origine et qualification des confirmations contre les sources. Aucune activation.
