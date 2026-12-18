@@ -1,0 +1,22 @@
+[
+  {
+    "path": "gpx/gpx.mjs",
+    "source": "h5d810/h6g3g6c46-gpx.mjs",
+    "sha": "fa5aac1ceb4dada672b64c7a4d3136182ab6d3c4"
+  },
+  {
+    "path": "voice/core.mjs",
+    "source": "a27-r1-antoine-p2/core.mjs",
+    "sha": "a57442f7992bf039b7c803a08ba9409fa44f3178"
+  },
+  {
+    "path": "voice/catalogue.mjs",
+    "source": "a27-r1-antoine-p2/catalogue.mjs",
+    "sha": "a5b66a7801e6a2ce82908db3e3fbc9dc4f2c8094"
+  },
+  {
+    "path": "terrain/recorder.mjs",
+    "source": "terrain-guide-g7/recorder.mjs",
+    "sha": "1ccba57a09552591b1b5dd6b4b610d73f698a1e8"
+  }
+]
