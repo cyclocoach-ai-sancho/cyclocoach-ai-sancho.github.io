@@ -44,5 +44,21 @@ try{
  assert.equal(await p.evaluate(async()=>(await indexedDB.databases()).length),2);
  assert.equal(await p.evaluate(async()=>{const {readStageCatalogue}=await import('/context-migration/archive-reader-v3.mjs');return (await readStageCatalogue()).manifest.activities.length}),2);
  assert.ok((await p.locator('#after').textContent()).includes('3'));assert.equal(outside,0);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ // R22L: absence fails closed; then seed fictitious context and compare all copies before/after.
+ await p.goto(next+'patch/review.html');await p.getByText('R22L · REVIEW-CONTEXTE · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
+ assert.equal(await p.evaluate(async()=>(await indexedDB.databases()).length),2);
+ await p.evaluate(async()=>{const {stageContext}=await import('/context-migration/target.mjs');const x={headPresent:false,value:null};const r=await stageContext({schema:'R22G-private-context-v1',calendar:x,wellbeing:x,availability:x});if(r.status!=='VERIFIED')throw Error(r.status)});
+ const snapshot=()=>p.evaluate(async()=>{
+  const results=[];for(const {name} of (await indexedDB.databases()).sort((a,b)=>a.name.localeCompare(b.name))){
+   const db=await new Promise((ok,no)=>{const r=indexedDB.open(name);r.onsuccess=()=>ok(r.result);r.onerror=no});
+   const v=await new Promise((ok,no)=>{const t=db.transaction(db.objectStoreNames[0],'readonly'),a=t.objectStore(db.objectStoreNames[0]).get('candidate');t.oncomplete=()=>ok(a.result);t.onabort=no});db.close();
+   if(v.blob){const bytes=await crypto.subtle.digest('SHA-256',await v.blob.arrayBuffer());v.blob=Array.from(new Uint8Array(bytes))}
+   results.push([name,v])
+  }return JSON.stringify(results)
+ });
+ const before=await snapshot();await p.reload();
+ await p.getByText('R22L · ENSEMBLE-OK · LEGACY-11 · ECART-0 · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
+ assert.equal(await p.locator('#activities').textContent(),'3');assert.equal(await snapshot(),before);assert.equal(outside,0);
+ console.log('RESULT-UI R22L all three copies verified, absent context fails closed, no writes, no external requests OK');
  console.log('RESULT-UI R22K encrypted one-FIT delta, two legacy settings, candidate adds one, original unchanged, confirmation before write, persistent isolated copy, no external requests OK');
 }finally{await browser.close()}
