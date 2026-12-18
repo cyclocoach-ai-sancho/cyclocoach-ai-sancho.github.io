@@ -250,3 +250,10 @@ R23G : première tranche D61, bilans factuels mensuels et annuels à la date de 
 
 
 **R23G — correction avant réception Android :** commit initial `4924dc9d5f5ce4d015c7bbb812257eded67e228c`, 36/36 et Chromium réussis (50387115811), mais contrôle d'intégrité de migration 50387115837 refusé à juste titre (ressource historique modifiée). Rétablissement à l'octet du lecteur historique et du lecteur R23F2 ; 46/46 empreintes du manifeste historiques conformes en local. L'adaptation du lecteur de collection est isolée dans `supplement/collection-reader-r23g.mjs`, réutilisant les mêmes modules de calcul historiques et mêmes contrôles, avec seul ajout du callback de session primaire ; `supplement/history-reader-q-r23g.mjs` l'appelle. Pas de modification des anciens moteurs ni des données. Rejouer les deux CI avant la réception Android.
+
+
+### R23H — exposition cardiaque historique, preuve Android R23G
+
+R23G : `R23G · BILANS-OK · NON-ACTIVE` reçu ; commit `41bc0f41dfe63d78b012b551ef7f08eb96f1a7bd`, CI migration 50387445531 (40/40 et 46 empreintes conformes), CI complément 50387445485 (36/36 et Chromium), Pages 50387442078 réussie. Validation Android du banc descriptif, pas une preuve d'exhaustivité de l'historique.
+
+R23H réutilise R9A/R9C et R8N sans modifier les lecteurs protégés : historique ancré au dernier départ UTC, périodes disjointes 7/21/14 jours (volume déclaré ramené à une semaine), fenêtres 7/42 jours imbriquées explicitement non additives, type et modes de chronométrage séparés, temps cardiaque qualifié et couverture (comparabilité indicative ≥80 % et différence ≤10 points). Intégrale linéaire de réserve cardiaque, minutes équivalentes et réserve moyenne, uniquement sur secondes qualifiées, référence sauvegardée rétrospective non historique, aucun score clinique/TRIMP, aucune estimation de forme/fatigue/récupération ni prescription. Contrôle de cohérence des intégrales cumulées/disjointes, aucune extrapolation, absence explicite, dates et décalage. Aucun envoi de données, écriture ou activation. 39/39 tests locaux, test navigateur prévu. `/history-exposure/index.html`.

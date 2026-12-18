@@ -171,6 +171,18 @@ try{
  await p.locator('#kind').selectOption('indoor');
  assert.ok((await p.locator('#narrative').textContent()).includes('Aucune activité'));
  assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ await p.goto(next+'history-exposure/index.html');
+ await p.getByRole('button',{name:'Ouvrir l’évolution'}).click();
+ await p.getByText('R23H · EXPOSITION-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
+ assert.ok((await p.locator('#anchor').textContent()).includes('3 activités'));
+ assert.equal(await p.locator('#periods article').count(),3);assert.equal(await p.locator('#windows article').count(),2);
+ assert.ok((await p.locator('#windows').textContent()).includes('min équiv.'));
+ await p.locator('#mode').selectOption('declared-only');
+ assert.ok((await p.locator('#windows').textContent()).includes('Indisponible'));
+ await p.locator('#kind').selectOption('indoor');
+ assert.ok((await p.locator('#delta').textContent()).includes('non concluante'));
+ assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ console.log('RESULT-UI R23H disjoint and rolling exposure periods, cardiac coverage and unavailable explicit, no recovery estimate, unchanged copies and no outside requests');
  console.log('RESULT-UI R23G calendar volumes and ascent, source dates, year and type selection, no invented missing data, unchanged copies and no outside requests');
  console.log('RESULT-UI R23F2 stale reader refusal reproduced, missing analysis diagnostic, fresh version passes, unchanged copies and no outside requests');
  console.log('RESULT-UI R23F history comparison filters, insufficient evidence explicit, modes separated, unchanged copies and no outside requests');

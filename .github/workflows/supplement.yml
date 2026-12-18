@@ -12,6 +12,7 @@ on:
       - 'history-comparisons/**'
       - 'history-comparisons-r23f2/**'
       - 'history-periods/**'
+      - 'history-exposure/**'
       - 'migration/legacy/banc-r9j-collection/reader.mjs'
       - '.github/workflows/supplement.yml'
   workflow_dispatch:
@@ -26,7 +27,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Tester le conteneur chiffré
-        run: node --test supplement/container.test.mjs readiness/gate.test.mjs history/view.test.mjs history-detail/detail.test.mjs history-analysis/analysis.test.mjs history-slopes/slopes.test.mjs history-comparisons/view.test.mjs history-comparisons-r23f2/view.test.mjs history-periods/view.test.mjs
+        run: node --test supplement/container.test.mjs readiness/gate.test.mjs history/view.test.mjs history-detail/detail.test.mjs history-analysis/analysis.test.mjs history-slopes/slopes.test.mjs history-comparisons/view.test.mjs history-comparisons-r23f2/view.test.mjs history-periods/view.test.mjs history-exposure/view.test.mjs
       - name: Installer Chromium
         run: |
           npm install --prefix "$RUNNER_TEMP/cyclocoach-ci" --no-audit --no-fund --save-exact playwright@1.56.1
