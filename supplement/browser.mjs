@@ -182,6 +182,16 @@ try{
  await p.locator('#kind').selectOption('indoor');
  assert.ok((await p.locator('#delta').textContent()).includes('non concluante'));
  assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ await p.goto(next+'history-indoor/index.html');
+ await p.getByRole('button',{name:'Ouvrir les efforts intérieurs'}).click();
+ await p.getByText('R23I · INTERIEUR-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
+ assert.ok((await p.locator('#total').textContent()).includes('0 séances intérieures'));
+ assert.equal(await p.locator('#curve article').count(),6);
+ assert.ok((await p.locator('#curve').textContent()).includes('Indisponible'));
+ await p.locator('#mode').selectOption('declared-only');
+ assert.ok((await p.locator('#drift').textContent()).includes('médiane indisponible'));
+ assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ console.log('RESULT-UI R23I indoor power periods, missing indoor data explicit, drift and modes, no FTP or road power, unchanged copies and no outside requests');
  console.log('RESULT-UI R23H disjoint and rolling exposure periods, cardiac coverage and unavailable explicit, no recovery estimate, unchanged copies and no outside requests');
  console.log('RESULT-UI R23G calendar volumes and ascent, source dates, year and type selection, no invented missing data, unchanged copies and no outside requests');
  console.log('RESULT-UI R23F2 stale reader refusal reproduced, missing analysis diagnostic, fresh version passes, unchanged copies and no outside requests');
