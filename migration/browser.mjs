@@ -27,4 +27,6 @@ try{
  assert.equal(await p.evaluate(async()=>(await indexedDB.databases()).length),0);
  assert.equal(outside,0);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  console.log('RESULT-UI R22B fixture selected in worker; valid and corrupted backup; no storage or external requests OK');
+ const staged=await p.evaluate(async()=>{const {run}=await import('/migration/stage-browser.mjs');return run()});
+ assert.equal(outside,0);console.log(staged);
 }finally{await browser.close()}
