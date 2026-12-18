@@ -6,6 +6,7 @@ on:
       - 'coros/**'
       - 'migration/**'
       - 'context-migration/**'
+      - 'continuity/**'
       - '.github/workflows/validate.yml'
   workflow_dispatch:
 permissions:
@@ -31,7 +32,7 @@ jobs:
           print(len(manifest['files']), 'empreintes conformes')
           PY
       - name: Tests locaux sans accès au compte
-        run: node --test coros/*.test.mjs migration/*.test.mjs context-migration/*.test.mjs
+        run: node --test coros/*.test.mjs migration/*.test.mjs context-migration/*.test.mjs continuity/*.test.mjs
       - name: Installer Chromium
         run: |
           npm install --prefix "$RUNNER_TEMP/cyclocoach-ci" --no-audit --no-fund --save-exact playwright@1.56.1
@@ -41,3 +42,6 @@ jobs:
 
       - name: Vérifier export chiffré et import isolé R22G
         run: CYCLOCOACH_PLAYWRIGHT="$RUNNER_TEMP/cyclocoach-ci" node context-migration/browser.mjs
+
+      - name: Vérifier la continuité R22I entre origines
+        run: CYCLOCOACH_PLAYWRIGHT="$RUNNER_TEMP/cyclocoach-ci" node continuity/browser.mjs
