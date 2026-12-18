@@ -14,7 +14,7 @@ try{
   if(u.href.startsWith(old)){const f=u.pathname.slice('/cyclocoach-test/'.length);path=f.startsWith('migration-r22k/')?'patch/'+f.slice('migration-r22k/'.length):'migration/legacy/'+f}
   else if(u.href.startsWith(next))path=u.pathname.slice(1);
   else{outside++;return r.abort()}
-  const p=resolve(root,path);if(relative(root,p).startsWith('..')||u.search||!['.mjs','.html'].some(x=>p.endsWith(x))){outside++;return r.abort()}
+  const p=resolve(root,path);if(relative(root,p).startsWith('..')||u.search||!['.mjs','.js','.html'].some(x=>p.endsWith(x))){outside++;return r.abort()}
   try{const body=path==='patch/seed.html'?'<html><title>Synthetic seed</title></html>':await readFile(p);await r.fulfill({status:200,body,contentType:p.endsWith('.html')?'text/html':'text/javascript'})}catch{await r.fulfill({status:404})}
  });
  const p=await ctx.newPage(),binary=Array.from(new Uint8Array(await (await fixture()).arrayBuffer()));
