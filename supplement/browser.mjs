@@ -135,6 +135,17 @@ try{
  assert.ok((await p.locator('#slopes').textContent()).includes('5–6 %'));
  assert.ok((await p.locator('#cohorts').textContent()).includes('90–94 rpm'));
  assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ await p.goto(next+'history-comparisons/index.html');
+ await p.getByRole('button',{name:'Ouvrir les comparaisons'}).click();
+ await p.getByText('R23F · HIST-CAD-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
+ assert.equal(await p.locator('#road').textContent(),'3');
+ assert.ok(await p.locator('#view').isVisible());
+ await p.locator('#mode').selectOption('provisional-interior');
+ assert.ok((await p.locator('#cohorts').textContent()).includes('insuffisantes'));
+ await p.locator('#detail').selectOption('fine');await p.locator('#slope').selectOption('3–4 %');
+ assert.ok((await p.locator('#pairs').textContent()).includes('Aucune comparaison'));
+ assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ console.log('RESULT-UI R23F history comparison filters, insufficient evidence explicit, modes separated, unchanged copies and no outside requests');
  console.log('RESULT-UI R23E eight slope groups, FIT VAM and cadence cohorts, no prescription, unchanged copies and no outside requests');
  console.log('RESULT-UI R23D observed averages with coverage, exact supplementary FIT variant considered once, missing energy explicit, copies unchanged and no outside requests');
  console.log('RESULT-UI R23C primary FIT exact verified, change selected activity, coverage and clock shown, no mutation or outside requests');
