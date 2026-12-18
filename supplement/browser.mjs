@@ -7,15 +7,24 @@ const {chromium}=await import(pathToFileURL(resolve(process.env.CYCLOCOACH_PLAYW
 const old='https://sancho-svg.github.io/cyclocoach-test/',next='https://cyclocoach-ai-sancho.github.io/',root=fileURLToPath(new URL('../',import.meta.url));
 const browser=await chromium.launch({headless:true});
 try{
- const ctx=await browser.newContext({viewport:{width:360,height:740},serviceWorkers:'block',acceptDownloads:true});let outside=0,fragmentRequests=0,staleReader=false,staleNewReader=false;
+ const ctx=await browser.newContext({viewport:{width:360,height:740},serviceWorkers:'block',acceptDownloads:true});let outside=0,fragmentRequests=0,staleReader=false,staleNewReader=false,comparisonFixture=false;
  await ctx.route('**/*',async r=>{
   const u=new URL(r.request().url());if(u.hash)fragmentRequests++;
   let path;
   if(u.href.startsWith(old)){const f=u.pathname.slice('/cyclocoach-test/'.length);path=f.startsWith('migration-r22k/')?'patch/'+f.slice('migration-r22k/'.length):'migration/legacy/'+f}
   else if(u.href.startsWith(next))path=u.pathname.slice(1);
   else{outside++;return r.abort()}
-  const p=resolve(root,path);if(relative(root,p).startsWith('..')||u.search||!['.mjs','.js','.html'].some(x=>p.endsWith(x))){outside++;return r.abort()}
-  try{let body=path==='patch/seed.html'?'<html><title>Synthetic seed</title></html>':await readFile(p);if((staleReader&&path==='supplement/history-reader-q.mjs')||(staleNewReader&&path==='supplement/history-reader-q-r23f2.mjs'))body=body.toString().replace('...(includeAnalytics===true?{analytics:raw}:{})','');await r.fulfill({status:200,body,contentType:p.endsWith('.html')?'text/html':'text/javascript'})}catch{await r.fulfill({status:404})}
+  const p=resolve(root,path);if(relative(root,p).startsWith('..')||(u.search&&!(u.search==='?rev=r24c'&&path==='climb-catalog/catalog.mjs'))||!['.mjs','.js','.html'].some(x=>p.endsWith(x))){outside++;return r.abort()}
+  try{let body=path==='patch/seed.html'?'<html><title>Synthetic seed</title></html>':await readFile(p);if((staleReader&&path==='supplement/history-reader-q.mjs')||(staleNewReader&&path==='supplement/history-reader-q-r23f2.mjs'))body=body.toString().replace('...(includeAnalytics===true?{analytics:raw}:{})','');if(comparisonFixture&&path==='climb-comparisons/worker.mjs')body=`
+import {geometryBlocks,candidatesFromBlocks} from '../climb-catalog/segments-v2.mjs';
+import {groupPassages} from '../climb-catalog/catalog.mjs';
+import {listGroups,listReferences,compareGroup} from './view.mjs';
+const id='a'.repeat(64),ps=[];
+for(let j=0;j<3;j++){const t=1165399200+j*86400,r=Array.from({length:81},(_,i)=>({time:t+i,distance:5*i,alt:100+.25*i,hr:130+j,cadence:90,lat:48+i*5/111195,lon:2}));ps.push(...candidatesFromBlocks(geometryBlocks(r,[[t,t+80]]),id,'strict'))}
+const {groups}=groupPassages(ps),c={schema:'R24B-catalog-v1',activationAuthorized:false,recordAuthorized:false,evidence:groups,groups:groups.map(()=>({}))};
+function sendGroup(i){const references=listReferences(c,i);self.postMessage({type:'references',index:i,references,view:compareGroup(c,i,references[0].index)})}
+self.onmessage=({data})=>{if(data.type==='read'){self.postMessage({type:'groups',groups:listGroups(c),roadCount:3,passages:3,unlocated:0,ambiguous:0});sendGroup(0)}else if(data.type==='group')sendGroup(data.index);else if(data.type==='reference')self.postMessage({type:'comparison',index:data.index,reference:data.reference,view:compareGroup(c,data.index,data.reference)})};
+`;await r.fulfill({status:200,body,contentType:p.endsWith('.html')?'text/html':'text/javascript'})}catch{await r.fulfill({status:404})}
  });
  const p=await ctx.newPage(),binary=Array.from(new Uint8Array(await (await fixture()).arrayBuffer()));
  await p.goto(next+'patch/seed.html');
@@ -219,6 +228,26 @@ try{
  await p.locator('#filter').selectOption('all');await p.locator('#slope').selectOption('high');
  assert.ok(await p.locator('#mount').isDisabled());
  assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ await p.goto(next+'climb-comparisons/index.html');
+ await p.getByRole('button',{name:'Ouvrir les efforts comparables'}).click();
+ await p.getByText('R24C · COMPARAISONS-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
+ assert.ok((await p.locator('#inventory').textContent()).includes('0 groupes répétés'));
+ assert.ok((await p.locator('#info').textContent()).includes('Aucun groupe répété'));
+ assert.ok(await p.locator('#comparison').isHidden());
+ assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ comparisonFixture=true;
+ await p.goto(next+'climb-comparisons/index.html');
+ await p.getByRole('button',{name:'Ouvrir les efforts comparables'}).click();
+ await p.getByText('R24C · COMPARAISONS-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
+ assert.equal(await p.locator('#pairs article').count(),2);
+ assert.ok((await p.locator('#extrema').textContent()).includes('3 dates'));
+ await p.locator('#reference').selectOption('0');
+ await p.getByText('R24C · COMPARAISONS-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
+ assert.ok((await p.locator('#pairs').textContent()).includes('Aucun passage antérieur'));
+ comparisonFixture=false;
+ assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ console.log('RESULT-UI R24C positive synthetic geolocated catalogue, two prior passages, reference selection, extrema and no prior explicit');
+ console.log('RESULT-UI R24C shared catalogue with versioned evidence, no fabricated comparable passages, empty state explicit, unchanged copies and no outside requests');
  console.log('RESULT-UI R24B whole primary catalogue, unlocated candidates preserved, no invented geographic groups, filters, unchanged copies and no outside requests');
  console.log('RESULT-UI R24A qualified climb candidates, change selected road FIT, missing GPS explicit, no record or activation, unchanged copies and no outside requests');
  console.log('RESULT-UI R23J common history reconstruction, latest FIT and supplementary variant, all projections agree, eight detailed links, unchanged copies and no outside requests');

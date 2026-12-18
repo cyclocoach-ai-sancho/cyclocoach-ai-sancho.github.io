@@ -49,7 +49,7 @@ function presentation(g){
  const p=g.passages[0],dates=new Set(g.passages.map(x=>new Date(epoch+x.start*1000).toISOString().slice(0,10)));
  return {startGPS:p.startGPS,meters:p.meters,netRise:p.netRise,grade:p.grade,passageCount:g.passages.length,dates:dates.size,modes:Object.fromEntries(modes.map(m=>[m,g.passages.filter(x=>x.mode===m).length])),passages:g.passages.map(x=>({date:new Date(epoch+x.start*1000).toISOString().slice(0,10),mode:x.mode,meters:x.meters,netRise:x.netRise,grade:x.grade,seconds:x.seconds,vam:x.vam,heart:x.heart,heartSeconds:x.heartSeconds,cadence:x.cadence,cadenceSeconds:x.cadenceSeconds,ratio:x.ratio}))};
 }
-export function buildCatalogView(s,rows){
+export function buildCatalogView(s,rows,{includeEvidence=false}={}){
  ck(s?.activationAuthorized===false&&s.added===1,'SOURCE');const c=project(s.catalog);ck(rows.size===c.rows.length&&c.rows.length===s.activities,'INVENTAIRE');
  let withGeometry=0,withPassages=0;const all=[];
  for(const a of s.catalog.manifest.activities){
@@ -58,5 +58,5 @@ export function buildCatalogView(s,rows){
   if(x.kind==='road'){if(x.geometrySeconds)withGeometry++;if(x.passages.length)withPassages++;for(const p of x.passages){ck(p.start>=x.start&&p.end<=x.start+key[1]/1000&&p.passageKey.startsWith(a.primary.id+':'),'PROVENANCE');all.push(p)}}else ck(!x.passages.length,'TYPE');
  }
  const {groups,unlocated,ambiguous}=groupPassages(all);
- return {schema:'R24B-catalog-v1',policy:matchPolicy,segmentation:segmentation.version,roadCount:c.counts.road,withGeometry,withPassages,passages:all.length,gpsQualified:all.length-unlocated.length,unlocated:unlocated.length,ambiguous:ambiguous.length,repeated:groups.filter(g=>g.passages.length>=2).length,groups:groups.map(presentation),geographicCandidatesOnly:true,roadGradeVerified:false,recordAuthorized:false,activationAuthorized:false};
+ return {schema:'R24B-catalog-v1',policy:matchPolicy,segmentation:segmentation.version,roadCount:c.counts.road,withGeometry,withPassages,passages:all.length,gpsQualified:all.length-unlocated.length,unlocated:unlocated.length,ambiguous:ambiguous.length,repeated:groups.filter(g=>g.passages.length>=2).length,groups:groups.map(presentation),geographicCandidatesOnly:true,roadGradeVerified:false,recordAuthorized:false,activationAuthorized:false,...(includeEvidence===true?{evidence:groups}:{})};
 }
