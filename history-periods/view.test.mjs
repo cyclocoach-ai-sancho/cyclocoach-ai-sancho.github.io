@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {capture,normalize,periods,narrative} from './view.mjs';
 import {fixture} from '../migration/fixture.mjs';
 import {readBackup} from '../migration/legacy/banc-r9n-backup/backup.mjs';
-import {inspectCollection} from '../migration/legacy/banc-r9j-collection/reader.mjs';
+import {inspectCollection} from '../supplement/collection-reader-r23g.mjs';
 const a='a'.repeat(64),b='b'.repeat(64),c='c'.repeat(64),epoch=631065600000;
 const start=s=>(Date.parse(s)-epoch)/1000;
 const row=(id,kind,t,d)=>({id,kind,primary:{source:'coros',id},alternate:null,proof:'coros-only',reviewKey:JSON.stringify([t,90000,80000,d,2,kind==='indoor'?5:0,kind])});

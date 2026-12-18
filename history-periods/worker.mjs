@@ -1,5 +1,5 @@
 import {readDelta} from '../supplement/read-delta-q.mjs';
-import {rebuildCandidate} from '../supplement/history-reader-q-r23f2.mjs?rev=r23g';
+import {rebuildCandidate} from '../supplement/history-reader-q-r23g.mjs';
 import {localDay} from '../context-migration/legacy/banc-r10h-local-calendar/local.mjs';
 import {capture,normalize} from './view.mjs';
 let used=false;
