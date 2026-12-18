@@ -1,0 +1,36 @@
+const $=id=>document.getElementById(id),go=$('go'),info=$('info'),result=$('result'),select=$('rides');
+const allowed=location.origin==='https://cyclocoach-ai-sancho.github.io'&&location.pathname==='/history-detail/index.html'&&isSecureContext&&window.top===window.self&&!navigator.serviceWorker?.controller;
+const dates=new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris',dateStyle:'long',timeStyle:'short'}),nf=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:2});
+const names={road:'Route',indoor:'Intérieur',virtual:'Virtuel'},types={cyclocoach:'Archive CycloCoach',coros:'FIT COROS'};
+const modes={strict:'Fenêtres exactes vérifiées','provisional-interior':'Fenêtres intérieures provisoires','conditional-candidate':'Fenêtres candidates conditionnelles','declared-only':'Chronomètre déclaré uniquement'};
+const labels={heart:'Fréquence cardiaque',cadence:'Cadence',speed:'Vitesse',altitude:'Altitude',gps:'Position GPS',power:'Puissance',positiveCadence:'Cadence positive',geometry:'Géométrie routière admissible',observed:'Intervalles observables'};
+let w=null,t=null,rows=null,pending=0;
+function action(label,fn){go.textContent=label;go.disabled=!fn;go.onclick=fn??null}
+function copy(){action('Copier le résultat',async()=>{try{await navigator.clipboard.writeText(result.textContent);action('Résultat copié',null)}catch{info.textContent='Copie la ligne par appui long.'}})}
+function stop(code,msg){clearTimeout(t);w?.terminate();w=null;select.disabled=true;$('view').hidden=true;result.textContent='R23C · '+code+' · NON-ACTIVE';info.textContent=msg;copy()}
+function timer(){clearTimeout(t);t=setTimeout(()=>stop('TIMEOUT','Lecture interrompue ; conserve les copies.'),300000)}
+function busy(){result.textContent='';$('view').hidden=true;select.disabled=true;action('Interrompre',()=>stop('INTERROMPU','Lecture interrompue. Aucune écriture.'));timer()}
+function node(tag,text){const e=document.createElement(tag);e.textContent=text;return e}
+function metric(label,v,unit){const d=document.createElement('div');d.append(node('strong',v===null?'—':nf.format(v)+' '+unit),node('span',label));return d}
+function line(label,value){const d=document.createElement('div');d.className='line';d.append(node('span',label),node('span',value));return d}
+function render(i,d){const r=rows[i];if(d.activationAuthorized!==false||d.integrityVerified!==true||d.source!==r.primary)throw Error('FIT');
+ $('title').textContent=names[r.kind]+' · '+dates.format(r.startMs);$('source').textContent=types[d.source]+(d.alternatePresent?' · Source alternative conservée séparément':'')+' · Empreinte et CRC contrôlés';
+ const s=d.declared;$('summary').replaceChildren(metric('Distance',r.distanceCm===null?null:r.distanceCm/100000,'km'),metric('Chronomètre',r.timerMs/60000,'min'),metric('Dénivelé +',s.ascentMeters,'m'),metric('Dénivelé −',s.descentMeters,'m'),metric('FC moyenne',s.meanHeart,'bpm'),metric('FC max.',s.maxHeart,'bpm'),metric('Cadence moyenne',s.meanCadence,'rpm'),metric('Cadence max.',s.maxCadence,'rpm'));
+ $('recordCount').textContent=nf.format(d.records)+' relevés enregistrés';$('records').replaceChildren(...Object.entries(d.recordsWith).map(([k,n])=>line(labels[k],nf.format(n)+' / '+nf.format(d.records))));
+ const c=d.clock;$('clock').textContent=modes[c.mode]+(c.ordered?'':' · Chronologie non ordonnée : observation refusée');
+ $('seconds').replaceChildren(...['observed','heart','cadence','positiveCadence','speed','geometry'].filter(k=>k!=='geometry'||r.kind==='road').map(k=>line(labels[k],c[k]===0?'—':nf.format(c[k])+' s · '+nf.format(c[k]*100000/c.timerMs)+' %')));
+ $('view').hidden=false;select.disabled=false;select.value=String(i);clearTimeout(t);result.textContent='R23C · FIT-OK · NON-ACTIVE';info.textContent='FIT principal relu. Consulte la fiche ou sélectionne une autre sortie.';copy();
+}
+function load(){busy();try{
+ w=new Worker('./worker.mjs',{type:'module'});w.onmessage=({data:r})=>{try{
+ if(r.progress){info.textContent=r.progress==='CATALOGUE'?'Vérification du catalogue…':'Lecture du FIT principal…';return}
+ if(r.type==='catalogue'){rows=r.rows;select.replaceChildren(...rows.map((x,i)=>{const o=node('option',names[x.kind]+' · '+dates.format(x.startMs));o.value=String(i);return o}));$('choose').hidden=false;return}
+ if(r.type==='detail'&&r.index===pending){render(r.index,r.detail);return}
+ throw Error('LECTURE')
+ }catch{stop('REVIEW','Fiche indisponible. Ne rien modifier ni réimporter.')}};
+ w.onerror=()=>stop('REVIEW','Lecture indisponible. Recharge la page.');w.postMessage({type:'read'})
+ }catch{stop('REVIEW','Lecture indisponible.')}}
+select.onchange=()=>{if(!w)return;pending=Number(select.value);busy();w.postMessage({type:'detail',index:pending})};
+window.addEventListener('pagehide',()=>{clearTimeout(t);w?.terminate();w=null;select.disabled=true});
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+if(allowed)action('Ouvrir les fiches',load);else{info.textContent='Adresse non autorisée ou cache actif.';action('Indisponible',null)}
