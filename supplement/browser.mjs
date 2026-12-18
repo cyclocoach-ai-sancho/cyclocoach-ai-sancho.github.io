@@ -88,6 +88,26 @@ try{
  await p.getByRole('button',{name:'Contrôler les copies'}).click();
  await p.getByText('R23A · REVIEW-RESSOURCES · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
  assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ // R23B: the actual reader is invoked from a worker, not a fixture override.
+ await p.goto(next+'history/index.html');
+ await p.getByRole('button',{name:'Ouvrir mon historique'}).click();
+ await p.getByText('R23B · HISTORIQUE-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
+ assert.equal(await p.locator('#total').textContent(),'3');
+ assert.equal(await p.locator('#list article').count(),3);
+ await p.locator('#kind').selectOption('indoor');
+ assert.equal(await p.locator('#list article').count(),0);
+ await p.locator('#kind').selectOption('all');
+ assert.equal(await p.locator('#list article').count(),3);
+ assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ const empty=await browser.newContext({serviceWorkers:'block'});await empty.route('**/*',async r=>{
+  const u=new URL(r.request().url());if(!u.href.startsWith(next))return r.abort();
+  const path=resolve(root,u.pathname.slice(1));if(relative(root,path).startsWith('..'))return r.abort();
+  try{await r.fulfill({status:200,body:await readFile(path),contentType:path.endsWith('.html')?'text/html':'text/javascript'})}catch{await r.fulfill({status:404})}
+ });
+ const ep=await empty.newPage();await ep.goto(next+'history/index.html');await ep.getByRole('button',{name:'Ouvrir mon historique'}).click();
+ await ep.getByText('R23B · REVIEW · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
+ assert.equal(await ep.evaluate(async()=>(await indexedDB.databases()).length),0);assert.equal(await ep.locator('#view').isVisible(),false);await empty.close();
+ console.log('RESULT-UI R23B worker, 3 activities once, filters, absent storage rejected, unchanged copies and no external requests');
  console.log('RESULT-UI R23A combined four staged copies, no mutation or external requests, production guard refuses synthetic voice');
  console.log('RESULT-UI R22Q new supplement proof, voice fixed hash refusal, synthetic 152 clips, verified isolated transaction, no overwrite or external requests OK');
  console.log('RESULT-UI R22L all three copies verified, absent context fails closed, no writes, no external requests OK');
