@@ -8,11 +8,15 @@ const old='https://sancho-svg.github.io/cyclocoach-test/migration-r22g/',next='h
 const migration='https://cyclocoach-ai-sancho.github.io/migration/',historicRoot=fileURLToPath(new URL('../migration/',import.meta.url));
 const browser=await chromium.launch({headless:true});
 try{
- const ctx=await browser.newContext({viewport:{width:360,height:740},serviceWorkers:'block',acceptDownloads:true});let outside=0;
+ const ctx=await browser.newContext({viewport:{width:360,height:740},serviceWorkers:'block',acceptDownloads:true});let outside=0,emulateStale=false,failLoad=false,oldDependencyRequests=0;
  await ctx.route('**/*',async r=>{
   const u=r.request().url(),prefix=u.startsWith(old)?old:u.startsWith(next)?next:u.startsWith(migration)?migration:null;
   if(!prefix||u.includes('?')){outside++;return r.abort()}const path=u.slice(prefix.length),base=prefix===migration?historicRoot:root,p=resolve(base,path);
-  if(relative(base,p).startsWith('..')||!['.mjs','.html'].some(x=>p.endsWith(x))){outside++;return r.abort()}
+  if(relative(base,p).startsWith('..')||!['.mjs','.js','.html'].some(x=>p.endsWith(x))){outside++;return r.abort()}
+  if(emulateStale&&((prefix===migration&&path==='stage.mjs')||(prefix===next&&path==='target.mjs'))){
+   oldDependencyRequests++;return r.fulfill({status:200,body:'export const obsolete=true;',contentType:'text/javascript'});
+  }
+  if(failLoad&&prefix===next&&path==='archive-reader-v3.mjs')return r.fulfill({status:404,body:'missing'});
   try{const body=path==='seed.html'?'<html><title>Fixture</title></html>':await readFile(p);await r.fulfill({status:200,body,contentType:p.endsWith('.html')?'text/html':'text/javascript'})}catch{await r.fulfill({status:404})}
  });
  const p=await ctx.newPage();await p.goto(old+'seed.html');
@@ -44,4 +48,11 @@ try{
  console.log('RESULT-UI R22H two local copies reconciled, missing archive refused, no additional input or database, both copies unchanged, no external requests OK');
  await p.goto(next+'reconcile-v2.html');await p.getByText('R22H2 · RAPPROCHEMENT-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:20000});assert.deepEqual(await snapshot(),before);assert.equal(outside,0);
  console.log('RESULT-UI R22H2 diagnostic separates missing archive and valid reconciliation without new writes or network requests OK');
+ // Simulate older responses for the two recently extended modules.
+ emulateStale=true;await p.goto(next+'reconcile-v2.html');await p.getByText('R22H2 · WORKER · NON-ACTIVE',{exact:true}).waitFor();assert.ok(oldDependencyRequests>0);
+ const oldRequests=oldDependencyRequests;
+ await p.goto(next+'reconcile-v3.html');await p.getByText('R22H3 · RAPPROCHEMENT-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:20000});assert.equal(oldDependencyRequests,oldRequests);
+ failLoad=true;await p.reload();await p.getByText('R22H3 · LOAD-ARCHIVE · NON-ACTIVE',{exact:true}).waitFor();
+ failLoad=emulateStale=false;assert.deepEqual(await snapshot(),before);assert.equal(outside,0);
+ console.log('RESULT-UI R22H3 stale module failure reproduced; versioned read-only readers recover; explicit dynamic load failure diagnosed; both copies unchanged OK');
 }finally{await browser.close()}

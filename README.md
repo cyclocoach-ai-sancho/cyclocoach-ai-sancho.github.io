@@ -101,3 +101,11 @@ Code réel transmis : R22H · REVIEW · NON-ACTIVE. CI run 50330061659, job 1552
 ## R22H2 — localisation du contrôle refusé
 
 Page context-migration/reconcile-v2.html : diagnostic borné de l'archive, du contexte, des intervalles calendaires, des confirmations, des sensations et des disponibilités. Les erreurs brutes, les dates, les identifiants, les valeurs et les empreintes ne sont jamais affichés ou copiés. Tests unitaires différenciant intervalle court/long/futur, horloge sensations, absence archive et erreur privée ; Chromium sur parcours valide et absence. Aucun changement de règle historique, aucun transfert, écriture ni activation. Le code OK signifie rapprochement effectué, pas que toutes les confirmations sont valides. Vérification réelle indispensable avant correction ciblée.
+
+### R22H2 — résultat réel Android
+
+Code transmis : R22H2 · WORKER · NON-ACTIVE. CI run 50330807842, job 155257639347 : 32/32 et Chromium, Pages 50330804581 réussi. Le worker n'a pas transmis de diagnostic interne ; cela ne prouve ni une corruption des sauvegardes ni un défaut du calendrier. Hypothèse à vérifier : version ancienne de stage.mjs ou target.mjs encore en cache, sans les fonctions exportées récemment, ou autre erreur de chargement du graphe de modules.
+
+## R22H3 — démarrage du diagnostic robuste aux anciens modules en cache
+
+Page context-migration/reconcile-v3.html et worker classique à imports dynamiques par étape. Nouveaux lecteurs dédiés et versionnés à noms uniques, en lecture seule, sans dépendance aux exports ajoutés dans stage.mjs ou target.mjs. Seuls les deux magasins isolés sont autorisés, aucune création ni modification ; vérification d'empreinte, relecture R9N d'origine et validation des trois registres identiques. Les règles historiques restent inchangées. Codes LOAD-ARCHIVE, LOAD-CONTEXTE, LOAD-DIAGNOSTIC et WORKER par phase, sans message brut ; simulation Chromium d'anciens modules incompatibles et d'un module absent. La cause exacte sur Android n'est pas encore confirmée ; résultat réel indispensable. Aucun effacement de cache, réimport ou activation demandé.
