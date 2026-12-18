@@ -1,0 +1,25 @@
+{
+  "commit": "00017ba6f0f83ec152fc37841c4f64974aa3f8e2",
+  "files": [
+    {
+      "path": "legacy/banc-r10o-local-confirmations/ledger.mjs",
+      "gitBlobSha": "17a5a455bf6e3c08f91451a4f66a269b8bdeb7ab"
+    },
+    {
+      "path": "legacy/banc-r10s-wellbeing-journal/journal.mjs",
+      "gitBlobSha": "ae2b10a20df63e270a84e05ad1c1e27d12956297"
+    },
+    {
+      "path": "legacy/banc-r11n-disponibilites/availability.mjs",
+      "gitBlobSha": "3b0b18e292cac2d4ad7e953cee6f96fdb95a2050"
+    },
+    {
+      "path": "legacy/banc-r10p-calendar-backup/backup.mjs",
+      "gitBlobSha": "10d5b8e3eb352cf778a03039a51b0ab69ae42bc3"
+    },
+    {
+      "path": "legacy/banc-r10h-local-calendar/local.mjs",
+      "gitBlobSha": "d7b381071eb855ff48d0d7ff168b091bd69a5753"
+    }
+  ]
+}
