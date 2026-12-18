@@ -1,0 +1,39 @@
+name: CycloCoach AI — validation du nouvel espace
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'coros/**'
+      - 'migration/**'
+      - '.github/workflows/validate.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Vérifier les modules historiques
+        run: |
+          python3 - <<'PY'
+          import json,hashlib,pathlib
+          root=pathlib.Path('migration')
+          manifest=json.loads((root/'legacy-manifest.json').read_text())
+          for item in manifest['files']:
+              data=(root/item['path']).read_bytes()
+              actual=hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()
+              assert actual==item['gitBlobSha'],item['path']
+          print(len(manifest['files']), 'empreintes conformes')
+          PY
+      - name: Tests locaux sans accès au compte
+        run: node --test coros/*.test.mjs migration/*.test.mjs
+      - name: Installer Chromium
+        run: |
+          npm install --prefix "$RUNNER_TEMP/cyclocoach-ci" --no-audit --no-fund --save-exact playwright@1.56.1
+          "$RUNNER_TEMP/cyclocoach-ci/node_modules/.bin/playwright" install chromium
+      - name: Vérifier le worker et le refus d'une sauvegarde altérée
+        run: CYCLOCOACH_PLAYWRIGHT="$RUNNER_TEMP/cyclocoach-ci" node migration/browser.mjs
