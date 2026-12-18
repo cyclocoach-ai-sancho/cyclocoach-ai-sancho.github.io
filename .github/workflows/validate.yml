@@ -8,6 +8,7 @@ on:
       - 'context-migration/**'
       - 'continuity/**'
       - 'delta/**'
+      - 'patch/**'
       - '.github/workflows/validate.yml'
   workflow_dispatch:
 permissions:
@@ -33,7 +34,7 @@ jobs:
           print(len(manifest['files']), 'empreintes conformes')
           PY
       - name: Tests locaux sans accès au compte
-        run: node --test coros/*.test.mjs migration/*.test.mjs context-migration/*.test.mjs continuity/*.test.mjs delta/*.test.mjs
+        run: node --test coros/*.test.mjs migration/*.test.mjs context-migration/*.test.mjs continuity/*.test.mjs delta/*.test.mjs patch/*.test.mjs
       - name: Installer Chromium
         run: |
           npm install --prefix "$RUNNER_TEMP/cyclocoach-ci" --no-audit --no-fund --save-exact playwright@1.56.1
@@ -49,3 +50,6 @@ jobs:
 
       - name: Vérifier la qualification R22J entre origines
         run: CYCLOCOACH_PLAYWRIGHT="$RUNNER_TEMP/cyclocoach-ci" node delta/browser.mjs
+
+      - name: Vérifier le transfert incrémental chiffré R22K
+        run: CYCLOCOACH_PLAYWRIGHT="$RUNNER_TEMP/cyclocoach-ci" node patch/browser.mjs
