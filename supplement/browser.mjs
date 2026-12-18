@@ -14,7 +14,7 @@ try{
   if(u.href.startsWith(old)){const f=u.pathname.slice('/cyclocoach-test/'.length);path=f.startsWith('migration-r22k/')?'patch/'+f.slice('migration-r22k/'.length):'migration/legacy/'+f}
   else if(u.href.startsWith(next))path=u.pathname.slice(1);
   else{outside++;return r.abort()}
-  const p=resolve(root,path);if(relative(root,p).startsWith('..')||u.search||!['.mjs','.js','.html'].some(x=>p.endsWith(x))){outside++;return r.abort()}
+  const p=resolve(root,path);if(relative(root,p).startsWith('..')||(u.search&&!(u.search==='?rev=r23g'&&['supplement/history-reader-q-r23f2.mjs','migration/legacy/banc-r9j-collection/reader.mjs'].includes(path)))||!['.mjs','.js','.html'].some(x=>p.endsWith(x))){outside++;return r.abort()}
   try{let body=path==='patch/seed.html'?'<html><title>Synthetic seed</title></html>':await readFile(p);if((staleReader&&path==='supplement/history-reader-q.mjs')||(staleNewReader&&path==='supplement/history-reader-q-r23f2.mjs'))body=body.toString().replace('...(includeAnalytics===true?{analytics:raw}:{})','');await r.fulfill({status:200,body,contentType:p.endsWith('.html')?'text/html':'text/javascript'})}catch{await r.fulfill({status:404})}
  });
  const p=await ctx.newPage(),binary=Array.from(new Uint8Array(await (await fixture()).arrayBuffer()));
@@ -160,6 +160,18 @@ try{
  await p.getByText('R23F2 · HIST-CAD-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
  assert.equal(await p.locator('#road').textContent(),'3');
  assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ await p.goto(next+'history-periods/index.html');
+ await p.getByRole('button',{name:'Ouvrir les bilans'}).click();
+ await p.getByText('R23G · BILANS-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
+ assert.ok((await p.locator('#narrative').textContent()).includes('Dénivelé'));
+ await p.locator('#unit').selectOption('year');
+ assert.ok((await p.locator('#narrative').textContent()).includes('3 activité(s)'));
+ await p.locator('#metric').selectOption('ascent');
+ assert.ok((await p.locator('#bars').textContent()).includes('3/3'));
+ await p.locator('#kind').selectOption('indoor');
+ assert.ok((await p.locator('#narrative').textContent()).includes('Aucune activité'));
+ assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ console.log('RESULT-UI R23G calendar volumes and ascent, source dates, year and type selection, no invented missing data, unchanged copies and no outside requests');
  console.log('RESULT-UI R23F2 stale reader refusal reproduced, missing analysis diagnostic, fresh version passes, unchanged copies and no outside requests');
  console.log('RESULT-UI R23F history comparison filters, insufficient evidence explicit, modes separated, unchanged copies and no outside requests');
  console.log('RESULT-UI R23E eight slope groups, FIT VAM and cadence cohorts, no prescription, unchanged copies and no outside requests');

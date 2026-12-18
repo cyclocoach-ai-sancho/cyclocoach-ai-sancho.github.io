@@ -38,7 +38,7 @@ export function consume(map,id,kind){
  const entry=map.get(id);check(entry&&entry.kind===kind,'FIT absent de l’index, dupliqué ou classification divergente');map.delete(id);return entry;
 }
 function decode(s){check(typeof s==='string'&&s.length>=28&&s.length<=32*1024*1024&&s.length%2===0&&/^[0-9a-f]+$/.test(s),'FIT historique invalide');const b=new Uint8Array(s.length/2);for(let i=0;i<b.length;i++)b[i]=parseInt(s.slice(i*2,i*2+2),16);return b;}
-export async function inspectCollection(bundle,files,{active=()=>true,progress=()=>{},inflate}={}){
+export async function inspectCollection(bundle,files,{active=()=>true,progress=()=>{},inflate,onPrimary=()=>{}}={}){
  const guard=()=>check(active(),'Interruption');guard();await verify(bundle,{active});guard();
  const catalog=await buildCatalog(bundle,files,{active}),manifest=catalog.manifest,sources=sourceIndex(manifest);
  const primary={road:blank(),indoor:blank(),virtual:blank()},coros={road:blank(),indoor:blank(),virtual:blank()};
@@ -48,7 +48,7 @@ export async function inspectCollection(bundle,files,{active=()=>true,progress=(
   guard();const raw=bytes.slice().buffer;checkEnvelope(raw);const id=await hash(raw);guard();check(declaredId===undefined||id===declaredId,'Empreinte FIT divergente');
   const m=readFIT(raw),kind=classifyActivity(m).type,entry=consume(sources[source],id,kind),rows=m.filter(x=>x.global===20);check(rows.length>0&&primary[kind],'FIT sans relevés ou type inconnu');
   const c=coverage(rows);read[source]++;read[entry.role]++;
-  if(entry.role==='primary'){addCoverage(primary[kind],c);const gate=selectGate(m),q=qualify(m,kind,{active,gate});aggregate(timing[kind],q);observeDrift(drift,m,kind,id,gate,q.ordered,active);observeLoad(load,m,kind,id,gate,q.ordered,active);observePower(power,m,kind,id,gate,q.ordered,active);if(!q.ordered)unordered++;observe(history,m,kind,id,gate,q.ordered,active,r=>{observePairs(pairs,r);inspectRide(fineAudit,r);});}
+  if(entry.role==='primary'){addCoverage(primary[kind],c);const gate=selectGate(m),q=qualify(m,kind,{active,gate});aggregate(timing[kind],q);const session=m.find(r=>r.global===18).fields;onPrimary({id,source,kind,start:session[2],timerMs:session[8],ascent:session[22]});observeDrift(drift,m,kind,id,gate,q.ordered,active);observeLoad(load,m,kind,id,gate,q.ordered,active);observePower(power,m,kind,id,gate,q.ordered,active);if(!q.ordered)unordered++;observe(history,m,kind,id,gate,q.ordered,active,r=>{observePairs(pairs,r);inspectRide(fineAudit,r);});}
   if(source==='coros')addCoverage(coros[kind],c);
   progress(read.cyclocoach+read.coros,manifest.plan.originalFilesRepresented);guard();
  }
