@@ -19,8 +19,8 @@ export function inspect(rs,as){
  const basic=['issuer','endpoints','publicClient','pkce','code','tools'].every(k=>flags[k]);
  return {basic,refreshDeclared:flags.refresh,flags,readOnlyVerified:false,loginEnabled:false};
 }
-async function read(r){
- if(r.status!==200||!/^application\/json(?:\s*;|$)/i.test(r.headers.get('content-type')||''))throw Error('DOCUMENT');
+export async function read(r,allowed=[200]){
+ if(!allowed.includes(r.status)||!/^application\/json(?:\s*;|$)/i.test(r.headers.get('content-type')||''))throw Error('DOCUMENT');
  const reader=r.body.getReader(),decoder=new TextDecoder('utf-8',{fatal:true});
  let n=0,s='';
  try{
