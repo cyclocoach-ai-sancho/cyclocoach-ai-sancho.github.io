@@ -128,6 +128,14 @@ try{
  await p.getByText('R23D · ANALYSE-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
  assert.ok((await p.locator('#energySources').textContent()).includes('Variante complémentaire'));
  assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ await p.goto(next+'history-slopes/index.html');
+ await p.getByRole('button',{name:'Ouvrir les analyses par pente'}).click();
+ await p.getByText('R23E · PENTES-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
+ assert.equal(await p.locator('#slopes article').count(),8);
+ assert.ok((await p.locator('#slopes').textContent()).includes('5–6 %'));
+ assert.ok((await p.locator('#cohorts').textContent()).includes('90–94 rpm'));
+ assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ console.log('RESULT-UI R23E eight slope groups, FIT VAM and cadence cohorts, no prescription, unchanged copies and no outside requests');
  console.log('RESULT-UI R23D observed averages with coverage, exact supplementary FIT variant considered once, missing energy explicit, copies unchanged and no outside requests');
  console.log('RESULT-UI R23C primary FIT exact verified, change selected activity, coverage and clock shown, no mutation or outside requests');
  console.log('RESULT-UI R23B worker, 3 activities once, filters, absent storage rejected, unchanged copies and no external requests');
