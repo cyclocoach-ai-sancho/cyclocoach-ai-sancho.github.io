@@ -199,6 +199,18 @@ try{
  assert.equal(await p.locator('#view a').count(),8);
  assert.equal(await p.locator('a[href="../history-comparisons-r23f2/index.html"]').count(),1);
  assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ await p.goto(next+'climb-candidates/index.html');
+ await p.getByRole('button',{name:'Ouvrir les montées candidates'}).click();
+ await p.getByText('R24A · MONTEES-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
+ assert.equal(await p.locator('#rides option').count(),3);
+ assert.equal(await p.locator('#list article').count(),1);
+ assert.ok((await p.locator('#list').textContent()).includes('gain net'));
+ assert.ok((await p.locator('#list').textContent()).includes('Trace GPS incomplète'));
+ await p.locator('#rides').selectOption('2');
+ await p.getByText('R24A · MONTEES-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
+ assert.equal(await p.locator('#list article').count(),1);
+ assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ console.log('RESULT-UI R24A qualified climb candidates, change selected road FIT, missing GPS explicit, no record or activation, unchanged copies and no outside requests');
  console.log('RESULT-UI R23J common history reconstruction, latest FIT and supplementary variant, all projections agree, eight detailed links, unchanged copies and no outside requests');
  console.log('RESULT-UI R23I indoor power periods, missing indoor data explicit, drift and modes, no FTP or road power, unchanged copies and no outside requests');
  console.log('RESULT-UI R23H disjoint and rolling exposure periods, cardiac coverage and unavailable explicit, no recovery estimate, unchanged copies and no outside requests');
