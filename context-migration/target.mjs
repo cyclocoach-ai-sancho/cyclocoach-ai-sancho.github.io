@@ -17,3 +17,13 @@ export async function stageContext(p){
  committed=true;db.close();db=null;const r=await inspectContext();return r.status==='VERIFIED'?{...r,committed:true}:{status:'COMMITTED_REVIEW',committed:true};
  }catch(e){return {status:committed?'COMMITTED_REVIEW':e.message==='OCCUPIED'?'OCCUPIED':'REVIEW',committed}}finally{db?.close()}
 }
+
+// R22H: return authenticated-by-local-fingerprint payload to the local review only.
+export async function readContextForReview(){
+ let db;try{
+  db=await open();const r=await retrieve(db);db.close();db=null;
+  if(!r)throw Error('ABSENT');
+  if(r.schema!=='R22G-stage-v1'||await fingerprint(r.payload)!==r.digest)throw Error('DB');
+  return validatePayload(r.payload);
+ }finally{db?.close()}
+}

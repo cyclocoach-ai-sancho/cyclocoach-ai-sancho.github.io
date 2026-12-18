@@ -1,6 +1,7 @@
 // R22C — isolated, immutable staging. No activation and no old database access.
 import {validateMigration} from './validate.mjs';
 import {hash} from './legacy/banc-r8f2-stockage/storage.mjs';
+import {readBackup} from './legacy/banc-r9n-backup/backup.mjs';
 export const DB_NAME='cyclocoach-r22c-migration-staging-v1',FIXTURE_PREFIX=DB_NAME+'-fixture-';
 const STORE='backup',KEY='candidate',CHUNK=4*1024*1024;
 const check=(x,m)=>{if(!x)throw Error(m)};
@@ -67,4 +68,17 @@ export async function stageBackup(blob,asOf,{name=DB_NAME,active=()=>true,abortF
   if(after.status!=='VERIFIED')return status('COMMITTED_REVIEW',true);
   return status('STAGED',true,{reopened:true,...proof(after)});
  }catch(e){return status(committed?'COMMITTED_REVIEW':['INTERRUPTED','OCCUPIED','BLOCKED'].includes(e.message)?e.message:'REVIEW',committed)}finally{db?.close()}
+}
+
+// R22H: read-only catalogue of the exact archived record. Internal local consumer only.
+export async function readStageCatalogue({name=DB_NAME,active=()=>true}={}){
+ let db;try{
+  check(active(),'INTERRUPTED');db=await open(name);const record=await read(db);db.close();db=null;
+  check(record,'ABSENT');check(record.schema==='R22C-staged-backup-v1'&&record.blob instanceof Blob&&record.size===record.blob.size,'INVALID');
+  check(await fingerprint(record.blob,active)===record.fingerprint,'INVALID');
+  const {collection}=await readBackup(record.blob,{active});
+  check(active(),'INTERRUPTED');
+  check(same(proof({activities:collection.catalog.manifest.activities.length,independentFITs:collection.files.length,originals:collection.files.length+3}),record.proof),'INVALID');
+  return collection.catalog;
+ }finally{db?.close()}
 }

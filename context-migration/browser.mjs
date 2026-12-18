@@ -5,13 +5,14 @@ import assert from 'node:assert/strict';
 import {fixture} from './fixture.mjs';
 const {chromium}=await import(pathToFileURL(resolve(process.env.CYCLOCOACH_PLAYWRIGHT,'node_modules/playwright/index.mjs')).href);
 const old='https://sancho-svg.github.io/cyclocoach-test/migration-r22g/',next='https://cyclocoach-ai-sancho.github.io/context-migration/',root=fileURLToPath(new URL('./',import.meta.url));
+const migration='https://cyclocoach-ai-sancho.github.io/migration/',historicRoot=fileURLToPath(new URL('../migration/',import.meta.url));
 const browser=await chromium.launch({headless:true});
 try{
  const ctx=await browser.newContext({viewport:{width:360,height:740},serviceWorkers:'block',acceptDownloads:true});let outside=0;
  await ctx.route('**/*',async r=>{
-  const u=r.request().url(),prefix=u.startsWith(old)?old:u.startsWith(next)?next:null;
-  if(!prefix||u.includes('?')){outside++;return r.abort()}const path=u.slice(prefix.length),p=resolve(root,path);
-  if(relative(root,p).startsWith('..')||!['.mjs','.html'].some(x=>p.endsWith(x))){outside++;return r.abort()}
+  const u=r.request().url(),prefix=u.startsWith(old)?old:u.startsWith(next)?next:u.startsWith(migration)?migration:null;
+  if(!prefix||u.includes('?')){outside++;return r.abort()}const path=u.slice(prefix.length),base=prefix===migration?historicRoot:root,p=resolve(base,path);
+  if(relative(base,p).startsWith('..')||!['.mjs','.html'].some(x=>p.endsWith(x))){outside++;return r.abort()}
   try{const body=path==='seed.html'?'<html><title>Fixture</title></html>':await readFile(p);await r.fulfill({status:200,body,contentType:p.endsWith('.html')?'text/html':'text/javascript'})}catch{await r.fulfill({status:404})}
  });
  const p=await ctx.newPage();await p.goto(old+'seed.html');
@@ -29,4 +30,15 @@ try{
  assert.equal(await p.evaluate(async()=>{const {stageContext}=await import('./target.mjs');const db=await new Promise((ok,no)=>{const r=indexedDB.open('cyclocoach-r22g-context-isolated-v1',1);r.onsuccess=()=>ok(r.result);r.onerror=no});try{const p=await new Promise((ok,no)=>{const t=db.transaction('context','readonly'),r=t.objectStore('context').get('candidate');t.oncomplete=()=>ok(r.result.payload);t.onabort=no});return (await stageContext(p)).status}finally{db.close()}}),'OCCUPIED');
  assert.equal(outside,0);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  console.log('RESULT-UI R22G encrypted export/import, wrong password refusal, no write before confirmation, persistent verified copy, no overwrite, original preserved, no external requests OK');
+ await p.goto(next+'reconcile.html');await p.getByText('R22H · ABSENT · NON-ACTIVE',{exact:true}).waitFor();assert.equal(await p.evaluate(async()=>(await indexedDB.databases()).length),1);
+ await p.evaluate(async()=>{const {stageBackup}=await import('/migration/stage.mjs'),{fixture}=await import('/migration/fixture.mjs');const r=await stageBackup(await fixture(),'2026-12-18');if(r.status!=='STAGED')throw Error(r.status)});
+ const snapshot=()=>p.evaluate(async()=>{
+  const {readStageCatalogue}=await import('/migration/stage.mjs'),{readContextForReview}=await import('./target.mjs');
+  const catalog=await readStageCatalogue(),context=await readContextForReview();return {source:catalog.source,context,dbs:(await indexedDB.databases()).length};
+ });
+ const before=await snapshot();
+ await p.goto(next+'reconcile.html');await p.getByText('R22H · RAPPROCHEMENT-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:20000});
+ assert.equal(await p.locator('#activities').textContent(),'2');assert.equal(await p.locator('#valid').textContent(),'0');assert.deepEqual(await snapshot(),before);assert.equal(outside,0);
+ assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ console.log('RESULT-UI R22H two local copies reconciled, missing archive refused, no additional input or database, both copies unchanged, no external requests OK');
 }finally{await browser.close()}
