@@ -56,3 +56,24 @@ Lecture de la copie R22C par le validateur R9N historique ; aucune réécriture 
 ### R22E — validation Android réelle du 18 décembre 2026
 
 Code transmis : R22E · CONTEXTE-OK · NON-ACTIVE. La relecture automatique de la copie R9N locale et la production du résumé du coach sont confirmées sur Android, sans sélection de fichier ni activation. CI run 50325612665, job 155239575161 : 24/24 tests, Chromium et comparaison octet par octet avant/après réussis ; Pages run 50325610868 réussi. Aucun contenu privé ni effectif transmis. Ce résultat valide le chemin R9N de lecture descriptive, pas l'intégralité des stockages de l'application, la synchronisation COROS réelle ni la prescription automatique.
+
+## R22F — inventaire préalable des autres stockages
+
+Références : CDC V3.20 DATA-06 et exigence de frontières d'origine (lignes 484–486 et 813). Audit du dépôt historique au commit 00017ba6f0f83ec152fc37841c4f64974aa3f8e2 : arbre complet 4691 entrées. Analyse ciblée des sources de stockage, non audit exhaustif de tous les anciens bancs. Une page de métadonnées uniquement a été ajoutée à l'ancien dépôt (commit 54f85e6c12c939e8076ff05415a761528c4295fb, migration-r22f/index.html), puisque IndexedDB est isolé par origine. Aucun code historique modifié. Pas d'ouverture de base, lecture de valeurs, contenu de caches, écriture, suppression ni export personnel. Le code diagnostique contient seulement 13 indicateurs de présence dans l'ordre ci-dessous, puis les effectifs de noms de cartes R19E/G/H, noms correspondant aux préfixes de bancs fictifs audités, autres noms inconnus, nombres de clés localStorage/sessionStorage et nombre de caches. X signifie non mesurable. Une présence ne prouve ni contenu ni pertinence ; les préfixes de banc ne prouvent pas non plus qu'un contenu est fictif. Aucun nom inconnu n'est affiché. Si la liste IndexedDB est indisponible, arrêt explicite sans ouvrir les bases. CI dédiée et test Android à confirmer. Le banc ne réalise pas la migration des données autres que R9N.
+
+Ordre DB (13 positions) et sources historiques :
+1. CycloCoach — storage.mjs (rides/settings)
+2. CycloCoachRoutes — route-memory.mjs
+3. R8F archives — banc-r8f2-stockage/storage.mjs
+4. R9F génération — banc-r9f-generation/store.mjs
+5. R9I journal — banc-r9i-journal/store.mjs
+6. R9K FIT — banc-r9k-storage/store.mjs
+7. R9O récupération — banc-r9o-recovery/restore.mjs
+8. R9P générations — banc-r9p-generations/generations.mjs
+9. R10O calendrier confirmé — banc-r10o-local-confirmations/ledger.mjs
+10. R10S sensations — banc-r10s-wellbeing-journal/journal.mjs
+11. R11N disponibilités — banc-r11n-disponibilites/availability.mjs
+12. R16B rendez-vous — banc-r16b-stockage-rendezvous/store.mjs
+13. R18X traces privées — banc-r18x-fantome-capture-prospective/store.mjs
+
+Les ressources cartographiques et caches sont distincts des données sportives. Ne jamais recopier globalement les bases de banc, sessions, caches ou données inconnues ; sélectionner les exportateurs versionnés nécessaires après inventaire, valider leur schéma, copier sans écraser et conserver les originaux. Le client COROS reste en quarantaine.
