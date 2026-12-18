@@ -31,6 +31,7 @@ try{
  assert.equal(outside,0);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  console.log('RESULT-UI R22G encrypted export/import, wrong password refusal, no write before confirmation, persistent verified copy, no overwrite, original preserved, no external requests OK');
  await p.goto(next+'reconcile.html');await p.getByText('R22H · ABSENT · NON-ACTIVE',{exact:true}).waitFor();assert.equal(await p.evaluate(async()=>(await indexedDB.databases()).length),1);
+ await p.goto(next+'reconcile-v2.html');await p.getByText('R22H2 · ARCHIVE-ABSENTE · NON-ACTIVE',{exact:true}).waitFor();
  await p.evaluate(async()=>{const {stageBackup}=await import('/migration/stage.mjs'),{fixture}=await import('/migration/fixture.mjs');const r=await stageBackup(await fixture(),'2026-12-18');if(r.status!=='STAGED')throw Error(r.status)});
  const snapshot=()=>p.evaluate(async()=>{
   const {readStageCatalogue}=await import('/migration/stage.mjs'),{readContextForReview}=await import('./target.mjs');
@@ -41,4 +42,6 @@ try{
  assert.equal(await p.locator('#activities').textContent(),'2');assert.equal(await p.locator('#valid').textContent(),'0');assert.deepEqual(await snapshot(),before);assert.equal(outside,0);
  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  console.log('RESULT-UI R22H two local copies reconciled, missing archive refused, no additional input or database, both copies unchanged, no external requests OK');
+ await p.goto(next+'reconcile-v2.html');await p.getByText('R22H2 · RAPPROCHEMENT-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:20000});assert.deepEqual(await snapshot(),before);assert.equal(outside,0);
+ console.log('RESULT-UI R22H2 diagnostic separates missing archive and valid reconciliation without new writes or network requests OK');
 }finally{await browser.close()}

@@ -74,11 +74,11 @@ export async function stageBackup(blob,asOf,{name=DB_NAME,active=()=>true,abortF
 export async function readStageCatalogue({name=DB_NAME,active=()=>true}={}){
  let db;try{
   check(active(),'INTERRUPTED');db=await open(name);const record=await read(db);db.close();db=null;
-  check(record,'ABSENT');check(record.schema==='R22C-staged-backup-v1'&&record.blob instanceof Blob&&record.size===record.blob.size,'INVALID');
-  check(await fingerprint(record.blob,active)===record.fingerprint,'INVALID');
+  check(record,'ABSENT');check(record.schema==='R22C-staged-backup-v1'&&record.blob instanceof Blob&&record.size===record.blob.size,'STAGE-STRUCTURE');
+  check(await fingerprint(record.blob,active)===record.fingerprint,'STAGE-INTEGRITE');
   const {collection}=await readBackup(record.blob,{active});
   check(active(),'INTERRUPTED');
-  check(same(proof({activities:collection.catalog.manifest.activities.length,independentFITs:collection.files.length,originals:collection.files.length+3}),record.proof),'INVALID');
+  check(same(proof({activities:collection.catalog.manifest.activities.length,independentFITs:collection.files.length,originals:collection.files.length+3}),record.proof),'STAGE-PREUVE');
   return collection.catalog;
  }finally{db?.close()}
 }
