@@ -119,6 +119,16 @@ try{
  assert.ok((await p.locator('#source').textContent()).includes('Archive CycloCoach'));
  assert.ok((await p.locator('#clock').textContent()).includes('exactes'));
  assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ await p.goto(next+'history-analysis/index.html');
+ await p.getByRole('button',{name:'Ouvrir les analyses'}).click();
+ await p.getByText('R23D · ANALYSE-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
+ assert.ok((await p.locator('#observed').textContent()).includes('130 bpm'));
+ assert.ok((await p.locator('#energyStatus').textContent()).includes('indisponible'));
+ await p.locator('#rides').selectOption('1');
+ await p.getByText('R23D · ANALYSE-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
+ assert.ok((await p.locator('#energySources').textContent()).includes('Variante complémentaire'));
+ assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ console.log('RESULT-UI R23D observed averages with coverage, exact supplementary FIT variant considered once, missing energy explicit, copies unchanged and no outside requests');
  console.log('RESULT-UI R23C primary FIT exact verified, change selected activity, coverage and clock shown, no mutation or outside requests');
  console.log('RESULT-UI R23B worker, 3 activities once, filters, absent storage rejected, unchanged copies and no external requests');
  console.log('RESULT-UI R23A combined four staged copies, no mutation or external requests, production guard refuses synthetic voice');
