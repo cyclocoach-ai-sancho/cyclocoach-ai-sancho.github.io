@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {checkReadiness} from './gate.mjs';
+const h={activities:3,stale:0,activationAuthorized:false,automaticPrescription:false,confirmedRestInferred:false};
+const q={status:'VERIFIED',activationAuthorized:false,alternate:1,voice:152,legacy:3,reports:2,gpx:1};
+const run=(a=h,b=q,extras={})=>checkReadiness({history:async()=>a,resources:async()=>b,...extras});
+test('read-only combined result has no private data or permissions',async()=>assert.deepEqual(await run(),{status:'COPIES-COHERENTES',activationAuthorized:false,automaticPrescription:false,corosAuthorized:false}));
+test('stale, missing, or active history fails before reading resources',async()=>{for(const a of [null,{...h,stale:1},{...h,activationAuthorized:true}]){let read=0;assert.equal((await run(a,q,{resources:async()=>{read++;return q}})).status,'REVIEW-CONTEXTE');assert.equal(read,0)}});
+test('missing, corrupt or incompatible resource refuses combined status',async()=>{for(const b of [null,{...q,status:'ABSENT'},{...q,voice:151},{...q,activationAuthorized:true}])assert.equal((await run(h,b)).status,'REVIEW-RESSOURCES')});
+test('interruption never produces coherent status',async()=>{let active=true;assert.equal((await run(h,q,{active:()=>active,history:async()=>{active=false;return h}})).status,'INTERROMPU');assert.equal((await run(h,q,{active:()=>false})).status,'INTERROMPU')});

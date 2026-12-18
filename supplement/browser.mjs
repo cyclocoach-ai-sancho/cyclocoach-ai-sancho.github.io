@@ -75,9 +75,20 @@ try{
   const plain=await pack({source:await token(l.catalog),alternate:{id:alt,primary:ref,match:ref},exact:[primary]},parts),opened=await unseal(await seal(plain,'phrase fictive assez longue'),'phrase fictive assez longue');
   let refused=false;try{await review(opened,{expectedExact:1})}catch{refused=true}
   const opts={expectedExact:1,voiceHash},r=await review(opened,opts),st=await stage(opened,opts),again=await inspect(opts),second=await stage(opened,opts);
-  return {refused,reports:r.reports,voice:r.voice,stage:st.status,persistent:again.status,overwrite:second.status};
+  return {refused,reports:r.reports,voice:r.voice,stage:st.status,persistent:again.status,overwrite:second.status,voiceHash};
  });
- assert.deepEqual(q,{refused:true,reports:2,voice:152,stage:'VERIFIED',persistent:'VERIFIED',overwrite:'OCCUPIED'});assert.equal(await p.evaluate(async()=>(await indexedDB.databases()).length),4);assert.equal(outside,0);
+ const {voiceHash,...qProof}=q;assert.deepEqual(qProof,{refused:true,reports:2,voice:152,stage:'VERIFIED',persistent:'VERIFIED',overwrite:'OCCUPIED'});assert.equal(await p.evaluate(async()=>(await indexedDB.databases()).length),4);assert.equal(outside,0);
+ const beforeFinal=await snapshot();
+ const final=await p.evaluate(async voiceHash=>{
+  const {checkReadiness}=await import('/readiness/gate.mjs'),{reviewAll}=await import('/patch/review-l.mjs'),{inspect}=await import('/supplement/target.mjs');
+  return checkReadiness({history:()=>reviewAll(),resources:()=>inspect({expectedExact:1,voiceHash})});
+ },voiceHash);
+ assert.deepEqual(final,{status:'COPIES-COHERENTES',activationAuthorized:false,automaticPrescription:false,corosAuthorized:false});
+ await p.goto(next+'readiness/index.html');
+ await p.getByRole('button',{name:'Contrôler les copies'}).click();
+ await p.getByText('R23A · REVIEW-RESSOURCES · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
+ assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ console.log('RESULT-UI R23A combined four staged copies, no mutation or external requests, production guard refuses synthetic voice');
  console.log('RESULT-UI R22Q new supplement proof, voice fixed hash refusal, synthetic 152 clips, verified isolated transaction, no overwrite or external requests OK');
  console.log('RESULT-UI R22L all three copies verified, absent context fails closed, no writes, no external requests OK');
  console.log('RESULT-UI R22K encrypted one-FIT delta, two legacy settings, candidate adds one, original unchanged, confirmation before write, persistent isolated copy, no external requests OK');

@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'supplement/**'
+      - 'readiness/**'
       - '.github/workflows/supplement.yml'
   workflow_dispatch:
 permissions:
@@ -17,7 +18,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Tester le conteneur chiffré
-        run: node --test supplement/container.test.mjs
+        run: node --test supplement/container.test.mjs readiness/gate.test.mjs
       - name: Installer Chromium
         run: |
           npm install --prefix "$RUNNER_TEMP/cyclocoach-ci" --no-audit --no-fund --save-exact playwright@1.56.1
