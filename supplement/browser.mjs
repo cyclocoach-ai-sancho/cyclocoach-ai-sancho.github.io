@@ -7,7 +7,7 @@ const {chromium}=await import(pathToFileURL(resolve(process.env.CYCLOCOACH_PLAYW
 const old='https://sancho-svg.github.io/cyclocoach-test/',next='https://cyclocoach-ai-sancho.github.io/',root=fileURLToPath(new URL('../',import.meta.url));
 const browser=await chromium.launch({headless:true});
 try{
- const ctx=await browser.newContext({viewport:{width:360,height:740},serviceWorkers:'block',acceptDownloads:true});let outside=0,fragmentRequests=0;
+ const ctx=await browser.newContext({viewport:{width:360,height:740},serviceWorkers:'block',acceptDownloads:true});let outside=0,fragmentRequests=0,staleReader=false,staleNewReader=false;
  await ctx.route('**/*',async r=>{
   const u=new URL(r.request().url());if(u.hash)fragmentRequests++;
   let path;
@@ -15,7 +15,7 @@ try{
   else if(u.href.startsWith(next))path=u.pathname.slice(1);
   else{outside++;return r.abort()}
   const p=resolve(root,path);if(relative(root,p).startsWith('..')||u.search||!['.mjs','.js','.html'].some(x=>p.endsWith(x))){outside++;return r.abort()}
-  try{const body=path==='patch/seed.html'?'<html><title>Synthetic seed</title></html>':await readFile(p);await r.fulfill({status:200,body,contentType:p.endsWith('.html')?'text/html':'text/javascript'})}catch{await r.fulfill({status:404})}
+  try{let body=path==='patch/seed.html'?'<html><title>Synthetic seed</title></html>':await readFile(p);if((staleReader&&path==='supplement/history-reader-q.mjs')||(staleNewReader&&path==='supplement/history-reader-q-r23f2.mjs'))body=body.toString().replace('...(includeAnalytics===true?{analytics:raw}:{})','');await r.fulfill({status:200,body,contentType:p.endsWith('.html')?'text/html':'text/javascript'})}catch{await r.fulfill({status:404})}
  });
  const p=await ctx.newPage(),binary=Array.from(new Uint8Array(await (await fixture()).arrayBuffer()));
  await p.goto(next+'patch/seed.html');
@@ -145,6 +145,22 @@ try{
  await p.locator('#detail').selectOption('fine');await p.locator('#slope').selectOption('3–4 %');
  assert.ok((await p.locator('#pairs').textContent()).includes('Aucune comparaison'));
  assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ // Reproduce a cached pre-R23F reader. A new named resource avoids that mismatch.
+ staleReader=true;
+ await p.goto(next+'history-comparisons/index.html');
+ await p.getByRole('button',{name:'Ouvrir les comparaisons'}).click();
+ await p.getByText('R23F · REVIEW · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
+ staleNewReader=true;
+ await p.goto(next+'history-comparisons-r23f2/index.html');
+ await p.getByRole('button',{name:'Ouvrir les comparaisons'}).click();
+ await p.getByText('R23F2 · REVIEW-ANALYSES-ABSENTES · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
+ staleNewReader=false;
+ await p.goto(next+'history-comparisons-r23f2/index.html');
+ await p.getByRole('button',{name:'Ouvrir les comparaisons'}).click();
+ await p.getByText('R23F2 · HIST-CAD-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
+ assert.equal(await p.locator('#road').textContent(),'3');
+ assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ console.log('RESULT-UI R23F2 stale reader refusal reproduced, missing analysis diagnostic, fresh version passes, unchanged copies and no outside requests');
  console.log('RESULT-UI R23F history comparison filters, insufficient evidence explicit, modes separated, unchanged copies and no outside requests');
  console.log('RESULT-UI R23E eight slope groups, FIT VAM and cadence cohorts, no prescription, unchanged copies and no outside requests');
  console.log('RESULT-UI R23D observed averages with coverage, exact supplementary FIT variant considered once, missing energy explicit, copies unchanged and no outside requests');
