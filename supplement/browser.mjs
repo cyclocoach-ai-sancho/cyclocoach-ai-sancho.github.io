@@ -260,6 +260,18 @@ self.onmessage=({data})=>{if(data.type==='read'){self.postMessage({type:'groups'
  await p.locator('#filter').selectOption('classified');
  assert.ok(await p.locator('#mount').isDisabled());
  assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ await p.goto(next+'climb-pacing/index.html');
+ await p.getByRole('button',{name:'Ouvrir la répartition de l’effort'}).click();
+ await p.getByText('R24E · PACING-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
+ assert.equal(await p.locator('#rides option').count(),3);
+ assert.equal(await p.locator('#passage option').count(),1);
+ assert.equal(await p.locator('#parts article').count(),3);assert.equal(await p.locator('#comparisons article').count(),2);
+ assert.ok((await p.locator('#parts').textContent()).includes('VAM nette'));
+ await p.locator('#rides').selectOption('2');
+ await p.getByText('R24E · PACING-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
+ assert.equal(await p.locator('#parts article').count(),3);
+ assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ console.log('RESULT-UI R24E three disjoint climb sections, comparisons or abstention, alternate road FIT selection, unchanged copies and no outside requests');
  console.log('RESULT-UI R24D named-module failure diagnostic, retry success, no invented relative class or difficulty, unchanged copies and no outside requests');
  console.log('RESULT-UI R24C positive synthetic geolocated catalogue, two prior passages, reference selection, extrema and no prior explicit');
  console.log('RESULT-UI R24C shared catalogue with versioned evidence, no fabricated comparable passages, empty state explicit, unchanged copies and no outside requests');
