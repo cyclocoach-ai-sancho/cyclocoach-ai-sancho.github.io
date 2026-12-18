@@ -44,15 +44,15 @@ function write(db,record,active,abortForTest){
 }
 function proof(r){return {activities:r.activities,independentFITs:r.independentFITs,originals:r.originals}}
 const status=(s,committed=false,extra={})=>({status:s,committed,activationAuthorized:false,...extra});
-export async function inspectStage(asOf,{name=DB_NAME,active=()=>true}={}){
+export async function inspectStage(asOf,{name=DB_NAME,active=()=>true,includeCoach=false,progress=()=>{}}={}){
  let db;try{
   check(active(),'INTERRUPTED');db=await open(name);const record=await read(db);db.close();db=null;
   if(!record)return status('ABSENT');
   check(record.schema==='R22C-staged-backup-v1'&&record.blob instanceof Blob&&record.size===record.blob.size,'INVALID');
   check(await fingerprint(record.blob,active)===record.fingerprint,'INVALID');
-  const r=await validateMigration(record.blob,asOf,{active});
+  const r=await validateMigration(record.blob,asOf,{active,includeCoach,progress});
   check(active(),'INTERRUPTED');check(r.status==='VALIDATED'&&same(proof(r),record.proof),'INVALID');
-  return status('VERIFIED',false,{reopened:true,...proof(r)});
+  return status('VERIFIED',false,{reopened:true,...proof(r),...(includeCoach?{coach:r.coach}:{})});
  }catch(e){return status(['ABSENT','INTERRUPTED','BLOCKED'].includes(e.message)?e.message:'REVIEW')}finally{db?.close()}
 }
 export async function stageBackup(blob,asOf,{name=DB_NAME,active=()=>true,abortForTest=false}={}){

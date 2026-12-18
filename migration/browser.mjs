@@ -36,7 +36,11 @@ try{
   if(u.origin!==origin||!u.pathname.startsWith('/migration/')||relative(root,p).startsWith('..')||u.search){outside++;return r.abort()}
   try{const body=await readFile(p);await r.fulfill({status:200,body,contentType:p.endsWith('.html')?'text/html':'text/javascript'})}catch{await r.fulfill({status:404})}
  });
- const restore=await restoreCtx.newPage();await restore.goto(origin+'/migration/restore.html');
+ const restore=await restoreCtx.newPage();
+ await restore.goto(origin+'/migration/preview.html');
+ await restore.getByText('R22E · ABSENT · NON-ACTIVE',{exact:true}).waitFor({timeout:20000});
+ assert.equal(await restore.evaluate(async()=>(await indexedDB.databases()).length),0);
+ await restore.goto(origin+'/migration/restore.html');
  await restore.getByRole('button',{name:'Choisir une sauvegarde'}).waitFor();
  await restore.locator('#file').setInputFiles({name:'fixture.ccbackup',mimeType:'application/octet-stream',buffer:binary});
  await restore.getByRole('button',{name:'Enregistrer la copie locale'}).waitFor({timeout:20000});
@@ -48,5 +52,19 @@ try{
  assert.equal(await restore.evaluate(async()=>(await indexedDB.databases()).length),1);
  assert.ok(await restore.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.equal(outside,0);
  console.log('RESULT-UI R22D explicit confirmation, no write before confirmation, persistent verified copy on reload, no external requests OK');
+ const snapshot=()=>restore.evaluate(async()=>{
+  const db=await new Promise((ok,no)=>{const r=indexedDB.open('cyclocoach-r22c-migration-staging-v1',1);r.onsuccess=()=>ok(r.result);r.onerror=no});
+  try{const row=await new Promise((ok,no)=>{const t=db.transaction('backup','readonly'),r=t.objectStore('backup').get('candidate');t.oncomplete=()=>ok(r.result);t.onabort=no});
+   const bytes=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await row.blob.arrayBuffer())));
+   return {fingerprint:row.fingerprint,proof:row.proof,size:row.size,bytes};
+  }finally{db.close()}
+ });
+ const before=await snapshot();
+ await restore.goto(origin+'/migration/preview.html');
+ await restore.getByText('R22E · CONTEXTE-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:20000});
+ assert.equal(await restore.locator('#activities').textContent(),'2');assert.equal(await restore.locator('#fits').textContent(),'1');
+ assert.deepEqual(await snapshot(),before);assert.equal(await restore.evaluate(async()=>(await indexedDB.databases()).length),1);
+ assert.equal(outside,0);assert.ok(await restore.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ console.log('RESULT-UI R22E verified archive coach preview, no input, no write, no new DB, no activation, no external requests OK');
  await restoreCtx.close();
 }finally{await browser.close()}
