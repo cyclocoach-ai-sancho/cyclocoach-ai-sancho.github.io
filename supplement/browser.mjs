@@ -210,6 +210,16 @@ try{
  await p.getByText('R24A · MONTEES-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
  assert.equal(await p.locator('#list article').count(),1);
  assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ await p.goto(next+'climb-catalog/index.html');
+ await p.getByRole('button',{name:'Ouvrir le catalogue des montées'}).click();
+ await p.getByText('R24B · CATALOGUE-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
+ assert.ok((await p.locator('#counts').textContent()).includes('3Sorties route'));
+ assert.ok((await p.locator('#quality').textContent()).includes('3 passages sans trace qualifiable'));
+ assert.ok((await p.locator('#detail').textContent()).includes('Aucun groupe'));
+ await p.locator('#filter').selectOption('all');await p.locator('#slope').selectOption('high');
+ assert.ok(await p.locator('#mount').isDisabled());
+ assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ console.log('RESULT-UI R24B whole primary catalogue, unlocated candidates preserved, no invented geographic groups, filters, unchanged copies and no outside requests');
  console.log('RESULT-UI R24A qualified climb candidates, change selected road FIT, missing GPS explicit, no record or activation, unchanged copies and no outside requests');
  console.log('RESULT-UI R23J common history reconstruction, latest FIT and supplementary variant, all projections agree, eight detailed links, unchanged copies and no outside requests');
  console.log('RESULT-UI R23I indoor power periods, missing indoor data explicit, drift and modes, no FTP or road power, unchanged copies and no outside requests');
