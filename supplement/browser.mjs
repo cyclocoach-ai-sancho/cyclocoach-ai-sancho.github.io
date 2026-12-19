@@ -519,6 +519,7 @@ self.onmessage=({data})=>{const unit=data.type==='read'?'season':data.unit,ps=pe
  await p.locator('#kind').selectOption('road');await p.getByText('R26F · BILAN-PROGRESSIF-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
  assert.ok((await p.locator('#sessions').textContent()).includes('Route'));
  assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ const {exerciseOffline}=await import('./offline-browser.mjs');await exerciseOffline(browser,p,root);
  console.log('RESULT-UI R26F one reconciled primary inventory, independent performance references despite missing calendar reference, period and practice selection, journal present and absent, unchanged copies and zero outside requests');
  console.log('RESULT-UI R26E all primary archive, route-independent slope altitude and metric refs, later context, practice switch, unchanged copies and zero outside requests');
  console.log('RESULT-UI R26D real archive no geographic invention, synthetic dated prior comparison, period switch, unchanged copies and zero outside requests');
