@@ -530,6 +530,32 @@ self.onmessage=({data})=>{const unit=data.type==='read'?'season':data.unit,ps=pe
  assert.ok((await p.locator('#basis').textContent()).includes('Révision du pilote : 1'));
  assert.equal(await p.locator('#weeks strong').filter({hasText:/^Disponible$/}).count(),1);assert.equal(await p.locator('#weeks strong').filter({hasText:/^Non déclaré$/}).count(),7);
  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.equal(outside,0);
+
+ // R27B: same R27A pilot, exact encrypted copy only, no automatic export/restoration.
+ const openAvailBackup=async()=>{await p.goto(next+'availability-backup/index.html');await p.getByRole('button',{name:'Ouvrir la sauvegarde des disponibilités'}).click();await p.getByText('R27B · SAUVEGARDE-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000})};
+ const getAvailHead=()=>p.evaluate(()=>new Promise((ok,no)=>{const r=indexedDB.open('cyclocoach-r27a-availability-pilot-v1',1);r.onupgradeneeded=()=>{r.transaction.abort();no(Error('absent'))};r.onerror=no;r.onsuccess=()=>{const db=r.result,t=db.transaction('pilot','readonly'),a=t.objectStore('pilot').get('head');t.oncomplete=()=>{db.close();ok(a.result)};t.onabort=no}}));
+ const deleteSyntheticAvail=()=>p.evaluate(()=>new Promise((ok,no)=>{const r=indexedDB.deleteDatabase('cyclocoach-r27a-availability-pilot-v1');r.onsuccess=ok;r.onerror=r.onblocked=no}));
+ const availOriginal=await getAvailHead();
+ await openAvailBackup();assert.ok((await p.locator('#state').textContent()).includes('révision 1 · 7 jour(s) déclaré(s) · 1 disponible(s)'));
+ const availPass='phrase fictive disponibilites';
+ await p.locator('#mode').selectOption('export');await p.locator('#pass').fill(availPass);assert.ok(await p.locator('#go').isDisabled());await p.locator('#repeat').fill(availPass);
+ await p.getByRole('button',{name:'Préparer la sauvegarde chiffrée'}).click();await p.locator('#download').waitFor({timeout:30000});
+ const [availDl]=await Promise.all([p.waitForEvent('download'),p.locator('#download').click()]);const availBlob=await readFile(await availDl.path());
+ assert.equal(availDl.suggestedFilename(),'CycloCoach-disponibilites-PRIVE.ccavail');assert.equal(availBlob.subarray(0,8).toString(),'CCAI27B1');assert.deepEqual(await getAvailHead(),availOriginal);
+ const availImport=async(secret=availPass)=>{await p.locator('#mode').selectOption('import');await p.locator('#file').setInputFiles({name:'fixture.ccavail',mimeType:'application/octet-stream',buffer:availBlob});await p.locator('#importPass').fill(secret);await p.getByRole('button',{name:'Vérifier le fichier'}).click()};
+ await availImport();await p.getByText(/Copie déjà présente, aucune écriture/).waitFor({timeout:30000});assert.equal(await p.getByRole('button',{name:'Restaurer dans le registre vide'}).count(),0);assert.deepEqual(await getAvailHead(),availOriginal);
+ // A different existing pilot must not be overwritten, even by an authenticated older backup.
+ await p.goto(next+'coach-availability/index.html');await p.getByRole('button',{name:'Ouvrir mon calendrier de disponibilités'}).click();await p.getByText('R27A · DISPONIBILITES-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
+ await p.getByRole('button',{name:'Modifier mes disponibilités'}).click();await p.locator('#week').selectOption('1');await p.locator('#choices input').nth(1).check();await p.getByRole('button',{name:'Enregistrer cette semaine'}).click();await p.getByText('R27A · DISPONIBILITES-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});const availChanged=await getAvailHead();assert.equal(availChanged.revision,2);
+ await openAvailBackup();await availImport();await p.getByText(/Registre différent déjà présent : écrasement refusé/).waitFor({timeout:30000});assert.equal(await p.getByRole('button',{name:'Restaurer dans le registre vide'}).count(),0);assert.deepEqual(await getAvailHead(),availChanged);
+ // Simulate loss only of the disposable pilot; the four original copies are never modified.
+ await deleteSyntheticAvail();assert.equal(await snapshot(),beforeFinal);await openAvailBackup();assert.ok((await p.locator('#state').textContent()).includes('Aucun registre pilote'));assert.equal(await snapshot(),beforeFinal);
+ await availImport('mauvaise phrase fictive');await p.getByText('Fichier, source ou phrase secrète refusés. Aucun registre modifié.',{exact:true}).waitFor({timeout:30000});assert.equal(await snapshot(),beforeFinal);
+ await p.locator('#importPass').fill(availPass);await p.getByRole('button',{name:'Vérifier le fichier'}).click();await p.getByRole('button',{name:'Restaurer dans le registre vide'}).waitFor({timeout:30000});assert.equal(await snapshot(),beforeFinal);
+ await p.getByRole('button',{name:'Restaurer dans le registre vide'}).click();await p.getByText('R27B · SAUVEGARDE-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});assert.deepEqual(await getAvailHead(),availOriginal);
+ await p.goto(next+'coach-availability/index.html');await p.getByRole('button',{name:'Ouvrir mon calendrier de disponibilités'}).click();await p.getByText('R27A · DISPONIBILITES-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});assert.equal(await p.locator('#weeks strong').filter({hasText:/^Disponible$/}).count(),1);assert.equal(await p.locator('#weeks strong').filter({hasText:/^Indisponible$/}).count(),6);
+ assert.equal(outside,0);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ console.log('RESULT-UI R27B availability-only encrypted download, identical and occupied protected, wrong phrase refused, no database on read and review, explicit exact restore, reloaded calendar verified, no external requests');
  // Dispose only the new synthetic pilot in this test context.
  await p.goto(next+'patch/seed.html');await p.evaluate(()=>new Promise((ok,no)=>{const r=indexedDB.deleteDatabase('cyclocoach-r27a-availability-pilot-v1');r.onsuccess=ok;r.onerror=r.onblocked=no}));assert.equal(await snapshot(),beforeFinal);
  console.log('RESULT-UI R27A two-week read without database creation, legacy separated, explicit single-week save and reload, other week unknown, original four copies unchanged and no external requests');
