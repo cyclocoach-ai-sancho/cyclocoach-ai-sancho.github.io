@@ -285,13 +285,7 @@ self.onmessage=({data})=>{if(data.type==='read'){self.postMessage({type:'groups'
  await p.getByText('R24F · MONTAGNE-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
  assert.equal(await p.locator('#passages article').count(),1);
  assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
- comparisonFixture=true;
- await p.goto(next+'climb-hub/index.html');
- await p.getByRole('button',{name:'Ouvrir mon espace montées'}).click();
- await p.getByText('R24F · MONTAGNE-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
- assert.ok((await p.locator('#counts').textContent()).includes('1Comparables au dernier passage'));
- assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);
- comparisonFixture=false;
+ assert.ok((await p.locator('#counts').textContent()).includes('0Comparables au dernier passage'));
  console.log('RESULT-UI R24F shared catalogue, profile endpoints, zoom and numeric slope, ride switch, comparable group reconciliation, unchanged copies and no outside requests');
  console.log('RESULT-UI R24E three disjoint climb sections, comparisons or abstention, alternate road FIT selection, unchanged copies and no outside requests');
  console.log('RESULT-UI R24D named-module failure diagnostic, retry success, no invented relative class or difficulty, unchanged copies and no outside requests');

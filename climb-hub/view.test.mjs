@@ -22,3 +22,11 @@ test('empty route catalogue and reconciliation refusal',()=>{
  const v=overview(c,{rest:55,threshold:158,max:172});assert.equal(v.groups,0);assert.equal(v.classified,0);assert.equal(v.passages,2);assert.throws(()=>overview({...c,unlocated:1},{rest:55,threshold:158,max:172}),/CONCORDANCE/);
  assert.deepEqual([-3,0,2,5,8].map(gradeBand),['descente','faible','2–5 %','5–8 %','8 % et +']);
 });
+test('positive repeated geographic group uses latest passage and strict earlier dates',async()=>{
+ const {geometryBlocks,candidatesFromBlocks}=await import('../climb-catalog/segments-v2.mjs');
+ const {groupPassages}=await import('../climb-catalog/catalog-evidence-r24d.mjs');
+ const passes=[];
+ for(let j=0;j<3;j++){const t=1165399200+j*86400,r=Array.from({length:81},(_,i)=>({time:t+i,distance:5*i,alt:100+.25*i,hr:130+j,cadence:90,lat:48+i*5/111195,lon:2}));passes.push(...candidatesFromBlocks(geometryBlocks(r,[[t,t+80]]),a.primary.id,'strict'))}
+ const {groups}=groupPassages(passes),catalog={schema:'R24B-catalog-v1',activationAuthorized:false,recordAuthorized:false,evidence:groups,groups:groups.map(()=>({})),roadCount:3,passages:3,unlocated:0,ambiguous:0,repeated:1,withGeometry:3,withPassages:3};
+ const v=overview(catalog,{rest:55,threshold:158,max:172});assert.equal(v.comparable,1);assert.equal(v.eligibleDemand,1);assert.equal(v.classified,0);
+});
