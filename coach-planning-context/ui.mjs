@@ -1,0 +1,19 @@
+const $=id=>document.getElementById(id),go=$('go'),info=$('info'),result=$('result');
+const allowed=location.origin==='https://cyclocoach-ai-sancho.github.io'&&location.pathname==='/coach-planning-context/index.html'&&isSecureContext&&window.top===window.self&&!navigator.serviceWorker?.controller;
+const statuses={PASSE:'Jour passé',INDISPONIBLE:'Indisponible déclaré', 'A-DECLARER':'Disponibilité non déclarée','REVOIR-LE-JOUR-MEME':'Disponible — à réexaminer ce jour-là',SUSPENDRE:'Signal préoccupant : suspendre le conseil sportif et rechercher une aide médicale adaptée','REPORTER-REEXAMINER':'Intensité à reporter ou à réexaminer',REEXAMINER:'Contexte à revoir avant toute intensité','CONTEXTE-INSUFFISANT':'Contexte insuffisant','AUCUNE-ALERTE-DECLAREE':'Aucune alerte déclarée — aptitude non évaluée'};
+const direction={higher:'hausse',lower:'baisse',equal:'bornes identiques',overlap:'indéterminée (chevauchement)',unknown:'indéterminée'};
+let w,t,stage='DEMARRAGE';
+function action(label,fn){go.textContent=label;go.disabled=!fn;go.onclick=fn??null}
+function copy(){action('Copier le résultat',async()=>{try{await navigator.clipboard.writeText(result.textContent);action('Résultat copié',null)}catch{info.textContent='Copie la ligne par appui long.'}})}
+function stop(code,msg){clearTimeout(t);w?.terminate();w=null;$('view').hidden=true;result.textContent='R27C · '+code+' · NON-ACTIVE';info.textContent=msg;copy()}
+function render(v){
+ if(v?.schema!=='R27C-planning-context-v1'||v.activationAuthorized!==false||v.automaticPrescription!==false||v.days?.length!==14||v.periods?.length!==2||!statuses[v.cautionToday]||!direction[v.strictDirection]||!direction[v.conditionalDirection])throw Error();
+ $('basis').textContent=v.asOf+' · calendrier révision '+v.availabilityRevision+' · journal révision '+v.journalRevision;
+ $('caution').textContent=statuses[v.cautionToday];$('coverage').textContent=v.periods.map(p=>p.confirmed+'/'+p.days+' jours confirmés').join(' · ')+' ; tendance stricte '+direction[v.strictDirection]+' ; conditionnelle '+direction[v.conditionalDirection]+'.';
+ $('activity').textContent=v.todayRecorded+' activité(s) enregistrée(s) aujourd’hui ; absence d’activité enregistrée ne signifie pas repos confirmé.';
+ const nodes=v.days.map(d=>{if(!statuses[d.status]||d.minutes!==null||d.session!==null||d.restInferred!==false)throw Error();const a=document.createElement('article'),title=document.createElement('strong'),p=document.createElement('small');title.textContent=new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}).format(new Date(d.date+'T12:00:00Z'));p.textContent=statuses[d.status];a.append(title,p);return a});
+ $('days').replaceChildren(...nodes);$('view').hidden=false;clearTimeout(t);w?.terminate();w=null;result.textContent='R27C · CONTEXTE-OK · NON-ACTIVE';info.textContent='Calendrier et contexte recoupés en lecture seule.';copy();
+}
+function load(){try{action('Interrompre',()=>stop('INTERROMPU','Lecture interrompue ; aucune écriture.'));info.textContent='Vérification locale…';w=new Worker('./worker.mjs',{type:'module'});w.onmessage=({data:r})=>{try{if(r.progress){stage=r.stage;info.textContent=r.progress;return}if(r.status==='OK'){render(r.view);return}stop('REVIEW-'+r.reason,'Conserve les copies.')}catch{stop('REVIEW-AFFICHAGE','Conserve les copies.')}};w.onerror=()=>stop('REVIEW-WORKER-'+stage,'Lecture indisponible.');w.onmessageerror=()=>stop('REVIEW-TRANSFERT','Lecture indisponible.');t=setTimeout(()=>stop('TIMEOUT','Conserve les copies.'),300000);w.postMessage('read')}catch{stop('REVIEW-DEMARRAGE','Lecture indisponible.')}}
+window.addEventListener('pagehide',()=>{clearTimeout(t);w?.terminate();w=null});window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+if(allowed)action('Ouvrir mon contexte de planification',load);else{info.textContent='Adresse non autorisée ou cache actif.';action('Indisponible',null)}
