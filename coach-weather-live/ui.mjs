@@ -15,7 +15,7 @@ function renderForecast(raw){
   expiryTimer=setTimeout(()=>renderForecast(raw),Math.max(1,v.expiresAt-Date.now()));
  }else $('weather').textContent=v.weatherStatus==='PERIMEE'?'Prévision périmée ; aucune donnée utilisée.':v.weatherStatus==='INDISPONIBLE'?'Prévision indisponible ; le coach conserve son contexte local.':'Météo non consultée.';
  const code={'REELLE-TEST':'METEO-REELLE-OK',INCOMPLETE:'METEO-INCOMPLETE',INDISPONIBLE:'METEO-INDISPONIBLE',PERIMEE:'METEO-PERIMEE','NON-CONSULTEE':'LOCAL-OK'}[v.weatherStatus];if(!code)throw Error();
- result.textContent='R27F · '+code+' · NON-ACTIVE';info.textContent='Aucune donnée personnelle envoyée ni modification locale.';copy();
+ result.textContent='R27F · '+code+' · NON-ACTIVE';info.textContent='Aucun FIT, journal ni GPS transmis ; aucune modification locale.';copy();
 }
 async function request(){controller=new AbortController();result.textContent='';info.textContent='Consultation volontaire de la maille fixe…';action('Interrompre',()=>controller.abort());try{const v=await fetchTestForecast(current,{explicit:true,scope:'fixed-public-test-cell'},{signal:controller.signal});renderForecast(v)}catch{stop('REVIEW-CONSULTATION','Prévision indisponible.')}}
 function render(v){const b=localView(v);if(!caution[b.cautionToday])throw Error();current=v;$('today').textContent=caution[b.cautionToday];$('weather').textContent='Météo non consultée.';$('view').hidden=false;clearTimeout(t);w?.terminate();w=null;result.textContent='R27F · LOCAL-OK · NON-ACTIVE';info.textContent='Contexte local vérifié. Consultation externe facultative.';action('Consulter la prévision de test',request)}
