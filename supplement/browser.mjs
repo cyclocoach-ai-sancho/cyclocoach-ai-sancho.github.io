@@ -381,6 +381,11 @@ self.onmessage=({data})=>{if(data.type==='read'){self.postMessage({type:'groups'
  await p.locator('#mode').selectOption('import');await p.locator('#file').setInputFiles({name:'fixture.ccpilot',mimeType:'application/octet-stream',buffer:pilotBlob});await p.locator('#importPass').fill(pilotPass);await p.getByRole('button',{name:'Vérifier le fichier'}).click();
  await p.getByText(/Registre différent déjà présent : écrasement refusé/).waitFor({timeout:30000});
  assert.equal(await p.getByRole('button',{name:'Restaurer dans le registre vide'}).count(),0);assert.ok((await p.locator('#state').textContent()).includes('révision 4'));assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ await p.goto(next+'recovery-hub/index.html');await p.getByRole('button',{name:'Ouvrir mon tableau de récupération'}).click();await p.getByText('R25F · ENSEMBLE-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
+ assert.ok((await p.locator('#pilot').textContent()).includes('révision du journal 4'));
+ assert.ok((await p.locator('#periods').textContent()).includes('1/42 jours confirmés'));
+ assert.ok((await p.locator('#feel').textContent()).includes('Faible'));
+ assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);
  // Only in this synthetic browser context: verify the original four copies remain unchanged;
  // remove the separate fictitious pilot, never a user's register.
  await p.evaluate(()=>new Promise((ok,no)=>{const r=indexedDB.deleteDatabase('cyclocoach-r25c-context-pilot-v1');r.onsuccess=ok;r.onerror=r.onblocked=no}));
@@ -406,6 +411,25 @@ self.onmessage=({data})=>{if(data.type==='read'){self.postMessage({type:'groups'
  await p.getByText('R25E · EVOLAB-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
  assert.ok((await p.locator('#externalStatus').textContent()).includes('Aucun relevé'));
  assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);
+ await p.goto(next+'recovery-hub/index.html');
+ await p.getByRole('button',{name:'Ouvrir mon tableau de récupération'}).click();
+ await p.getByText('R25F · ENSEMBLE-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
+ assert.ok((await p.locator('#pilot').textContent()).includes('révision du journal 0'));
+ assert.ok((await p.locator('#periods').textContent()).includes('0/42 jours confirmés'));
+ assert.ok((await p.locator('#periods').textContent()).includes('indisponible'));
+ assert.ok((await p.locator('#feel').textContent()).includes('Non renseigné'));
+ assert.ok((await p.locator('#externalStatus').textContent()).includes('Aucun relevé'));
+ assert.equal(await p.locator('a[href="../recovery-input/index.html"]').count(),1);
+ assert.equal(await p.locator('a[href="../recovery-backup/index.html"]').count(),1);
+ await p.locator('#payload').fill(JSON.stringify(fakeSnapshot));await p.getByRole('button',{name:'Afficher le relevé'}).click();
+ await p.getByText('R25F · RELEVE-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
+ assert.ok((await p.locator('#recovery').textContent()).includes('62 %'));
+ assert.ok((await p.locator('#periods').textContent()).includes('0/42 jours confirmés'));
+ assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ await p.reload();await p.getByRole('button',{name:'Ouvrir mon tableau de récupération'}).click();await p.getByText('R25F · ENSEMBLE-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
+ assert.ok((await p.locator('#externalStatus').textContent()).includes('Aucun relevé'));
+ assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);
+ console.log('RESULT-UI R25F shared pilot projection, separate 7/42 local periods, subjective and COROS readout, explicit links, no imputation or writes, reload clears transfer');
  console.log('RESULT-UI R25E voluntary ephemeral EvoLab sample display, missing and malformed data explicit, provider and local separate, reload clears transfer, no outside requests or writes');
  console.log('RESULT-UI R25D encrypted export/reload/restore, wrong password refusal, preview no write, identical and occupied protected, original copies unchanged');
  console.log('RESULT-UI R25C read without database creation, explicit pilot-only journal save/reload, calendar attestation and removal, original four copies unchanged, no outside requests');
