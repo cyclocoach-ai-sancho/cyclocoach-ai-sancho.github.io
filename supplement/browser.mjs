@@ -385,6 +385,28 @@ self.onmessage=({data})=>{if(data.type==='read'){self.postMessage({type:'groups'
  // remove the separate fictitious pilot, never a user's register.
  await p.evaluate(()=>new Promise((ok,no)=>{const r=indexedDB.deleteDatabase('cyclocoach-r25c-context-pilot-v1');r.onsuccess=ok;r.onerror=r.onblocked=no}));
  assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);
+ await p.goto(next+'recovery-evolab/index.html');
+ await p.getByRole('button',{name:'Ouvrir mon suivi EvoLab'}).click();
+ await p.getByText('R25E · EVOLAB-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
+ assert.ok((await p.locator('#externalStatus').textContent()).includes('Aucun relevé'));
+ assert.equal(await snapshot(),beforeFinal);
+ const fakeSnapshot={schema:'CCAI-EvoLab-transfer-v1',source:'COROS-EvoLab-via-ChatGPT',capturedAt:new Date().toISOString(),recovery:{percent:62,level:'Fictitious',estimatedHours:12},load:[{date:new Date(Date.now()-86400000).toISOString().slice(0,10),shortTerm:80,longTerm:60,ratio:1.33,comment:'Maintaining'}]};
+ await p.locator('#payload').fill(JSON.stringify(fakeSnapshot));await p.getByRole('button',{name:'Afficher le relevé'}).click();
+ await p.getByText('R25E · RELEVE-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
+ assert.ok((await p.locator('#recovery').textContent()).includes('62 %'));
+ assert.ok((await p.locator('#recovery').textContent()).includes('Non fournie'));
+ assert.ok((await p.locator('#load').textContent()).includes('1,33'));
+ assert.ok((await p.locator('#loadStatus').textContent()).includes('historique'));
+ assert.equal(await p.locator('#history tr').count(),1);
+ await p.locator('#payload').fill(JSON.stringify({...fakeSnapshot,recovery:{...fakeSnapshot.recovery,percent:106}}));await p.getByRole('button',{name:'Afficher le relevé'}).click();
+ await p.getByText('R25E · RELEVE-REFUSE · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
+ assert.ok((await p.locator('#recovery').textContent()).includes('62 %'));
+ assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ await p.reload();await p.getByRole('button',{name:'Ouvrir mon suivi EvoLab'}).click();
+ await p.getByText('R25E · EVOLAB-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
+ assert.ok((await p.locator('#externalStatus').textContent()).includes('Aucun relevé'));
+ assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);
+ console.log('RESULT-UI R25E voluntary ephemeral EvoLab sample display, missing and malformed data explicit, provider and local separate, reload clears transfer, no outside requests or writes');
  console.log('RESULT-UI R25D encrypted export/reload/restore, wrong password refusal, preview no write, identical and occupied protected, original copies unchanged');
  console.log('RESULT-UI R25C read without database creation, explicit pilot-only journal save/reload, calendar attestation and removal, original four copies unchanged, no outside requests');
  console.log('RESULT-UI R25B archived wellbeing context, absence explicit, no readiness inference, legacy separation, no activation, no outside requests and unchanged copies');

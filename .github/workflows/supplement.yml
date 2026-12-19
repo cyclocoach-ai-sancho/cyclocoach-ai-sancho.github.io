@@ -25,6 +25,7 @@ on:
       - 'recovery-context/**'
       - 'recovery-input/**'
       - 'recovery-backup/**'
+      - 'recovery-evolab/**'
       - 'migration/legacy/banc-r9j-collection/reader.mjs'
       - '.github/workflows/supplement.yml'
   workflow_dispatch:
@@ -39,7 +40,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Tester le conteneur chiffré
-        run: node --test supplement/container.test.mjs readiness/gate.test.mjs history/view.test.mjs history-detail/detail.test.mjs history-analysis/analysis.test.mjs history-slopes/slopes.test.mjs history-comparisons/view.test.mjs history-comparisons-r23f2/view.test.mjs history-periods/view.test.mjs history-exposure/view.test.mjs history-indoor/view.test.mjs history-hub/view.test.mjs climb-candidates/segments.test.mjs climb-catalog/catalog.test.mjs climb-comparisons/view.test.mjs climb-demand/view.test.mjs climb-pacing/view.test.mjs climb-hub/view.test.mjs recovery/view.test.mjs recovery-context/view.test.mjs recovery-input/state.test.mjs recovery-backup/bundle.test.mjs
+        run: node --test supplement/container.test.mjs readiness/gate.test.mjs history/view.test.mjs history-detail/detail.test.mjs history-analysis/analysis.test.mjs history-slopes/slopes.test.mjs history-comparisons/view.test.mjs history-comparisons-r23f2/view.test.mjs history-periods/view.test.mjs history-exposure/view.test.mjs history-indoor/view.test.mjs history-hub/view.test.mjs climb-candidates/segments.test.mjs climb-catalog/catalog.test.mjs climb-comparisons/view.test.mjs climb-demand/view.test.mjs climb-pacing/view.test.mjs climb-hub/view.test.mjs recovery/view.test.mjs recovery-context/view.test.mjs recovery-input/state.test.mjs recovery-backup/bundle.test.mjs recovery-evolab/view.test.mjs
       - name: Installer Chromium
         run: |
           npm install --prefix "$RUNNER_TEMP/cyclocoach-ci" --no-audit --no-fund --save-exact playwright@1.56.1
