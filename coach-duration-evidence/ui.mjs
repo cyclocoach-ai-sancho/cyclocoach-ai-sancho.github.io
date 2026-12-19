@@ -1,0 +1,20 @@
+const $=id=>document.getElementById(id),go=$('go'),info=$('info'),result=$('result');
+const allowed=location.origin==='https://cyclocoach-ai-sancho.github.io'&&location.pathname==='/coach-duration-evidence/index.html'&&isSecureContext&&window.top===window.self&&!navigator.serviceWorker?.controller;
+const practice={road:'Route',indoor:'Intérieur / home-trainer',virtual:'Virtuel'},cautions={SUSPENDRE:'Signal préoccupant — conseil sportif suspendu','REPORTER-REEXAMINER':'Intensité à reporter ou réexaminer',REEXAMINER:'Contexte à revoir', 'CONTEXTE-INSUFFISANT':'Contexte insuffisant','AUCUNE-ALERTE-DECLAREE':'Aucune alerte déclarée — aptitude non évaluée'};
+let w,t,stage='DEMARRAGE';
+const duration=ms=>ms===null?'indisponible':new Intl.NumberFormat('fr-FR',{maximumFractionDigits:1}).format(ms/60000)+' min';
+function action(label,fn){go.textContent=label;go.disabled=!fn;go.onclick=fn??null}
+function copy(){action('Copier le résultat',async()=>{try{await navigator.clipboard.writeText(result.textContent);action('Résultat copié',null)}catch{info.textContent='Copie la ligne par appui long.'}})}
+function stop(code,msg){clearTimeout(t);w?.terminate();w=null;$('view').hidden=true;result.textContent='R27D · '+code+' · NON-ACTIVE';info.textContent=msg;copy()}
+const el=(tag,txt)=>{const a=document.createElement(tag);a.textContent=txt;return a};
+function render(v){
+ if(v?.schema!=='R27D-duration-evidence-v1'||v.activationAuthorized!==false||v.automaticPrescription!==false||v.historicalReferenceOnly!==true||v.weather?.usedForDecision!==false||v.groups?.length!==3||!cautions[v.planning?.cautionToday])throw Error();
+ $('basis').textContent=v.asOf+' · '+v.planning.todayRecorded+' activité(s) enregistrée(s) aujourd’hui.';
+ $('caution').textContent=cautions[v.planning.cautionToday];$('window').textContent='42 jours clôturables depuis '+v.from+' ; chronomètre déclaré retenu uniquement en mode strict avec répartition connue.';
+ function summary(label,r){return el('p',label+' : '+r.qualified+'/'+r.recorded+' durées qualifiées · '+r.distinctDays+' jour(s) distinct(s). '+(r.qualified?'Étendue '+duration(r.minMs)+' – '+duration(r.maxMs)+' ; repère central observé '+duration(r.middleObservedMs)+' ('+r.referenceDate+').':'Aucune référence qualifiée.'))}
+ $('groups').replaceChildren(...v.groups.map(g=>{if(!practice[g.kind]||g.example&&g.example.nonActive!==true)throw Error();const a=el('article','');a.append(el('strong',practice[g.kind]),summary('Période récente',g.recent),summary('Historique antérieur au jour courant',g.all),el('small',g.excludedToday+' activité(s) du jour écartée(s) des références.'),el('p',g.example?'Repère de travail non prescrit : '+duration(g.example.timerMs)+' observées le '+g.example.sourceDate+'.':'Aucune durée de séance proposée à ce stade.'));return a}));
+ $('view').hidden=false;clearTimeout(t);w?.terminate();w=null;result.textContent='R27D · REFERENCES-OK · NON-ACTIVE';info.textContent='Références vérifiées en lecture seule.';copy();
+}
+function load(){try{action('Interrompre',()=>stop('INTERROMPU','Lecture interrompue ; aucune écriture.'));info.textContent='Vérification locale…';w=new Worker('./worker.mjs',{type:'module'});w.onmessage=({data:r})=>{try{if(r.progress){stage=r.stage;info.textContent=r.progress;return}if(r.status==='OK'){render(r.view);return}stop('REVIEW-'+r.reason,'Conserve les copies.')}catch{stop('REVIEW-AFFICHAGE','Conserve les copies.')}};w.onerror=()=>stop('REVIEW-WORKER-'+stage,'Lecture indisponible.');w.onmessageerror=()=>stop('REVIEW-TRANSFERT','Lecture indisponible.');t=setTimeout(()=>stop('TIMEOUT','Conserve les copies.'),300000);w.postMessage('read')}catch{stop('REVIEW-DEMARRAGE','Lecture indisponible.')}}
+window.addEventListener('pagehide',()=>{clearTimeout(t);w?.terminate();w=null});window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+if(allowed)action('Ouvrir mes références d’entraînement',load);else{info.textContent='Adresse non autorisée ou cache actif.';action('Indisponible',null)}
