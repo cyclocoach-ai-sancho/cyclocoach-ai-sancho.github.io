@@ -381,11 +381,13 @@ self.onmessage=({data})=>{if(data.type==='read'){self.postMessage({type:'groups'
  await p.locator('#mode').selectOption('import');await p.locator('#file').setInputFiles({name:'fixture.ccpilot',mimeType:'application/octet-stream',buffer:pilotBlob});await p.locator('#importPass').fill(pilotPass);await p.getByRole('button',{name:'Vérifier le fichier'}).click();
  await p.getByText(/Registre différent déjà présent : écrasement refusé/).waitFor({timeout:30000});
  assert.equal(await p.getByRole('button',{name:'Restaurer dans le registre vide'}).count(),0);assert.ok((await p.locator('#state').textContent()).includes('révision 4'));assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ const pilotHead=()=>p.evaluate(()=>new Promise((ok,no)=>{const r=indexedDB.open('cyclocoach-r25c-context-pilot-v1');r.onerror=no;r.onsuccess=()=>{const db=r.result,tx=db.transaction('pilot','readonly'),q=tx.objectStore('pilot').get('head');tx.oncomplete=()=>{db.close();ok(JSON.stringify(q.result))};tx.onabort=no}}));
+ const pilotBeforeHub=await pilotHead();
  await p.goto(next+'recovery-hub/index.html');await p.getByRole('button',{name:'Ouvrir mon tableau de récupération'}).click();await p.getByText('R25F · ENSEMBLE-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
  assert.ok((await p.locator('#pilot').textContent()).includes('révision du journal 4'));
  assert.ok((await p.locator('#periods').textContent()).includes('1/42 jours confirmés'));
  assert.ok((await p.locator('#feel').textContent()).includes('Faible'));
- assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);
+ assert.equal(await pilotHead(),pilotBeforeHub);assert.equal(outside,0);
  // Only in this synthetic browser context: verify the original four copies remain unchanged;
  // remove the separate fictitious pilot, never a user's register.
  await p.evaluate(()=>new Promise((ok,no)=>{const r=indexedDB.deleteDatabase('cyclocoach-r25c-context-pilot-v1');r.onsuccess=ok;r.onerror=r.onblocked=no}));
