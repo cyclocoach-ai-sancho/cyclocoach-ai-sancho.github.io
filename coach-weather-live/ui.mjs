@@ -1,0 +1,24 @@
+import {localView,fetchTestForecast,expire} from './view.mjs';
+const $=id=>document.getElementById(id),go=$('go'),info=$('info'),result=$('result');
+const allowed=location.origin==='https://cyclocoach-ai-sancho.github.io'&&location.pathname==='/coach-weather-live/index.html'&&isSecureContext&&window.top===window.self&&!navigator.serviceWorker?.controller;
+const caution={SUSPENDRE:'Signal préoccupant — conseil sportif suspendu','REPORTER-REEXAMINER':'Intensité à reporter ou réexaminer',REEXAMINER:'Contexte à revoir', 'CONTEXTE-INSUFFISANT':'Contexte insuffisant','AUCUNE-ALERTE-DECLAREE':'Aucune alerte déclarée — aptitude non évaluée'};
+let w,t,current,controller,expiryTimer,stage='DEMARRAGE';
+function action(label,fn){go.textContent=label;go.disabled=!fn;go.onclick=fn??null}
+function copy(){action('Copier le résultat',async()=>{try{await navigator.clipboard.writeText(result.textContent);action('Résultat copié',null)}catch{info.textContent='Copie la ligne par appui long.'}})}
+function stop(code,msg){clearTimeout(t);clearTimeout(expiryTimer);controller?.abort();w?.terminate();w=null;$('view').hidden=true;result.textContent='R27F · '+code+' · NON-ACTIVE';info.textContent=msg;copy()}
+const el=(tag,txt)=>{const a=document.createElement(tag);a.textContent=txt;return a},fmt=x=>x===null?'indisponible':new Intl.NumberFormat('fr-FR',{maximumFractionDigits:1}).format(x)+' km/h';
+const dt=x=>new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris',dateStyle:'short',timeStyle:'short'}).format(new Date(x));
+function renderForecast(raw){
+ const v=expire(raw,Date.now());clearTimeout(expiryTimer);$('routes').replaceChildren();if(v.weatherStatus==='REELLE-TEST'||v.weatherStatus==='INCOMPLETE'){
+  $('weather').textContent='Prévision récupérée '+dt(v.receivedAt)+' · créneau '+dt(v.window.start)+' – '+dt(v.window.end)+' · maille fixe de test. '+(v.weatherStatus==='INCOMPLETE'?'Données partielles.':'Couverture complète du test.');
+  $('routes').replaceChildren(...v.routes.map(r=>{const a=el('article',''),h=r.composanteFaceMoyenne;a.append(el('strong','Axe fictif '+r.label),el('p',h===null?'Vent relatif indisponible':h>0?'Vent de face : '+fmt(h):h<0?'Vent de dos : '+fmt(-h):'Composante longitudinale nulle'),el('p','Rafales maximales : '+fmt(r.rafalesMax)),el('p','Couverture du vent : '+Math.round(r.couvertureVent*100)+' %'));return a}));
+  expiryTimer=setTimeout(()=>renderForecast(raw),Math.max(1,v.expiresAt-Date.now()));
+ }else $('weather').textContent=v.weatherStatus==='PERIMEE'?'Prévision périmée ; aucune donnée utilisée.':v.weatherStatus==='INDISPONIBLE'?'Prévision indisponible ; le coach conserve son contexte local.':'Météo non consultée.';
+ const code={'REELLE-TEST':'METEO-REELLE-OK',INCOMPLETE:'METEO-INCOMPLETE',INDISPONIBLE:'METEO-INDISPONIBLE',PERIMEE:'METEO-PERIMEE','NON-CONSULTEE':'LOCAL-OK'}[v.weatherStatus];if(!code)throw Error();
+ result.textContent='R27F · '+code+' · NON-ACTIVE';info.textContent='Aucune donnée personnelle envoyée ni modification locale.';copy();
+}
+async function request(){controller=new AbortController();result.textContent='';info.textContent='Consultation volontaire de la maille fixe…';action('Interrompre',()=>controller.abort());try{const v=await fetchTestForecast(current,{explicit:true,scope:'fixed-public-test-cell'},{signal:controller.signal});renderForecast(v)}catch{stop('REVIEW-CONSULTATION','Prévision indisponible.')}}
+function render(v){const b=localView(v);if(!caution[b.cautionToday])throw Error();current=v;$('today').textContent=caution[b.cautionToday];$('weather').textContent='Météo non consultée.';$('view').hidden=false;clearTimeout(t);w?.terminate();w=null;result.textContent='R27F · LOCAL-OK · NON-ACTIVE';info.textContent='Contexte local vérifié. Consultation externe facultative.';action('Consulter la prévision de test',request)}
+function load(){try{action('Interrompre',()=>stop('INTERROMPU','Lecture interrompue ; aucune écriture.'));info.textContent='Vérification locale…';w=new Worker('../coach-duration-evidence/worker.mjs',{type:'module'});w.onmessage=({data:r})=>{try{if(r.progress){stage=r.stage;info.textContent=r.progress;return}if(r.status==='OK'){render(r.view);return}stop('REVIEW-'+r.reason,'Conserve les copies.')}catch{stop('REVIEW-AFFICHAGE','Conserve les copies.')}};w.onerror=()=>stop('REVIEW-WORKER-'+stage,'Lecture indisponible.');w.onmessageerror=()=>stop('REVIEW-TRANSFERT','Lecture indisponible.');t=setTimeout(()=>stop('TIMEOUT','Conserve les copies.'),300000);w.postMessage('read')}catch{stop('REVIEW-DEMARRAGE','Lecture indisponible.')}}
+window.addEventListener('pagehide',()=>{clearTimeout(t);clearTimeout(expiryTimer);controller?.abort();w?.terminate();w=null});window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+if(allowed)action('Ouvrir la vérification météo',load);else{info.textContent='Adresse non autorisée ou cache actif.';action('Indisponible',null)}
