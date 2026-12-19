@@ -73,7 +73,8 @@ self.onmessage=({data})=>{const unit=data.type==='read'?'season':data.unit,ps=pe
  const snapshot=()=>p.evaluate(async()=>{
   const results=[];for(const {name} of (await indexedDB.databases()).sort((a,b)=>a.name.localeCompare(b.name))){
    const db=await new Promise((ok,no)=>{const r=indexedDB.open(name);r.onsuccess=()=>ok(r.result);r.onerror=no});
-   const v=await new Promise((ok,no)=>{const t=db.transaction(db.objectStoreNames[0],'readonly'),a=t.objectStore(db.objectStoreNames[0]).get('candidate');t.oncomplete=()=>ok(a.result);t.onabort=no});db.close();
+   const v=await new Promise((ok,no)=>{const t=db.transaction(db.objectStoreNames[0],'readonly'),a=t.objectStore(db.objectStoreNames[0]).get(name==='cyclocoach-r27a-availability-pilot-v1'?'head':'candidate');t.oncomplete=()=>ok(a.result);t.onabort=no});db.close();
+   if(!v)throw Error('Missing snapshot record: '+name);
    if(v.blob){const bytes=await crypto.subtle.digest('SHA-256',await v.blob.arrayBuffer());v.blob=Array.from(new Uint8Array(bytes))}
    results.push([name,v])
   }return JSON.stringify(results)
