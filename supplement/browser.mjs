@@ -7,7 +7,7 @@ const {chromium}=await import(pathToFileURL(resolve(process.env.CYCLOCOACH_PLAYW
 const old='https://sancho-svg.github.io/cyclocoach-test/',next='https://cyclocoach-ai-sancho.github.io/',root=fileURLToPath(new URL('../',import.meta.url));
 const browser=await chromium.launch({headless:true});
 try{
- const ctx=await browser.newContext({viewport:{width:360,height:740},serviceWorkers:'block',acceptDownloads:true});let outside=0,fragmentRequests=0,staleReader=false,staleNewReader=false,comparisonFixture=false,blockDemandModule=false;
+ const ctx=await browser.newContext({viewport:{width:360,height:740},serviceWorkers:'block',acceptDownloads:true});let outside=0,fragmentRequests=0,staleReader=false,staleNewReader=false,comparisonFixture=false,climbPeriodFixture=false,blockDemandModule=false;
  await ctx.route('**/*',async r=>{
   const u=new URL(r.request().url());if(u.hash)fragmentRequests++;
   let path;
@@ -25,6 +25,18 @@ for(let j=0;j<3;j++){const t=1165399200+j*86400,r=Array.from({length:81},(_,i)=>
 const {groups}=groupPassages(ps),c={schema:'R24B-catalog-v1',activationAuthorized:false,recordAuthorized:false,evidence:groups,groups:groups.map(()=>({}))};
 function sendGroup(i){const references=listReferences(c,i);self.postMessage({type:'references',index:i,references,view:compareGroup(c,i,references[0].index)})}
 self.onmessage=({data})=>{if(data.type==='read'){self.postMessage({type:'groups',groups:listGroups(c),roadCount:3,passages:3,unlocated:0,ambiguous:0});sendGroup(0)}else if(data.type==='group')sendGroup(data.index);else if(data.type==='reference')self.postMessage({type:'comparison',index:data.index,reference:data.reference,view:compareGroup(c,data.index,data.reference)})};
+`;if(climbPeriodFixture&&path==='history-climbs/worker.mjs')body=`
+import {groupPassages} from '../climb-catalog/catalog-evidence-r24d.mjs';
+import {localDay} from '../context-migration/legacy/banc-r10h-local-calendar/local.mjs';
+import {reconcile,periods,describe} from './view.mjs';
+const epoch=631065600000,now=Date.parse('2026-12-19T12:00:00Z'),rows=new Map(),baseRows=[],ps=[];
+for(const [i,date,seconds] of [[1,'2026-11-30T12:00:00Z',70],[2,'2026-12-02T12:00:00Z',90],[3,'2026-12-04T12:00:00Z',80]]){
+ const id=String(i).repeat(64),start=(Date.parse(date)-epoch)/1000,vam=72000/seconds,pass={passageKey:id+':'+start+':'+(start+seconds)+':R24B-pilot-v2',start,end:start+seconds,mode:'strict',seconds,meters:400,netRise:20,grade:5,vam,heart:130,heartSeconds:seconds,cadence:90,cadenceSeconds:seconds,ratio:vam/130,gpsQualified:true,trace:[{distance:0,gps:[48,2]},{distance:400,gps:[48+400/111195,2]}]};
+ const startMs=epoch+(start-30)*1000;ps.push(pass);rows.set(id,{source:'coros',kind:'road',start:start-30,timerMs:120000,geometrySeconds:seconds,passages:[pass]});baseRows.push({kind:'road',startMs,timerMs:120000,elapsedMs:180000,distanceCm:80000,ascentMeters:20,date:localDay(startMs)});
+}
+const {groups,unlocated,ambiguous}=groupPassages(ps),c={schema:'R24B-catalog-v1',activationAuthorized:false,recordAuthorized:false,roadGradeVerified:false,roadCount:3,withGeometry:3,withPassages:3,passages:3,unlocated:unlocated.length,ambiguous:ambiguous.length,groups:groups.map(g=>({passageCount:g.passages.length})),evidence:groups};
+const base={schema:'R26A-calendar-v1',activationAuthorized:false,archiveCompletenessKnown:false,asOf:localDay(now),first:baseRows[0].date,last:baseRows.at(-1).date,rows:baseRows},view=reconcile(base,c,rows,now);
+self.onmessage=({data})=>{const unit=data.type==='read'?'season':data.unit,ps=periods(view,unit),key=data.key??ps[0].key;self.postMessage({status:'OK',unit,view:describe(view,unit,key),periods:ps.map(r=>({key:r.key,label:r.label,count:r.count}))})};
 `;await r.fulfill({status:200,body,contentType:p.endsWith('.html')?'text/html':'text/javascript'})}catch{await r.fulfill({status:404})}
  });
  const p=await ctx.newPage(),binary=Array.from(new Uint8Array(await (await fixture()).arrayBuffer()));
@@ -462,6 +474,23 @@ self.onmessage=({data})=>{if(data.type==='read'){self.postMessage({type:'groups'
  await p.locator('#kind').selectOption('virtual');assert.ok((await p.locator('#volume').textContent()).includes('ne prouve pas une absence d’activité'));
  assert.ok((await p.locator('#limits').textContent()).includes('ne constituent pas une prescription'));
  assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+
+ await p.goto(next+'history-climbs/index.html');await p.getByRole('button',{name:'Ouvrir mes montées par période'}).click();await p.getByText('R26D · MONTEES-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
+ await p.locator('#unit').selectOption('year');await p.getByText('R26D · MONTEES-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
+ assert.ok((await p.locator('#summary').textContent()).includes('3/3 sorties'));
+ assert.ok((await p.locator('#summary').textContent()).includes('3 sans géolocalisation qualifiée'));
+ assert.ok((await p.locator('#comparisonStatus').textContent()).includes('Aucune référence antérieure comparable'));
+ assert.equal(await p.locator('#passages article').count(),3);assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ // Test-only geolocated catalogue: actual reconciliation and comparison functions, fictitious coordinates/times.
+ climbPeriodFixture=true;
+ await p.goto(next+'history-climbs/index.html');await p.getByRole('button',{name:'Ouvrir mes montées par période'}).click();await p.getByText('R26D · MONTEES-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
+ assert.ok((await p.locator('#comparisonStatus').textContent()).includes('1/1 groupes'));
+ assert.ok((await p.locator('#groups').textContent()).includes('Référence antérieure'));
+ assert.ok((await p.locator('#groups').textContent()).includes('Écart dernier − référence : -10 s'));
+ assert.ok((await p.locator('#groups').textContent()).includes('référence la plus récente'));
+ assert.equal(await p.locator('#groups article').count(),1);assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ climbPeriodFixture=false;
+ console.log('RESULT-UI R26D real archive no geographic invention, synthetic dated prior comparison, period switch, unchanged copies and zero outside requests');
  console.log('RESULT-UI R26C dated contextual report, current pilot and missing journal separate, read-only snapshots, practice filters and no outside requests');
  console.log('RESULT-UI R26B dated observed qualities, mode and practice separate, missing evidence explicit, filter, unchanged copies and zero outside requests');
  console.log('RESULT-UI R26A month season year filter, archive limits explicit, dated comparison or abstention, unchanged copies and zero outside requests');
