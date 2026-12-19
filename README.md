@@ -418,3 +418,5 @@ Première tranche D64 : calendrier Europe/Paris R11N, semaine en cours et suivan
 
 
 R27A première CI 50464846390 / job 155712444527 : 142/142 unitaires réussis, contrôle navigateur interrompu dans le scénario de réparation R26G précédent, compteur HTTP 165 au lieu de 163 pendant la transition hors connexion. Cause des deux requêtes non identifiée dans le premier journal. Le banc de test attend maintenant la stabilisation de la navigation en ligne et le passage effectif de navigator.onLine à false avant l'intervalle de mesure, journalise chaque requête inattendue et bloque indépendamment le serveur durant cet intervalle. Zéro requête toujours exigé pendant les rechargements/calculs hors ligne ; aucune modification du code d'application R26G ou R27A par cette correction de scénario. Nouvelle CI obligatoire.
+
+- R27A — correction du banc de régression uniquement : le commentaire ajouté au scénario de transition hors ligne contenait des sauts de ligne échappés littéralement, neutralisant le passage hors ligne (échec du contrôle 50465001934). Sauts de ligne restaurés, syntaxe vérifiée et diagnostic de requêtes ajouté. Aucun changement fonctionnel.

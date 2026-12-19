@@ -20,7 +20,7 @@ async function exportCandidates(p){
 }
 export async function exerciseOffline(browser,source,root){
  const records=await exportCandidates(source);assert.equal(records.length,4);
- let origin,manifest,network=0,isolated=false;const requestLog=[];const localRead=async path=>{
+ let origin,manifest,network=0,isolated=false;const requestLog=[],headerLog=[];const localRead=async path=>{
   const b=await readFile(resolve(root,path));
   if(path==='history-offline-r26g/ui.mjs'||path==='history-offline-setup/setup.mjs'){
    const s=b.toString();assert.ok(s.includes("location.origin==='https://cyclocoach-ai-sancho.github.io'"));
@@ -28,7 +28,7 @@ export async function exerciseOffline(browser,source,root){
   }return b;
  };
  const server=createServer(async(req,res)=>{
-  network++;requestLog.push(req.url);if(isolated){res.writeHead(503);res.end('Offline test server blocked');return}
+  network++;requestLog.push(req.url);headerLog.push({path:req.url,dest:req.headers["sec-fetch-dest"],worker:req.headers["service-worker"],isolated});if(isolated){res.writeHead(503);res.end('Offline test server blocked');return}
   try{
    const u=new URL(req.url,origin),path=u.pathname.slice(1);
    if(u.search||relative(root,resolve(root,path)).startsWith('..'))throw Error();
@@ -39,9 +39,11 @@ export async function exerciseOffline(browser,source,root){
  await new Promise((ok,no)=>{server.once('error',no);server.listen(0,'127.0.0.1',ok)});
  origin='http://127.0.0.1:'+server.address().port;manifest=content(await collect(localRead));
  const name=JSON.parse(manifest.match(/export const cacheName=(.*);/)[1]),ctx=await browser.newContext({viewport:{width:360,height:740},serviceWorkers:'allow'});
+ let debugPage;
  try{
   let outside=0;ctx.on('request',r=>{if(!r.url().startsWith(origin+'/'))outside++});
-  const p=await ctx.newPage(),setup=origin+'/history-offline-setup/index.html',url=origin+'/history-offline-r26g/index.html';
+  const p=debugPage=await ctx.newPage(),setup=origin+'/history-offline-setup/index.html',url=origin+'/history-offline-r26g/index.html';
+  p.on('pageerror',e=>console.error('OFFLINE PAGE ERROR',e.message));
   await p.goto(origin+'/seed.html');
   await p.evaluate(async records=>{
    for(const {name,version,store,v} of records){
@@ -55,7 +57,12 @@ export async function exerciseOffline(browser,source,root){
   await p.getByRole('button',{name:'Ouvrir la page du bilan'}).click();await p.waitForURL(url);await p.getByText('R26G · CACHE-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
   assert.equal(await p.evaluate(()=>!!navigator.serviceWorker.controller),true);
   assert.ok((await p.locator('#info').textContent()).includes('78 ressources vérifiées'));
-  // Let browser-native registration/update traffic started by the online navigation finish\n  // before beginning the measured offline interval. The server independently blocks any\n  // requests during the interval; an unexpected request fails with its exact path.\n  const enterOffline=async()=>{await p.waitForLoadState('networkidle');await ctx.setOffline(true);await new Promise(r=>setTimeout(r,700));assert.equal(await p.evaluate(()=>navigator.onLine),false);isolated=true;return network};\n  const noNetwork=count=>assert.equal(network,count,'Unexpected offline server requests: '+JSON.stringify(requestLog.slice(count)));\n  const onlineCount=await enterOffline();await p.reload();await p.getByText('R26G · CACHE-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
+  // Let browser-native registration/update traffic started by the online navigation finish
+  // before beginning the measured offline interval. The server independently blocks any
+  // requests during the interval; an unexpected request fails with its exact path.
+  const enterOffline=async()=>{await p.waitForLoadState('networkidle');await ctx.setOffline(true);await new Promise(r=>setTimeout(r,700));assert.equal(await p.evaluate(()=>navigator.onLine),false);isolated=true;return network};
+  const noNetwork=count=>assert.equal(network,count,'Unexpected offline server requests: '+JSON.stringify(requestLog.slice(count)));
+  const onlineCount=await enterOffline();await p.reload();await p.getByText('R26G · CACHE-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
   await p.getByRole('button',{name:'Ouvrir mon bilan hors connexion'}).click();await p.getByText('R26G · HORS-LIGNE-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
   assert.ok((await p.locator('#scope').textContent()).includes('3 activité(s) primaire(s) vérifiée(s)'));
   assert.ok((await p.locator('#slopes').textContent()).includes('Pente et altitude proches'));
@@ -70,5 +77,6 @@ export async function exerciseOffline(browser,source,root){
   await p.getByRole('button',{name:'Ouvrir la page du bilan'}).click();await p.waitForURL(url);await p.getByText('R26G · CACHE-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
   const repairedCount=await enterOffline();await p.reload();await p.getByText('R26G · CACHE-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});await p.getByRole('button',{name:'Ouvrir mon bilan hors connexion'}).click();await p.getByText('R26G · HORS-LIGNE-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});noNetwork(repairedCount);assert.equal(outside,0);assert.deepEqual(await exportCandidates(p),before);
   console.log('RESULT-UI R26G real service worker, 78 authenticated static files, offline reload and actual FIT comparison, corrupted resource refused and isolated repair, four copies unchanged and no network request offline');
- }finally{await ctx.close();server.closeAllConnections();await new Promise(ok=>server.close(ok))}
+ }catch(e){console.error("OFFLINE DEBUG",JSON.stringify(headerLog.slice(-16)),debugPage?await debugPage.locator("body").innerText({timeout:2000}).catch(()=>"-"):"-",debugPage?await debugPage.evaluate(()=>navigator.onLine).catch(()=>null):null);throw e}finally{await ctx.close();server.closeAllConnections();await new Promise(ok=>server.close(ok))}
 }
+
