@@ -431,6 +431,15 @@ self.onmessage=({data})=>{if(data.type==='read'){self.postMessage({type:'groups'
  await p.reload();await p.getByRole('button',{name:'Ouvrir mon tableau de récupération'}).click();await p.getByText('R25F · ENSEMBLE-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
  assert.ok((await p.locator('#externalStatus').textContent()).includes('Aucun relevé'));
  assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);
+ await p.goto(next+'history-seasons/index.html');await p.getByRole('button',{name:'Ouvrir mes bilans saisonniers'}).click();await p.getByText('R26A · SAISONS-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
+ assert.ok((await p.locator('#period').textContent()).includes('Hiver'));
+ assert.ok((await p.locator('#warning').textContent()).includes('Complétude des archives inconnue'));
+ await p.locator('#kind').selectOption('all');await p.locator('#unit').selectOption('year');assert.ok(await p.locator('#period option').count()>0);
+ await p.locator('#unit').selectOption('month');assert.ok(await p.locator('#period option').count()>0);
+ await p.locator('#unit').selectOption('season');await p.locator('#kind').selectOption('virtual');assert.ok((await p.locator('#narrative').textContent()).includes('ne prouve pas'));
+ assert.ok((await p.locator('#comparison').textContent()).length>0);
+ assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ console.log('RESULT-UI R26A month season year filter, archive limits explicit, dated comparison or abstention, unchanged copies and zero outside requests');
  console.log('RESULT-UI R25F shared pilot projection, separate 7/42 local periods, subjective and COROS readout, explicit links, no imputation or writes, reload clears transfer');
  console.log('RESULT-UI R25E voluntary ephemeral EvoLab sample display, missing and malformed data explicit, provider and local separate, reload clears transfer, no outside requests or writes');
  console.log('RESULT-UI R25D encrypted export/reload/restore, wrong password refusal, preview no write, identical and occupied protected, original copies unchanged');
