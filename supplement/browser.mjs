@@ -388,6 +388,11 @@ self.onmessage=({data})=>{if(data.type==='read'){self.postMessage({type:'groups'
  assert.ok((await p.locator('#periods').textContent()).includes('1/42 jours confirmés'));
  assert.ok((await p.locator('#feel').textContent()).includes('Faible'));
  assert.equal(await pilotHead(),pilotBeforeHub);assert.equal(outside,0);
+ // R26C: same authenticated pilot journal before removal, not written to by the read-only narrative.
+ await p.goto(next+'history-narrative/index.html');await p.getByRole('button',{name:'Ouvrir mon bilan contextualisé'}).click();await p.getByText('R26C · BILAN-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
+ assert.ok((await p.locator('#journalCoverage').textContent()).includes('1 jour(s) de ressenti enregistré(s)'));
+ assert.ok((await p.locator('#journal').textContent()).includes('Fatigue : faible'));
+ assert.equal(await pilotHead(),pilotBeforeHub);assert.equal(outside,0);
  // Only in this synthetic browser context: verify the original four copies remain unchanged;
  // remove the separate fictitious pilot, never a user's register.
  await p.evaluate(()=>new Promise((ok,no)=>{const r=indexedDB.deleteDatabase('cyclocoach-r25c-context-pilot-v1');r.onsuccess=ok;r.onerror=r.onblocked=no}));
@@ -448,6 +453,16 @@ self.onmessage=({data})=>{if(data.type==='read'){self.postMessage({type:'groups'
  await p.locator('#kind').selectOption('indoor');assert.ok((await p.locator('#summary').textContent()).includes('absence d’activité non établie'));assert.equal(await p.locator('#groups article').count(),0);
  await p.locator('#kind').selectOption('all');await p.locator('#unit').selectOption('month');assert.ok(await p.locator('#period option').count()>0);
  assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ await p.goto(next+'history-narrative/index.html');await p.getByRole('button',{name:'Ouvrir mon bilan contextualisé'}).click();await p.getByText('R26C · BILAN-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
+ await p.locator('#unit').selectOption('year');await p.locator('#kind').selectOption('road');
+ assert.ok((await p.locator('#volume').textContent()).includes('3 activité(s)'));
+ assert.equal(await p.locator('#sources article').count(),3);
+ assert.ok((await p.locator('#journalCoverage').textContent()).includes('Aucun ressenti renseigné'));
+ assert.ok((await p.locator('#legacyStatus').textContent()).includes('0 objectif(s)'));
+ await p.locator('#kind').selectOption('virtual');assert.ok((await p.locator('#volume').textContent()).includes('ne prouve pas une absence d’activité'));
+ assert.ok((await p.locator('#limits').textContent()).includes('ne constituent pas une prescription'));
+ assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ console.log('RESULT-UI R26C dated contextual report, current pilot and missing journal separate, read-only snapshots, practice filters and no outside requests');
  console.log('RESULT-UI R26B dated observed qualities, mode and practice separate, missing evidence explicit, filter, unchanged copies and zero outside requests');
  console.log('RESULT-UI R26A month season year filter, archive limits explicit, dated comparison or abstention, unchanged copies and zero outside requests');
  console.log('RESULT-UI R25F shared pilot projection, separate 7/42 local periods, subjective and COROS readout, explicit links, no imputation or writes, reload clears transfer');
