@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {reviewWeather,simulation} from './view.mjs';
+import {readFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+const now=Date.parse('2026-12-19T12:00:00Z'),v={schema:'R27D-duration-evidence-v1',activationAuthorized:false,automaticPrescription:false,historicalReferenceOnly:true,planning:{asOf:'2026-12-19',activationAuthorized:false,automaticPrescription:false,cautionToday:'REPORTER-REEXAMINER',observationState:'DATE-RECENTE'}};
+const review=options=>{const f=simulation(now,options);return reviewWeather(v,f.candidates,f.packet,now)};
+test('no forecast remains absent, no inference',()=>{const r=reviewWeather(v,[],null,now);assert.equal(r.weatherStatus,'NON-CONSULTEE');assert.deepEqual(r.routes,[]);assert.equal(r.networkUsed,false)});
+test('opposing directions yield opposing longitudinal components; adverse context unchanged',()=>{const r=review();assert.equal(r.routes[0].weather.composanteFaceMoyenne,20);assert.equal(r.routes[1].weather.composanteFaceMoyenne,-20);assert.equal(r.cautionToday,'REPORTER-REEXAMINER');assert.equal(r.weatherCanClearAthlete,false);assert.equal(r.routeAuthorized,false)});
+test('missing forecast wind and stale forecast do not become zero or usable',()=>{const r=review({missing:true});assert.ok(r.routes.every(x=>x.status==='incomplet'&&x.weather.composanteFaceMoyenne===null));const s=review({stale:true});assert.equal(s.weatherStatus,'SIMULATION-PERIMEE');assert.deepEqual(s.routes,[])});
+test('simulated thunder flagged, inadmissible route excluded regardless of weather',()=>{assert.ok(review({danger:true}).routes.every(r=>r.status==='alternative'));const r=review({excludeB:true});assert.equal(r.routes[1].status,'INADMISSIBLE');assert.equal(r.routes[1].weather,null)});
+test('changed route, real source pretending to be fixture, invalid units and location rejected',()=>{for(const modify of [f=>f.candidates[0].profile.arrival++,f=>f.packet.source='Open-Meteo',f=>f.packet.cells[0].raw.hourly_units.wind_speed_10m='mph',f=>f.packet.cells[0].raw.latitude++]){const f=simulation(now);modify(f);assert.throws(()=>reviewWeather(v,f.candidates,f.packet,now))}});
+test('legacy weather and directional modules preserved exactly',async()=>{const hashes=JSON.parse(await readFile(new URL('./legacy-manifest.json',import.meta.url)));for(const [name,sha] of Object.entries(hashes)){const b=await readFile(new URL('./legacy/'+name,import.meta.url));assert.equal(createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex'),sha)}});
