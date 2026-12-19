@@ -1,0 +1,29 @@
+{
+  "commit": "c0c46fa4a9dd3cc8498b24d885c6a62827173ea0",
+  "files": [
+    {
+      "oldPath": "banc-r10h-local-calendar/local.mjs",
+      "sha": "d7b381071eb855ff48d0d7ff168b091bd69a5753"
+    },
+    {
+      "oldPath": "banc-r10i-local-load/partition.mjs",
+      "sha": "616ab1ae5ba6af9bcc3a02b22e789b03191d5854"
+    },
+    {
+      "oldPath": "banc-r10j-local-coverage/coverage.mjs",
+      "sha": "2f671f8727144e9f49d0fcd48ea0b0dc1a822a01"
+    },
+    {
+      "oldPath": "banc-r10k-load-bounds/bounds.mjs",
+      "sha": "21ed8d02b29883618909b25689cea3149cbb5c48"
+    },
+    {
+      "oldPath": "banc-r10m-conditional-load/conditional.mjs",
+      "sha": "ad5e18e82b84b5f6964558d1b8037ec38cab7577"
+    },
+    {
+      "oldPath": "banc-r10n-local-trends/trends.mjs",
+      "sha": "995ad1e00ef44d82cd3fa521dac0b740bd7d9667"
+    }
+  ]
+}
