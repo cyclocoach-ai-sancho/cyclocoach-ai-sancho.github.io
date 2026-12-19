@@ -520,6 +520,19 @@ self.onmessage=({data})=>{const unit=data.type==='read'?'season':data.unit,ps=pe
  assert.ok((await p.locator('#sessions').textContent()).includes('Route'));
  assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  const {exerciseOffline}=await import('./offline-browser.mjs');await exerciseOffline(browser,p,root);
+ await p.goto(next+'coach-availability/index.html');await p.getByRole('button',{name:'Ouvrir mon calendrier de disponibilités'}).click();await p.getByText('R27A · DISPONIBILITES-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
+ assert.equal(await p.locator('#weeks article').count(),14);assert.ok((await p.locator('#weeks').textContent()).includes('Ancienne déclaration positive (non utilisée)'));
+ assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);
+ await p.getByRole('button',{name:'Modifier mes disponibilités'}).click();await p.locator('#week').selectOption('1');await p.locator('#choices input').first().check();await p.getByRole('button',{name:'Enregistrer cette semaine'}).click();
+ await p.getByText('R27A · DISPONIBILITES-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});assert.ok((await p.locator('#basis').textContent()).includes('Révision du pilote : 1'));
+ assert.equal(await p.locator('#weeks strong').filter({hasText:/^Disponible$/}).count(),1);assert.equal(await p.locator('#weeks strong').filter({hasText:/^Indisponible$/}).count(),6);
+ await p.reload();await p.getByRole('button',{name:'Ouvrir mon calendrier de disponibilités'}).click();await p.getByText('R27A · DISPONIBILITES-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
+ assert.ok((await p.locator('#basis').textContent()).includes('Révision du pilote : 1'));
+ assert.equal(await p.locator('#weeks strong').filter({hasText:/^Disponible$/}).count(),1);assert.equal(await p.locator('#weeks strong').filter({hasText:/^Non déclaré$/}).count(),7);
+ assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.equal(outside,0);
+ // Dispose only the new synthetic pilot in this test context.
+ await p.goto(next+'patch/seed.html');await p.evaluate(()=>new Promise((ok,no)=>{const r=indexedDB.deleteDatabase('cyclocoach-r27a-availability-pilot-v1');r.onsuccess=ok;r.onerror=r.onblocked=no}));assert.equal(await snapshot(),beforeFinal);
+ console.log('RESULT-UI R27A two-week read without database creation, legacy separated, explicit single-week save and reload, other week unknown, original four copies unchanged and no external requests');
  console.log('RESULT-UI R26F one reconciled primary inventory, independent performance references despite missing calendar reference, period and practice selection, journal present and absent, unchanged copies and zero outside requests');
  console.log('RESULT-UI R26E all primary archive, route-independent slope altitude and metric refs, later context, practice switch, unchanged copies and zero outside requests');
  console.log('RESULT-UI R26D real archive no geographic invention, synthetic dated prior comparison, period switch, unchanged copies and zero outside requests');
