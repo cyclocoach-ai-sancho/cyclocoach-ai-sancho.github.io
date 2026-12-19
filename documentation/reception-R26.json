@@ -1,0 +1,128 @@
+{
+  "schema": "CycloCoach-R26-reception-v1",
+  "date": "2026-12-19",
+  "decision": "D61",
+  "scope": "Tranche descriptive R26A-G reçue, non active; R26G bilan périodique vérifié hors connexion uniquement",
+  "tested_code_ref": "4c3f5c71ea8e352232bcba05c362eb766296d717",
+  "phases": [
+    {
+      "phase": "R26A",
+      "code": "R26A · SAISONS-OK · NON-ACTIVE",
+      "commit": "2d10b42805de71674e3ec152ca2939b4d264c3c6",
+      "tests": 107,
+      "ci": 50442336222,
+      "job": 155641347819,
+      "pages": 50442335348,
+      "path": "history-seasons/index.html",
+      "chromium": "success",
+      "android": "received",
+      "offline": false,
+      "activation": false
+    },
+    {
+      "phase": "R26B",
+      "code": "R26B · QUALITES-OK · NON-ACTIVE",
+      "commit": "a4061affe1e7a43a78ae3aca432cb5d17cd355b1",
+      "tests": 111,
+      "ci": 50445508510,
+      "job": 155651515465,
+      "pages": 50445507445,
+      "path": "history-qualities/index.html",
+      "chromium": "success",
+      "android": "received",
+      "offline": false,
+      "activation": false
+    },
+    {
+      "phase": "R26C",
+      "code": "R26C · BILAN-OK · NON-ACTIVE",
+      "commit": "b7dc3bc7a087456185507ce7afc31d86c9ad8964",
+      "tests": 115,
+      "ci": 50456657635,
+      "job": 155686625022,
+      "pages": 50456656634,
+      "path": "history-narrative/index.html",
+      "chromium": "success",
+      "android": "received",
+      "offline": false,
+      "activation": false
+    },
+    {
+      "phase": "R26D",
+      "code": "R26D · MONTEES-OK · NON-ACTIVE",
+      "commit": "60cfb16087542648579841e6a98694a3b0a65a18",
+      "tests": 121,
+      "ci": 50457388764,
+      "job": 155688913314,
+      "pages": 50457387330,
+      "path": "history-climbs/index.html",
+      "chromium": "success",
+      "android": "received",
+      "offline": false,
+      "activation": false
+    },
+    {
+      "phase": "R26E",
+      "code": "R26E · COMPARAISONS-OK · NON-ACTIVE",
+      "commit": "7413a3a6acdb242e094e40452574dcfad1ead35c",
+      "tests": 131,
+      "ci": 50458804033,
+      "job": 155693370157,
+      "pages": 50458802731,
+      "path": "progressive-comparisons/index.html",
+      "chromium": "success",
+      "android": "received",
+      "offline": false,
+      "activation": false
+    },
+    {
+      "phase": "R26F",
+      "code": "R26F · BILAN-PROGRESSIF-OK · NON-ACTIVE",
+      "commit": "e833d81490378448291b9e36e7a6163ee8566931",
+      "tests": 136,
+      "ci": 50462310060,
+      "job": 155704459669,
+      "pages": 50462308323,
+      "path": "history-progress/index.html",
+      "chromium": "success",
+      "android": "received",
+      "offline": false,
+      "activation": false
+    },
+    {
+      "phase": "R26G",
+      "code": "R26G · HORS-LIGNE-OK · NON-ACTIVE",
+      "commit": "4c3f5c71ea8e352232bcba05c362eb766296d717",
+      "tests": 138,
+      "ci": 50463748428,
+      "job": 155709001502,
+      "pages": 50463746980,
+      "path": "history-offline-r26g/index.html",
+      "chromium": "success",
+      "android": "received",
+      "offline": true,
+      "activation": false
+    }
+  ],
+  "old_repository_ref": "c0c46fa4a9dd3cc8498b24d885c6a62827173ea0",
+  "offline": {
+    "staticResources": 78,
+    "setup": "history-offline-setup/index.html",
+    "repair": "own cache only",
+    "androidResultReceived": true
+  },
+  "limitations": [
+    "archive personnelle non exhaustivement calibrée",
+    "pas de preuve de progression physiologique",
+    "pas d’auto-entraînement de modèle ou de prescription automatique",
+    "pas de synchronisation COROS autonome",
+    "pages individuelles et navigation non couvertes par R26G",
+    "pas d’activation"
+  ],
+  "next": [
+    "D64",
+    "D65"
+  ],
+  "activation": false,
+  "private_data_published": false
+}
