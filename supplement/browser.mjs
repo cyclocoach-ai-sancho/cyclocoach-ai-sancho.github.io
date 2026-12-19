@@ -439,6 +439,16 @@ self.onmessage=({data})=>{if(data.type==='read'){self.postMessage({type:'groups'
  await p.locator('#unit').selectOption('season');await p.locator('#kind').selectOption('virtual');assert.ok((await p.locator('#narrative').textContent()).includes('ne prouve pas'));
  assert.ok((await p.locator('#comparison').textContent()).length>0);
  assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ await p.goto(next+'history-qualities/index.html');await p.getByRole('button',{name:'Ouvrir mes observations sportives'}).click();await p.getByText('R26B · QUALITES-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
+ await p.locator('#unit').selectOption('year');await p.locator('#kind').selectOption('road');
+ assert.ok((await p.locator('#summary').textContent()).includes('3 activité(s)'));
+ assert.ok((await p.locator('#groups').textContent()).includes('Cardio'));
+ assert.ok((await p.locator('#groups').textContent()).includes('Montées candidates'));
+ assert.equal(await p.locator('#sources article').count(),3);
+ await p.locator('#kind').selectOption('indoor');assert.ok((await p.locator('#summary').textContent()).includes('absence d’activité non établie'));assert.equal(await p.locator('#groups article').count(),0);
+ await p.locator('#kind').selectOption('all');await p.locator('#unit').selectOption('month');assert.ok(await p.locator('#period option').count()>0);
+ assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ console.log('RESULT-UI R26B dated observed qualities, mode and practice separate, missing evidence explicit, filter, unchanged copies and zero outside requests');
  console.log('RESULT-UI R26A month season year filter, archive limits explicit, dated comparison or abstention, unchanged copies and zero outside requests');
  console.log('RESULT-UI R25F shared pilot projection, separate 7/42 local periods, subjective and COROS readout, explicit links, no imputation or writes, reload clears transfer');
  console.log('RESULT-UI R25E voluntary ephemeral EvoLab sample display, missing and malformed data explicit, provider and local separate, reload clears transfer, no outside requests or writes');
