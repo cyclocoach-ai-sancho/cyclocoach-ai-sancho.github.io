@@ -298,6 +298,16 @@ self.onmessage=({data})=>{if(data.type==='read'){self.postMessage({type:'groups'
  assert.ok((await p.locator('#calendar').textContent()).includes('Aujourd’hui — ouvert'));
  assert.ok((await p.locator('#calendar').textContent()).includes('jour inconnu'));
  assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ await p.goto(next+'recovery-context/index.html');
+ await p.getByRole('button',{name:'Ouvrir mon contexte de récupération'}).click();
+ await p.getByText('R25B · CONTEXTE-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
+ assert.ok((await p.locator('#caution').textContent()).includes('indisponible'));
+ assert.ok((await p.locator('#observation').textContent()).includes('Aucune observation du jour'));
+ assert.equal(await p.locator('#feel > div').count(),5);
+ assert.equal(await p.locator('#history article').count(),2);
+ assert.ok((await p.locator('#source').textContent()).includes('COROS non activé'));
+ assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ console.log('RESULT-UI R25B archived wellbeing context, absence explicit, no readiness inference, legacy separation, no activation, no outside requests and unchanged copies');
  console.log('RESULT-UI R25A verified local calendar, no false resting days, 7/42 windows, unknown trends, 43 day view, unchanged copies and no outside requests');
  console.log('RESULT-UI R24F shared catalogue, profile endpoints, zoom and numeric slope, ride switch, comparable group reconciliation, unchanged copies and no outside requests');
  console.log('RESULT-UI R24E three disjoint climb sections, comparisons or abstention, alternate road FIT selection, unchanged copies and no outside requests');
