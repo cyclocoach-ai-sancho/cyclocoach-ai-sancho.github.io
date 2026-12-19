@@ -405,6 +405,9 @@ self.onmessage=({data})=>{const unit=data.type==='read'?'season':data.unit,ps=pe
  assert.ok((await p.locator('#journalCoverage').textContent()).includes('1 jour(s) de ressenti enregistré(s)'));
  assert.ok((await p.locator('#journal').textContent()).includes('Fatigue : faible'));
  assert.equal(await pilotHead(),pilotBeforeHub);assert.equal(outside,0);
+ await p.goto(next+'history-progress/index.html');await p.getByRole('button',{name:'Ouvrir mon bilan progressif'}).click();await p.getByText('R26F · BILAN-PROGRESSIF-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
+ assert.ok((await p.locator('#journal').textContent()).includes('1/'));
+ assert.equal(await pilotHead(),pilotBeforeHub);assert.equal(outside,0);
  // Only in this synthetic browser context: verify the original four copies remain unchanged;
  // remove the separate fictitious pilot, never a user's register.
  await p.evaluate(()=>new Promise((ok,no)=>{const r=indexedDB.deleteDatabase('cyclocoach-r25c-context-pilot-v1');r.onsuccess=ok;r.onerror=r.onblocked=no}));
@@ -503,6 +506,20 @@ self.onmessage=({data})=>{const unit=data.type==='read'?'season':data.unit,ps=pe
  await p.locator('#kind').selectOption('indoor');assert.ok((await p.locator('#info').textContent()).includes('Aucune activité enregistrée'));
  await p.locator('#kind').selectOption('road');await p.getByText('R26E · COMPARAISONS-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
  assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ await p.goto(next+'history-progress/index.html');await p.getByRole('button',{name:'Ouvrir mon bilan progressif'}).click();await p.getByText('R26F · BILAN-PROGRESSIF-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
+ await p.locator('#unit').selectOption('year');await p.getByText('R26F · BILAN-PROGRESSIF-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
+ assert.ok((await p.locator('#scope').textContent()).includes('3 activité(s) primaire(s) vérifiée(s)'));
+ assert.ok((await p.locator('#calendar').textContent()).includes('restent indépendantes'));
+ assert.ok((await p.locator('#slopes').textContent()).includes('5–6 %'));
+ assert.ok((await p.locator('#slopes').textContent()).includes('Pente et altitude proches'));
+ assert.ok((await p.locator('#slopes').textContent()).includes('Fréquence cardiaque'));
+ assert.ok((await p.locator('#journal').textContent()).includes('0/'));
+ await p.locator('#kind').selectOption('indoor');await p.getByText('R26F · BILAN-PROGRESSIF-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
+ assert.ok((await p.locator('#sessions').textContent()).includes('Aucune activité enregistrée'));
+ await p.locator('#kind').selectOption('road');await p.getByText('R26F · BILAN-PROGRESSIF-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
+ assert.ok((await p.locator('#sessions').textContent()).includes('Route'));
+ assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ console.log('RESULT-UI R26F one reconciled primary inventory, independent performance references despite missing calendar reference, period and practice selection, journal present and absent, unchanged copies and zero outside requests');
  console.log('RESULT-UI R26E all primary archive, route-independent slope altitude and metric refs, later context, practice switch, unchanged copies and zero outside requests');
  console.log('RESULT-UI R26D real archive no geographic invention, synthetic dated prior comparison, period switch, unchanged copies and zero outside requests');
  console.log('RESULT-UI R26C dated contextual report, current pilot and missing journal separate, read-only snapshots, practice filters and no outside requests');
