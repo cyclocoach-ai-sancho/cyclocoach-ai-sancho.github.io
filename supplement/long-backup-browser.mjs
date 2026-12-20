@@ -48,6 +48,49 @@ export async function exerciseLongBackup(browser,root){
   },expected);
   assert.equal(proof,expected.id);await q.reload();
   assert.ok(await q.evaluate(async id=>{const {journeyStore}=await import('/coach-route-forecast/long-distance/storage-v1.mjs');const s=journeyStore();return (await s.meta(id)).status==='stored'&&(await s.readProgress(id)).token.ordinal===2},expected.id));
+  // R28R: interrupted write after the original, after one stage, and after the
+  // final stage (before checkpoint transaction). Reopen the same real database.
+  await q.locator('#file').setInputFiles(file);
+  const prefixes=await q.evaluate(async expected=>{
+   const base='/coach-route-forecast/long-distance/',{resumableJourneyStore}=await import(base+'storage-resume-v1.mjs'),{restoreJourneyBackup}=await import(base+'backup-v1.mjs');
+   const f=document.querySelector('#file').files[0],pass='synthetic only long password',out=[];
+   const check=(v,m)=>{if(!v)throw Error(m)};
+   for(const count of [0,1,2]){
+    const s=resumableJourneyStore({dbName:'cyclocoach-long-journeys-v1-fixture-cut-'+count}),ctl=new AbortController(),wrapped={...s,restoreSnapshot:async(stream,opts)=>{
+     async function* cut(){let n=0;for await(const r of stream){yield r;if(r.kind==='stage')n++;if(n===count){ctl.abort();throw Error('INTERRUPTION-FICTIVE')}}}
+     return s.restoreSnapshot(cut(),opts)
+    }};
+    let rejected=false;try{await restoreJourneyBackup(wrapped,f,pass,{explicit:true,signal:ctl.signal})}catch(e){rejected=/INTERRUPTION|INTERROMPU/.test(e.message)}
+    const m=await s.meta(expected.id);check(rejected&&m.status==='building'&&m.stageCount===count&&await s.readProgress(expected.id)===null,'partial '+count);
+    out.push(m);
+   }
+   return out;
+  },expected);
+  await q.reload();await q.locator('#file').setInputFiles(file);
+  assert.ok(await q.evaluate(async({expected,prefixes})=>{
+   const base='/coach-route-forecast/long-distance/',{resumableJourneyStore}=await import(base+'storage-resume-v1.mjs'),{restoreJourneyBackup}=await import(base+'backup-v1.mjs'),{partition}=await import(base+'stages-v1.mjs');
+   const f=document.querySelector('#file').files[0],pass='synthetic only long password',check=(v,m)=>{if(!v)throw Error(m)},reject=async(fn,pattern)=>{try{await fn()}catch(e){check(pattern.test(e.message),'unexpected '+e.message);return}throw Error('accepted bad backup')};
+   for(const count of [0,1,2]){
+    const s=resumableJourneyStore({dbName:'cyclocoach-long-journeys-v1-fixture-cut-'+count});
+    check(JSON.stringify(await s.meta(expected.id))===JSON.stringify(prefixes[count]),'prefix persisted');
+    await reject(()=>restoreJourneyBackup(s,f,pass,{explicit:true}),/SAUVEGARDE-EXISTANTE/);
+    await reject(()=>restoreJourneyBackup(s,f,'wrong synthetic password',{explicit:true,resumeIncomplete:true}),/AUTH/);
+    check(JSON.stringify(await s.meta(expected.id))===JSON.stringify(prefixes[count]),'failed attempt modified prefix');
+    const r=await restoreJourneyBackup(s,f,pass,{explicit:true,resumeIncomplete:true});
+    check(r.meta.status==='stored'&&r.meta.tailDigest===expected.tail&&r.progress.token.ordinal===2&&r.progress.revision===expected.saved.revision&&!r.activationAuthorized,'resume');
+    await reject(()=>restoreJourneyBackup(s,f,pass,{explicit:true,resumeIncomplete:true}),/SAUVEGARDE-EXISTANTE/);
+   }
+   // Fabricate a well-formed but different derived stage in an interrupted import.
+   // The authenticated backup must refuse it without appending or deleting anything.
+   const s=resumableJourneyStore({dbName:'cyclocoach-long-journeys-v1-fixture-conflict'}),started=await s.begin(new Blob([expected.xml]),{selection:'track-0',explicit:true});
+   const pts=[{lat:48,lon:0,ele:null,segmentStart:true},{lat:48.001,lon:0,ele:null,segmentStart:false}];
+   for await(const stage of partition(pts,{originalDigest:started.meta.originalDigest}))await s.append(expected.id,stage,{explicit:true});
+   const before=await s.meta(expected.id);
+   await reject(()=>restoreJourneyBackup(s,f,pass,{explicit:true,resumeIncomplete:true}),/PREFIXE-DIVERGENT/);
+   check(JSON.stringify(before)===JSON.stringify(await s.meta(expected.id))&&await s.readProgress(expected.id)===null,'conflict overwritten');
+   return true;
+  },{expected,prefixes}));
+  console.log('RESULT-RESUME R28R interruption at 0/1/2 stages, reload, explicit exact resume, divergent prefix and duplicate refused, checkpoint atomic');
   assert.equal(external.length,0);console.log('RESULT-BACKUP R28Q encrypted download, separate browser profile, exact GPX and progress, wrong password/tamper/truncation/duplicate rejected, reload; no external traffic');
  }finally{await src?.close();await dst?.close();await new Promise(r=>server.close(r));await rm(dir,{recursive:true,force:true})}
 }

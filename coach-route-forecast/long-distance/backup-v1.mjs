@@ -23,11 +23,12 @@ async function decode(blob){
 }
 async function* records(original,m,signal){yield* partition(readGPXEvents(original,{selection:m.selection,signal}),{originalDigest:m.originalDigest,maxPoints:20000})}
 // Full GPX-derived proof before any database write. No trust in serialized derived stages.
-async function validate(original,m,signal){
+async function validate(original,m,signal,prefixStore=null,prefix=null){
  ck(active(signal),'INTERROMPU');const f=await fingerprintOriginal(original);ck(f.digest===m.originalDigest&&f.bytes===m.originalBytes&&await hashObject(['CCAI-long-journey-v1',f.scheme,f.digest,m.selection])===m.id,'SAUVEGARDE-IDENTITE');
  let count=0,last=null,distance=0,progress=null;
- for await(const s of records(original,m,signal)){ck(active(signal),'INTERROMPU');if(m.progress?.token.stageIndex===count){await restore(s,m.progress.token);progress={journey:m.id,revision:m.progress.revision,token:await checkpoint(s,m.progress.token.ordinal),...guard()}}distance+=s.body.distanceM;last=s;count++}
+ for await(const s of records(original,m,signal)){ck(active(signal),'INTERROMPU');if(prefix&&count<prefix.stageCount){const existing=await prefixStore.readStage(m.id,count);ck(existing?.sha===s.sha,'SAUVEGARDE-PREFIXE-DIVERGENT')}if(m.progress?.token.stageIndex===count){await restore(s,m.progress.token);progress={journey:m.id,revision:m.progress.revision,token:await checkpoint(s,m.progress.token.ordinal),...guard()}}distance+=s.body.distanceM;last=s;count++}
  ck(active(signal)&&count===m.stageCount&&last?.sha===m.tailDigest&&last?.body.lastOrdinal===m.lastOrdinal&&distance===m.distanceM&&(!m.progress||progress),'SAUVEGARDE-SOURCE');
+ if(prefix){ck(prefix.stageCount<=count&&JSON.stringify(await prefixStore.meta(m.id))===JSON.stringify(prefix),'SAUVEGARDE-PREFIXE-CONFLIT');await prefixStore.original(m.id);if(prefix.stageCount)await prefixStore.audit(m.id);ck(!await prefixStore.readProgress(m.id),'SAUVEGARDE-PREFIXE-CONFLIT')}
  return progress;
 }
 export async function exportJourneyBackup(store,id,password,{explicit=false,signal,progress=()=>{}}={}){
@@ -39,13 +40,15 @@ export async function exportJourneyBackup(store,id,password,{explicit=false,sign
  ck(active(signal)&&JSON.stringify(await store.meta(id))===JSON.stringify(before)&&JSON.stringify(await store.readProgress(id))===JSON.stringify(saved),'SAUVEGARDE-CONFLIT');
  return file;
 }
-export async function restoreJourneyBackup(store,file,password,{explicit=false,signal,progress=()=>{}}={}){
+export async function restoreJourneyBackup(store,file,password,{explicit=false,resumeIncomplete=false,signal,progress=()=>{}}={}){
  ck(explicit===true&&active(signal),'CONSENTEMENT');const {m,original}=await decode(await unseal(file,password,{active:()=>active(signal),progress}));
- ck(!await store.meta(m.id),'SAUVEGARDE-EXISTANTE');
- const saved=await validate(original,m,signal);
+ const prior=await store.meta(m.id);
+ ck(!prior||(resumeIncomplete===true&&store.supportsExactResume===true&&prior.status==='building'),'SAUVEGARDE-EXISTANTE');
+ if(prior)ck(prior.originalDigest===m.originalDigest&&prior.originalScheme===m.originalScheme&&prior.originalBytes===m.originalBytes&&prior.selection===m.selection,'SAUVEGARDE-PREFIXE-CONFLIT');
+ const saved=await validate(original,m,signal,prior?store:null,prior);
  // Only a fully authenticated and reparsed file can start staging. Existing copies never overwritten.
  async function* snapshot(){yield {kind:'original',blob:original,selection:m.selection,sourceDigest:m.originalDigest};for await(const stage of records(original,m,signal)){ck(active(signal),'INTERROMPU');yield {kind:'stage',stage}}ck(active(signal),'INTERROMPU');yield {kind:'end',stageCount:m.stageCount,tailDigest:m.tailDigest,progress:saved}}
- const restored=await store.restoreSnapshot(snapshot(),{explicit:true});
+ const restored=await store.restoreSnapshot(snapshot(),{explicit:true,resumeIncomplete:resumeIncomplete===true&&store.supportsExactResume===true,signal});
  const proof=await verifySource(store,m.id);
  const read=await store.readProgress(m.id);
  ck(restored.id===m.id&&proof.sourceDecodingProven&&(saved?read?.journey===saved.journey&&read.revision===saved.revision&&JSON.stringify(read.token)===JSON.stringify({...saved.token,restored:true})&&read.navigationAuthorized===false&&read.activationAuthorized===false:read===null),'SAUVEGARDE-RELECTURE');
