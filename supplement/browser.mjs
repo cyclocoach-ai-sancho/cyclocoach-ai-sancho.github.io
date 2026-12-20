@@ -773,6 +773,15 @@ export const mapStore={readGraph:async()=>({status:'VERIFIED',view:{knownArchive
  },pairFixture);
  await ctx.setOffline(true);try{const result=await p.evaluate(()=>globalThis.r28kOffline());assert.deepEqual(result,{reason:'RACCORDEMENT-CANDIDAT',transitions:1,ordinal:7,active:false,packs:2})}finally{await ctx.setOffline(false)}
  console.log('RESULT-UI R28K local original, adjacent windows, immutable two-pack catalog reloaded, offline directed seam candidate with no activation');
+ await p.evaluate(async({id,revision})=>{
+  const {mapCatalog}=await import('/coach-route-forecast/long-distance/map-catalog-v1.mjs'),{journeyStore}=await import('/coach-route-forecast/long-distance/storage-v1.mjs'),{pairFromJourney,preparePair}=await import('/coach-route-forecast/long-distance/zone-rejoin-v1.mjs'),{createPairObserver}=await import('/coach-route-forecast/long-distance/zone-observation-v1.mjs');
+  globalThis.r28lOffline=async()=>{const store=journeyStore({dbName:'cyclocoach-long-journeys-v1-fixture-rejoin'}),catalog=mapCatalog({dbName:'cyclocoach-map-catalog-v1-fixture-rejoin'}),pair=await pairFromJourney(store,id,0,{targetM:350,marginM:200}),cap=await preparePair(...pair,await catalog.provider(revision)),o=await createPairObserver(cap,store,id,{anchorOrdinal:0});let t=1000,r;
+   const feed=(lon,accuracy=3)=>{const x=o.observe({lat:49,lon,accuracy,timestamp:t},t);t+=2000;return x};for(let i=0;i<10;i++)r=feed(.001+i*.0002);
+   const loss=feed(.003,50),after=feed(.0032);return {mode:r.mode,ordinal:r.state.confirmedOrdinal,active:r.navigationAuthorized,loss:loss.mode,after:after.mode,proposal:after.candidate??null}
+  };
+ },pairFixture);
+ await ctx.setOffline(true);try{const r=await p.evaluate(()=>globalThis.r28lOffline());assert.equal(r.mode,'SUR-TRACE');assert.ok(r.ordinal>=1);assert.equal(r.active,false);assert.equal(r.loss,'GPS-INDISPONIBLE');assert.equal(r.proposal,null)}finally{await ctx.setOffline(false)}
+ console.log('RESULT-UI R28L passive synthetic GPS on reloaded real IndexedDB pair offline, precision loss revokes candidate');
  const {exerciseSession}=await import('./session-browser.mjs');await exerciseSession(browser,root);
  console.log('RESULT-UI R27U shared context, route weather preparation without consent no request, optional GPX, unchanged copies');
  console.log('RESULT-UI R27T real archive-context worker with synthetic map, terrain inventory, distinct fictional terrain goal, optional GPX, unchanged copies and no outside calls');

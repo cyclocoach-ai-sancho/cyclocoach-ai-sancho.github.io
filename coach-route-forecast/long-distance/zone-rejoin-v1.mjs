@@ -68,3 +68,10 @@ export function rejoinPair(cap,{incomingEdge,currentOrdinal,targets,maxDistanceM
  }
  return {...base,reason:'AUCUN-RACCORDEMENT-DANS-ZONES',expanded};
 }
+
+// Read-only copy for passive association. The private verified routing graph is never exposed.
+export function pairObservationEvidence(cap){
+ const p=prepared.get(cap);ck(p,'ZONE-GRAPHE');
+ return {first:structuredClone(p.first),second:structuredClone(p.second),revision:p.revision,generation:p.generation,
+  roads:p.sides.map(side=>[...side.values()].map(e=>({from:e.from,to:e.to,wayId:e.wayId,a:{lat:p.nodes.get(e.from).lat,lon:p.nodes.get(e.from).lon},b:{lat:p.nodes.get(e.to).lat,lon:p.nodes.get(e.to).lon}}))),...guard()}
+}
