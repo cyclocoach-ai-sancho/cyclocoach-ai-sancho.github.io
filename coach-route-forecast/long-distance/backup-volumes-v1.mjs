@@ -52,3 +52,26 @@ export async function readBackupVolumes(files,password,{explicit=false,signal,on
  }
  ck(active(signal)&&ended&&base&&index===base.count&&total===base.totalBytes,'VOLUME-INCOMPLET');return {meta,totalBytes:total,volumeCount:index,complete:true};
 }
+
+// R28V: authenticate each selected file independently to recover its index. File
+// names, picker order, timestamps and extensions are not evidence. Keep only
+// encrypted file references and small headers, not decrypted data fragments.
+// readBackupVolumes must still independently revalidate the ordered stream.
+export async function orderBackupVolumes(files,password,{explicit=false,signal,progress=()=>{}}={}){
+ ck(explicit===true&&active(signal),'CONSENTEMENT');const indexed=new Map();let base=null;
+ for await(const file of files){
+  ck(active(signal),'INTERROMPU');ck(file instanceof Blob&&file.size<=MAX_VOLUME_BYTES+HEADER+MAX_HEADER+2048,'VOLUME-TAILLE');
+  const {h}=await decode(await unseal(file,password,{active:()=>active(signal)}));
+  if(!base)base=h;
+  ck(common(base,h)&&!indexed.has(h.index),'VOLUME-ENSEMBLE-OU-DOUBLON');
+  const digest=h.kind==='data'?await fingerprint(file,()=>active(signal)):null;
+  ck(active(signal),'INTERROMPU');
+  indexed.set(h.index,{file,index:h.index,previous:h.previous,digest});progress(indexed.size,base.count+1)
+ }
+ ck(active(signal)&&base&&indexed.size===base.count+1,'VOLUME-INCOMPLET');
+ const ordered=[];let previous=null;
+ for(let i=0;i<=base.count;i++){
+  const r=indexed.get(i);ck(r&&r.previous===previous&&(i===base.count?r.digest===null:hex(r.digest,64)),'VOLUME-CHAINE');ordered.push(r.file);previous=r.digest
+ }
+ return {files:ordered,totalBytes:base.totalBytes,volumeCount:base.count,authenticatedOrder:true};
+}

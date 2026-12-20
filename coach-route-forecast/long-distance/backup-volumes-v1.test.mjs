@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createBackupVolumes,readBackupVolumes,MAX_VOLUME_BYTES} from './backup-volumes-v1.mjs';
+import {createBackupVolumes,readBackupVolumes,orderBackupVolumes,MAX_VOLUME_BYTES} from './backup-volumes-v1.mjs';
 import {fingerprint} from '../../supplement/container.mjs';
 const pass='synthetic only long password',opts={explicit:true,volumeBytes:65536,beforeFinish:async()=>({kind:'fixture'})};
 const gather=async(blob,options=opts)=>{const a=[];for await(const r of createBackupVolumes(blob,pass,options))a.push(r.file);return a};
@@ -23,4 +23,12 @@ test('actual authenticated transport of 264 MiB, no whole-file read or aggregate
  async function* input(){for await(const v of createBackupVolumes(b,pass,{...opts,volumeBytes:MAX_VOLUME_BYTES}))yield v.file}
  const r=await read(input(),pass,{onPart:async(piece,{index})=>{assert.equal(index,count++);assert.ok(piece.size<=MAX_VOLUME_BYTES);assert.equal(await fingerprint(piece),await fingerprint(b.slice(total,total+piece.size)));total+=piece.size}});
  assert.equal(r.totalBytes,b.size);assert.equal(total,b.size);assert.equal(r.volumeCount,9);
+});
+
+test('authenticated ordering ignores names and refuses mixed, duplicate or incomplete selection',async()=>{
+ const b=new Blob([new Uint8Array(100000).fill(17)]),a=await gather(b),other=await gather(b);
+ const files=[new File([a[2]],'some-other-name'),new File([a[0]],'3.txt'),new File([a[1]],'1.ccav')];
+ const r=await orderBackupVolumes(files,pass,{explicit:true});assert.equal(r.volumeCount,2);assert.equal(r.totalBytes,b.size);assert.equal(r.files[0],files[1]);assert.equal(r.files[2],files[0]);assert.equal((await read(r.files)).complete,true);
+ for(const selected of [[a[0],a[2]],[a[0],a[0],a[2]],[a[0],other[1],a[2]]])await assert.rejects(orderBackupVolumes(selected,pass,{explicit:true}),/VOLUME-/);
+ await assert.rejects(orderBackupVolumes(files,'wrong synthetic password',{explicit:true}),/AUTH/);
 });

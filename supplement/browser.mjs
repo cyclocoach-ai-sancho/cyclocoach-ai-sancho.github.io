@@ -859,6 +859,7 @@ export const mapStore={readGraph:async()=>({status:'VERIFIED',view:{knownArchive
  const {exerciseLongUI}=await import('./long-ui-browser.mjs');await exerciseLongUI(browser,root);
  const {exerciseLongBackup}=await import('./long-backup-browser.mjs');await exerciseLongBackup(browser,root);
  const {exerciseLongBackupUI}=await import('./long-backup-ui-browser.mjs');await exerciseLongBackupUI(browser,root);
+ const {exerciseLongVolumeUI}=await import('./long-volume-ui-browser.mjs');await exerciseLongVolumeUI(browser,root);
  console.log('RESULT-UI R27U shared context, route weather preparation without consent no request, optional GPX, unchanged copies');
  console.log('RESULT-UI R27T real archive-context worker with synthetic map, terrain inventory, distinct fictional terrain goal, optional GPX, unchanged copies and no outside calls');
  console.log('RESULT-UI R27S mixed selection fixture separate from real local references, same departure loop generation and multi-import profiles, no activation, copies unchanged');
