@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {compileTurns,checkSequence} from './turn-policy-v1.mjs';
+const a={from:1,to:2,wayId:10},b={from:2,to:3,wayId:20},c={from:2,to:4,wayId:30},back={from:2,to:1,wayId:10};
+const g={edges:[a,b,c,back],routingAuthorized:false,routeGuidanceActive:false};
+const r=(restriction,from=10,to=20,via={type:'node',ref:2,role:'via'})=>({id:1,tags:{type:'restriction',restriction},members:[{type:'way',ref:from,role:'from'},via,{type:'way',ref:to,role:'to'}]});
+test('prohibit only the specified transition, not the entire way',()=>{let p=compileTurns(g,[r('no_left_turn')]);assert.equal(p.summary.compiled,1);assert.equal(p.remainingEdges.length,4);assert.equal(p.transition(a,b),false);assert.equal(p.transition(a,c),true);assert.equal(checkSequence(p,[c],{incomingEdge:a}),true);assert.equal(checkSequence(p,[c]),false);assert.equal(p.summary.routingAuthorized,false)});
+test('only turn and exact U-turn honor incoming edge',()=>{let p=compileTurns(g,[r('only_straight_on')]);assert.equal(p.transition(a,b),true);assert.equal(p.transition(a,c),false);p=compileTurns(g,[r('no_u_turn',10,10)]);assert.equal(p.transition(a,back),false);assert.equal(p.transition(a,c),true)});
+test('via-way, ambiguous incoming, conditional or absent member stay excluded',()=>{for(const x of [r('no_left_turn',10,20,{type:'way',ref:30,role:'via'}),{...r('no_left_turn'),tags:{type:'restriction',restriction:'no_left_turn',except:'bicycle'}},r('no_left_turn',10,99)]){let p=compileTurns(g,[x]);assert.equal(p.summary.unresolved,1);assert.ok(!p.remainingEdges.some(e=>e.wayId===10));assert.equal(p.transition(a,c),false)}const p=compileTurns({...g,edges:[...g.edges,{from:5,to:2,wayId:10}]},[r('no_left_turn')]);assert.equal(p.summary.unresolved,1)});
+test('unresolved restriction without a resolvable way aborts the pilot',()=>{assert.throws(()=>compileTurns(g,[{id:2,tags:{type:'restriction',restriction:'no_left_turn'},members:[]}]),/RESTRICTION-SANS-VOIE/)});
