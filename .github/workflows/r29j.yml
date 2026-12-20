@@ -1,0 +1,18 @@
+name: CycloCoach AI — R29J gain historique des restrictions
+on:
+  push:
+    paths:
+      - 'coach-route-road-review/history-turn-gain-v1*.mjs'
+      - '.github/workflows/r29j.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node --test coach-route-road-review/history-turn-gain-v1.test.mjs coach-route-road-review/turn-window-search-v1.test.mjs coach-route-road-review/turn-state-search-v1.test.mjs coach-route-road-review/turn-source-pilot-v1.test.mjs coach-route-road-review/history-holdout-v1.test.mjs coach-route-road-review/historical-practicability-v1.test.mjs coach-route-road-review/trace-reason-v2.test.mjs coach-route-road-review/source-coverage-v1.test.mjs coach-route-road-review/coverage-v1.test.mjs coach-route-road-review/turn-policy-v1.test.mjs coach-route-road-review/view.test.mjs
