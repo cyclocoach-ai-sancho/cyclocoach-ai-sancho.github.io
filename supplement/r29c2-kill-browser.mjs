@@ -30,6 +30,9 @@ async function start(){
  await page.evaluate(async()=>{window.api={...await import('/origin-backup/snapshot-v1.mjs'),...await import('/origin-backup/staging-v1.mjs'),...await import('/origin-backup/recovery-v1.mjs'),...await import('/origin-backup/recovery-lock-v1.mjs')};window.req=r=>new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=r.onblocked=()=>no(Error('IDB'))})});
  await context.setOffline(true);assert.equal(await page.evaluate(()=>navigator.onLine),false);return page;
 }
+async function cleanStop(){
+ const c=current,cdp=await c.browser.newBrowserCDPSession();await cdp.send('Browser.close').catch(()=>{});const ended=await Promise.race([c.died, new Promise(ok=>{const t=setTimeout(()=>ok(null),10000);t.unref()})]);assert.ok(ended,'clean browser exit');assert.equal(ended.signal,null);assert.equal(ended.code,0);current=null;
+}
 async function kill(label){
  const c=current;assert.ok(c?.child.pid>1&&c.child.exitCode===null&&c.child.signalCode===null);
  process.kill(-c.child.pid,'SIGKILL');const ended=await c.died;assert.equal(ended.signal,'SIGKILL');kills.push(label);current=null;
@@ -54,7 +57,9 @@ async function seed(page){
 }
 async function sourceProof(page){
  return page.evaluate(async()=>{
-  const s=await api.captureSnapshot({explicit:true,idleConfirmed:true});const hash=await crypto.subtle.digest('SHA-256',await s.blob.arrayBuffer());return {hash:[...new Uint8Array(hash)].map(b=>b.toString(16).padStart(2,'0')).join(''),rows:s.manifest.rowCount};
+  const s=await api.captureSnapshot({explicit:true,idleConfirmed:true});const hash=async b=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',await b.arrayBuffer()))].map(x=>x.toString(16).padStart(2,'0')).join('');
+  const records=[];await api.parseSnapshot(s.blob,{onRecord:async(r,raw)=>records.push({database:r.database,store:r.store,ordinal:r.ordinal,hash:await hash(raw)})});
+  return {hash:await hash(s.blob),rows:s.manifest.rowCount,local:s.manifest.local.map(x=>({key:x.key,present:x.present,value:x.value})),records};
  });
 }
 async function saveVolume(page,name){
@@ -72,7 +77,10 @@ async function list(page){return page.evaluate(()=>api.listRecoveryCandidates({e
 async function spoolFiles(page){return page.evaluate(async()=>{try{const root=await navigator.storage.getDirectory(),dir=await root.getDirectoryHandle('cyclocoach-volume-spool-v1');const a=[];for await(const [n,h] of dir.entries())if(h.kind==='file')a.push(n);return a}catch(e){if(e.name==='NotFoundError')return [];throw e}})}
 async function rejected(work,pattern){await assert.rejects(work,pattern)}
 try{
- let p=await start();await seed(p);const baseline=await sourceProof(p);assert.equal(baseline.rows,4);
+ let p=await start();await seed(p);const initial=await sourceProof(p);assert.equal(initial.rows,4);
+ // A clean shutdown/reopen establishes that the fictional source already resides on disk,
+ // not just in Chromium's pending localStorage cache. Do not mix fixture initialization with export-loss testing.
+ await cleanStop();p=await start();const baseline=await sourceProof(p);assert.deepEqual(baseline,initial);checks.push('seed-durable-before-test');
  await beginExport(p);const first=await stepExport(p);assert.ok(first.proof&&!first.final);
  const incompleteFile=await saveVolume(p,first.name);
  await p.evaluate(()=>{window.arm=true});

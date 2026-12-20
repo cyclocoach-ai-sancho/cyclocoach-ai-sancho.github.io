@@ -7,6 +7,7 @@ const server=http.createServer(async(req,res)=>{try{
 await new Promise(ok=>server.listen(0,'127.0.0.1',ok));const browser=await chromium.launch({headless:true,...(process.env.CYCLOCOACH_CHROMIUM?{executablePath:process.env.CYCLOCOACH_CHROMIUM}:{}),args:['--no-sandbox']});
 const context=await browser.newContext(),page=await context.newPage();let result;
 try{
+ page.on('console',m=>{if(m.text().startsWith('fixture:'))console.log(m.text())});
  await page.goto('http://127.0.0.1:'+server.address().port+'/fixture');
  // Load local modules before forcing the network offline.
  await page.evaluate(async()=>{window.api={...await import('/origin-backup/inventory-v1.mjs'),...await import('/origin-backup/snapshot-v1.mjs'),...await import('/origin-backup/staging-v1.mjs')}});
@@ -14,11 +15,13 @@ try{
  result=await page.evaluate(async()=>{
   const {DATABASES,LOCAL_KEYS,STAGING,inspectOrigin,captureSnapshot,exportOriginSnapshot,restoreOriginVolumes}=window.api;
   const ck=(b,m)=>{if(!b)throw Error(m)},pass='fixture phrase secret only',checks=[];
-  const request=r=>new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=r.onblocked=()=>no(Error('IDB'))});
+  const request=(r,label='request')=>new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>no(Error('IDB '+label+': '+r.error?.name+' '+r.error?.message));r.onblocked=()=>no(Error('IDB BLOCKED '+label))});
+  const read=(db,store,fn)=>new Promise((ok,no)=>{const tx=db.transaction(store,'readonly'),r=fn(tx.objectStore(store));tx.oncomplete=()=>ok(r.result);tx.onabort=()=>no(Error('IDB READ '+store))});
+  const push=checks.push.bind(checks);checks.push=(...a)=>{console.log('fixture: '+a.join(','));return push(...a)};
   async function create(n,stores){const r=indexedDB.open(n,1);r.onupgradeneeded=()=>{for(const name of stores){const inline=name==='rides'||name==='settings'||name==='gpx'||name==='sessions',s=r.result.createObjectStore(name,inline?{keyPath:'id'}:undefined);if(name==='rides')s.createIndex('byName','name');const v={id:'fixture',name:'fiction',nested:{n:7,enabled:false},bytes:new Uint8Array(name==='rides'?90000:7).fill(17).buffer,gpx:new Blob(['<gpx/>'],{type:'application/gpx+xml'})};if(inline)s.add(v);else s.add(v,'fixture')}};const db=await request(r);db.close()}
-  async function remove(n){await request(indexedDB.deleteDatabase(n))}
-  async function candidates(){const d=await indexedDB.databases();if(!d.some(v=>v.name===STAGING))return [];const db=await request(indexedDB.open(STAGING));try{return await request(db.transaction('candidates').objectStore('candidates').getAll())}finally{db.close()}}
-  async function sourceBytes(){const db=await request(indexedDB.open('CycloCoach'));try{const r=await request(db.transaction('rides').objectStore('rides').get('fixture'));return new Uint8Array(r.bytes)[0]}finally{db.close()}}
+  async function remove(n){await request(indexedDB.deleteDatabase(n),'delete '+n)}
+  async function candidates(){const d=await indexedDB.databases();if(!d.some(v=>v.name===STAGING))return [];const db=await request(indexedDB.open(STAGING));try{return await read(db,'candidates',s=>s.getAll())}finally{db.close()}}
+  async function sourceBytes(){const db=await request(indexedDB.open('CycloCoach'));try{const r=await read(db,'rides',s=>s.get('fixture'));return new Uint8Array(r.bytes)[0]}finally{db.close()}}
   async function collect(options={}){const files=[];for await(const v of exportOriginSnapshot(pass,pass,{explicit:true,idleConfirmed:true,volumeBytes:65536,...options})){ck(v.proof.localReadbackVerified,'volume-readback');files.push(v.file);if(v.final)ck(v.proof.allGeneratedVolumesReadbackVerified,'closure')};return files}
   async function fails(work,tag){try{await work();throw Error('UNEXPECTED-SUCCESS-'+tag)}catch(e){ck(!String(e.message).startsWith('UNEXPECTED-SUCCESS'),tag);checks.push(tag)}}
   const before=await inspectOrigin({explicit:true});ck(before.databases.every(d=>d.version===null),'empty-inventory');checks.push('absence-without-create');
@@ -41,7 +44,7 @@ try{
   // Simulate clearing the app databases. Never manipulate real user data: fresh isolated browser fixture.
   for(const d of DATABASES)await remove(d.name);for(const key of LOCAL_KEYS)localStorage.removeItem(key);
   const after=await restoreOriginVolumes(files,pass,{explicit:true});const inventory=await inspectOrigin({explicit:true});ck(inventory.databases.every(d=>d.version===null)&&inventory.localKeys.every(k=>!k.present)&&after.isolatedReadbackVerified&&after.id!==proof.id,'restore-after-purge');
-  const db=await request(indexedDB.open(STAGING));try{const rows=await request(db.transaction('rows').objectStore('rows').getAll());const r=rows.find(x=>x.database==='CycloCoach'&&x.store==='rides');ck(r&&new Uint8Array(r.value.bytes).length===90000&&new Uint8Array(r.value.bytes).every(x=>x===17)&&await r.value.gpx.text()==='<gpx/>','binary-readback')}finally{db.close()}
+  const db=await request(indexedDB.open(STAGING));try{const rows=await read(db,'rows',s=>s.getAll());const r=rows.find(x=>x.database==='CycloCoach'&&x.store==='rides');ck(r&&new Uint8Array(r.value.bytes).length===90000&&new Uint8Array(r.value.bytes).every(x=>x===17)&&await r.value.gpx.text()==='<gpx/>','binary-readback')}finally{db.close()}
   const states=(await candidates()).map(c=>c.status);ck(states.filter(s=>s==='VERIFIED').length===2&&states.filter(s=>s==='INCOMPLETE').length===1,'isolated-history');
   ck((await indexedDB.databases()).some(x=>x.name==='other-app-db'),'unrelated-not-touched');checks.push('restore-after-source-purge','original-binary-bytes','unrelated-db-untouched');
   return {checks,databases:29,localKeys:5,rows:first.manifest.rowCount,files:files.length,offline:!navigator.onLine,liveRestorePerformed:false,activationAuthorized:false};
