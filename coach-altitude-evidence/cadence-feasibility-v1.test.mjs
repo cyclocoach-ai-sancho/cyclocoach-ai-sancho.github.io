@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {reviewCadenceProfile} from './grade-class-v1.mjs';
+import {wheelCalibration,ceiling} from './cadence-feasibility-v1.mjs';
+const rows=Array.from({length:3},()=>({referenceDistanceVerified:true,wheelTurnsCounted:true,distanceM:210,turns:100,distanceBoundM:.5}));
+const calibration=wheelCalibration(rows);
+const sample=(speed=3)=>Array.from({length:11},(_,i)=>({t:i*1000,speedMps:speed}));
+const context={objectiveId:'FLUIDITE',phaseId:'TRAVAIL',revision:'test',band:4,pedalling:true,descent:false,strongWind:false,speedReliable:true,slopeClassCorroborated:true,stable:true};
+const args={samples:sample(),calibration,bike:{smallestChainring:28,largestCog:36,configurationDeclared:true},context,profile:reviewCadenceProfile({objectiveId:'FLUIDITE',phaseId:'TRAVAIL',revision:'test',entries:Array.from({length:8},(_,band)=>({band,range:[89,91]}))}),actualCadence:60};
+test('circumference requires actual independently counted wheel turns and distance, not presumed lowest observed gear',()=>{assert.equal(calibration.meanM,2.1);assert.equal(wheelCalibration(rows.map(r=>({...r,wheelTurnsCounted:false}))),null);assert.equal(wheelCalibration(rows.map((r,i)=>({...r,distanceM:i===0?215:210}))),null)});
+test('physical ceiling from declared smallest gear, speed and upper circumference; no gear inference or activation',()=>{const r=ceiling(args);assert.ok(Math.abs(r.physicalMaxRpm-60*3/(2.105*28/36))<.001);assert.ok(r.rangeCandidate[1]<=Math.floor(r.physicalMaxRpm-5));assert.equal(r.gearKnown,false);assert.equal(r.cadenceTarget,null);assert.equal(r.voiceAllowed,false)});
+test('near maximum never asks for more; clearly lower shadow candidate only',()=>{const r=ceiling(args);assert.equal(r.shadowAction,'EVALUER-BRAQUET-PLUS-FACILE');assert.equal(ceiling({...args,actualCadence:r.physicalMaxRpm-3}).shadowAction,null)});
+test('D63, descent, wind, acceleration, missing time or calibration break the diagnostic',()=>{for(const x of [{context:{...context,slopeClassCorroborated:false}},{context:{...context,descent:true}},{context:{...context,strongWind:true}},{samples:sample().map((r,i)=>({...r,speedMps:3+.2*i}))},{samples:sample().slice(1)},{calibration:null},{context:{...context,objectiveId:'FORCE'}}])assert.equal(ceiling({...args,...x}).rangeCandidate,null)});

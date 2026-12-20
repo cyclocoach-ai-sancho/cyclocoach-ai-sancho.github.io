@@ -1,4 +1,5 @@
 // A27-01: descriptive evaluation only. Never qualifies a live slope or a cadence target.
+import {classifyGrade} from './grade-class-v1.mjs';
 import {bandOf} from './legacy/terrain-guide-g9/range.mjs';
 const ck=(b,m)=>{if(!b)throw Error(m)},finite=Number.isFinite,hash=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x),key=x=>typeof x==='string'&&/^[A-Za-z0-9_-]{1,80}$/.test(x);
 export const protocol=Object.freeze({version:'A27-01-v1',spans:Object.freeze([40,100]),maxWindows:20000,maxAbsGrade:25});
@@ -33,7 +34,8 @@ function referenceGrade(r,w){
  const dz=r.zEndM-r.zStartM,lo=dz-r.deltaZBoundM,hi=dz+r.deltaZBoundM,dmin=w.spanM-r.distanceBoundM,dmax=w.spanM+r.distanceBoundM;
  const ends=[100*lo/dmin,100*lo/dmax,100*hi/dmin,100*hi/dmax],grade=100*dz/w.spanM,lower=Math.min(...ends),upper=Math.max(...ends);
  if(![grade,lower,upper].every(finite)||Math.max(Math.abs(lower),Math.abs(upper))>protocol.maxAbsGrade)return null;
- return {grade,lower,upper,band:bandOf(lower)===bandOf(upper)?bandOf(grade):null};
+ const classification=classifyGrade({grade,lower,upper,provenance:'road-reference'});
+ return {grade,lower,upper,band:classification.stableBand?.id??null};
 }
 const median=x=>{if(!x.length)return null;const a=[...x].sort((a,b)=>a-b);return(a[(a.length-1)>>1]+a[a.length>>1])/2};
 const quantile=(x,q)=>x.length?[...x].sort((a,b)=>a-b)[Math.ceil(q*x.length)-1]:null;
