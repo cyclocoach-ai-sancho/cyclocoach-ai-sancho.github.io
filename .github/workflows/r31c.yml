@@ -1,0 +1,20 @@
+name: CycloCoach AI — R31C altitude et chronometrage
+on:
+  push:
+    paths:
+      - 'coach-training-terrain/**'
+      - 'supplement/r31c-private-altitude.mjs'
+      - '.github/workflows/r31c.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node --test coach-training-terrain/coverage-audit-v2.test.mjs coach-training-terrain/coverage-evidence-v1.test.mjs coach-training-terrain/view.test.mjs
+      - run: node --check supplement/r31c-private-altitude.mjs
