@@ -37,7 +37,7 @@ try{
   const bad=files.slice();bad[0]=new Blob([bad[0].slice(0,bad[0].size-1),new Uint8Array([(new Uint8Array(await bad[0].slice(-1).arrayBuffer()))[0]^1])]);await fails(()=>restoreOriginVolumes(bad,pass,{explicit:true}),'tamper');ck((await candidates()).length===0,'tamper-no-stage');
   const controller=new AbortController();await fails(()=>restoreOriginVolumes(files,pass,{explicit:true,signal:controller.signal,progress:(n,t,phase)=>{if(phase==='restauration'&&n===1)controller.abort()}}),'cancel-staging');
   ck((await candidates()).length===1&&(await candidates())[0].status==='INCOMPLETE','incomplete-not-promoted');
-  const proof=await restoreOriginVolumes(files,pass,{explicit:true});ck(proof.status==='VERIFIED'&&proof.rows===first.manifest.rowCount&&proof.liveRestorePerformed===false&&await sourceBytes()===17,'readback');checks.push('restore-with-existing-data');
+  const proof=await restoreOriginVolumes(files,pass,{explicit:true});ck(proof.status==='VERIFIED'&&proof.verifiedAfterTemporaryRemoval===true&&proof.rows===first.manifest.rowCount&&proof.liveRestorePerformed===false&&await sourceBytes()===17,'readback');checks.push('restore-with-existing-data');
   // Simulate clearing the app databases. Never manipulate real user data: fresh isolated browser fixture.
   for(const d of DATABASES)await remove(d.name);for(const key of LOCAL_KEYS)localStorage.removeItem(key);
   const after=await restoreOriginVolumes(files,pass,{explicit:true});const inventory=await inspectOrigin({explicit:true});ck(inventory.databases.every(d=>d.version===null)&&inventory.localKeys.every(k=>!k.present)&&after.isolatedReadbackVerified&&after.id!==proof.id,'restore-after-purge');

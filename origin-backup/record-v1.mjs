@@ -48,8 +48,8 @@ export async function decodeRecord(blob){
    case 'binary':{
     is(5);const [,kind,i,n,extra]=t;ck(i===part++&&Number.isSafeInteger(n)&&n>=0&&n<=blob.size-offset);const b=blob.slice(offset,offset+n);offset+=n;
     if(kind==='buffer'){ck(extra===null);return b.arrayBuffer()}
-    if(kind==='blob'){ck(typeof extra==='string');return b.slice(0,b.size,extra)}
-    ck(kind==='file'&&typeof File==='function'&&Array.isArray(extra)&&extra.length===3&&typeof extra[0]==='string'&&typeof extra[1]==='string'&&Number.isFinite(extra[2]));return new File([b],extra[0],{type:extra[1],lastModified:extra[2]});
+    if(kind==='blob'){ck(typeof extra==='string');const independent=await new Response(b.stream()).blob();ck(independent.size===n);return independent.slice(0,n,extra)}
+    ck(kind==='file'&&typeof File==='function'&&Array.isArray(extra)&&extra.length===3&&typeof extra[0]==='string'&&typeof extra[1]==='string'&&Number.isFinite(extra[2]));const independent=await new Response(b.stream()).blob();ck(independent.size===n);return new File([independent],extra[0],{type:extra[1],lastModified:extra[2]});
    }
    case 'view':{is(5);const C=typed.get(t[1]);ck(C&&Number.isSafeInteger(t[2])&&t[2]>=0&&Number.isSafeInteger(t[3])&&t[3]>=0);const b=await go(t[4]);ck(b instanceof ArrayBuffer&&t[2]+t[3]<=b.byteLength);if(t[1]==='DataView')return new C(b,t[2],t[3]);ck(t[3]%C.BYTES_PER_ELEMENT===0);return new C(b,t[2],t[3]/C.BYTES_PER_ELEMENT)}
    case 'array':case 'object':{
