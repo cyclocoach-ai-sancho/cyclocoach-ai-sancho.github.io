@@ -1,0 +1,23 @@
+name: CycloCoach AI — R29Z restauration isolée guidée
+on:
+  push:
+    paths:
+      - 'origin-backup/**'
+      - 'supplement/r29z-restore-ui-browser.mjs'
+      - '.github/workflows/r29z.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node --test origin-backup/*.test.mjs origin-backup/banc-r29y/manifest.test.mjs origin-backup/banc-r29z/manifest.test.mjs
+      - run: |
+          npm install --prefix "$RUNNER_TEMP/cyclocoach-ci" --no-audit --no-fund --save-exact playwright@1.56.1
+          "$RUNNER_TEMP/cyclocoach-ci/node_modules/.bin/playwright" install chromium
+      - run: CYCLOCOACH_PLAYWRIGHT="$RUNNER_TEMP/cyclocoach-ci" node supplement/r29z-restore-ui-browser.mjs
