@@ -7,7 +7,7 @@ const {chromium}=await import(pathToFileURL(resolve(process.env.CYCLOCOACH_PLAYW
 const old='https://sancho-svg.github.io/cyclocoach-test/',next='https://cyclocoach-ai-sancho.github.io/',root=fileURLToPath(new URL('../',import.meta.url));
 const browser=await chromium.launch({headless:true});
 try{
- const ctx=await browser.newContext({viewport:{width:360,height:740},serviceWorkers:'block',acceptDownloads:true});let outside=0,fragmentRequests=0,staleReader=false,staleNewReader=false,comparisonFixture=false,climbPeriodFixture=false,blockDemandModule=false,choiceModuleFailures=0,departureFixture=null,roadFixture=false;
+ const ctx=await browser.newContext({viewport:{width:360,height:740},serviceWorkers:'block',acceptDownloads:true});let outside=0,fragmentRequests=0,staleReader=false,staleNewReader=false,comparisonFixture=false,climbPeriodFixture=false,blockDemandModule=false,choiceModuleFailures=0,departureFixture=null,roadFixture=false,unifiedFixture=false;
  await ctx.route('**/*',async r=>{
   const u=new URL(r.request().url());if(u.hash)fragmentRequests++;
   let path;
@@ -46,6 +46,11 @@ self.onmessage=()=>self.postMessage({status:'OK',diagnostic: ${departureFixture=
 import {diagnostic,reviewLot} from './view.mjs';
 const graph={nodes:new Map([[1,{lat:48,lon:2}],[2,{lat:48.03,lon:2}],[3,{lat:48.03,lon:2.03}],[4,{lat:48,lon:2.03}]]),edges:[[1,2],[2,3],[3,4],[4,1]].map(([from,to])=>({from,to,wayId:1,elevationGain:null})),routingAuthorized:false,routeGuidanceActive:false};
 self.onmessage=({data})=>self.postMessage({status:'OK',mode:data.type,view:data.type==='read'?diagnostic(graph):reviewLot(graph,data.items)});
+`;if(unifiedFixture&&path==='coach-route-unified-choice/worker.mjs')body=`
+import {run,fixture} from './view.mjs';
+const graph={nodes:new Map([[1,{lat:48,lon:2}],[2,{lat:48.03,lon:2}],[3,{lat:48.03,lon:2.03}],[4,{lat:48,lon:2.03}]]),edges:[[1,2],[2,3],[3,4],[4,1]].map(([from,to])=>({from,to,wayId:1,elevationGain:null})),routingAuthorized:false,routeGuidanceActive:false};
+const refs={basis:'REFERENCE-HISTORIQUE',speedKmh:20,target:{practice:'road',speedKmh:20,minutesMin:27,minutesMax:33},observedMinutes:30,trainingPrescribed:false,activationAuthorized:false};
+self.onmessage=({data})=>self.postMessage({status:'OK',mode:data.type,view:run(graph,data.items,refs),refs,fixture:data.type==='read'?fixture():null});
 `;await r.fulfill({status:200,body,contentType:p.endsWith('.html')?'text/html':'text/javascript'})}catch{await r.fulfill({status:404})}
  });
  const p=await ctx.newPage(),binary=Array.from(new Uint8Array(await (await fixture()).arrayBuffer()));
@@ -632,13 +637,14 @@ self.onmessage=({data})=>self.postMessage({status:'OK',mode:data.type,view:data.
   const projected=await store.readGraph(),{analyze}=await import('/coach-map-loops/view.mjs');const loopProof=projected.status==='VERIFIED'&&analyze(projected.graph,{minKm:.1}).directedCycles>0;
   const {diagnostic}=await import('/coach-map-departure/view.mjs');const departureProof=diagnostic(projected.graph,now,{minKm:.1,maxKm:10}).passed===true;
   const {diagnostic:roadDiagnostic}=await import('/coach-route-road-review/view.mjs');const roadProof=roadDiagnostic(projected.graph,{minKm:.1,maxKm:10}).passed===true;
+  const {run:unifiedRun}=await import('/coach-route-unified-choice/view.mjs');const uv=unifiedRun(projected.graph,[],{basis:'DESCRIPTION',speedKmh:null,target:null,trainingPrescribed:false,activationAuthorized:false},{minKm:.1,maxKm:10});const unifiedProof=uv.generatedCount>0&&uv.rows.some(x=>x.roadCandidate)&&uv.trainingValidated===false;
   const db=await new Promise((ok,no)=>{const r=indexedDB.open(name);r.onsuccess=()=>ok(r.result);r.onerror=no});
   const original=await new Promise((ok,no)=>{const t=db.transaction('map','readonly'),r=t.objectStore('map').get('candidate');t.oncomplete=()=>ok(r.result);t.onabort=no});
   const originalHash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',await original.blob.arrayBuffer()))].map(x=>x.toString(16).padStart(2,'0')).join('');
   await new Promise((ok,no)=>{const t=db.transaction('map','readwrite');t.objectStore('map').put({...original,blob:new Blob([new Uint8Array(blob.size)])},'candidate');t.oncomplete=ok;t.onabort=no});db.close();
   const corrupt=await refuse(()=>store.read())&&await refuse(()=>store.readGraph())&&await refuse(()=>store.save(c,{explicit:true}));
   await new Promise((ok,no)=>{const r=indexedDB.deleteDatabase(name);r.onsuccess=ok;r.onerror=no;r.onblocked=no});
-  return {absent,preview,loopProof,departureProof,roadProof,saved:saved.status==='VERIFIED',reopened:reopened.status==='VERIFIED',again:again.alreadyPresent,exact:hash===originalHash,corrupt,productionAbsent:!await exists(DB)}
+  return {absent,preview,loopProof,departureProof,roadProof,unifiedProof,saved:saved.status==='VERIFIED',reopened:reopened.status==='VERIFIED',again:again.alreadyPresent,exact:hash===originalHash,corrupt,productionAbsent:!await exists(DB)}
  });
  assert.ok(Object.values(storeTest).every(Boolean));assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);assert.equal(routeCalls,1);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  await p.goto(next+'coach-altitude-evidence/index.html');await p.getByRole('button',{name:'Vérifier les références de pente'}).click();await p.getByText('R27N · ALTITUDES-OK · CARTE-ABSENTE · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);assert.equal(routeCalls,1);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
@@ -656,6 +662,10 @@ self.onmessage=({data})=>self.postMessage({status:'OK',mode:data.type,view:data.
  await p.goto(next+'coach-route-road-review/index.html');await p.getByRole('button',{name:'Vérifier les routes des parcours'}).click();await p.getByText('R27R · CARTE-ABSENTE · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
  roadFixture=true;await p.reload();await p.getByRole('button',{name:'Vérifier les routes des parcours'}).click();await p.getByText('R27R · ROUTES-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});assert.equal(await p.locator('#routes article').count(),2);assert.ok((await p.locator('#routes').textContent()).includes('Correspondance continue possible'));
  await p.locator('#file').setInputFiles([makeFile('proposition-A.gpx',gpxReview),makeFile('proposition-B.gpx',otherGpx)]);await p.getByRole('button',{name:'Vérifier les routes de mes GPX'}).click();await p.getByText('R27R · GPX-ROUTES-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});assert.equal(await p.locator('#routes article').count(),2);assert.ok((await p.locator('#summary').textContent()).includes('1 / 2'));roadFixture=false;assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);assert.equal(routeCalls,1);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ await p.goto(next+'coach-route-unified-choice/index.html');await p.getByRole('button',{name:'Vérifier le choix commun'}).click();await p.getByText('R27S · CARTE-ABSENTE · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
+ unifiedFixture=true;await p.reload();await p.getByRole('button',{name:'Vérifier le choix commun'}).click();await p.getByText('R27S · CHOIX-COMMUN-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});assert.ok((await p.locator('#simulation').textContent()).includes('GPX adapté'));assert.ok((await p.locator('#routes').textContent()).includes('Généré localement'));
+ await p.locator('#file').setInputFiles([makeFile('proposition-A.gpx',gpxReview),makeFile('proposition-B.gpx',otherGpx)]);await p.getByRole('button',{name:'Comparer mes GPX aux boucles'}).click();await p.getByText('R27S · GPX-COMMUN-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});assert.ok((await p.locator('#departure').textContent()).includes('2 GPX'));assert.ok((await p.locator('#routes').textContent()).includes('GPX importé'));assert.ok((await p.locator('#routes').textContent()).includes('Généré localement'));unifiedFixture=false;assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);assert.equal(routeCalls,1);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ console.log('RESULT-UI R27S mixed selection fixture separate from real local references, same departure loop generation and multi-import profiles, no activation, copies unchanged');
  console.log('RESULT-UI R27R actual read-only graph projection on test store, positive/negative fixture UI and multiple GPX directional corridor matches, unchanged copies and no outside calls');
  console.log('RESULT-UI R27Q initial fictional selection separate from local references, multiple personal GPX parses, duplicate and invalid file handled independently, no writes or outside calls');
  console.log('RESULT-UI R27P2 immutable module paths; positive diagnostic rendered by real UI, empty control clearly distinguished, absent map, other copies unchanged');

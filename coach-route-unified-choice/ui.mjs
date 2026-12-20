@@ -1,0 +1,36 @@
+import {readBatch} from '../coach-gpx-choice-r27q/batch.mjs';
+const $=id=>document.getElementById(id),go=$('go'),info=$('info'),result=$('result'),file=$('file');
+const allowed=location.origin==='https://cyclocoach-ai-sancho.github.io'&&location.pathname==='/coach-route-unified-choice/index.html'&&isSecureContext&&window.top===window.self&&!navigator.serviceWorker?.controller;
+let w,t,serial=0,attempt=0,stage='DEMARRAGE',busy=false;
+const fmt=(x,n=1)=>x==null?'indisponible':new Intl.NumberFormat('fr-FR',{maximumFractionDigits:n}).format(x),min=x=>x==null?'indisponible':fmt(x,0)+' min',el=(tag,s)=>{const a=document.createElement(tag);a.textContent=s;return a};
+function action(label,fn){go.textContent=label;go.disabled=!fn;go.onclick=fn??null}
+function copy(){action('Copier le résultat',async()=>{try{await navigator.clipboard.writeText(result.textContent);action('Résultat copié',null)}catch{info.textContent='Copie la ligne par appui long.'}})}
+function finish(code,msg,show=false){serial++;clearTimeout(t);w?.terminate();w=null;busy=false;file.disabled=!show;result.textContent='R27S · '+code+' · NON-ACTIVE';info.textContent=msg;copy()}
+const status={'CONFORME-PROFIL':'Conforme aux critères comparés','HORS-OBJECTIF':'Hors critères','A-COMPLETER':'Données à compléter','TRACE-REFUSEE':'Trace refusée'};
+const depart={'NOEUD-PROCHE':'Nœud cartographique proche','HORS-COUVERTURE':'Départ hors couverture','DEPART-AMBIGU':'Départ cartographique ambigu','DEPART-ABSENT':'Départ absent'};
+function render(r,batch){const v=r.view,ref=r.refs;if(!v||v.activationAuthorized!==false||v.trainingValidated!==false||v.roadValidated!==false||v.navigationAuthorized!==false||v.weatherChecked!==false||ref.activationAuthorized!==false)throw Error('GARDE-FOU');
+ const name=id=>{const x=batch?.items.find(a=>a.id===id);return x?x.name+' — '+x.nameTrace:'Boucle générée '+id.slice(1)};
+ $('references').textContent='Références : '+min(ref.observedMinutes)+' ; '+(ref.speedKmh===null?'vitesse indisponible':fmt(ref.speedKmh)+' km/h observés')+'. '+(ref.target?(ref.basis==='EXEMPLE-CONTEXTE'?'Exemple contextuel : ':'Durée historique indicative : ')+min(ref.target.minutesMin)+' à '+min(ref.target.minutesMax)+'.':'Pas de cible complète ; profils descriptifs.');
+ $('departure').textContent=(v.departureMode==='PREMIER-GPX'?'Point commun : premier GPX. ':'Point de contrôle de la carte, non personnel. ')+(depart[v.departureReason]??'Départ à confirmer')+(v.departureGap===null?'':' ; '+fmt(v.departureGap)+' m à vol d’oiseau')+'. '+v.generatedCount+' boucle(s) générée(s), '+v.importedCount+' GPX.';
+ const names=ids=>ids.map(name).join(' / ');
+ $('selection').textContent=(v.profileChoiceIds.length?'Candidat(s) conformes à la durée indicative et corroborés par le graphe : '+names(v.profileChoiceIds):v.bestCandidateIds.length?'Meilleur(s) rapprochement(s) cartographique(s) et sportif(s), sans validation : '+names(v.bestCandidateIds):'Aucun choix validé ; profils conservés.')+(v.profileChoiceIds.length>1||v.bestCandidateIds.length>1?' (ex æquo)':'')+(v.limited||v.searchLimited?' Recherche partielle (budget atteint).':'')+(v.sportBestIds.length?' Meilleur profil sportif seul : '+names(v.sportBestIds)+'.':'');
+ $('routes').replaceChildren(...v.rows.map(x=>{const a=el('article','');a.append(el('strong',name(x.id)),el('p',x.source==='generated'?'Généré localement':'GPX importé'));
+  if(!x.profile?.valid){a.append(el('p','Profil refusé : '+(x.profile?.reason??'indisponible')));return a}
+  a.append(el('p',fmt(x.profile.distanceKm,2)+' km ; '+min(x.profile.minutes)+' estimées ; D+ brut '+(x.profile.rawAscentMetres===null?'inconnu':fmt(x.profile.rawAscentMetres,0)+' m')+'.'),el('p',x.sport?status[x.sport.status]??x.sport.status:'Profil descriptif'),el('p',x.sameDeparture?'Départ proche du point commun.':'Départ différent ou inconnu.'),el('p',x.closed?'Boucle fermée à 30 m près.':'Trace non fermée ; hors choix de boucles.'),el('p',x.road?.continuous?'Correspondance continue possible.':x.road?.limited?'Contrôle cartographique partiel.':'Correspondance cartographique non corroborée.'));return a}));
+ $('refused').replaceChildren(...(batch?.refused??[]).map(a=>el('p',a.name+' : '+(a.reason==='DOUBLON'?'doublon exact ignoré':'GPX invalide'))));
+ $('demo').hidden=!r.fixture;
+ if(r.fixture){const d=r.fixture.view;if(d.profileChoiceIds.length!==1||d.profileChoiceIds[0]!=='I-ADAPTE'||d.sportBestIds[0]!=='I-HORS-CARTE')throw Error('CONTROLE');$('simulation').textContent='Contrôle fictif réussi : le meilleur profil seul est hors carte ; le GPX adapté et corroboré est retenu avant la boucle trop longue.'}
+ $('view').hidden=false;finish(r.mode==='read'?'CHOIX-COMMUN-OK':'GPX-COMMUN-OK','Lecture terminée ; aucune écriture ni envoi.',true);
+}
+function start(batch){try{const active=new Worker('./worker.mjs',{type:'module'});w=active;active.onmessage=({data:r})=>{if(w!==active)return;try{if(r.progress){stage=r.stage;info.textContent=r.progress;return}if(r.status==='OK'){render(r,batch);return}if(r.status==='ABSENT'){finish('CARTE-ABSENTE','Carte locale absente ; conserve tes copies.');return}if(r.retryable&&!attempt++){active.terminate();start(batch);return}finish('REVIEW-'+r.reason,'Conserve les copies.')}catch(e){finish('REVIEW-AFFICHAGE-'+(e.message==='GARDE-FOU'?'GARDE-FOU':e.message==='CONTROLE'?'CONTROLE':'AUTRE'),'Conserve les copies.')}};active.onerror=()=>finish('REVIEW-WORKER-'+stage,'Lecture indisponible.');active.onmessageerror=()=>finish('REVIEW-TRANSFERT','Lecture indisponible.');active.postMessage({type:batch?'compare':'read',items:batch?batch.items.map(({id,item})=>({id,item})):[]})}catch{finish('REVIEW-DEMARRAGE','Lecture indisponible.')}}
+async function launch(fixture){if(busy)return;busy=true;const id=++serial;attempt=0;file.disabled=true;result.textContent='';$('routes').replaceChildren();$('refused').replaceChildren();$('selection').textContent='';$('departure').textContent='';$('demo').hidden=true;
+ t=setTimeout(()=>finish('TIMEOUT','Conserve les copies.',!fixture),300000);action('Interrompre',()=>finish('INTERROMPU','Lecture interrompue ; aucune écriture.',!fixture));
+ if(fixture){start(null);return}
+ try{info.textContent='Lecture des GPX…';const batch=await readBatch(Array.from(file.files));if(serial!==id)return;
+ if(!batch.items.length){$('refused').replaceChildren(...batch.refused.map(x=>el('p',x.name+' : GPX invalide')));finish('GPX-REFUSES','Aucun tracé lisible.',true);return}
+ start(batch);
+ }catch(e){if(serial===id)finish('GPX-REVIEW-'+(['LOT','TAILLE','POINTS','TRACES'].includes(e.message)?e.message:'FICHIER'),'Lot refusé ; conserve les originaux.',true)}
+}
+file.onchange=()=>{if(!busy){result.textContent='';$('routes').replaceChildren();$('refused').replaceChildren();$('selection').textContent='';$('departure').textContent='';$('demo').hidden=true;action('Comparer mes GPX aux boucles',file.files.length?()=>launch(false):null);info.textContent=file.files.length+' fichier(s) sélectionné(s).'}};
+window.addEventListener('pagehide',()=>{serial++;clearTimeout(t);w?.terminate();w=null;file.value=''});window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+if(allowed)action('Vérifier le choix commun',()=>launch(true));else info.textContent='Adresse non autorisée ou cache actif.';
