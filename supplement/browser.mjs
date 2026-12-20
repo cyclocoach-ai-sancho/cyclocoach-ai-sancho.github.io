@@ -7,7 +7,7 @@ const {chromium}=await import(pathToFileURL(resolve(process.env.CYCLOCOACH_PLAYW
 const old='https://sancho-svg.github.io/cyclocoach-test/',next='https://cyclocoach-ai-sancho.github.io/',root=fileURLToPath(new URL('../',import.meta.url));
 const browser=await chromium.launch({headless:true});
 try{
- const ctx=await browser.newContext({viewport:{width:360,height:740},serviceWorkers:'block',acceptDownloads:true});let outside=0,fragmentRequests=0,staleReader=false,staleNewReader=false,comparisonFixture=false,climbPeriodFixture=false,blockDemandModule=false;
+ const ctx=await browser.newContext({viewport:{width:360,height:740},serviceWorkers:'block',acceptDownloads:true});let outside=0,fragmentRequests=0,staleReader=false,staleNewReader=false,comparisonFixture=false,climbPeriodFixture=false,blockDemandModule=false,choiceModuleFailures=0;
  await ctx.route('**/*',async r=>{
   const u=new URL(r.request().url());if(u.hash)fragmentRequests++;
   let path;
@@ -15,6 +15,7 @@ try{
   else if(u.href.startsWith(next))path=u.pathname.slice(1);
   else{outside++;return r.abort()}
   const p=resolve(root,path);if(relative(root,p).startsWith('..')||(u.search&&!(u.search==='?rev=r24c'&&path==='climb-catalog/catalog.mjs'))||!['.mjs','.js','.html'].some(x=>p.endsWith(x))){outside++;return r.abort()}
+  if(choiceModuleFailures>0&&path==='coach-duration-evidence/view.mjs'){choiceModuleFailures--;return r.fulfill({status:503,body:'Unavailable'})}
   if(blockDemandModule&&path==='climb-catalog/catalog-evidence-r24d.mjs')return r.fulfill({status:404});
   try{let body=path==='patch/seed.html'?'<html><title>Synthetic seed</title></html>':await readFile(p);if((staleReader&&path==='supplement/history-reader-q.mjs')||(staleNewReader&&path==='supplement/history-reader-q-r23f2.mjs'))body=body.toString().replace('...(includeAnalytics===true?{analytics:raw}:{})','');if(comparisonFixture&&path==='climb-comparisons/worker.mjs')body=`
 import {geometryBlocks,candidatesFromBlocks} from '../climb-catalog/segments-v2.mjs';
@@ -601,6 +602,10 @@ self.onmessage=({data})=>{const unit=data.type==='read'?'season':data.unit,ps=pe
  await p.goto(next+'coach-route-choice/index.html');await p.getByRole('button',{name:'Vérifier le choix des parcours'}).click();await p.getByText('R27H · CHOIX-PARCOURS-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});assert.equal(await p.locator('#routes article').count(),3);assert.ok((await p.locator('#routes article').last().textContent()).includes('gravel'));assert.ok(!(await p.locator('#routes article').last().textContent()).includes('Rafales'));assert.ok((await p.locator('#sim').textContent()).includes('disponible'));const choiceCaution=await p.locator('#today').textContent();
  for(const mode of ['missing','stale','danger']){await p.locator('#scenario').selectOption(mode);await p.getByText('Comparaison suspendue', {exact:false}).waitFor();assert.equal(await p.locator('#today').textContent(),choiceCaution)}
  assert.equal(routeCalls,1);assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ // R27H2: reproduce transient module loss and persistent module loss on separate workers.
+ choiceModuleFailures=1;await p.goto(next+'coach-route-choice/r27h2.html');await p.getByRole('button',{name:'Vérifier le choix des parcours'}).click();await p.getByText('R27H2 · CHOIX-PARCOURS-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});assert.equal(choiceModuleFailures,0);assert.equal(await snapshot(),beforeFinal);
+ choiceModuleFailures=2;await p.reload();await p.getByRole('button',{name:'Vérifier le choix des parcours'}).click();await p.getByText('R27H2 · REVIEW-MODULES-DUREES-TYPE · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});assert.equal(choiceModuleFailures,0);assert.ok(await p.locator('#view').isHidden());assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);assert.equal(routeCalls,1);
+ console.log('RESULT-UI R27H2 one retry after transient missing module; persistent failure precisely identified; no changes or outside requests');
  console.log('RESULT-UI R27H historical road graph before weather; gravel excluded; missing stale danger prevent comparison; no outside calls or mutation');
  console.log('RESULT-UI R27G historical GPX parser, local trace preparation and explicit fixed fixture consent, original copies unchanged, no actual outside requests');
  console.log('RESULT-UI R27F local-only before consent, one intercepted fixed-cell query per action, provider success/error, no personal data, no mutation or actual external request');
