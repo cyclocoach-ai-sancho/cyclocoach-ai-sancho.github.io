@@ -1,0 +1,11 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {classifySourceAbsence,sourceSegmentDiagnosticTiles} from './source-absence-v1.mjs';
+import {buildHistoryIndex} from './historical-practicability-v1.mjs';
+const dataset='osm-'+'a'.repeat(64),sample={a:[100,100],b:[110,100]},context={insidePacks:true,sourceEnvelope:[0,0,200,200]};
+const row=(a,b)=>({key:a.join(',')+':'+b.join(','),dataset,wayId:1,a,b,len:Math.hypot(b[0]-a[0],b[1]-a[1]),reason:'tag',highway:'residential'});
+const r=(rows,c=context)=>classifySourceAbsence(buildHistoryIndex(rows),sample,c);
+test('nearby raw line excluded by narrow distance, not classified as GPS noise or admitted',()=>{let a=r([row([90,112],[120,112])]);assert.equal(a.status,'NO-SOURCE-CANDIDATE');assert.equal(a.absenceDetail.proximity,'ALIGNED-8-16M');assert.equal(a.gpsNoiseProven,false);assert.equal(a.automaticInclusionAuthorized,false);assert.equal(r([row([90,122],[120,122])]).absenceDetail.proximity,'ALIGNED-16-30M')});
+test('unaligned line and no line at expanded radius remain distinct',()=>{assert.equal(r([row([118,80],[118,120])]).absenceDetail.proximity,'UNALIGNED-8-16M');assert.equal(r([row([128,80],[128,120])]).absenceDetail.proximity,'UNALIGNED-16-30M');assert.equal(r([]).absenceDetail.proximity,'NO-LINE-WITHIN-30M')});
+test('footprint and source-line envelope independent, not proof of completeness',()=>{const a=r([],{insidePacks:false,sourceEnvelope:[0,0,50,50]});assert.equal(a.packScope,'OUTSIDE-PACKS');assert.equal(a.absenceDetail.envelopeScope,'OUTSIDE-SOURCE-LINE-ENVELOPE');assert.equal(a.sourceCompletenessProven,false);assert.equal(r([],{...context,insidePacks:false}).absenceDetail.envelopeScope,'INSIDE-SOURCE-LINE-ENVELOPE')});
+test('confirmed or heading-uncertain strict source not reclassified as absent',()=>{const a=r([row([90,100],[120,100])]);assert.equal(a.status,'UNIQUE-SOURCE-CHAIN');assert.equal(a.absenceDetail,null);assert.equal(r([row([105,90],[105,110])]).status,'HEADING-UNCERTAIN')});
+test('expanded-radius tile retains line close to opposite side of boundary',()=>{const a=sourceSegmentDiagnosticTiles(row([10020,100],[10020,120]));assert.ok(a.includes('0,0'));assert.ok(a.includes('1,0'))});
