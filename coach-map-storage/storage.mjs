@@ -1,4 +1,6 @@
 import {inspect,KNOWN_ARCHIVE} from '../coach-map-review/view.mjs';
+import {inspectBundle} from '../coach-map-review/legacy/banc-r19g-import-catalogue/bundle.mjs';
+import {verifyPack,buildCandidateGraph} from '../coach-route-choice/legacy/package.mjs';
 export const DB='cyclocoach-r27m-map-pilot-v1';
 const MAX=32*1024*1024,ck=(b,m)=>{if(!b)throw Error(m)};
 const sha=async raw=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',raw)),x=>x.toString(16).padStart(2,'0')).join('');
@@ -27,6 +29,16 @@ function factory(name,expected,clock=()=>Date.now()){
   const db=await open(name,false);if(!db)return {status:'ABSENT'};
   try{const r=await readRecord(db);if(!r)return {status:'ABSENT'};return {status:'VERIFIED',view:await checkRecord(r,progress)}}finally{db.close()}
  }
+ // Read-only graph projection; never expose or alter the saved blob.
+ async function readGraph(progress=()=>{}){
+  const db=await open(name,false);if(!db)return {status:'ABSENT'};
+  try{const r=await readRecord(db);if(!r)return {status:'ABSENT'};
+   const view=await checkRecord(r,progress),v=await inspectBundle(await r.blob.arrayBuffer(),{onProgress:progress}),bodies=[];
+   for(const row of v.records)bodies.push((await verifyPack(row.raw)).body);
+   const graph=buildCandidateGraph(bodies);ck(graph.edges.length===view.directedEdges&&graph.routingAuthorized===false,'GRAPHE');
+   return {status:'VERIFIED',view,graph};
+  }finally{db.close()}
+ }
  async function prepare(blob,progress){const view=await verify(blob,progress),cap=Object.freeze({view});candidates.set(cap,blob);return cap;}
  async function save(cap,{explicit=false,progress=()=>{}}={}){
   const blob=candidates.get(cap);ck(explicit===true&&blob,'CONSENTEMENT');await verify(blob,progress);
@@ -44,7 +56,7 @@ function factory(name,expected,clock=()=>Date.now()){
   }finally{db.close()}
   try{const after=await read(progress);ck(after.status==='VERIFIED','LECTURE');return {...after,alreadyPresent}}catch(e){if(committed)throw Error('COMMITTED-REVIEW');throw e}
  }
- return Object.freeze({prepare,read,save});
+ return Object.freeze({prepare,read,save,readGraph});
 }
 export const mapStore=factory(DB,KNOWN_ARCHIVE);
 // Test namespace strictly distinct from the production store; not used by the UI.

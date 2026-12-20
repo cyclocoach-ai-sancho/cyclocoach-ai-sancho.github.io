@@ -619,18 +619,21 @@ self.onmessage=({data})=>{const unit=data.type==='read'?'season':data.unit,ps=pe
  const storeTest=await p.evaluate(async()=>{
   const {testStore,DB}=await import('/coach-map-storage/storage.mjs'),{demoBundle}=await import('/coach-map-review/fixture.mjs');const now=Date.now(),raw=await demoBundle(now),blob=new Blob([raw]),hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',raw))].map(x=>x.toString(16).padStart(2,'0')).join(''),name='cyclocoach-r27m-test-browser';
   const store=testStore(name,hash,()=>now),exists=async n=>(await indexedDB.databases()).some(x=>x.name===n),refuse=async f=>{try{await f();return false}catch{return true}};
-  const absent=(await store.read()).status==='ABSENT'&&!await exists(name)&&!await exists(DB);
+  const absent=(await store.readGraph()).status==='ABSENT'&&(await store.read()).status==='ABSENT'&&!await exists(name)&&!await exists(DB);
   const c=await store.prepare(blob),preview=!await exists(name)&&await refuse(()=>store.save(c))&&await refuse(()=>store.save({...c},{explicit:true}));const saved=await store.save(c,{explicit:true}),reopened=await testStore(name,hash,()=>now).read(),again=await store.save(c,{explicit:true});
+  const projected=await store.readGraph(),{analyze}=await import('/coach-map-loops/view.mjs');const loopProof=projected.status==='VERIFIED'&&analyze(projected.graph,{minKm:.1}).directedCycles>0;
   const db=await new Promise((ok,no)=>{const r=indexedDB.open(name);r.onsuccess=()=>ok(r.result);r.onerror=no});
   const original=await new Promise((ok,no)=>{const t=db.transaction('map','readonly'),r=t.objectStore('map').get('candidate');t.oncomplete=()=>ok(r.result);t.onabort=no});
   const originalHash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',await original.blob.arrayBuffer()))].map(x=>x.toString(16).padStart(2,'0')).join('');
   await new Promise((ok,no)=>{const t=db.transaction('map','readwrite');t.objectStore('map').put({...original,blob:new Blob([new Uint8Array(blob.size)])},'candidate');t.oncomplete=ok;t.onabort=no});db.close();
-  const corrupt=await refuse(()=>store.read())&&await refuse(()=>store.save(c,{explicit:true}));
+  const corrupt=await refuse(()=>store.read())&&await refuse(()=>store.readGraph())&&await refuse(()=>store.save(c,{explicit:true}));
   await new Promise((ok,no)=>{const r=indexedDB.deleteDatabase(name);r.onsuccess=ok;r.onerror=no;r.onblocked=no});
-  return {absent,preview,saved:saved.status==='VERIFIED',reopened:reopened.status==='VERIFIED',again:again.alreadyPresent,exact:hash===originalHash,corrupt,productionAbsent:!await exists(DB)}
+  return {absent,preview,loopProof,saved:saved.status==='VERIFIED',reopened:reopened.status==='VERIFIED',again:again.alreadyPresent,exact:hash===originalHash,corrupt,productionAbsent:!await exists(DB)}
  });
  assert.ok(Object.values(storeTest).every(Boolean));assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);assert.equal(routeCalls,1);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  await p.goto(next+'coach-altitude-evidence/index.html');await p.getByRole('button',{name:'Vérifier les références de pente'}).click();await p.getByText('R27N · ALTITUDES-OK · CARTE-ABSENTE · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);assert.equal(routeCalls,1);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ await p.goto(next+'coach-map-loops/index.html');await p.getByRole('button',{name:'Vérifier les boucles réelles'}).click();await p.getByText('R27O · CARTE-ABSENTE · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);assert.equal(routeCalls,1);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ console.log('RESULT-UI R27O verified read-only graph projection, candidate cycle analysis, corruption refusal, absent map explicit, unchanged copies and no outside calls');
  console.log('RESULT-UI R27N prior-only historical grade candidate diagnostic, absent local map explicit, unchanged copies and no outside calls');
  console.log('RESULT-UI R27M explicit immutable local map ZIP store, absent read no creation, preview and wrong file no write, verified re-open, idempotence and corruption refusal, other copies unchanged');
  console.log('RESULT-UI R27L verified ZIP and graph loop diagnostic, synthetic and unpinned imported lot distinguished, no writes or outside calls');
