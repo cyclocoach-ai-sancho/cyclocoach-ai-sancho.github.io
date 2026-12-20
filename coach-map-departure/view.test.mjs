@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {diagnostic,review,validatePoint} from './view.mjs';
+const now=Date.now(),options={minKm:.1,maxKm:10};
+function graph(pairs){return {nodes:new Map([[1,{lat:48,lon:2}],[2,{lat:48.01,lon:2}],[3,{lat:48.01,lon:2.01}],[4,{lat:48,lon:2.01}],[5,{lat:48.02,lon:2}],[6,{lat:48.03,lon:2}],[7,{lat:48.000001,lon:2.000001}]]),edges:pairs.map(([from,to,wayId=1])=>({from,to,wayId,elevationGain:null})),routingAuthorized:false,routeGuidanceActive:false}}
+const ring=[[1,2],[2,3],[3,4],[4,1]],both=xs=>xs.flatMap(([a,b])=>[[a,b],[b,a]]);
+test('known graph node positive and remote negative control',()=>{const v=diagnostic(graph(ring),now,options);assert.equal(v.passed,true);assert.equal(v.control.examples[0].closed,true);assert.equal(v.control.gapMetres,0);assert.equal(v.control.connectionProven,false);assert.equal(v.control.routeAuthorized,false);assert.equal(v.outside.examples.length,0)});
+test('personal departure must be close to the same loop, not an artificial connector',()=>{const g=graph([...ring,...both([[2,5],[5,6]])]);const v=review(g,{lat:48.02,lon:2,mode:'manual'},now,options);assert.equal(v.reason,'AUCUNE-BOUCLE-TROUVEE');assert.equal(v.nearbyNode,true);assert.equal(v.examples.length,0);assert.equal(review(g,{lat:49,lon:2,mode:'manual'},now,options).reason,'HORS-COUVERTURE')});
+test('nearby distinct road is ambiguous; no matching invented',()=>{const g=graph([...ring,[7,6]]);assert.equal(review(g,{lat:48,lon:2,mode:'manual'},now,options).reason,'PROXIMITE-AMBIGUE')});
+test('GPS accuracy, staleness and coordinate validation',()=>{const p={lat:48,lon:2,mode:'gps',accuracy:8,timestamp:now};assert.equal(validatePoint(p,now).mode,'gps');for(const patch of [{accuracy:26},{accuracy:0},{timestamp:now-31000},{timestamp:now+1},{lat:null}])assert.throws(()=>validatePoint({...p,...patch},now));assert.throws(()=>validatePoint({...p,mode:'manual',lon:181},now))});
+test('directed cycle cannot use a prohibited return or reverse spur',()=>{const g=graph([[1,2],[2,3],[3,4],[1,4]]);assert.equal(diagnostic(g,now,options).passed,false);assert.equal(review(g,{lat:48,lon:2,mode:'manual'},now,options).examples.length,0)});

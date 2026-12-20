@@ -1,8 +1,8 @@
 import {distance} from '../coach-weather-context/legacy/h6g3g1-routes.mjs';
 const ck=(b,m)=>{if(!b)throw Error(m)},key=(a,b)=>a<b?a+':'+b:b+':'+a;
 export const policy=Object.freeze({minKm:5,maxKm:100,rootsPerComponent:4,maxWork:1000000,maxCycles:3000});
-export function analyze(graph,{maxWork=policy.maxWork,minKm=policy.minKm,maxKm=policy.maxKm}={}){
- ck(graph?.routingAuthorized===false&&graph.routeGuidanceActive===false&&Number.isSafeInteger(maxWork)&&maxWork>0&&maxWork<=policy.maxWork&&Number.isFinite(minKm)&&Number.isFinite(maxKm)&&minKm>0&&maxKm>=minKm&&maxKm<=100,'PARAMETRES');
+export function analyze(graph,{maxWork=policy.maxWork,minKm=policy.minKm,maxKm=policy.maxKm,onCycle=()=>{},root=null}={}){
+ ck(graph?.routingAuthorized===false&&graph.routeGuidanceActive===false&&Number.isSafeInteger(maxWork)&&maxWork>0&&maxWork<=policy.maxWork&&Number.isFinite(minKm)&&Number.isFinite(maxKm)&&minKm>0&&maxKm>=minKm&&maxKm<=100&&typeof onCycle==='function'&&(root===null||Number.isSafeInteger(root)&&graph.nodes.has(root)),'PARAMETRES');
  const links=new Map(),adj=new Map(),put=(a,b)=>{if(!adj.has(a))adj.set(a,new Set());adj.get(a).add(b)};
  for(const e of graph.edges){const len=distance(graph.nodes.get(e.from),graph.nodes.get(e.to));if(!(len>=1))continue;const k=key(e.from,e.to);if(!links.has(k))links.set(k,{a:Math.min(e.from,e.to),b:Math.max(e.from,e.to),len,dirs:new Map()});const l=links.get(k);
  // Multiple distinct ways with the same nodes are ambiguous for an actual route.
@@ -24,11 +24,12 @@ export function analyze(graph,{maxWork=policy.maxWork,minKm=policy.minKm,maxKm=p
   const forward=es.every((l,i)=>l.dirs.has(cycle[i])),reverse=es.every((l,i)=>l.dirs.has(cycle[(i+1)%cycle.length]));if(!forward&&!reverse)return;
   const direction=forward?cycle:[...cycle].reverse(),edges=direction.map((a,i)=>links.get(key(a,direction[(i+1)%direction.length])).dirs.get(a));
   const len=es.reduce((s,l)=>s+l.len,0)/1000;
-  result.push({distanceKm:len,edges:edges.length,gain:edges.every(e=>Number.isFinite(e.elevationGain))?edges.reduce((s,e)=>s+e.elevationGain,0):null,physical:es.map(l=>key(l.a,l.b))});
+  const item={distanceKm:len,edges:edges.length,gain:edges.every(e=>Number.isFinite(e.elevationGain))?edges.reduce((s,e)=>s+e.elevationGain,0):null,physical:es.map(l=>key(l.a,l.b))};
+  result.push(item);onCycle({...item,physical:[...item.physical],nodes:[...direction]});
  };
  // Fundamental cycles from diverse deterministic roots; not exhaustive.
  for(const group of ci){if(limited)break;
-  const sorted=[...group].sort((a,b)=>a-b),roots=[...new Set([sorted[0],sorted.at(-1),sorted[Math.floor(sorted.length/2)],sorted.reduce((a,b)=>adj.get(a).size>=adj.get(b).size?a:b)])];
+  const sorted=[...group].sort((a,b)=>a-b),roots=[...new Set([...(root!==null&&group.includes(root)?[root]:[]),sorted[0],sorted.at(-1),sorted[Math.floor(sorted.length/2)],sorted.reduce((a,b)=>adj.get(a).size>=adj.get(b).size?a:b)])];
   for(const root of roots){if(limited)break;const p=new Map([[root,null]]),q=[root];for(let i=0;i<q.length&&!limited;i++)for(const b of adj.get(q[i])){if(!tick())break;if(!p.has(b)){p.set(b,q[i]);q.push(b)}}
    if(limited)break;
    for(const a of q){if(limited)break;for(const b of adj.get(a)){if(!tick())break;if(a>=b||p.get(a)===b||p.get(b)===a)continue;
