@@ -1,0 +1,12 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CycloCoach AI — banc revêtement R31E</title><style>body{font-family:system-ui,sans-serif;background:#f4f6f7;color:#102334;margin:0;padding:16px}main{max-width:680px;margin:auto;background:white;border-radius:12px;padding:20px}button,input{font:inherit;padding:12px;margin:6px 0;border-radius:8px}button{background:#145fa3;color:white;border:0}input{width:7ch;border:1px solid #8092a1}li{margin:8px 0}</style></head>
+<body><main><h1>Banc R31E — données fictives</h1><p>Coach et navigation non actifs. Les signalements sont isolés dans le stockage de ce banc fictif.</p><section id="surface"></section></main>
+<script type="module">
+import {buildSourceRoadGraph} from './source-graph-v4.mjs';
+import {generateLoopsV4} from './loop-candidates-v4.mjs';
+import {mountSurfacePreferencePanel} from './surface-preference-panel-v1.mjs';
+const dataset='osm-'+'a'.repeat(64),snapshot='2026-12-01T00:00:00Z',node=(id,lat,lon)=>({type:'node',id,lat,lon,tags:{}}),way=(id,n,tags={})=>({type:'way',id,nodes:n,tags:{highway:'tertiary',...tags}});
+const graph=buildSourceRoadGraph({dataset,snapshot,boxes:[[48,.01,50,1]],nodes:[node(1,49,.1),node(2,49,.11),node(3,49.01,.11),node(4,49.01,.1)],ways:[way(10,[1,2],{surface:'asphalt'}),way(20,[2,3],{surface:'asphalt'}),way(30,[3,4]),way(40,[4,1],{surface:'asphalt'})],relations:[]});
+const route=generateLoopsV4(graph,{root:1,minKm:1,maxKm:10}).candidates[0];
+const storage={getItem:k=>localStorage.getItem('fixture.r31e.'+k),setItem:(k,v)=>localStorage.setItem('fixture.r31e.'+k,v)};
+mountSurfacePreferencePanel(document.getElementById('surface'),{graph,route,storage,postRide:true,selectedSegment:{confirmed:true,label:'Tronçon fictif signalé à la fin de la sortie',edge:graph.edges.find(e=>e.wayId===30)}});
+</script></body></html>
