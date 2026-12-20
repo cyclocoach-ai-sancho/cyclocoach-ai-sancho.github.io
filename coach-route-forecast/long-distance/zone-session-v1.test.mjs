@@ -15,3 +15,14 @@ test('resume in last window and refuse single window or joining explicit break',
 test('explicit session consent and isolated binding namespace',async()=>{
  await assert.rejects(openLongSession({}),/CONSENTEMENT/);assert.throws(()=>sessionBindings({dbName:'cyclocoach-long-journeys-v1'}));await assert.rejects(sessionBindings().bind({},{}),/CONSENTEMENT/);
 });
+test('explicit break starts exact next segment, ordinary gap and arbitrary skip refused',async()=>{
+ const {locateAfterExplicitBreak}=await import('./zone-session-v1.mjs');
+ const r=await locateAfterExplicitBreak(stream(4,2),20);assert.equal(r.first.index,2);assert.equal(r.second.index,3);
+ const single=await locateAfterExplicitBreak(stream(3,2),20);assert.equal(single.first.index,2);assert.equal(single.second,null);
+ await assert.rejects(locateAfterExplicitBreak(stream(4,2),19),/NON-ATTEINTE/);
+ const gap=(async function*(){yield {index:0,firstOrdinal:0,lastOrdinal:5,reason:'DEPART'};yield {index:1,firstOrdinal:6,lastOrdinal:10,reason:'LACUNE'}})();
+ await assert.rejects(locateAfterExplicitBreak(gap,5),/LACUNE-NON-QUALIFIEE/);
+});
+test('single window can be located without inventing a second',async()=>{
+ const r=await locatePair(stream(1),5,{allowSingle:true});assert.equal(r.first.index,0);assert.equal(r.second,null);assert.equal(r.lookahead,null);
+});
