@@ -1,0 +1,20 @@
+name: CycloCoach AI — R31C2 relief descriptif
+on:
+  push:
+    paths:
+      - 'coach-training-terrain/**'
+      - 'supplement/r31c2-private-relief.mjs'
+      - '.github/workflows/r31c2.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node --test coach-training-terrain/descriptive-relief-v1.test.mjs coach-training-terrain/coverage-audit-v2.test.mjs coach-training-terrain/coverage-evidence-v1.test.mjs coach-training-terrain/view.test.mjs
+      - run: node --check supplement/r31c2-private-relief.mjs
