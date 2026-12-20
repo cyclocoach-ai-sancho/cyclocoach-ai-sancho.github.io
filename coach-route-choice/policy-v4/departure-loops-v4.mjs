@@ -17,8 +17,8 @@ export function departureNodeHintsV4(graph,{position,radiusM=100,limit=8,signal}
  nodes.sort((a,b)=>a.distanceM-b.distanceM||a.nodeId-b.nodeId);
  return {reason:nodes.length?'UNCONFIRMED-HINTS':'NO-NODE-IN-SEARCH-RADIUS',nodes:nodes.slice(0,limit),nearbyCount:nodes.length,...guard()}
 }
-export function generateDepartureLoopsV4(graph,{departureNode,minKm=10,maxKm=100,targetKm=(minKm+maxKm)/2,maxWork=12000000,maxAccessWork=500000,limit=3,maxOverlap=.7,signal}={}){
- checkGraph(graph);ck(int(departureNode)&&graph.nodes.has(departureNode)&&Number.isFinite(minKm)&&minKm>0&&Number.isFinite(maxKm)&&maxKm>=minKm&&Number.isFinite(targetKm)&&targetKm>=minKm&&targetKm<=maxKm&&int(maxWork)&&int(maxAccessWork)&&int(limit)&&limit<=20&&Number.isFinite(maxOverlap)&&maxOverlap>=0&&maxOverlap<=1,'PARAMETERS');
+export function generateDepartureLoopsV4(graph,{departureNode,minKm=10,maxKm=100,targetKm=(minKm+maxKm)/2,maxWork=12000000,maxAccessWork=500000,limit=3,maxOverlap=.7,rootWaypoints=true,signal}={}){
+ checkGraph(graph);ck(int(departureNode)&&graph.nodes.has(departureNode)&&Number.isFinite(minKm)&&minKm>0&&Number.isFinite(maxKm)&&maxKm>=minKm&&Number.isFinite(targetKm)&&targetKm>=minKm&&targetKm<=maxKm&&int(maxWork)&&int(maxAccessWork)&&typeof rootWaypoints==='boolean'&&int(limit)&&limit<=20&&Number.isFinite(maxOverlap)&&maxOverlap>=0&&maxOverlap<=1,'PARAMETERS');
  let accessWork=0,stopped=null;
  const tick=()=>{if(signal?.aborted){stopped='INTERRUPTED';return false}if(accessWork>=maxAccessWork){stopped='ACCESS-WORK-LIMIT';return false}accessWork++;return true};
  const result=(reason,extra={})=>({schema:'R29P-departure-loops-v4-v1',reason,accessWork,candidates:[],...extra,...guard()});
@@ -58,7 +58,7 @@ export function generateDepartureLoopsV4(graph,{departureNode,minKm=10,maxKm=100
  if(hi<lo)return result('ACCESS-EXCEEDS-REQUEST',{accessKm});
  const target=Math.min(hi,Math.max(lo,targetKm-accessKm));
  // Search more variants before access checks and rank by requested total distance.
- const loops=generateLoopsV4(graph,{root:anchor,minKm:lo,maxKm:hi,targetKm:target,maxWork,limit:20,maxOverlap:1,signal});
+ const loops=generateLoopsV4(graph,{root:anchor,minKm:lo,maxKm:hi,targetKm:target,maxWork,limit:20,maxOverlap:1,rootWaypoints,signal});
  if(loops.summary.interrupted||signal?.aborted)return result('INTERRUPTED');
  const candidates=[],physical=new Map();
  for(const l of loops.candidates){
@@ -78,5 +78,5 @@ export function generateDepartureLoopsV4(graph,{departureNode,minKm=10,maxKm=100
   }
   if(candidates.length>=limit)break
  }
- return result(candidates.length?'CANDIDATES':loops.summary.limited?'LOOP-SEARCH-LIMIT':'NO-QUALIFIED-LOOP',{candidates,accessKm,loopSearchLimited:loops.summary.limited,exhaustive:false})
+ return result(candidates.length?'CANDIDATES':loops.summary.limited?'LOOP-SEARCH-LIMIT':'NO-QUALIFIED-LOOP',{candidates,accessKm,loopSearchLimited:loops.summary.limited,waypointSearch:loops.summary.waypointSearch,exhaustive:false})
 }

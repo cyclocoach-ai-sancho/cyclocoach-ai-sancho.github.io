@@ -1,19 +1,20 @@
 // Independent V4 loop generator: simple closed cycles, full transition checks, no live routing.
 import {metres} from '../../coach-route-weather/legacy/gpx.mjs';
+import {searchRootedWaypoints} from './rooted-waypoint-search-v4.mjs';
 const ck=(b,m)=>{if(!b)throw Error(m)};
 const int=x=>Number.isSafeInteger(x)&&x>0,pair=(a,b)=>a<b?a+':'+b:b+':'+a;
 const point=p=>p&&Number.isFinite(p.lat)&&Number.isFinite(p.lon)&&Math.abs(p.lat)<=90&&Math.abs(p.lon)<=180;
 const copy=e=>({from:e.from,to:e.to,wayId:e.wayId});
 const guard=()=>({actualDepartureKnown:false,gpsAssociationProven:false,networkCompletenessProven:false,roadIdentityProven:false,surfaceProvenByClass:false,routingAuthorized:false,navigationAuthorized:false,activationAuthorized:false,routeGuidanceActive:false});
 const preferenceCost=Object.freeze({'CYCLEWAY':0,'LOCAL-ROAD':.1,'LOCAL-DESSERTE':.15,'SECONDARY-ROAD':.45,'MAIN-ROAD':1,'OTHER-QUALIFIED':.4});
-export function generateLoopsV4(graph,{root=null,minKm=10,maxKm=100,targetKm=(minKm+maxKm)/2,maxWork=3000000,maxCandidates=5000,limit=3,maxOverlap=.7,signal}={}){
+export function generateLoopsV4(graph,{root=null,minKm=10,maxKm=100,targetKm=(minKm+maxKm)/2,maxWork=3000000,maxCandidates=5000,limit=3,maxOverlap=.7,rootWaypoints=false,signal}={}){
  ck(graph?.profile==='road-exclusion-v4'&&graph.summary?.schema==='R29M-source-candidate-v4-v1'&&graph.routingAuthorized===false&&graph.routeGuidanceActive===false&&graph.activationAuthorized===false&&graph.nodes instanceof Map&&Array.isArray(graph.edges)&&typeof graph.transition==='function','GRAPH');
- ck(Number.isFinite(minKm)&&minKm>0&&Number.isFinite(maxKm)&&maxKm>=minKm&&Number.isFinite(targetKm)&&targetKm>=minKm&&targetKm<=maxKm&&int(maxWork)&&int(maxCandidates)&&int(limit)&&limit<=20&&Number.isFinite(maxOverlap)&&maxOverlap>=0&&maxOverlap<=1&&(root===null||int(root)&&graph.nodes.has(root)),'PARAMETERS');
- let work=0,limited=false,interrupted=false,checked=0,qualified=0,ambiguous=0,coreNodes=0,componentCount=0;
+ ck(Number.isFinite(minKm)&&minKm>0&&Number.isFinite(maxKm)&&maxKm>=minKm&&Number.isFinite(targetKm)&&targetKm>=minKm&&targetKm<=maxKm&&int(maxWork)&&int(maxCandidates)&&typeof rootWaypoints==='boolean'&&int(limit)&&limit<=20&&Number.isFinite(maxOverlap)&&maxOverlap>=0&&maxOverlap<=1&&(root===null||int(root)&&graph.nodes.has(root)),'PARAMETERS');
+ let waypointSearch=null,work=0,limited=false,interrupted=false,checked=0,qualified=0,ambiguous=0,coreNodes=0,componentCount=0;
  const candidates=[],seenCycles=new Set(),links=new Map(),adj=new Map();
  function tick(){if(signal?.aborted){interrupted=true;return false}if(work>=maxWork){limited=true;return false}work++;return true}
  const stopped=()=>limited||interrupted;
- const summary=()=>({schema:'R29O-loop-candidates-v4-v1',checked,qualified,inRange:candidates.length,coreNodes,componentCount,ambiguousPhysicalLinks:ambiguous,work,limited,interrupted,exhaustive:false,actualDepartureNodeProvided:root!==null,...guard()});
+ const summary=()=>({schema:'R29O-loop-candidates-v4-v1',checked,qualified,inRange:candidates.length,coreNodes,componentCount,waypointSearch,ambiguousPhysicalLinks:ambiguous,work,limited,interrupted,exhaustive:false,actualDepartureNodeProvided:root!==null,...guard()});
  const result=selected=>({summary:summary(),candidates:selected.map(({physical,score,...x})=>x)});
  const put=(a,b)=>{const s=adj.get(a)??new Set();s.add(b);adj.set(a,s)};
  for(const e of graph.edges){
@@ -85,6 +86,8 @@ export function generateLoopsV4(graph,{root=null,minKm=10,maxKm=100,targetKm=(mi
    for(const a of parent.keys()){if(stopped())break;for(const b of adj.get(a)){if(!tick())break;if(a>=b||parent.get(a)===b||parent.get(b)===a)continue;admit(cycleNodes(a,b,parent,depth));if(stopped())break}}
   }
  }
+ // Preserve the original search; target sparse rooted results with a second method.
+ if(rootWaypoints===true&&root!==null&&candidates.length<Math.min(3,limit)&&!stopped())waypointSearch=searchRootedWaypoints({graph,root,component:components[0]??[],adj,links,pair,minKm,maxKm,targetKm,tick,stopped,admit});
  if(interrupted)return result([]);
  candidates.sort((a,b)=>a.score-b.score||Math.abs(a.distanceKm-targetKm)-Math.abs(b.distanceKm-targetKm)||a.distanceKm-b.distanceKm);
  const selected=[];
