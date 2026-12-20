@@ -730,6 +730,34 @@ export const mapStore={readGraph:async()=>({status:'VERIFIED',view:{knownArchive
  },streamed);
  assert.deepEqual(zoneReview,[{status:'EMPRISE-COUVERTE',seam:'DEPART',ready:false},{status:'CARTE-ABSENTE',seam:'RUPTURE-EXPLICITE',ready:false}]);
  console.log('RESULT-UI R28I reloaded verified journey window review, local pack proof, missing next map and explicit break inactive');
+ const catalogReview=await p.evaluate(async({id})=>{
+  const {mapCatalog,revisionKey}=await import('/coach-route-forecast/long-distance/map-catalog-v1.mjs'),{installArchive}=await import('/coach-route-forecast/long-distance/map-archive-v1.mjs'),{fixtureBundle}=await import('/coach-map-review/legacy/banc-r19g-import-catalogue/fixtures.mjs'),{sealPack}=await import('/coach-route-choice/legacy/package.mjs'),{PROFILE}=await import('/coach-route-choice/legacy/policy.mjs');
+  const dbName='cyclocoach-map-catalog-v1-fixture-browser',catalog=mapCatalog({dbName}),check=v=>{if(!v)throw Error('R28J CHECK')},reject=async fn=>{let failed=false;try{await fn()}catch{failed=true}check(failed)};
+  const body={schema:'cyclocoach-map-pack-v1',profile:PROFILE,id:'a-local',dataset:'fixture',snapshot:'2026-12-01T00:00:00Z',source:'fictional',bbox:[48.9,-0.1,49.1,0.1],elements:[{type:'node',id:1,lat:49,lon:0,tags:{}},{type:'node',id:2,lat:49.001,lon:0,tags:{}},{type:'way',id:3,nodes:[1,2],tags:{highway:'residential',surface:'asphalt'}}],elevations:[]};
+  const revision=await revisionKey(body);check(await catalog.state(revision)===null);check(!(await indexedDB.databases()).some(x=>x.name===dbName));
+  const install=async b=>{const raw=await sealPack(b);return catalog.install(raw,{explicit:true,expectedSha:JSON.parse(raw).sha256})};
+  const a=await install(body);check(a.state.packCount===1&&!a.alreadyPresent);check((await install(body)).alreadyPresent);
+  await reject(()=>install({...body,bbox:[48.8,-0.1,49.1,0.1]}));check((await catalog.state(revision)).packCount===1);
+  const old=await catalog.provider(revision);await install({...body,id:'b-remote',bbox:[45,1,46,2]});
+  await reject(async()=>{for await(const raw of old.forWindow({bbox:body.bbox})){}});
+  for(let i=0;i<64;i++)await install({...body,id:'remote-'+String(i).padStart(3,'0'),bbox:[45,1,46,2]});
+  check((await catalog.state(revision)).packCount===66);
+  const newVersion=await install({...body,snapshot:'2026-12-02T00:00:00Z'});check(newVersion.revision!==revision&&(await catalog.state(revision)).packCount===66);
+  const archive=await fixtureBundle(),blob=new Blob([archive]),archiveSha=[...new Uint8Array(await crypto.subtle.digest('SHA-256',archive))].map(x=>x.toString(16).padStart(2,'0')).join('');const archiveResult=await installArchive(catalog,blob,{expectedArchiveSha:archiveSha,explicit:true});check(archiveResult.installed===2&&archiveResult.archiveInstallationCompleted);check((await installArchive(catalog,blob,{expectedArchiveSha:archiveSha,explicit:true})).reused===2);
+  return {revision,id,dbName}
+ },streamed);
+ await p.reload();
+ await p.evaluate(async({revision,id,dbName})=>{
+  const {mapCatalog}=await import('/coach-route-forecast/long-distance/map-catalog-v1.mjs'),{journeyStore}=await import('/coach-route-forecast/long-distance/storage-v1.mjs'),{windowsFromJourney,reviewWindows}=await import('/coach-route-forecast/long-distance/zone-windows-v1.mjs');
+  globalThis.r28jOffline=async()=>{const catalog=mapCatalog({dbName}),pinned=await catalog.provider(revision),result=[];for await(const r of reviewWindows(windowsFromJourney(journeyStore({dbName:'cyclocoach-long-journeys-v1-fixture-stream'}),id,{marginM:100}),pinned.forWindow))result.push({status:r.status,packs:r.packs.length,ready:r.offlineGuidanceReady});return {count:pinned.state.packCount,result}};
+ },catalogReview);
+ await ctx.setOffline(true);try{const result=await p.evaluate(()=>globalThis.r28jOffline());assert.equal(result.count,66);assert.deepEqual(result.result,[{status:'EMPRISE-COUVERTE',packs:1,ready:false},{status:'EMPRISE-COUVERTE',packs:1,ready:false}])}finally{await ctx.setOffline(false)}
+ await p.evaluate(async({revision,dbName})=>{
+  const {mapCatalog}=await import('/coach-route-forecast/long-distance/map-catalog-v1.mjs');
+  await new Promise((ok,no)=>{const r=indexedDB.open(dbName,1);r.onerror=no;r.onsuccess=()=>{const d=r.result,t=d.transaction('payloads','readwrite');t.objectStore('payloads').put('corrupt',[revision,'a-local']);t.oncomplete=()=>{d.close();ok()};t.onerror=no}});
+  let refused=false;try{await mapCatalog({dbName}).readPack(revision,'a-local')}catch{refused=true}if(!refused)throw Error('R28J CORRUPTION');
+ },catalogReview);
+ console.log('RESULT-UI R28J isolated durable local catalog, 66 packs paged, exact version pin, replay/conflict, old ZIP, offline reread and corruption refusal');
  const {exerciseSession}=await import('./session-browser.mjs');await exerciseSession(browser,root);
  console.log('RESULT-UI R27U shared context, route weather preparation without consent no request, optional GPX, unchanged copies');
  console.log('RESULT-UI R27T real archive-context worker with synthetic map, terrain inventory, distinct fictional terrain goal, optional GPX, unchanged copies and no outside calls');
