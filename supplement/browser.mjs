@@ -721,6 +721,15 @@ export const mapStore={readGraph:async()=>({status:'VERIFIED',view:{knownArchive
  });
  await p.reload();assert.ok(await p.evaluate(async({id,digest})=>{const {journeyStore}=await import('/coach-route-forecast/long-distance/storage-v1.mjs'),{verifySource}=await import('/coach-route-forecast/long-distance/import-v1.mjs');const proof=await verifySource(journeyStore({dbName:'cyclocoach-long-journeys-v1-fixture-stream'}),id);return proof.originalDigest===digest&&proof.sourceDecodingProven&&!proof.activationAuthorized},streamed));
  console.log('RESULT-UI R28H streaming selected original replay, incomplete malformed tail, divergence refusal, isolated copy and reloaded proof');
+ const zoneReview=await p.evaluate(async({id})=>{
+  const {journeyStore}=await import('/coach-route-forecast/long-distance/storage-v1.mjs'),{windowsFromJourney,reviewWindows}=await import('/coach-route-forecast/long-distance/zone-windows-v1.mjs'),{sealPack}=await import('/coach-route-choice/legacy/package.mjs'),{PROFILE}=await import('/coach-route-choice/legacy/policy.mjs');
+  const body={schema:'cyclocoach-map-pack-v1',profile:PROFILE,id:'zone-fixture',dataset:'fixture',snapshot:'2026-12-01T00:00:00Z',source:'fictional',bbox:[48.9,-0.1,49.1,0.1],elements:[{type:'node',id:1,lat:49,lon:0,tags:{}},{type:'node',id:2,lat:49.001,lon:0,tags:{}},{type:'way',id:3,nodes:[1,2],tags:{highway:'residential',surface:'asphalt'}}],elevations:[]},raw=await sealPack(body);
+  const out=[],store=journeyStore({dbName:'cyclocoach-long-journeys-v1-fixture-stream'});
+  for await(const r of reviewWindows(windowsFromJourney(store,id,{marginM:100}),async function*(w){if(w.index===0)yield raw}))out.push({status:r.status,seam:r.seam.status,ready:r.offlineGuidanceReady});
+  return out
+ },streamed);
+ assert.deepEqual(zoneReview,[{status:'EMPRISE-COUVERTE',seam:'DEPART',ready:false},{status:'CARTE-ABSENTE',seam:'RUPTURE-EXPLICITE',ready:false}]);
+ console.log('RESULT-UI R28I reloaded verified journey window review, local pack proof, missing next map and explicit break inactive');
  const {exerciseSession}=await import('./session-browser.mjs');await exerciseSession(browser,root);
  console.log('RESULT-UI R27U shared context, route weather preparation without consent no request, optional GPX, unchanged copies');
  console.log('RESULT-UI R27T real archive-context worker with synthetic map, terrain inventory, distinct fictional terrain goal, optional GPX, unchanged copies and no outside calls');
