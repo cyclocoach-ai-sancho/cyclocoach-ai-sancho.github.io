@@ -1,0 +1,252 @@
+{
+  "schema": "CycloCoach-R27-reception-v1",
+  "date": "2026-12-20",
+  "scope": "Contrôles de bancs non actifs. R27H et R27P en review, corrections R27H2/R27P2 reçues. Aucun essai terrain ni activation globale.",
+  "tested_code_ref": "2bcc6be9abdddfb4682018a69e71fa3710668b91",
+  "unit_tests_supplement_local_r27u": {
+    "passed": 271,
+    "failed": 0
+  },
+  "unit_tests_base_local_r27u": {
+    "passed": 40,
+    "failed": 0
+  },
+  "ci_chromium_latest": "success",
+  "pages_latest": "success",
+  "new_repository_files_code": 490,
+  "old_repository_files": 4400,
+  "static_r27_relative_references_checked": 314,
+  "static_r27_unresolved": 0,
+  "phases": [
+    {
+      "phase": "R27A",
+      "code": "R27A · DISPONIBILITES-OK · NON-ACTIVE",
+      "commit": "9ff09d5426eaa4948e2624a84703dced870514d1",
+      "ci": 50465338663,
+      "pages": 50465337220,
+      "path": "coach-availability/index.html",
+      "android": "received",
+      "activation": false
+    },
+    {
+      "phase": "R27B",
+      "code": "R27B · SAUVEGARDE-OK · NON-ACTIVE",
+      "commit": "56853089766f01a729e8c5ee63627c3cad861b62",
+      "ci": 50465935735,
+      "pages": 50465934523,
+      "path": "availability-backup/index.html",
+      "android": "received",
+      "activation": false
+    },
+    {
+      "phase": "R27C",
+      "code": "R27C · CONTEXTE-OK · NON-ACTIVE",
+      "commit": "a6757b4f3d889c23cc51f2c451e661c58b771036",
+      "ci": 50532862860,
+      "pages": 50532861550,
+      "path": "coach-planning-context/index.html",
+      "android": "received",
+      "activation": false
+    },
+    {
+      "phase": "R27D",
+      "code": "R27D · REFERENCES-OK · NON-ACTIVE",
+      "commit": "caf43030f3c5978d9c1137deecc53c22a326f533",
+      "ci": 50533478928,
+      "pages": 50533477724,
+      "path": "coach-duration-evidence/index.html",
+      "android": "received",
+      "activation": false
+    },
+    {
+      "phase": "R27E",
+      "code": "R27E · METEO-CONTEXTE-OK · NON-ACTIVE",
+      "commit": "2ccc6e940615fdbc728a4d867a3e6924f1383be3",
+      "ci": 50534057249,
+      "pages": 50534056613,
+      "path": "coach-weather-context/index.html",
+      "android": "received",
+      "activation": false
+    },
+    {
+      "phase": "R27F",
+      "code": "R27F · METEO-REELLE-OK · NON-ACTIVE",
+      "commit": "02aef0e73cb33a61ea04be8cc48e8b5ed8aa75b2",
+      "ci": 50534564037,
+      "pages": 50534562503,
+      "path": "coach-weather-live/index.html",
+      "android": "received",
+      "activation": false
+    },
+    {
+      "phase": "R27G",
+      "code": "R27G · PREVISION-OK · NON-ACTIVE",
+      "commit": "e1bd5beeadefc3d3ac7c7070f8533514141e27b0",
+      "ci": 50535222922,
+      "pages": 50535221960,
+      "path": "coach-route-weather/index.html",
+      "android": "received",
+      "activation": false
+    },
+    {
+      "phase": "R27H",
+      "code": "R27H · REVIEW-MODULES · NON-ACTIVE",
+      "commit": "b48219677efcd234b7875e0f134c7b5b504f66d6",
+      "ci": 50535840805,
+      "pages": 50535839347,
+      "path": "coach-route-choice/index.html",
+      "android": "review",
+      "activation": false
+    },
+    {
+      "phase": "R27H2",
+      "code": "R27H2 · CHOIX-PARCOURS-OK · NON-ACTIVE",
+      "commit": "4a0f628682582b8c723af52eb25544dbb612b721",
+      "ci": 50568770350,
+      "pages": 50568768890,
+      "path": "coach-route-choice/r27h2.html",
+      "android": "received",
+      "activation": false
+    },
+    {
+      "phase": "R27I",
+      "code": "R27I · OBJECTIFS-PARCOURS-OK · NON-ACTIVE",
+      "commit": "611e82f4e59e1412043f752a94da5ccf38e14378",
+      "ci": 50569189167,
+      "pages": 50569187916,
+      "path": "coach-route-fit/index.html",
+      "android": "received",
+      "activation": false
+    },
+    {
+      "phase": "R27J",
+      "code": "R27J · MEMOIRE-PARCOURS-OK · NON-ACTIVE",
+      "commit": "8c01d611e88651244572739e37125d75285c05c9",
+      "ci": 50569666406,
+      "pages": 50569665178,
+      "path": "coach-route-memory/index.html",
+      "android": "received",
+      "activation": false
+    },
+    {
+      "phase": "R27K",
+      "code": "R27K · GPX-MEMOIRE-OK · NON-ACTIVE",
+      "commit": "0d10fa0106f6e18ccc0b09d46872c7dac7333ea1",
+      "ci": 50570058644,
+      "pages": 50570057602,
+      "path": "coach-gpx-review/index.html",
+      "android": "received",
+      "activation": false
+    },
+    {
+      "phase": "R27L",
+      "code": "R27L · CARTE-REELLE-OK · NON-ACTIVE",
+      "commit": "6fb23043f3e40167bde19d3254fd8ba65fc244d5",
+      "ci": 50570529784,
+      "pages": 50570528527,
+      "path": "coach-map-review/index.html",
+      "android": "received",
+      "activation": false
+    },
+    {
+      "phase": "R27M",
+      "code": "R27M · CARTE-LOCALE-OK · NON-ACTIVE",
+      "commit": "5a43a916a9d8e979f20fd604f31d5dc7c0c4335e",
+      "ci": 50571474639,
+      "pages": 50571473245,
+      "path": "coach-map-storage/index.html",
+      "android": "received",
+      "activation": false
+    },
+    {
+      "phase": "R27N",
+      "code": "R27N · ALTITUDES-OK · NON-ACTIVE",
+      "commit": "d26d4661574584ffcdb00003f410fdab5b67d815",
+      "ci": 50572076745,
+      "pages": 50572075605,
+      "path": "coach-altitude-evidence/index.html",
+      "android": "received",
+      "activation": false
+    },
+    {
+      "phase": "R27O",
+      "code": "R27O · BOUCLES-OK · NON-ACTIVE",
+      "commit": "35c9dd1a45d9d63536f88ba89fc40d972ac38f23",
+      "ci": 50572475128,
+      "pages": 50572473660,
+      "path": "coach-map-loops/index.html",
+      "android": "received",
+      "activation": false
+    },
+    {
+      "phase": "R27P",
+      "code": "R27P · REVIEW-AFFICHAGE · NON-ACTIVE",
+      "commit": "244c70bb3667c142a4e837729f1780cca73b88ad",
+      "ci": 50572847025,
+      "pages": 50572845968,
+      "path": "coach-map-departure/index.html",
+      "android": "review",
+      "activation": false
+    },
+    {
+      "phase": "R27P2",
+      "code": "R27P2 · DEPART-OK · NON-ACTIVE",
+      "commit": "c82172e48c3d5e5446cdcbfd2be14d259690aadd",
+      "ci": 50573197469,
+      "pages": 50573196848,
+      "path": "coach-map-departure-r27p2/index.html",
+      "android": "received",
+      "activation": false
+    },
+    {
+      "phase": "R27Q",
+      "code": "R27Q · GPX-CHOIX-OK · NON-ACTIVE",
+      "commit": "c200910ce3acb7b5a467dfb52976c888f102683e",
+      "ci": 50573675466,
+      "pages": 50573674162,
+      "path": "coach-gpx-choice-r27q/index.html",
+      "android": "received",
+      "activation": false
+    },
+    {
+      "phase": "R27R",
+      "code": "R27R · ROUTES-OK · NON-ACTIVE",
+      "commit": "6711703c4bb31a37171f4e63aefe3b30cb8783a8",
+      "ci": 50574178431,
+      "pages": 50574176971,
+      "path": "coach-route-road-review/index.html",
+      "android": "received",
+      "activation": false
+    },
+    {
+      "phase": "R27S",
+      "code": "R27S · CHOIX-COMMUN-OK · NON-ACTIVE",
+      "commit": "411a17d9f95c31382237c406c18e5adfd7f98be2",
+      "ci": 50574655740,
+      "pages": 50574655037,
+      "path": "coach-route-unified-choice/index.html",
+      "android": "received",
+      "activation": false
+    },
+    {
+      "phase": "R27T",
+      "code": "R27T · OBJECTIFS-SPORTIFS-OK · NON-ACTIVE",
+      "commit": "cef7ca468c82de72048cf4b81b357cee5a3b6cfb",
+      "ci": 50575200747,
+      "pages": 50575199910,
+      "path": "coach-training-terrain/index.html",
+      "android": "received",
+      "activation": false
+    },
+    {
+      "phase": "R27U",
+      "code": "R27U · METEO-PARCOURS-OK · NON-ACTIVE",
+      "commit": "2bcc6be9abdddfb4682018a69e71fa3710668b91",
+      "ci": 50575683793,
+      "pages": 50575682848,
+      "path": "coach-route-forecast/index.html",
+      "android": "received",
+      "activation": false
+    }
+  ]
+}
