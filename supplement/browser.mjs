@@ -782,6 +782,39 @@ export const mapStore={readGraph:async()=>({status:'VERIFIED',view:{knownArchive
  },pairFixture);
  await ctx.setOffline(true);try{const r=await p.evaluate(()=>globalThis.r28lOffline());assert.equal(r.mode,'SUR-TRACE');assert.ok(r.ordinal>=1);assert.equal(r.active,false);assert.equal(r.loss,'GPS-INDISPONIBLE');assert.equal(r.proposal,null)}finally{await ctx.setOffline(false)}
  console.log('RESULT-UI R28L passive synthetic GPS on reloaded real IndexedDB pair offline, precision loss revokes candidate');
+ const sessionFixture=await p.evaluate(async()=>{
+  const {mapCatalog}=await import('/coach-route-forecast/long-distance/map-catalog-v1.mjs'),{journeyStore}=await import('/coach-route-forecast/long-distance/storage-v1.mjs'),{importJourney}=await import('/coach-route-forecast/long-distance/import-v1.mjs'),{sealPack}=await import('/coach-route-choice/legacy/package.mjs'),{PROFILE}=await import('/coach-route-choice/legacy/policy.mjs');
+  const points=Array.from({length:41},(_,i)=>({lat:49,lon:.001*(i+1)})),xml='<gpx><trk><trkseg>'+points.map(p=>'<trkpt lat="'+p.lat+'" lon="'+p.lon+'"/>').join('')+'</trkseg></trk></gpx>';
+  const store=journeyStore({dbName:'cyclocoach-long-journeys-v1-fixture-session'}),id=(await importJourney(store,new Blob([xml]),{selection:'track-0',explicit:true})).meta.id,catalog=mapCatalog({dbName:'cyclocoach-map-catalog-v1-fixture-session'});
+  const raw=await sealPack({schema:'cyclocoach-map-pack-v1',profile:PROFILE,id:'session-map',dataset:'fixture',snapshot:'2026-12-01T00:00:00Z',source:'fictional',bbox:[48.9,-.05,49.1,.1],elements:[...points.map((p,i)=>({type:'node',id:i+1,...p,tags:{}})),{type:'way',id:100,nodes:points.map((_,i)=>i+1),tags:{highway:'residential',surface:'asphalt',oneway:'yes'}}],elevations:[]}),revision=(await catalog.install(raw,{explicit:true,expectedSha:JSON.parse(raw).sha256})).revision;
+  return {id,revision,raw}
+ });
+ await p.evaluate(async({id,revision})=>{
+  const {mapCatalog}=await import('/coach-route-forecast/long-distance/map-catalog-v1.mjs'),{journeyStore}=await import('/coach-route-forecast/long-distance/storage-v1.mjs'),{sessionBindings}=await import('/coach-route-forecast/long-distance/zone-session-binding-v1.mjs'),{openLongSession}=await import('/coach-route-forecast/long-distance/zone-session-v1.mjs');
+  globalThis.r28mRun=async()=>{const store=journeyStore({dbName:'cyclocoach-long-journeys-v1-fixture-session'}),catalog=mapCatalog({dbName:'cyclocoach-map-catalog-v1-fixture-session'}),bindings=sessionBindings({dbName:'cyclocoach-long-session-v1-fixture-session'}),o=await openLongSession({store,id,catalog,bindings,mapRevision:revision,targetM:350,marginM:200,explicit:true});let t=1000,transitions=0,review=null;
+   for(let i=0;i<100;i++){const r=await o.observe({lat:49,lon:.001+i*.0002,accuracy:3,timestamp:t},t);t+=2000;if(r.mode==='PAIRE-SUIVANTE-A-RECONFIRMER')transitions++;if(r.mode.startsWith('REVIEW')){review=r;break}}
+   const pause=await o.pause(t),saved=await store.readProgress(id);return {transitions,review,mode:pause.mode,ordinal:saved?.token.ordinal,revision:saved?.revision,active:pause.navigationAuthorized}
+  };
+ },sessionFixture);
+ await ctx.setOffline(true);try{const r=await p.evaluate(()=>globalThis.r28mRun());assert.equal(r.review,null);assert.ok(r.transitions>=4&&r.ordinal>=18&&r.revision>=4);assert.equal(r.mode,'SESSION-PAUSE');assert.equal(r.active,false)}finally{await ctx.setOffline(false)}
+ await p.reload();
+ await p.evaluate(async({id,revision})=>{
+  const {mapCatalog}=await import('/coach-route-forecast/long-distance/map-catalog-v1.mjs'),{journeyStore}=await import('/coach-route-forecast/long-distance/storage-v1.mjs'),{sessionBindings}=await import('/coach-route-forecast/long-distance/zone-session-binding-v1.mjs'),{openLongSession}=await import('/coach-route-forecast/long-distance/zone-session-v1.mjs');
+  globalThis.r28mResume=async()=>{const store=journeyStore({dbName:'cyclocoach-long-journeys-v1-fixture-session'}),catalog=mapCatalog({dbName:'cyclocoach-map-catalog-v1-fixture-session'}),bindings=sessionBindings({dbName:'cyclocoach-long-session-v1-fixture-session'}),saved=await store.readProgress(id),args={store,id,catalog,bindings,mapRevision:revision,targetM:350,marginM:200,explicit:true},o=await openLongSession(args),initial=o.state;let t=1000,r;
+   const lon=.001*(saved.token.ordinal+1);for(let i=0;i<8;i++){r=await o.observe({lat:49,lon:lon+i*.0002,accuracy:3,timestamp:t},t);t+=2000}
+   const pause=await o.pause(t),after=await store.readProgress(id);let mismatch=false;try{await openLongSession({...args,targetM:400})}catch{mismatch=true}
+   return {initial,mode:r.mode,after:after.token.ordinal,before:saved.token.ordinal,mismatch,active:pause.navigationAuthorized}
+  };
+ },sessionFixture);
+ await ctx.setOffline(true);try{const r=await p.evaluate(()=>globalThis.r28mResume());assert.ok(r.initial.requiresPositionReconfirmation&&r.initial.checkpointOrdinal===r.before&&r.after>r.before&&r.mismatch&&!r.active)}finally{await ctx.setOffline(false)}
+ const missingSession=await p.evaluate(async({id,revision})=>{
+  const {mapCatalog}=await import('/coach-route-forecast/long-distance/map-catalog-v1.mjs'),{journeyStore}=await import('/coach-route-forecast/long-distance/storage-v1.mjs'),{sessionBindings}=await import('/coach-route-forecast/long-distance/zone-session-binding-v1.mjs'),{openLongSession}=await import('/coach-route-forecast/long-distance/zone-session-v1.mjs');
+  const store=journeyStore({dbName:'cyclocoach-long-journeys-v1-fixture-rejoin'}),catalog=mapCatalog({dbName:'cyclocoach-map-catalog-v1-fixture-rejoin'}),bindings=sessionBindings({dbName:'cyclocoach-long-session-v1-fixture-missing'}),o=await openLongSession({store,id,catalog,bindings,mapRevision:revision,targetM:350,marginM:200,explicit:true});let t=1000,r;
+  for(let i=0;i<35;i++){r=await o.observe({lat:49,lon:.001+i*.0002,accuracy:3,timestamp:t},t);t+=2000;if(r.mode==='REVIEW-SESSION')break}
+  const saved=await store.readProgress(id);await o.pause(t);return {mode:r.mode,reason:r.reason,ordinal:saved?.token.ordinal,active:r.navigationAuthorized}
+ },pairFixture);
+ assert.equal(missingSession.mode,'REVIEW-SESSION');assert.equal(missingSession.reason,'ZONE-NON-COUVERTE');assert.ok(missingSession.ordinal>=4&&!missingSession.active);
+ console.log('RESULT-UI R28M repeated passive pair handoff, checkpoint before transition, persisted preparation identity, offline reload and reconfirmation, missing next map stops');
  const {exerciseSession}=await import('./session-browser.mjs');await exerciseSession(browser,root);
  console.log('RESULT-UI R27U shared context, route weather preparation without consent no request, optional GPX, unchanged copies');
  console.log('RESULT-UI R27T real archive-context worker with synthetic map, terrain inventory, distinct fictional terrain goal, optional GPX, unchanged copies and no outside calls');

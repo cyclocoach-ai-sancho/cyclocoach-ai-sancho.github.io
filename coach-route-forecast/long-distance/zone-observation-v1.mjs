@@ -21,8 +21,8 @@ function fix(raw,now){if(!raw||![raw.lat,raw.lon,raw.accuracy,raw.timestamp,now]
 function motion(a,b){if(!a||!b)return null;const dt=(b.t-a.t)/1000,d=dist(a.p,b.p);if(dt<=0||dt>limits.gapMs/1000||d/dt>limits.maxSpeed||d<Math.max(8,a.a+b.a))return null;return unit(a.p,b.p,d)}
 const roadRows=edges=>edges.map(e=>{const a=xy(e.a),b=xy(e.b),len=dist(a,b);return {...e,a,b,len,u:len?unit(a,b,len):null}}).filter(e=>e.len>=1);
 function association(grid,a,b,u){if(!u)return null;const options=[];for(const e of grid.get(cell(b.p))??[]){const x=project(a.p,e),y=project(b.p,e);if(x.gap<=limits.edgeM&&y.gap<=limits.edgeM&&x.t>0&&y.t<1&&y.t>x.t&&dot(u,e.u)>=Math.cos(Math.PI/4))options.push({e,t:y.t})}return options.length===1?options[0]:null}
-export async function createPairObserver(cap,store,id,{anchorOrdinal}={}){
- const evidence=pairObservationEvidence(cap),{first,second}=evidence,m=await store.meta(id);ck(m?.status==='stored'&&m.originalDigest===first.originalDigest&&Number.isSafeInteger(anchorOrdinal)&&anchorOrdinal>=first.firstOrdinal&&anchorOrdinal<=first.lastOrdinal,'OBSERVATION-ANCRE');
+export async function createPairObserver(cap,store,id,{anchorOrdinal,allowSecondAnchor=false}={}){
+ const evidence=pairObservationEvidence(cap),{first,second}=evidence,m=await store.meta(id);ck(m?.status==='stored'&&m.originalDigest===first.originalDigest&&Number.isSafeInteger(anchorOrdinal)&&anchorOrdinal>=first.firstOrdinal&&anchorOrdinal<=(allowSecondAnchor===true?second.lastOrdinal:first.lastOrdinal),'OBSERVATION-ANCRE');
  const a=await windowPoints(store,id,first),b=await windowPoints(store,id,second);ck(sameP(a.at(-1),b[0]),'OBSERVATION-FRONTIERE');
  const points=a.concat(b.slice(1)).map(xy),segments=[],progress=[0],offset=first.firstOrdinal;let total=0;
  for(let i=1;i<points.length;i++){const p=points[i-1],q=points[i],len=dist(p,q);ck(len<=251,'OBSERVATION-LACUNE');if(len>=.001)segments.push({a:p,b:q,len,u:unit(p,q,len),start:total,i:i-1});total+=len;progress.push(total)}

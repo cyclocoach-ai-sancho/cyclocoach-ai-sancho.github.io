@@ -1,0 +1,14 @@
+// Local immutable preparation identity. No activation or implicit replacement.
+const DB='cyclocoach-long-session-v1',ck=(b,m)=>{if(!b)throw Error(m)},hex=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x);
+const guard=()=>({navigationAuthorized:false,activationAuthorized:false,voiceAllowed:false,cadenceTarget:null});
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+function valid(x){ck(x?.schema==='CCAI-long-session-binding-v1'&&hex(x.journey)&&hex(x.originalDigest)&&hex(x.tailDigest)&&hex(x.mapRevision)&&Number.isSafeInteger(x.mapGeneration)&&x.mapGeneration>0&&Number.isFinite(x.targetM)&&x.targetM>=250&&x.targetM<=50000&&Number.isSafeInteger(x.maxPoints)&&x.maxPoints>=2&&x.maxPoints<=20000&&Number.isFinite(x.marginM)&&x.marginM>=100&&x.marginM<=5000,'SESSION-IDENTITE');return x}
+const req=r=>new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error??Error('SESSION-LECTURE'))});
+function open(name,create){return new Promise((ok,no)=>{const r=indexedDB.open(name,1);let absent=false,failed=false;r.onupgradeneeded=()=>{if(!create){absent=true;r.transaction.abort();return}r.result.createObjectStore('bindings')};r.onerror=()=>absent?ok(null):no(r.error??Error('SESSION-BASE'));r.onblocked=()=>{failed=true;no(Error('SESSION-OCCUPEE'))};r.onsuccess=()=>{const d=r.result;d.onversionchange=()=>d.close();if(failed)d.close();else if(d.objectStoreNames.length!==1||!d.objectStoreNames.contains('bindings')){d.close();no(Error('SESSION-BASE'))}else ok(d)}})}
+async function tx(name,mode,fn,create=false){const db=await open(name,create);if(!db)return null;try{const t=db.transaction('bindings',mode),done=new Promise((ok,no)=>{t.oncomplete=ok;t.onabort=t.onerror=()=>no(t.error??Error('SESSION-TRANSACTION'))});done.catch(()=>{});let r;try{r=await fn(t.objectStore('bindings'))}catch(e){try{t.abort()}catch{}await done.catch(()=>{});throw e}await done;return r}finally{db.close()}}
+export function sessionBindings({dbName=DB}={}){
+ ck(typeof dbName==='string'&&/^cyclocoach-long-session-v1(?:-fixture-[a-zA-Z0-9_-]{1,60})?$/.test(dbName),'SESSION-BASE');
+ async function read(id){ck(hex(id),'SESSION-IDENTITE');const x=await tx(dbName,'readonly',s=>req(s.get(id)));if(!x)return null;ck(valid(x).journey===id,'SESSION-IDENTITE');return x}
+ async function bind(x,{explicit=false}={}){ck(explicit===true,'SESSION-CONSENTEMENT');valid(x);const row={schema:x.schema,journey:x.journey,originalDigest:x.originalDigest,tailDigest:x.tailDigest,mapRevision:x.mapRevision,mapGeneration:x.mapGeneration,targetM:x.targetM,maxPoints:x.maxPoints,marginM:x.marginM,...guard()};await tx(dbName,'readwrite',async s=>{const old=await req(s.get(row.journey));if(old){ck(same(old,row),'SESSION-CONFLIT');return}await req(s.add(row,row.journey))},true);const saved=await read(row.journey);ck(same(saved,row),'SESSION-RELECTURE');return saved}
+ return {read,bind}
+}
