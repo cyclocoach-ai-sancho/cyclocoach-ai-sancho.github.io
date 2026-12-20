@@ -684,6 +684,27 @@ export const mapStore={readGraph:async()=>({status:'VERIFIED',view:{knownArchive
   const record=await makePackage({item:trace,source:'imported',original:blob,originalDigest:digest,traceIndex:0,cacheRevision,mapDigest:KNOWN_ARCHIVE}),verified=await verifyPackage(record,cacheRevision),road=matchLong(buildIndex({nodes,edges,routingAuthorized:false,routeGuidanceActive:false}),verified.trace);
   return {km:summary(trace).distanceMetres/1000,points:dense.length,originalPreserved:await sha(await verified.original.arrayBuffer())===digest,continuous:road.continuous,activation:road.activationAuthorized};
  });assert.ok(Math.abs(longGpx.km-150)<1&&longGpx.points>50000&&longGpx.originalPreserved&&longGpx.continuous&&longGpx.activation===false);console.log('RESULT-UI R28F dense fictitious 150 km GPX original preserved, local streaming continuity, no activation');
+ const journey=await p.evaluate(async()=>{
+  const {journeyStore}=await import('/coach-route-forecast/long-distance/storage-v1.mjs'),{partition}=await import('/coach-route-forecast/long-distance/stages-v1.mjs');
+  const dbName='cyclocoach-long-journeys-v1-fixture-source',store=journeyStore({dbName}),pts=Array.from({length:12},(_,i)=>({lat:49+i*0.0001,lon:0.1,ele:null,segmentStart:i===0}));
+  const xml='<gpx><trk><trkseg>'+pts.map(x=>'<trkpt lat="'+x.lat+'" lon="'+x.lon+'"/>').join('')+'</trkseg></trk></gpx>',blob=new Blob([xml]),{id,meta}=await store.begin(blob,{selection:'track-0',explicit:true}),stages=[];
+  for await(const st of partition(pts,{originalDigest:meta.originalDigest,maxPoints:4}))stages.push(st);
+  const check=(v)=>{if(!v)throw Error('R28G CHECK')},reject=async fn=>{let failed=false;try{await fn()}catch{failed=true}check(failed)};
+  await reject(()=>store.append(id,stages[1],{explicit:true}));await store.append(id,stages[0],{explicit:true});
+  const resumed=journeyStore({dbName});check((await resumed.meta(id)).stageCount===1);await reject(()=>resumed.saveProgress(id,0,1,{explicit:true}));
+  for(const st of stages.slice(1))await resumed.append(id,st,{explicit:true});await resumed.append(id,stages[0],{explicit:true});
+  const complete=await resumed.finish(id,{explicit:true,endOfInput:true});check(complete.stageCount===stages.length&&complete.sourceDecodingProven===false);
+  await resumed.saveProgress(id,0,2,{explicit:true});await resumed.saveProgress(id,1,5,{explicit:true,expectedRevision:1});await reject(()=>resumed.saveProgress(id,1,5,{explicit:true,expectedRevision:1}));
+  const copy=journeyStore({dbName:'cyclocoach-long-journeys-v1-fixture-restore'}),restored=await copy.restoreSnapshot(resumed.snapshot(id),{explicit:true});
+  check(restored.id===id&&restored.tailDigest===complete.tailDigest&&await (await copy.original(id)).text()===xml);
+  const progress=await copy.readProgress(id);check(progress.revision===2&&progress.token.ordinal===5&&progress.token.requiresPositionReconfirmation&&!progress.navigationAuthorized);
+  const partial=journeyStore({dbName:'cyclocoach-long-journeys-v1-fixture-partial'});async function* cut(){let n=0;for await(const r of resumed.snapshot(id)){yield r;if(++n===2)return}}
+  await reject(()=>partial.restoreSnapshot(cut(),{explicit:true}));check((await partial.meta(id)).status==='building'&&await partial.readProgress(id)===null);
+  return {id,digest:complete.originalDigest};
+ });
+ await p.reload();
+ assert.ok(await p.evaluate(async({id,digest})=>{const {journeyStore}=await import('/coach-route-forecast/long-distance/storage-v1.mjs'),s=journeyStore({dbName:'cyclocoach-long-journeys-v1-fixture-source'}),m=await s.audit(id),progress=await s.readProgress(id);return m.originalDigest===digest&&progress.revision===2&&progress.token.ordinal===5&&progress.token.requiresPositionReconfirmation&&!progress.activationAuthorized},journey));
+ console.log('RESULT-UI R28G staged original and checkpoint persisted across reload, isolated restore, incomplete snapshot stays inactive');
  const {exerciseSession}=await import('./session-browser.mjs');await exerciseSession(browser,root);
  console.log('RESULT-UI R27U shared context, route weather preparation without consent no request, optional GPX, unchanged copies');
  console.log('RESULT-UI R27T real archive-context worker with synthetic map, terrain inventory, distinct fictional terrain goal, optional GPX, unchanged copies and no outside calls');
