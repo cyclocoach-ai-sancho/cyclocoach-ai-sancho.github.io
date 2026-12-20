@@ -12,14 +12,14 @@ export async function exerciseSession(browser,root){
 const graph={nodes:new Map([[1,{lat:48,lon:2}],[2,{lat:48.03,lon:2}],[3,{lat:48.03,lon:2.03}],[4,{lat:48,lon:2.03}]]),edges:[[1,2],[2,3],[3,4],[4,1]].map(([from,to])=>({from,to,wayId:1,elevationGain:null})),routingAuthorized:false,routeGuidanceActive:false};
 export const mapStore={readGraph:async()=>({status:'VERIFIED',view:{knownArchive:true,directedEdges:4},graph})};
 `);
-  if(path==='coach-route-forecast/worker-session-v1.mjs')return Buffer.from(`
+  if(path==='coach-route-forecast/worker-session-v2.mjs')return Buffer.from(`
 import {run} from './view-session-v1.mjs';
 import {mapStore} from '../coach-map-storage/storage.mjs';
 import {propose,sportFixture} from '../coach-training-terrain/view.mjs';
 const date='2026-12-20',refs=propose({asOf:date,basis:'REFERENCE-HISTORIQUE',caution:'AUCUNE-ALERTE-DECLAREE',speedKmh:null,target:null,observedMinutes:null,trainingPrescribed:false,activationAuthorized:false},{asOf:date,from:'2026-11-08',roadCount:0,covered:0,days:[],activationAuthorized:false});
-self.onmessage=async({data})=>{const map=await mapStore.readGraph();const v=run(map.graph,data.items,refs);self.postMessage({...v,status:'OK',refs,reference:{schema:'R27G-speed-reference-v1',activationAuthorized:false,speed:null,days:0,referenceDate:null},fixture:data.type==='read'?sportFixture():null,mode:data.type})};
+self.onmessage=async({data})=>{const map=await mapStore.readGraph();const v=run(map.graph,data.items,refs);self.postMessage({...v,status:'OK',refs,reference:{schema:'R27G-speed-reference-v1',activationAuthorized:false,speed:null,days:0,referenceDate:null},altCoverage:{rides:0,records:0,valid:0,descriptive:0,strict:0,modes:{strict:0,'provisional-interior':0,'conditional-candidate':0,'declared-only':0}},fixture:data.type==='read'?sportFixture():null,mode:data.type})};
 `);
-  const b=await readFile(resolve(root,path));if(path===scope+'ui.mjs'||path===oldScope+'ui.mjs'||path==='coach-route-forecast/ui-session-v3.mjs')return Buffer.from(b.toString().replace("location.origin==='https://cyclocoach-ai-sancho.github.io'","location.origin==="+JSON.stringify(origin)));return b;
+  const b=await readFile(resolve(root,path));if(path===scope+'ui.mjs'||path===oldScope+'ui.mjs'||path==='coach-route-forecast/ui-session-v4.mjs')return Buffer.from(b.toString().replace("location.origin==='https://cyclocoach-ai-sancho.github.io'","location.origin==="+JSON.stringify(origin)));return b;
  };
  const server=createServer(async(req,res)=>{traffic.push({path:req.url,blocked,method:req.method,dest:req.headers['sec-fetch-dest'],worker:req.headers['service-worker']});if(blocked){res.writeHead(503);res.end('Offline');return}
   try{const u=new URL(req.url,origin),path=u.pathname.slice(1);if(u.search||relative(root,resolve(root,path)).startsWith('..'))throw Error();
@@ -33,7 +33,7 @@ self.onmessage=async({data})=>{const map=await mapStore.readGraph();const v=run(
  const outside=[];ctx.on('request',r=>{if(!r.url().startsWith(origin+'/'))outside.push(r.url())});
  p=await ctx.newPage();p.on('pageerror',e=>console.error('SESSION PAGE ERROR',e.message));
  await p.goto(origin+'/'+prep);
- const codes={ready:'R27W-A3 · SESSION-PREPAREE-OK · NON-ACTIVE',compare:'R27W-A3 · METEO-PARCOURS-OK · NON-ACTIVE',gpx:'R27W-A3 · GPX-METEO-PARCOURS-OK · NON-ACTIVE'};
+ const codes={ready:'R27W-A3 · SESSION-PREPAREE-OK · NON-ACTIVE',compare:'R28A1 · METEO-PARCOURS-OK · NON-ACTIVE',gpx:'R28A1 · GPX-METEO-PARCOURS-OK · NON-ACTIVE'};
  const input=await p.evaluate(async()=>{
   const base='/coach-route-forecast/session/',{cacheName}=await import(base+'v3/install.mjs'),{makePackage,sha}=await import(base+'package.mjs'),{save}=await import(base+'storage.mjs'),{KNOWN_ARCHIVE}=await import('/coach-map-review/view.mjs');
   const gp=Array.from({length:41},(_,i)=>({lat:48+.03*i/40,lon:2,ele:null}));
@@ -69,6 +69,12 @@ self.onmessage=async({data})=>{const map=await mapStore.readGraph();const v=run(
  blocked=false;await ctx.setOffline(false);await p.goto(origin+'/'+prep);await p.evaluate(async()=>{const {install}=await import('/coach-route-forecast/session/v3/install.mjs');await install()});
  assert.equal(await p.evaluate(async()=>await(await(await caches.open('fixture-unrelated-session')).match('/unrelated')).text()),'untouched');assert.equal(await p.evaluate(async name=>await caches.has(name),records.oldCache),true);
  await p.goto(records.url+'#'+records.imported);await p.getByText('R27W-A3 · SESSION-PREPAREE-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
+ // A deterministic registration refusal exposes a local diagnostic, including completed map stage.
+ await p.goto(origin+'/'+prep);await p.getByRole('button',{name:'Comparer et préparer un parcours'}).click();await p.getByText(codes.compare,{exact:true}).waitFor({timeout:30000});
+ await p.evaluate(()=>{ServiceWorkerContainer.prototype.register=async()=>{throw Error('fixture refusal')};Object.defineProperty(navigator,'clipboard',{value:{writeText:async()=>{throw Error('fixture clipboard refusal')}}})});
+ await p.getByRole('button',{name:'Préparer ce parcours hors connexion'}).click();await p.getByText('R28A1 · REVIEW-CACHE-CONTROLE · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
+ await p.getByRole('button',{name:'Copier le diagnostic local'}).click();const log=JSON.parse(await p.locator('#diagnosticText').textContent());assert.ok(log.events.some(e=>e.code==='map-ok'));assert.ok(log.events.some(e=>e.code==='failure'&&e.stage==='CACHE'));assert.ok(!JSON.stringify(log).includes(origin));
+ console.log('RESULT-UI R28A1 diagnostic export on forced registration refusal, no personal fields, strict and descriptive coverage displayed separately');
  console.log('RESULT-UI R27W-A3 actual buttons, disabled postMessage, previous scope preserved, controlled local proof endpoint, generated loop and unmodified original open GPX, verified route/map reload offline, corruption refusal, online repair, unrelated cache untouched');
  }catch(e){console.error('SESSION DEBUG',JSON.stringify(traffic.slice(-15)),p?await p.locator('body').innerText({timeout:2000}).catch(()=>'-'):'-');throw e}finally{await ctx.close();server.closeAllConnections();await new Promise(ok=>server.close(ok))}
 }

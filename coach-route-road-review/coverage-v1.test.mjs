@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {buildIndex} from './view.mjs';import {coverage} from './coverage-v1.mjs';
+const graph={nodes:new Map([[1,{lat:48,lon:2}],[2,{lat:48.002,lon:2}]]),edges:[{from:1,to:2,wayId:1}],routingAuthorized:false,routeGuidanceActive:false};
+const index=buildIndex(graph),boxes=[[47.99,1.99,48.01,2.01]],a={lat:48,lon:2},b={lat:48.002,lon:2};
+test('length weighted retained direction, reverse mismatch, missing and out of zone are distinct',()=>{for(const [seg,k] of [[[a,b],'nearDirected'],[[b,a],'directionMismatch'],[[{lat:48,lon:2.005},{lat:48.002,lon:2.005}],'noRetainedAxis'],[[{lat:48,lon:2.02},{lat:48.002,lon:2.02}],'outside']]){const v=coverage(index,[seg],boxes);assert.ok(v.lengthM>200);assert.ok(Math.abs(v.lengthM-v.lengths[k])<1e-6);assert.equal(v.activationAuthorized,false);assert.equal(v.filterReasonProven,false)}});
+test('gaps and missing samples not disguised as rejected road',()=>{const v=coverage(index,[[a,null,b,{lat:48.1,lon:2}]],boxes);assert.equal(v.lengthM,0);assert.equal(v.invalidPairs,2);assert.equal(v.gapPairs,1);assert.ok(v.excludedGapM>1000)});
