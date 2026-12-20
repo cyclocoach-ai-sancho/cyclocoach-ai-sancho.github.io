@@ -1,0 +1,19 @@
+name: CycloCoach AI — R29B2 capacité cartographique
+on:
+  push:
+    paths:
+      - 'coach-route-forecast/long-distance/corridor-capacity-v1*.mjs'
+      - 'coach-route-forecast/long-distance/storage-health-v1*.mjs'
+      - '.github/workflows/r29b2.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node --test coach-route-forecast/long-distance/corridor-capacity-v1.test.mjs coach-route-forecast/long-distance/storage-health-v1.test.mjs coach-route-forecast/long-distance/zone-windows-v1.test.mjs
