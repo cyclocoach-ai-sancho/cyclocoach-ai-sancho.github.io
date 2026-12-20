@@ -1,0 +1,23 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {prepareTurnWindows} from './turn-window-search-v1.mjs';
+const dataset='osm-'+'a'.repeat(64),snapshot='2026-12-01T00:00:00Z',originalDigest='b'.repeat(64),generation=1;
+const node=(id,lon,tags={})=>({type:'node',id,lat:49.001,lon,tags});
+const nodes=[node(1,.001),node(2,.002),node(3,.004),node(4,.005),node(5,.007),node(6,.009)];
+const way=(id,n,tags={})=>({type:'way',id,nodes:n,tags:{highway:'residential',surface:'asphalt',oneway:'yes',...tags}});
+const ways=[way(11,[1,2]),way(12,[2,3]),way(13,[3,4]),way(14,[4,5]),way(15,[5,6])];
+const a=[49,0,49.01,.006],b=[49,.003,49.01,.01],wp=n=>({lat:49.001,lon:n,ele:null});
+const first={schema:'CCAI-zone-window-v1',index:0,reason:'DEPART',originalDigest,firstOrdinal:0,lastOrdinal:5,first:wp(.001),last:wp(.004),bbox:a};
+const second={schema:first.schema,index:1,reason:'CONTINUITE-TECHNIQUE',originalDigest,firstOrdinal:5,lastOrdinal:10,first:wp(.004),last:wp(.009),bbox:b};
+const relation=(from,to,via)=>({type:'relation',id:100,tags:{type:'restriction',restriction:'no_right_turn'},members:[{type:'way',ref:from,role:'from'},{type:'node',ref:via,role:'via'},{type:'way',ref:to,role:'to'}]});
+function fixture(ws=ways,rs=[],f=first,s=second){const make=(id,bbox)=>({schema:'cyclocoach-map-pack-v1',profile:'road-exclusion-v3',id,dataset,snapshot,source:'synthetic',bbox,elements:[...nodes,...ws,...rs],elevations:[]});return {first:f,second:s,groups:[[make('left',a)],[make('right',b)]],source:{dataset,snapshot,ways:ws,relations:rs}}}
+const prepare=f=>prepareTurnWindows(f.first,f.second,f.groups,f.source,{generation});
+const e=(from,to,wayId)=>({from,to,wayId});
+const req={incomingEdge:e(1,2,11),currentOrdinal:4,targets:[{ordinal:8,outgoingEdge:e(5,6,15)}],expectedDataset:dataset,expectedSnapshot:snapshot,expectedGeneration:generation,expectedOriginalDigest:originalDigest};
+test('shared oriented arc counted exactly once and arrival state carried to forward original target',()=>{const p=prepare(fixture()),before=JSON.stringify(req),r=p.rejoin(req);assert.equal(p.summary.sharedDirectedEdges,1);assert.equal(r.reason,'CANDIDATE');assert.deepEqual(r.route.edges.map(x=>x.wayId),[12,13,14]);assert.deepEqual(r.route.edges.map(x=>x.transition),[false,true,false]);assert.equal(r.route.rejoinOrdinal,8);assert.equal(JSON.stringify(req),before);assert.equal(r.navigationAuthorized,false)});
+test('restriction immediately before seam cannot be bypassed by switching window',()=>{const p=prepare(fixture(ways,[relation(12,13,3)]));assert.equal(p.summary.compiledRestrictions,1);assert.equal(p.rejoin(req).reason,'NO-CANDIDATE-IN-WINDOWS')});
+test('restriction immediately after seam keeps incoming shared edge in new window',()=>{const p=prepare(fixture(ways,[relation(13,14,4)]));assert.equal(p.summary.compiledRestrictions,1);assert.equal(p.rejoin(req).reason,'NO-CANDIDATE-IN-WINDOWS')});
+test('restriction at outgoing original target prevents false rejoin',()=>{const p=prepare(fixture(ways,[relation(14,15,5)]));assert.equal(p.rejoin(req).route,null)});
+test('stale binding, invented incoming edge, previous target, interrupted or exhausted result fail closed',()=>{const p=prepare(fixture());for(const k of ['expectedDataset','expectedSnapshot','expectedGeneration','expectedOriginalDigest'])assert.equal(p.rejoin({...req,[k]:'wrong'}).reason,'STALE-BINDING');assert.equal(p.rejoin({...req,incomingEdge:e(2,1,11)}).reason,'INCOMING-EDGE-UNKNOWN');assert.equal(p.rejoin({...req,targets:[{ordinal:4,outgoingEdge:e(5,6,15)}]}).reason,'NO-FORWARD-TARGET');for(const r of [p.rejoin({...req,maxWork:1}),p.rejoin({...req,maxExpanded:1}),p.rejoin({...req,signal:{aborted:true}})])assert.equal(r.route,null)});
+test('explicit GPX gap, coverage gap, inconsistent revision, source omitted relation and gravel seam fail closed',()=>{for(const f of [fixture(ways,[],first,{...second,reason:'SEGMENT-EXPLICITE'}),fixture(ways,[],first,{...second,originalDigest:'c'.repeat(64)})])assert.throws(()=>prepare(f),/ZONE-RUPTURE/);assert.throws(()=>prepare(fixture(ways,[],first,{...second,bbox:[49,.003,49.01,.012]})),/NON-COUVERTE/);
+ const f=fixture(ways,[relation(12,13,3)]);assert.throws(()=>prepare({...f,source:{...f.source,relations:[]}}),/SOURCE-RESTRICTIONS-DIVERGENT/);assert.throws(()=>prepare({...f,source:{...f.source,snapshot:'2026-12-02T00:00:00Z'}}),/SOURCE-REVISION/);
+ const gravel=ways.map(w=>w.id===13?{...w,tags:{...w.tags,surface:'gravel'}}:w);assert.throws(()=>prepare(fixture(gravel)),/ZONE-SANS-TRANSITION/)});
