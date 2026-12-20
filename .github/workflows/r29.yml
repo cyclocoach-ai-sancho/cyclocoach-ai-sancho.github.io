@@ -1,0 +1,29 @@
+name: CycloCoach AI — contrôles R29 non actifs
+on:
+  push:
+    paths:
+      - 'coach-altitude-evidence/r29/**'
+      - 'coach-route-forecast/session/**'
+      - 'coach-route-forecast/prepare-r29.html'
+      - 'coach-route-forecast/ui-session-r29-v1.mjs'
+      - 'supplement/r29-*.mjs'
+      - '.github/workflows/r29.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Protocole, garde-fous et preuves passives
+        run: node --test coach-altitude-evidence/r29/*.test.mjs coach-route-forecast/session/passive-evidence-v2.test.mjs coach-route-forecast/session/package-r29-v1.test.mjs
+      - name: Installer Chromium
+        run: |
+          npm install --prefix "$RUNNER_TEMP/cyclocoach-ci" --no-audit --no-fund --save-exact playwright@1.56.1
+          "$RUNNER_TEMP/cyclocoach-ci/node_modules/.bin/playwright" install chromium
+      - name: Vérifier session isolée R29A2
+        run: CYCLOCOACH_PLAYWRIGHT="$RUNNER_TEMP/cyclocoach-ci" node supplement/r29-browser-run.mjs

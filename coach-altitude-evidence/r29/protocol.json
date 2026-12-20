@@ -1,0 +1,38 @@
+{
+  "schema": "CCAI-R29A1-protocol-v1",
+  "date": "2026-12-20",
+  "scope": "PILOTE-DESCRIPTIF-NON-ACTIVE",
+  "pointScreening": {
+    "plannedSites": 24,
+    "plannedSitesPerProvisionalBand": 3,
+    "distinctSitesPerReferenceBand": 3,
+    "readingsPerSite": 3,
+    "maxReferenceIntervalWidthGradePoints": 0.8
+  },
+  "windows": {
+    "spanM": [40, 100],
+    "minPairedDistinctSectionsPerBandPerScale": 3,
+    "minPairCoveragePlan": 0.8,
+    "maxAbsMedianSignedErrorGradePoints": 0.5,
+    "maxMedianAbsoluteErrorGradePoints": 0.5,
+    "maxP90WorstReferenceIntervalErrorGradePoints": 1.0,
+    "maxWrongBandRate": 0,
+    "note": "Objectifs pilotes conservateurs, pas une homologation. Chaque sens et échelle sont rapportés séparément; les sections communes ne sont pas indépendantes."
+  },
+  "field": {
+    "minTotalMinutes": 180,
+    "minMinutesPerCondition": 90,
+    "minObservedFraction": 0.95,
+    "minGpsAvailableFraction": 0.95,
+    "maxGpsUnobservedOrUnavailableMs": 30000,
+    "minHeartLinkedFraction": 0.95,
+    "minCadenceLinkedFraction": 0.95,
+    "minHeartValidFraction": 0.90,
+    "maxReconnectMs": 60000,
+    "minDeclaredVisibilityFraction": 0.90,
+    "mustReportCadenceValidAndUnknownSeparately": true,
+    "mustRecordBatteryPerCondition": true,
+    "noUndetectedProcessClosureClaim": true
+  },
+  "neverAuthorizes": ["coach", "navigation", "cadence-target", "voice-correction"]
+}
