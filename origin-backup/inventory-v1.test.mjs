@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {classifyNames,DATABASES,LOCAL_KEYS,STAGING,inspectOrigin} from './inventory-v1.mjs';
+test('inventory includes all declared sources, distinguishes absent / other / unknown / fixtures',()=>{
+ const r=classifyNames([{name:'CycloCoach',version:1},{name:'cyclocoach-new-unqualified',version:1},{name:STAGING,version:1},{name:'other-service',version:1},{name:'CycloCoach-GPX-C41-test-x',version:1}],['cyclocoach-known-ble-v1','cyclocoach-unqualified','unrelated','cyclocoach-terrain-ble-owner-v1']);
+ assert.equal(r.databases.length,29);assert.equal(r.localKeys.length,5);assert.equal(r.databases[0].version,1);assert.equal(r.databases[1].version,null);assert.deepEqual(r.unknownDatabases,['cyclocoach-new-unqualified']);assert.deepEqual(r.unknownLocalKeys,['cyclocoach-unqualified']);assert.equal(r.excludedFixtureCount,1);assert.equal(r.otherOriginDataRead,false);
+});
+test('no implicit request, no fallback blindly opening databases',async()=>{await assert.rejects(inspectOrigin(),/CONSENTEMENT/);await assert.rejects(inspectOrigin({explicit:true,idb:{},storage:{}}),/INDISPONIBLE/);assert.throws(()=>classifyNames([{name:'CycloCoach',version:1},{name:'CycloCoach',version:1}],[]),/DOUBLON/)});

@@ -1,0 +1,10 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {encodeRecord,decodeRecord} from './record-v1.mjs';
+import {assertExactBlob} from '../coach-route-forecast/long-distance/verified-seal-v1.mjs';
+test('exact FIT bytes, GPX File metadata, types, sparse arrays and special numbers',async()=>{
+ const b=new Uint8Array([0,255,37,128]),file=new File(['<gpx/>'],'original.gpx',{type:'application/gpx+xml',lastModified:12}),v={b:b.buffer,view:new Uint16Array(new Uint16Array([5,6,7]).buffer,2,2),file,blob:new Blob(['é'],{type:'text/plain'}),date:new Date(1),map:new Map([[1,'a']]),set:new Set([3]),arr:[,undefined,null],n:-0,nan:NaN,big:123n};
+ const raw=encodeRecord(v),out=await decodeRecord(raw);assert.deepEqual(new Uint8Array(out.b),b);assert.equal(out.file.name,file.name);assert.equal(out.file.lastModified,12);assert.equal(await out.file.text(),'<gpx/>');assert.equal(out.blob.type,'text/plain');assert.equal(await out.blob.text(),'é');assert.equal(out.view.byteOffset,2);assert.deepEqual([...out.view],[6,7]);assert.deepEqual(out.map,v.map);assert.deepEqual(out.set,v.set);assert.equal(0 in out.arr,false);assert.equal(1 in out.arr,true);assert.ok(Object.is(out.n,-0));assert.ok(Number.isNaN(out.nan));assert.equal(out.big,123n);await assertExactBlob(raw,encodeRecord(out));
+});
+test('refuse cycles, aliases and unhandled types rather than silently lose data',()=>{const c={};c.c=c;assert.throws(()=>encodeRecord(c),/REFERENCE/);const s={};assert.throws(()=>encodeRecord([s,s]),/REFERENCE/);assert.throws(()=>encodeRecord(/x/),/TYPE/);assert.throws(()=>encodeRecord(()=>1),/TYPE/)});
+test('reject truncated / trailing data',async()=>{const b=encodeRecord(new Blob(['abc']));await assert.rejects(decodeRecord(b.slice(0,b.size-1)));await assert.rejects(decodeRecord(new Blob([b,'!'])),/RESIDUELS/)});
+test('own proto named property preserved without prototype mutation',async()=>{const data=JSON.parse('{"__proto__":{"bad":true},"x":5}'),out=await decodeRecord(encodeRecord(data));assert.equal(Object.getPrototypeOf(out),Object.prototype);assert.equal(Object.hasOwn(out,'__proto__'),true);assert.equal({}.bad,undefined)});
