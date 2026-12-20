@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {derive,reviewBatch,fixtureRefs} from './context.mjs';
+const trace=n=>({type:'trace',segments:[Array.from({length:n},(_,i)=>({lat:48+i*.001,lon:2,ele:100}))]});
+const entries=[{id:'court',item:trace(50)},{id:'bon',item:trace(91)},{id:'long',item:trace(140)}];
+const duration=(example=true)=>({schema:'R27D-duration-evidence-v1',activationAuthorized:false,automaticPrescription:false,asOf:'2026-12-20',planning:{cautionToday:example?'AUCUNE-ALERTE-DECLAREE':'CONTEXTE-INSUFFISANT'},groups:[{kind:'road',recent:{support:true,middleObservedMs:1800000,referenceDate:'2026-12-18'},example:example?{nonActive:true,practice:'road',timerMs:1800000,sourceDate:'2026-12-18'}:null}]});
+const speed=(days=3)=>({schema:'R27G-speed-reference-v1',activationAuthorized:false,asOf:'2026-12-20',days,speed:20,referenceDate:'2026-12-18'});
+test('context example is a duration comparison only, not a training prescription',()=>{const r=derive(duration(),speed()),v=reviewBatch(entries,r);assert.equal(r.basis,'EXEMPLE-CONTEXTE');assert.equal(v.profileSelectedId,'bon');assert.equal(v.trainingValidated,false);assert.equal(v.roadValidated,false);assert.equal(v.navigationAuthorized,false)});
+test('historical comparison is still available but not a sports validation when context is missing',()=>{const r=derive(duration(false),speed()),v=reviewBatch(entries,r);assert.equal(r.basis,'REFERENCE-HISTORIQUE');assert.equal(v.closestId,'bon');assert.equal(v.profileSelectedId,null)});
+test('missing reference yields useful geometry without invented pace or winner',()=>{const r=derive(duration(false),speed(2)),v=reviewBatch(entries,r);assert.equal(r.basis,'DESCRIPTION');assert.equal(v.closestId,null);assert.equal(v.profiles.length,3);assert.ok(v.profiles.every(x=>x.minutes===null&&x.distanceKm>0))});
+test('fictional evidence remains separate, unmodified original',()=>{const before=JSON.stringify(entries),v=reviewBatch(entries,fixtureRefs());assert.equal(v.profileSelectedId,'bon');assert.equal(v.refs.basis,'FICTIF');assert.equal(JSON.stringify(entries),before);assert.equal(v.activationAuthorized,false)});
+test('revision mismatch and batch bounds rejected',()=>{assert.throws(()=>derive(duration(),{...speed(),asOf:'2026-12-19'}));assert.throws(()=>reviewBatch([],fixtureRefs()));assert.throws(()=>reviewBatch(Array(13).fill(entries[0]),fixtureRefs()))});
