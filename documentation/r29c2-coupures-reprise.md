@@ -1,0 +1,12 @@
+# R29C2 — A27-08, coupures réelles du processus du banc
+
+Le mécanisme R29C1A conserve la séparation des candidats et des sources. Nouvelle consultation locale, sans lecture des valeurs personnelles, des candidats INCOMPLETE, VERIFIED ou REVIEW (compteur incohérent). Aucun candidat incomplet n'est repris comme s'il était authentifié, ni promu sur son seul nombre de lignes. La suppression d'un candidat incomplet impose son identifiant et sa confirmation exacte ; elle est transactionnelle, limitée aux deux magasins du banc et interdite pour un candidat vérifié. Toute restauration générale, sa finalisation et ce nettoyage partagent un verrou exclusif. Les écritures du banc demandent une durabilité stricte IndexedDB ; ce n'est pas une garantie contre panne matérielle ou purge.
+
+Le test automatisé lance un vrai Chromium Linux dans un profil temporaire distinct et sur un serveur localhost de fixtures. Il sauvegarde des données fictives, télécharge réellement au moins le premier volume sur disque, suspend l'exécution à un point déterministe avec le débogueur du banc et envoie SIGKILL exclusivement au groupe de processus qu'il a lancé. Trois points distincts :
+- chiffrement du volume suivant, avant clôture ;
+- restauration après validation de la clôture et insertion de la première ligne ;
+- relecture du candidat après suppression du spool, avant promotion.
+
+Chaque relance réutilise le même profil isolé. Le protocole vérifie la source inchangée, le refus du volume orphelin et des ensembles mélangés, la nouvelle création complète (pas une reprise du même ensemble incomplet), le maintien des candidats interrompus en INCOMPLETE même si toutes les lignes existent, le ménage du spool abandonné à la nouvelle restauration, la restauration complète et exacte après redémarrage, la protection de la copie vérifiée, le refus de nettoyage sous verrou et l'effacement explicitement ciblé des candidats incomplets.
+
+L'essai porte sur une archive transversale fictive et le transport multivolume R29B1 ; les parcours longs R28V et l'arrêt forcé Android demanderont leur contrôle spécifique. Aucune conclusion de résistance à l'arrêt matériel, l'épuisement de batterie, la purge navigateur, la mémoire totale ou l'autonomie. Le redémarrage reconstruit un nouvel ensemble ou un nouveau candidat complet, sans reprise partielle d'un candidat interrompu. Aucune réintégration opérationnelle, activation, navigation, ni modification du test terrain R29A5.

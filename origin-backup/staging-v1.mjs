@@ -1,4 +1,5 @@
 // Restore into independent candidates only; never opens source DB for writing, never switches app.
+import {withRestoreLease} from './recovery-lock-v1.mjs';
 import {STAGING} from './inventory-v1.mjs';
 import {parseSnapshot,SNAPSHOT_SCHEMA} from './snapshot-v1.mjs';
 import {encodeRecord} from './record-v1.mjs';
@@ -8,11 +9,11 @@ import {sha} from '../supplement/container.mjs';
 import {withVolumeSpool} from '../coach-route-forecast/long-distance/volume-spool-v1.mjs';
 const ck=(b,m)=>{if(!b)throw Error(m)},active=signal=>!signal?.aborted;
 function open(idb){return new Promise((ok,no)=>{const r=idb.open(STAGING,1);let failed=false;r.onupgradeneeded=()=>{r.result.createObjectStore('candidates');r.result.createObjectStore('rows')};r.onblocked=()=>{failed=true;no(Error('RESTAURATION-OCCUPEE'))};r.onerror=()=>no(Error('RESTAURATION-BASE'));r.onsuccess=()=>{const db=r.result;if(failed||[...db.objectStoreNames].join(',')!=='candidates,rows'){db.close();no(Error('RESTAURATION-SCHEMA'));return}db.onversionchange=()=>db.close();ok(db)}})}
-function op(db,name,mode,fn){return new Promise((ok,no)=>{const tx=db.transaction(name,mode),s=tx.objectStore(name),r=fn(s);tx.oncomplete=()=>ok(r.result);tx.onabort=()=>no(Error('RESTAURATION-TRANSACTION'))})}
+function op(db,name,mode,fn){return new Promise((ok,no)=>{const tx=db.transaction(name,mode,{durability:mode==='readwrite'?'strict':'default'}),s=tx.objectStore(name),r=fn(s);tx.oncomplete=()=>ok(r.result);tx.onabort=()=>no(Error('RESTAURATION-TRANSACTION'))})}
 const get=(db,store,key)=>op(db,store,'readonly',s=>s.get(key));
 const add=(db,store,key,val)=>op(db,store,'readwrite',s=>s.add(val,key));
 async function complete(db,id,manifest){
- return new Promise((ok,no)=>{const tx=db.transaction('candidates','readwrite'),s=tx.objectStore('candidates'),r=s.get(id);r.onsuccess=()=>{if(r.result?.status!=='INCOMPLETE'){tx.abort();return}s.put({schema:SNAPSHOT_SCHEMA,status:'VERIFIED',manifest,activationAuthorized:false,liveRestorePerformed:false},id)};tx.oncomplete=ok;tx.onabort=()=>no(Error('RESTAURATION-CONFLIT'))});
+ return new Promise((ok,no)=>{const tx=db.transaction('candidates','readwrite',{durability:'strict'}),s=tx.objectStore('candidates'),r=s.get(id);r.onsuccess=()=>{if(r.result?.status!=='INCOMPLETE'){tx.abort();return}s.put({schema:SNAPSHOT_SCHEMA,status:'VERIFIED',manifest,activationAuthorized:false,liveRestorePerformed:false},id)};tx.oncomplete=ok;tx.onabort=()=>no(Error('RESTAURATION-CONFLIT'))});
 }
 // A compact local reread proof, independent of temporary OPFS file references.
 async function digest(blob,signal){
@@ -53,10 +54,13 @@ async function finalize(staged,{idb=globalThis.indexedDB,signal,progress=()=>{}}
 }
 export async function restoreOriginVolumes(files,password,options={}){
  ck(options.explicit===true&&active(options.signal),'CONSENTEMENT');
- const staged=await withVolumeSpool(async spool=>{
-  const closing=await readBackupVolumes(files,password,{explicit:true,signal:options.signal,progress:options.progress,onPart:(piece,header)=>spool.append(piece,header)});
-  const blob=await spool.finish(closing.totalBytes);return stageVerifiedSnapshot(blob,closing.meta,options);
+ return withRestoreLease(async()=>{
+  const staged=await withVolumeSpool(async spool=>{
+   const closing=await readBackupVolumes(files,password,{explicit:true,signal:options.signal,progress:options.progress,onPart:(piece,header)=>spool.append(piece,header)});
+   const blob=await spool.finish(closing.totalBytes);return stageVerifiedSnapshot(blob,closing.meta,options);
+  },options);
+  ck(staged.temporaryRemoved===true,'RESTAURATION-NETTOYAGE');
+  const proof=await finalize(staged.result,options);
+  return {...proof,abandonedTemporaryFilesRemoved:staged.abandonedRemoved};
  },options);
- ck(staged.temporaryRemoved===true,'RESTAURATION-NETTOYAGE');
- return finalize(staged.result,options);
 }
