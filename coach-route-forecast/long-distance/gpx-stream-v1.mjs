@@ -36,8 +36,8 @@ async function* tokens(blob){
 }
 // Selection follows existing GPX item semantics: track-N or route-N, zero based per type.
 // Each yield is a decoded point; exhaustion proves the entire restricted XML structure was read.
-export async function* readGPXEvents(blob,{selection,signal}={}){
- ck(/^(track|route)-(0|[1-9]\d*)$/.test(selection??''),'SELECTION');let stack=[],rootSeen=false,rootClosed=false,firstToken=true,rootNS='',tracks=0,routes=0,selected=false,points=0,usable=false,previous=null;
+export async function* readGPXEvents(blob,{selection,signal,inventoryOnly=false}={}){
+ ck(inventoryOnly===true||/^(track|route)-(0|[1-9]\d*)$/.test(selection??''),'SELECTION');let stack=[],rootSeen=false,rootClosed=false,firstToken=true,rootNS='',tracks=0,routes=0,selected=false,points=0,usable=false,previous=null;
  const parent=()=>stack.at(-1),is=(f,n)=>f?.uri===rootNS&&f.local===n;
  const aborted=()=>ck(!signal?.aborted,'IMPORT-INTERROMPU');
  for await(const tok of tokens(blob)){aborted();const f=parent();
@@ -58,7 +58,7 @@ export async function* readGPXEvents(blob,{selection,signal}={}){
   const n=namespace(t.name,ns),a=new Set();for(const k of t.attrs.keys()){if(k==='xmlns'||k.startsWith('xmlns:'))continue;const q=namespace(k,ns,true),key=q.uri+'|'+q.local;ck(!a.has(key),'XML-ATTRIBUT');a.add(key)}
   const frame={...n,name:t.name,ns};
   if(!f){ck(!rootSeen&&n.local==='gpx'&&NS.has(n.uri),'GPX-RACINE');rootSeen=true;rootNS=n.uri;frame.root=true;const v=t.attrs.get('version');ck(v===undefined||['1.0','1.1'].includes(v),'GPX-VERSION');ck(!(rootNS.endsWith('/1/0')&&v==='1.1'||rootNS.endsWith('/1/1')&&v==='1.0'),'GPX-VERSION')}
-  else if(f.root&&n.uri===rootNS&&['trk','rte'].includes(n.local)){frame.item=true;frame.selected=(n.local==='trk'?'track-'+tracks++:'route-'+routes++)===selection;if(frame.selected)selected=true;if(n.local==='rte'){frame.segment=true;frame.first=true}}
+  else if(f.root&&n.uri===rootNS&&['trk','rte'].includes(n.local)){frame.item=true;const itemId=n.local==='trk'?'track-'+tracks++:'route-'+routes++;frame.selected=!inventoryOnly&&itemId===selection;if(frame.selected)selected=true;if(n.local==='rte'){frame.segment=true;frame.first=true}}
   else if(f.item&&is(f,'trk')&&n.uri===rootNS&&n.local==='trkseg'){frame.segment=true;frame.first=true;frame.selected=f.selected}
   else if(f.segment&&n.uri===rootNS&&(is(f,'trkseg')&&n.local==='trkpt'||is(f,'rte')&&n.local==='rtept')){const lat=number(t.attrs.get('lat')),lon=number(t.attrs.get('lon'));ck(lat!==null&&lon!==null&&Math.abs(lat)<=90&&Math.abs(lon)<=180,'GPX-COORDONNEE');frame.point={lat,lon,ele:null};frame.selected=f.selected;frame.segmentFrame=f}
   else if(f.point&&n.uri===rootNS&&n.local==='ele'){ck(!f.eleSeen,'GPX-ALTITUDE');f.eleSeen=true;frame.elevation=true;frame.value=''}
@@ -66,5 +66,10 @@ export async function* readGPXEvents(blob,{selection,signal}={}){
   stack.push(frame);
   if(t.closed){if(frame.point&&frame.selected){const event={...frame.point,segmentStart:f.first};f.first=false;if(!event.segmentStart&&previous&&(previous.lat!==event.lat||previous.lon!==event.lon))usable=true;previous=event;points++;yield event}stack.pop();if(frame.root)rootClosed=true}
  }
- aborted();ck(rootSeen&&rootClosed&&!stack.length,'XML-TRONQUE');ck(selected&&points>=2&&usable,'GPX-SELECTION-INEXPLOITABLE');
+ aborted();ck(rootSeen&&rootClosed&&!stack.length,'XML-TRONQUE');if(!inventoryOnly)ck(selected&&points>=2&&usable,'GPX-SELECTION-INEXPLOITABLE');return {tracks,routes};
+}
+
+// Whole-document structural check without retaining tracks or selecting one silently.
+export async function inspectGPXInventory(blob,{signal}={}){
+ const it=readGPXEvents(blob,{signal,inventoryOnly:true});const r=await it.next();ck(r.done&&r.value.tracks+r.value.routes>0,'GPX-SANS-TRACE');return r.value
 }

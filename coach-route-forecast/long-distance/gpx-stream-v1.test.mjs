@@ -28,3 +28,7 @@ test('over 100000 points and 20 MiB, bounded stages without whole-file text/arra
  for await(const s of partition(readGPXEvents(blob,{selection:'track-0'}),{originalDigest:'a'.repeat(64),maxPoints:10000})){assert.ok(s.body.points.length<=10000);last=s;n++}
  assert.equal(last.body.lastOrdinal,109999);assert.ok(n>10);
 });
+test('inventory counts tracks and routes without selecting or retaining geometry; malformed documents refused',async()=>{
+ const {inspectGPXInventory}=await import('./gpx-stream-v1.mjs');const xml='<gpx><trk><trkseg>'+point()+point(49.001)+'</trkseg></trk><rte><rtept lat="49" lon="0"/><rtept lat="49.001" lon="0"/></rte><trk/></gpx>';
+ assert.deepEqual(await inspectGPXInventory(new Blob([xml])),{tracks:2,routes:1});await assert.rejects(inspectGPXInventory(new Blob([xml.slice(0,-2)])));await assert.rejects(inspectGPXInventory(new Blob(['<gpx/>'])),/SANS-TRACE/);
+});

@@ -856,6 +856,7 @@ export const mapStore={readGraph:async()=>({status:'VERIFIED',view:{knownArchive
  await ctx.setOffline(true);try{const r=await p.evaluate(()=>globalThis.r28oRun());assert.deepEqual(r,{mode:'RACCORDEMENT-CANDIDAT',ordinal:6,transition:false,active:false,loss:'GPS-INDISPONIBLE',stale:false})}finally{await ctx.setOffline(false)}
  console.log('RESULT-UI R28O passive single-window local rejoin after IndexedDB reload offline, exact downstream target, no stale proposal after GPS loss');
  const {exerciseSession}=await import('./session-browser.mjs');await exerciseSession(browser,root);
+ const {exerciseLongUI}=await import('./long-ui-browser.mjs');await exerciseLongUI(browser,root);
  console.log('RESULT-UI R27U shared context, route weather preparation without consent no request, optional GPX, unchanged copies');
  console.log('RESULT-UI R27T real archive-context worker with synthetic map, terrain inventory, distinct fictional terrain goal, optional GPX, unchanged copies and no outside calls');
  console.log('RESULT-UI R27S mixed selection fixture separate from real local references, same departure loop generation and multi-import profiles, no activation, copies unchanged');
