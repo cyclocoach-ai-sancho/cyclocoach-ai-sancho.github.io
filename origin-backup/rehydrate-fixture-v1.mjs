@@ -53,9 +53,9 @@ const metaStore={name:'keys',keyPath:null,autoIncrement:false,indexes:[]};
 function firstRow(db,store,after,hasAfter){
  return new Promise((ok,no)=>{const tx=db.transaction(store,'readonly'),r=tx.objectStore(store).openCursor(hasAfter?keyRange.lowerBound(after,true):undefined);let value=null;tx.oncomplete=()=>ok(value);tx.onabort=()=>no(tx.error??Error('FIXTURE-LECTURE'));r.onsuccess=()=>{const c=r.result;if(c)value=[c.primaryKey,c.value]}});
 }
-export async function rehydrateFixtureVolumes(files,password,{explicit=false,fixtureOnly=false,idb=globalThis.indexedDB,storage,locks,signal,progress=()=>{},probe=async()=>{}}={}){
+export async function rehydrateFixtureVolumes(files,password,{explicit=false,fixtureOnly=false,idb=globalThis.indexedDB,storage,locks,signal,progress=()=>{},probe=async()=>{},beforeFixtureCreation=async()=>{}}={}){
  ck(explicit===true&&fixtureOnly===true&&active(signal),'CONSENTEMENT-FIXTURE');
- ck(typeof idb?.databases==='function'&&keyRange&&typeof probe==='function','FIXTURE-INDISPONIBLE');
+ ck(typeof idb?.databases==='function'&&keyRange&&typeof probe==='function'&&typeof beforeFixtureCreation==='function','FIXTURE-INDISPONIBLE');
  return withRestoreLease(async()=>{
   const uuid=crypto.randomUUID(),created=[],targets=new Map(),expected=new Map();let localName,manifest,format,api,localDigest,result,problem,cleanupProblem;
   try{
@@ -67,11 +67,14 @@ export async function rehydrateFixtureVolumes(files,password,{explicit=false,fix
     const present=manifest.databases.filter(d=>d.version!==null);
     ck(closing.meta.rows===manifest.rowCount&&closing.meta.databases===present.length&&closing.meta.sourceByteComparison===true&&closing.meta.atomicAcrossDatabases===false,'CLOTURE-MANIFESTE');
     const existing=new Set((await idb.databases()).map(x=>x.name));
-    for(const [i,d] of present.entries()){
-     ck(active(signal),'INTERROMPU');const name=freshName(d.name,i,uuid);ck(!existing.has(name),'FIXTURE-DEJA-PRESENTE');
-     const db=await createDb(idb,name,d.stores);created.push(name);targets.set(d.name,name);expected.set(d.name,new Map(d.stores.map(s=>[s.name,[]])));db.close();
+    const names=present.map((d,i)=>({d,name:freshName(d.name,i,uuid)}));localName=freshName('local','local',uuid);
+    const allNames=[...names.map(x=>x.name),localName];ck(new Set(allNames).size===allNames.length&&allNames.every(n=>!existing.has(n)),'FIXTURE-DEJA-PRESENTE');
+    // Optional fixture-journal hook: persist the exact planned temporary names
+    // before creating any of them. Existing banks use the default no-op.
+    await beforeFixtureCreation(Object.freeze(allNames.slice()));ck(active(signal),'INTERROMPU');
+    for(const {d,name} of names){
+     ck(active(signal),'INTERROMPU');const db=await createDb(idb,name,d.stores);created.push(name);targets.set(d.name,name);expected.set(d.name,new Map(d.stores.map(s=>[s.name,[]])));db.close();
     }
-    localName=freshName('local','local',uuid);ck(!existing.has(localName),'FIXTURE-DEJA-PRESENTE');
     const local=await createDb(idb,localName,[metaStore]);created.push(localName);try{for(const x of manifest.local)await transaction(local,'keys','readwrite',s=>s.add(x,x.key))}finally{local.close()}
     localDigest=await digest(api.encode(manifest.local),signal);
     // Re-parse authenticated records; IDB itself validates inline keys, index

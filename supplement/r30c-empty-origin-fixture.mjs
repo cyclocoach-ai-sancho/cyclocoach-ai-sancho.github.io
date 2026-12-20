@@ -16,20 +16,21 @@ const remove=name=>new Promise((ok,no)=>{const r=indexedDB.deleteDatabase(name);
 async function readSchemaAndRows(db){
  const names=[...db.objectStoreNames];return read(db,names,tx=>{const result=[];for(const name of names){const s=tx.objectStore(name),rows=[],indexes=[...s.indexNames].map(i=>{const x=s.index(i);return {name:i,keyPath:x.keyPath,unique:x.unique,multiEntry:x.multiEntry}});result.push({name,keyPath:s.keyPath,autoIncrement:s.autoIncrement,indexes,rows});const cursor=s.openCursor();cursor.onsuccess=()=>{const c=cursor.result;if(c){rows.push([c.primaryKey,c.value]);c.continue()}}}return ()=>result})
 }
-export async function materializeEmptyLoopbackFixture(files,password,{explicit=false,fixtureOnly=false,exclusiveFixtureConfirmed=false,signal,progress=()=>{}}={}){
+export async function materializeEmptyLoopbackFixture(files,password,{explicit=false,fixtureOnly=false,exclusiveFixtureConfirmed=false,signal,progress=()=>{},beforeFixtureCreation=async()=>{},beforeTargetCreation=async()=>{},beforeLocalWrite=async()=>{}}={}){
  ck(explicit===true&&fixtureOnly===true&&exclusiveFixtureConfirmed===true&&globalThis.location?.protocol==='http:'&&globalThis.location?.hostname==='127.0.0.1'&&active(signal),'FIXTURE-LOOPBACK-REQUIS');
  const before=await prepareEmptyOriginRestore(files,password,{explicit:true,signal,progress});ck(before.eligibleForEmptyTargetTest,'GENERATEUR-A-QUALIFIER');
  const created=[],keysWritten=[];let result,problem,cleanupError;
  try{
-  const verified=await rehydrateFixtureVolumes(files,password,{explicit:true,fixtureOnly:true,signal,progress,probe:async(targets,{localFixture,format})=>{
+  const verified=await rehydrateFixtureVolumes(files,password,{explicit:true,fixtureOnly:true,signal,progress,beforeFixtureCreation,probe:async(targets,{localFixture,format})=>{
    ck(format===before.format&&(await inspectEmptyRecoveryTarget({explicit:true,signal})).empty,'CIBLE-MODIFIEE');
    for(const [name,fixture] of Object.entries(targets)){
     ck(active(signal),'INTERROMPU');const original=await openExisting(fixture);let stores;
     try{stores=await readSchemaAndRows(original)}finally{original.close()}
+    ck(!(await indexedDB.databases()).some(x=>x.name===name),'CIBLE-EXISTANTE');await beforeTargetCreation(name);ck(active(signal)&&!(await indexedDB.databases()).some(x=>x.name===name),'CIBLE-EXISTANTE');
     const db=await destination(name,stores);created.push(name);try{for(const s of stores)for(const [key,value] of s.rows){ck(active(signal),'INTERROMPU');await insert(db,s.name,key,value,s.keyPath)}}finally{db.close()}
     progress(created.length,before.databases,'materialisation-fixture');
    }
-   const local=await openExisting(localFixture);try{const entries=await read(local,['keys'],tx=>{const r=tx.objectStore('keys').getAll();return ()=>r.result});for(const x of entries){ck(LOCAL_KEYS.includes(x.key)&&localStorage.getItem(x.key)===null&&active(signal),'CIBLE-LOCAL-MODIFIEE');if(x.present){localStorage.setItem(x.key,x.value);keysWritten.push({key:x.key,value:x.value})}}}finally{local.close()}
+   const local=await openExisting(localFixture);try{const entries=await read(local,['keys'],tx=>{const r=tx.objectStore('keys').getAll();return ()=>r.result});for(const x of entries){ck(LOCAL_KEYS.includes(x.key)&&localStorage.getItem(x.key)===null&&active(signal),'CIBLE-LOCAL-MODIFIEE');if(x.present){await beforeLocalWrite(x.key,x.value);ck(localStorage.getItem(x.key)===null&&active(signal),'CIBLE-LOCAL-MODIFIEE');localStorage.setItem(x.key,x.value);keysWritten.push({key:x.key,value:x.value})}}}finally{local.close()}
    const version=formats.get(format);ck(version,'ARCHIVE-FORMAT');const captured=await version.captureSnapshot({explicit:true,idleConfirmed:true,signal});
    ck(await recoverySnapshotDigest(captured.blob,signal)===before.snapshotDigest,'CIBLE-COMPARAISON');
   }});

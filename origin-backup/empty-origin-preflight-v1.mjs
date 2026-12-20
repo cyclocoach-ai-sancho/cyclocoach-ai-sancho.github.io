@@ -31,6 +31,7 @@ export async function prepareEmptyOriginRestore(files,password,{explicit=false,i
   ck(closing.meta.rows===manifest.rowCount&&closing.meta.databases===databases&&closing.meta.sourceByteComparison===true&&closing.meta.atomicAcrossDatabases===false,'CLOTURE-MANIFESTE');
   const generator=await assessAutoIncrementManifest(manifest,{memoryStores});
   return {format:manifest.schema,databases,rows:manifest.rowCount,localKeysPresent:manifest.local.filter(x=>x.present).length,bytes:closing.totalBytes,
+   targetDatabaseNames:manifest.databases.filter(d=>d.version!==null).map(d=>d.name),targetLocalKeys:manifest.local.filter(x=>x.present).map(x=>x.key),
    snapshotDigest:await recoverySnapshotDigest(blob,signal),generator};
  },{explicit:true,storage,locks,signal});
  ck(active(signal)&&verified.temporaryRemoved,'RELECTURE-NETTOYAGE');
