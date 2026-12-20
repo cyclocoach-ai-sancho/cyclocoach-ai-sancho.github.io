@@ -52,12 +52,12 @@ export async function makePackV4(rawSource,bbox,{id,source}={}){
  const body={schema:SCHEMA,profile:PROFILE,id,dataset:rawSource.dataset,snapshot:rawSource.snapshot,source,bbox,elements:[...refs].sort((a,b)=>a-b).map(n=>nodes.get(n)).concat(ways.sort((a,b)=>a.id-b.id),rel.sort((a,b)=>a.id-b.id)),elevations};
  return sealPackV4(body)
 }
-export async function rebuildV4FromPacks(raws){
+export async function rebuildV4FromPacks(raws,{includeSource=false}={}){
  ck(Array.isArray(raws)&&raws.length,'V4-NO-PACK');const seen=new Set(),elements=new Map(),elevations=new Map(),boxes=[];let descriptor=null;
  for(const raw of raws){const {body,meta}=await verifyPackV4(raw);const desc=[meta.dataset,meta.snapshot,meta.source,meta.profile];if(descriptor===null)descriptor=desc;ck(canonicalV4(desc)===canonicalV4(descriptor)&&!seen.has(meta.id),'V4-MIXED-REVISION-OR-DUPLICATE');seen.add(meta.id);boxes.push(body.bbox);
   for(const x of body.elements){const k=x.type+':'+x.id;ck(!elements.has(k)||canonicalV4(elements.get(k))===canonicalV4(x),'V4-CONFLICTING-ELEMENT');elements.set(k,x)}
   for(const [id,z] of body.elevations){ck(!elevations.has(id)||elevations.get(id)===z,'V4-CONFLICTING-ELEVATION');elevations.set(id,z)}
  }
  const all=[...elements.values()],source={dataset:descriptor[0],snapshot:descriptor[1],boxes,nodes:all.filter(e=>e.type==='node'),ways:all.filter(e=>e.type==='way'),relations:all.filter(e=>e.type==='relation')};
- const graph=buildSourceRoadGraph(source);return {graph,descriptor,packCount:seen.size,elevationCount:elevations.size,...guard()}
+ const graph=buildSourceRoadGraph(source);return {graph,...(includeSource===true?{source}:{}),descriptor,packCount:seen.size,elevationCount:elevations.size,...guard()}
 }
