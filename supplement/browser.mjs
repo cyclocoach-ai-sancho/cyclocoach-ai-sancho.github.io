@@ -630,6 +630,8 @@ self.onmessage=({data})=>{const unit=data.type==='read'?'season':data.unit,ps=pe
   return {absent,preview,saved:saved.status==='VERIFIED',reopened:reopened.status==='VERIFIED',again:again.alreadyPresent,exact:hash===originalHash,corrupt,productionAbsent:!await exists(DB)}
  });
  assert.ok(Object.values(storeTest).every(Boolean));assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);assert.equal(routeCalls,1);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ await p.goto(next+'coach-altitude-evidence/index.html');await p.getByRole('button',{name:'Vérifier les références de pente'}).click();await p.getByText('R27N · ALTITUDES-OK · CARTE-ABSENTE · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);assert.equal(routeCalls,1);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ console.log('RESULT-UI R27N prior-only historical grade candidate diagnostic, absent local map explicit, unchanged copies and no outside calls');
  console.log('RESULT-UI R27M explicit immutable local map ZIP store, absent read no creation, preview and wrong file no write, verified re-open, idempotence and corruption refusal, other copies unchanged');
  console.log('RESULT-UI R27L verified ZIP and graph loop diagnostic, synthetic and unpinned imported lot distinguished, no writes or outside calls');
  console.log('RESULT-UI R27K fictional and personal GPX modes separate, invalid file refused, slope profile and earlier archive proximity, no writes or outside calls');
