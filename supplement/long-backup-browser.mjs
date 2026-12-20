@@ -9,7 +9,7 @@ export async function exerciseLongBackup(browser,root){
  const server=createServer(async(req,res)=>{
   try{const u=new URL(req.url,origin),path=u.pathname.slice(1),absolute=resolve(root,path);
    if(u.search||relative(root,absolute).startsWith('..'))throw Error();
-   const bytes=path==='seed.html'?'<html><title>Backup test</title><input id="file" type="file"></html>':await readFile(absolute);
+   const bytes=path==='seed.html'?'<html><title>Backup test</title><input id="file" type="file"><input id="volumes" type="file" multiple></html>':await readFile(absolute);
    res.writeHead(200,{'Content-Type':path.endsWith('.html')?'text/html':'text/javascript','Cache-Control':'no-store'});res.end(bytes)
   }catch{res.writeHead(404);res.end()}
  });
@@ -26,6 +26,14 @@ export async function exerciseLongBackup(browser,root){
    const a=document.createElement('a');a.id='export';a.href=URL.createObjectURL(backup);a.download='voyage.ccal';a.textContent='Export';document.body.append(a);
    return {id:meta.id,xml,tail:meta.tailDigest,saved};
   });
+  const large=await p.evaluate(async()=>{
+   const base='/coach-route-forecast/long-distance/',{journeyStore}=await import(base+'storage-v1.mjs'),{importJourney}=await import(base+'import-v1.mjs'),{exportJourneyVolumes}=await import(base+'journey-backup-volumes-v1.mjs');
+   const xml='<gpx><metadata><desc>'+'x'.repeat(70000)+'</desc></metadata><trk><trkseg><trkpt lat="49" lon="0"/><trkpt lat="49.001" lon="0"/></trkseg><trkseg><trkpt lat="49.002" lon="0"/></trkseg></trk></gpx>',s=journeyStore(),{meta}=await importJourney(s,new Blob([xml]),{selection:'track-0',explicit:true});await s.saveProgress(meta.id,1,2,{explicit:true,expectedRevision:0});
+   let n=0;for await(const v of exportJourneyVolumes(s,meta.id,'synthetic only long password',{explicit:true,volumeBytes:65536})){const a=document.createElement('a');a.id='volume-'+n;a.href=URL.createObjectURL(v.file);a.download=v.name;a.textContent='Export volume '+n;document.body.append(a);n++}
+   return {id:meta.id,xml,count:n}
+  });
+  assert.equal(large.count,3);const volumePaths=[];
+  for(let i=0;i<large.count;i++){const dl=p.waitForEvent('download');await p.locator('#volume-'+i).click();const name=resolve(dir,'volume-'+i+'.ccav');await (await dl).saveAs(name);volumePaths.push(name)}
   const dl=p.waitForEvent('download');await p.locator('#export').click();await (await dl).saveAs(file);assert.ok((await readFile(file)).length>0);await src.close();src=null;
   dst=await context();const q=await dst.newPage();await q.goto(origin+'/seed.html');await q.locator('#file').setInputFiles(file);
   const proof=await q.evaluate(async expected=>{
@@ -91,6 +99,20 @@ export async function exerciseLongBackup(browser,root){
    return true;
   },{expected,prefixes}));
   console.log('RESULT-RESUME R28R interruption at 0/1/2 stages, reload, explicit exact resume, divergent prefix and duplicate refused, checkpoint atomic');
+  await q.locator('#volumes').setInputFiles(volumePaths);
+  assert.ok(await q.evaluate(async large=>{
+   const base='/coach-route-forecast/long-distance/',{resumableJourneyStore}=await import(base+'storage-resume-v1.mjs'),{restoreJourneyVolumes}=await import(base+'journey-backup-volumes-v1.mjs'),s=resumableJourneyStore({dbName:'cyclocoach-long-journeys-v1-fixture-volumes'}),f=[...document.querySelector('#volumes').files],pass='synthetic only long password';
+   const check=(v,m)=>{if(!v)throw Error(m)},reject=async(fn,pattern)=>{try{await fn()}catch(e){check(pattern.test(e.message),'unexpected '+e.message);return}throw Error('accepted bad volumes')};
+   check(await s.meta(large.id)===null,'isolated');
+   await reject(()=>restoreJourneyVolumes(s,f.slice(0,-1),pass,{explicit:true}),/VOLUME-INCOMPLET/);
+   await reject(()=>restoreJourneyVolumes(s,[f[1],f[0],f[2]],pass,{explicit:true}),/VOLUME-CHAINE/);
+   check(await s.meta(large.id)===null,'incomplete wrote journey');
+   const r=await restoreJourneyVolumes(s,f,pass,{explicit:true});
+   check(r.meta.status==='stored'&&r.progress.token.ordinal===2&&r.positionRequiresReconfirmation&&!r.activationAuthorized&&await (await s.original(large.id)).text()===large.xml,'volume restore');
+   await reject(()=>restoreJourneyVolumes(s,f,pass,{explicit:true,resumeIncomplete:true}),/SAUVEGARDE-EXISTANTE/);
+   return true
+  },large));
+  console.log('RESULT-VOLUMES R28T real downloaded set, separate profile, missing closure and out-of-order rejected before journey writes, exact GPX/progress');
   assert.equal(external.length,0);console.log('RESULT-BACKUP R28Q encrypted download, separate browser profile, exact GPX and progress, wrong password/tamper/truncation/duplicate rejected, reload; no external traffic');
  }finally{await src?.close();await dst?.close();await new Promise(r=>server.close(r));await rm(dir,{recursive:true,force:true})}
 }
