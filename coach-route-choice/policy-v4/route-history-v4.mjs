@@ -3,6 +3,7 @@ import {projectSourceWay,buildHistoryIndex,prepareTimedPair,matchHistoricalSampl
 import {coversBox} from '../../coach-route-forecast/long-distance/zone-windows-v1.mjs';
 import {rebuildV4FromPacks} from './pack-v4.mjs';
 import {splitSelectedAxisV4} from './projected-departure-v4.mjs';
+import {footprintFromValidatedEdgesV4} from './route-footprint-v4.mjs';
 import {metres} from '../../coach-route-weather/legacy/gpx.mjs';
 const ck=(b,m)=>{if(!b)throw Error(m)};
 const int=x=>Number.isSafeInteger(x)&&x>0,key=e=>e.from+':'+e.to+':'+e.wayId,physical=(a,b,w)=>Math.min(a,b)+':'+Math.max(a,b)+':'+w;
@@ -57,7 +58,7 @@ export async function prepareRouteHistoryV4(raws,{maxIndexEntries=2500000,signal
   rides.set(id,intervals);totalSamples+=samples;exactSamples+=exact;retainedSamples+=retained;sampledM+=dist;withinM+=within;exactM+=em;retainedM+=rm;
   return result('RECORDED',{samples,exactSamples:exact,retainedSamples:retained})
  }
- function evaluateRoute(route,{projection=null}={}){
+ function evaluateRoute(route,{projection=null,rideId=null}={}){
   ck(route&&Array.isArray(route.edges)&&route.edges.length>=3&&Number.isFinite(route.distanceKm)&&route.distanceKm>0&&route.activationAuthorized===false,'ROUTE');
   let active=graph,split=null;
   if(projection!==null){split=splitSelectedAxisV4(graph,projection);ck(projection.virtual===split.projection.virtual&&projection.virtualNodeId===split.projection.virtualNodeId&&metres(projection.position,split.projection.position)<.001,'PROJECTION-BINDING');active=split.graph;ck(route.edges[0].from===split.departureNode,'PROJECTION-DEPARTURE')}
@@ -86,7 +87,7 @@ export async function prepareRouteHistoryV4(raws,{maxIndexEntries=2500000,signal
   ck(Math.abs(distanceM/1000-route.distanceKm)<1e-6,'DISTANCE');
   const maxRideM=[...perRide.values()].reduce((a,b)=>Math.max(a,b),0),hasEvidence=retainedSamples>0;
   ck(knownM<=distanceM+1e-5&&maxRideM<=knownM+1e-5,'OVERLAP');
-  return {distanceKm:distanceM/1000,elevationGain:null,mainRoadKm:mainM/1000,preferredLocalKm:localM/1000,surfaceUnreportedKm:unknownSurfaceM/1000,positions,recordedOverlapKm:knownM/1000,noIdentifiedPassageKm:Math.max(0,distanceM-knownM)/1000,largestSingleRideOverlapKm:maxRideM/1000,recordedOverlapShare:knownM/distanceM,largestSingleRideOverlapShare:maxRideM/distanceM,ridesCompared:rides.size,ridesWithOverlap:perRide.size,historyStatus:!hasEvidence?'NO-QUALIFIED-HISTORY':knownM>0?'OBSERVED-OVERLAP':'NO-EXACT-OVERLAP-IDENTIFIED',...guard()}
+  return {footprint:footprintFromValidatedEdgesV4(graph,descriptor,es,split),specificRideKnown:rideId!==null&&rides.has(rideId),specificRideOverlapKm:rideId!==null&&rides.has(rideId)?(perRide.get(rideId)??0)/1000:null,distanceKm:distanceM/1000,elevationGain:null,mainRoadKm:mainM/1000,preferredLocalKm:localM/1000,surfaceUnreportedKm:unknownSurfaceM/1000,positions,recordedOverlapKm:knownM/1000,noIdentifiedPassageKm:Math.max(0,distanceM-knownM)/1000,largestSingleRideOverlapKm:maxRideM/1000,recordedOverlapShare:knownM/distanceM,largestSingleRideOverlapShare:maxRideM/distanceM,ridesCompared:rides.size,ridesWithOverlap:perRide.size,historyStatus:!hasEvidence?'NO-QUALIFIED-HISTORY':knownM>0?'OBSERVED-OVERLAP':'NO-EXACT-OVERLAP-IDENTIFIED',...guard()}
  }
  function compareCandidates(candidates,{targetKm}={}){
   ck(Array.isArray(candidates)&&Number.isFinite(targetKm)&&targetKm>0,'CANDIDATES');
