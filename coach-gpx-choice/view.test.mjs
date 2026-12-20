@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {compareProposals} from './view.mjs';
+const trace=(n,step=0)=>({type:'trace',segments:[Array.from({length:n},(_,i)=>({lat:48+i*.001,lon:2,ele:100+i*step}))]});
+const target={practice:'road',speedKmh:20,minutesMin:27,minutesMax:33,maxAscent:150};
+test('chooses compliant proposal nearest time target and preserves original',()=>{const entries=[{id:'court',item:trace(50)},{id:'bon',item:trace(91)},{id:'trop-long',item:trace(140)}],raw=JSON.stringify(entries);const v=compareProposals(entries,target);assert.equal(v.selectedId,'bon');assert.equal(v.bestId,'bon');assert.equal(v.roadValidated,false);assert.equal(v.navigationAuthorized,false);assert.equal(JSON.stringify(entries),raw)});
+test('one GPX or no compatible GPX, never force validation',()=>{assert.equal(compareProposals([{id:'seul',item:trace(91)}],target).selectedId,'seul');const v=compareProposals([{id:'court',item:trace(50)}],target);assert.equal(v.bestId,'court');assert.equal(v.selectedId,null)});
+test('missing altitude remains unknown, known alternative preferred',()=>{const t=trace(91);t.segments[0][10].ele=null;const v=compareProposals([{id:'incomplet',item:t},{id:'complet',item:trace(91)}],target);assert.equal(v.selectedId,'complet');assert.equal(v.results[0].status,'A-COMPLETER');assert.equal(compareProposals([{id:'incomplet',item:t}],target).selectedId,null)});
+test('steep profile may defeat closer duration',()=>{const v=compareProposals([{id:'raide',item:trace(90,10)},{id:'plat',item:trace(90)}],{...target,maxAscent:null,steepMaxKm:0});assert.equal(v.selectedId,'plat')});
+test('refuses invalid GPX separately and an absent objective or duplicate IDs',()=>{const entries=[{id:'mauvais',item:{type:'itineraire',segments:[]}},{id:'bon',item:trace(91)}];assert.equal(compareProposals(entries,target).selectedId,'bon');assert.equal(compareProposals(entries,target).results[0].status,'TRACE-REFUSEE');assert.throws(()=>compareProposals(entries,{}));assert.throws(()=>compareProposals([entries[0],entries[0]],target))});

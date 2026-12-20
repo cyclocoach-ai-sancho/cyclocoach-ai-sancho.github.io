@@ -7,7 +7,7 @@ const {chromium}=await import(pathToFileURL(resolve(process.env.CYCLOCOACH_PLAYW
 const old='https://sancho-svg.github.io/cyclocoach-test/',next='https://cyclocoach-ai-sancho.github.io/',root=fileURLToPath(new URL('../',import.meta.url));
 const browser=await chromium.launch({headless:true});
 try{
- const ctx=await browser.newContext({viewport:{width:360,height:740},serviceWorkers:'block',acceptDownloads:true});let outside=0,fragmentRequests=0,staleReader=false,staleNewReader=false,comparisonFixture=false,climbPeriodFixture=false,blockDemandModule=false,choiceModuleFailures=0;
+ const ctx=await browser.newContext({viewport:{width:360,height:740},serviceWorkers:'block',acceptDownloads:true});let outside=0,fragmentRequests=0,staleReader=false,staleNewReader=false,comparisonFixture=false,climbPeriodFixture=false,blockDemandModule=false,choiceModuleFailures=0,departureFixture=null;
  await ctx.route('**/*',async r=>{
   const u=new URL(r.request().url());if(u.hash)fragmentRequests++;
   let path;
@@ -38,6 +38,10 @@ for(const [i,date,seconds] of [[1,'2026-11-30T12:00:00Z',70],[2,'2026-12-02T12:0
 const {groups,unlocated,ambiguous}=groupPassages(ps),c={schema:'R24B-catalog-v1',activationAuthorized:false,recordAuthorized:false,roadGradeVerified:false,roadCount:3,withGeometry:3,withPassages:3,passages:3,unlocated:unlocated.length,ambiguous:ambiguous.length,groups:groups.map(g=>({passageCount:g.passages.length})),evidence:groups};
 const base={schema:'R26A-calendar-v1',activationAuthorized:false,archiveCompletenessKnown:false,asOf:localDay(now),first:baseRows[0].date,last:baseRows.at(-1).date,rows:baseRows},view=reconcile(base,c,rows,now);
 self.onmessage=({data})=>{const unit=data.type==='read'?'season':data.unit,ps=periods(view,unit),key=data.key??ps[0].key;self.postMessage({status:'OK',unit,view:describe(view,unit,key),periods:ps.map(r=>({key:r.key,label:r.label,count:r.count}))})};
+`;if(departureFixture&&path==='coach-map-departure-r27p2/worker.mjs')body=`
+import {diagnostic} from './view.mjs';
+const graph={nodes:new Map([[1,{lat:48,lon:2}],[2,{lat:48.03,lon:2}],[3,{lat:48.03,lon:2.03}],[4,{lat:48,lon:2.03}]]),edges:[[1,2],[2,3],[3,4],[4,1]].map(([from,to])=>({from,to,wayId:1,elevationGain:null})),routingAuthorized:false,routeGuidanceActive:false};
+self.onmessage=()=>self.postMessage({status:'OK',diagnostic: ${departureFixture==='empty'?"{control:null,outside:null,passed:false,activationAuthorized:false}":"diagnostic(graph,Date.now())"},personal:null,personalError:null});
 `;await r.fulfill({status:200,body,contentType:p.endsWith('.html')?'text/html':'text/javascript'})}catch{await r.fulfill({status:404})}
  });
  const p=await ctx.newPage(),binary=Array.from(new Uint8Array(await (await fixture()).arrayBuffer()));
@@ -636,6 +640,10 @@ self.onmessage=({data})=>{const unit=data.type==='read'?'season':data.unit,ps=pe
  await p.goto(next+'coach-map-loops/index.html');await p.getByRole('button',{name:'Vérifier les boucles réelles'}).click();await p.getByText('R27O · CARTE-ABSENTE · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);assert.equal(routeCalls,1);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  await p.goto(next+'coach-map-departure/index.html');await p.getByRole('button',{name:'Vérifier le départ cartographique'}).click();await p.getByText('R27P · CARTE-ABSENTE · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);assert.equal(routeCalls,1);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  await p.locator('#mode').selectOption('manual');await p.locator('#lat').fill('incorrect');await p.getByRole('button',{name:'Tester ce départ'}).click();await p.getByText('Saisis des coordonnées décimales valides.',{exact:true}).waitFor();await p.locator('#lat').fill('48,1');await p.locator('#lon').fill('2,1');await p.getByRole('button',{name:'Tester ce départ'}).click();await p.getByText('R27P · CARTE-ABSENTE · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);assert.equal(routeCalls,1);
+ await p.goto(next+'coach-map-departure-r27p2/index.html');await p.getByRole('button',{name:'Vérifier le départ cartographique'}).click();await p.getByText('R27P2 · CARTE-ABSENTE · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
+ departureFixture='positive';await p.reload();await p.getByRole('button',{name:'Vérifier le départ cartographique'}).click();await p.getByText('R27P2 · DEPART-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});assert.ok(await p.getByText('Point réel de contrôle : boucle fermée',{exact:false}).isVisible());assert.ok(await p.getByText('D+ inconnu',{exact:false}).isVisible());
+ departureFixture='empty';await p.reload();await p.getByRole('button',{name:'Vérifier le départ cartographique'}).click();await p.getByText('R27P2 · REVIEW-CONTROLE-ABSENT · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});departureFixture=null;assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);assert.equal(routeCalls,1);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ console.log('RESULT-UI R27P2 immutable module paths; positive diagnostic rendered by real UI, empty control clearly distinguished, absent map, other copies unchanged');
  console.log('RESULT-UI R27P positive exact-node and negative remote departure on test graph, absence and manual validation, unchanged copies and no outside calls');
  console.log('RESULT-UI R27O verified read-only graph projection, candidate cycle analysis, corruption refusal, absent map explicit, unchanged copies and no outside calls');
  console.log('RESULT-UI R27N prior-only historical grade candidate diagnostic, absent local map explicit, unchanged copies and no outside calls');
