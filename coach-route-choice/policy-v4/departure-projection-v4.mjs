@@ -3,6 +3,8 @@ import {forward} from '../../coach-altitude-evidence/legacy/banc-r20e-axes-routi
 import {coversBox} from '../../coach-route-forecast/long-distance/zone-windows-v1.mjs';
 import {rebuildV4FromPacks} from './pack-v4.mjs';
 import {generateDepartureLoopsV4} from './departure-loops-v4.mjs';
+import {splitSelectedAxisV4} from './projected-departure-v4.mjs';
+import {metres} from '../../coach-route-weather/legacy/gpx.mjs';
 const ck=(b,m)=>{if(!b)throw Error(m)};
 const int=x=>Number.isSafeInteger(x)&&x>0,finite=Number.isFinite,point=p=>p&&finite(p.lat)&&finite(p.lon)&&Math.abs(p.lat)<=90&&Math.abs(p.lon)<=180;
 const id=(a,b,w)=>a+':'+b+':'+w,physical=(a,b,w)=>id(Math.min(a,b),Math.max(a,b),w);
@@ -68,5 +70,15 @@ export async function prepareDepartureProjectionV4(raws,{maxIndexEntries=2000000
   const route=generateDepartureLoopsV4(graph,{...routeOptions,departureNode:nodeId,signal});
   return {reason:route.reason,hintReason:hint.reason,selected,route,...guard()}
  }
- return {summary,studyPosition,inspectFix,loopsFromSelectedHint}
+ // Selection of the exact current axis hypothesis (including fractional position).
+ // The route is anchored on the projected ROAD point, not connected to the fix.
+ function loopsFromProjectedAxis(fix,{nowMs,selectedAxis,routeOptions={},signal}={}){
+  const hint=inspectFix(fix,{nowMs,signal}),axis=hint.axis;
+  if(hint.reason!=='UNIQUE-ADMITTED-AXIS'||!selectedAxis||!axis||!['from','to','wayId','fraction','forward','reverse'].every(k=>axis[k]===selectedAxis[k]))return result('SELECTION-NOT-IN-CURRENT-HINTS',{hintReason:hint.reason,candidates:[]});
+  if(signal?.aborted)return result('INTERRUPTED',{candidates:[]});
+  const prepared=splitSelectedAxisV4(graph,axis,{signal});
+  const route=generateDepartureLoopsV4(prepared.graph,{...routeOptions,departureNode:prepared.departureNode,signal});
+  return {reason:route.reason,hintReason:hint.reason,projection:{...prepared.projection,offsetFromPositionM:metres(fix,prepared.projection.position)},departureNode:prepared.departureNode,route,...guard()}
+ }
+ return {summary,studyPosition,inspectFix,loopsFromSelectedHint,loopsFromProjectedAxis}
 }
