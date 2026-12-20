@@ -1,0 +1,16 @@
+# R29F — A27-02 : récurrence chronologique et sensibilité
+
+Complément indépendant au diagnostic R29E, sans changement du profil road-exclusion-v3, D47, des données de carte, des exclusions, ni du test terrain. D68 et D69 inchangés. Les contrôles portent sur les candidats géométriques de R29E, jamais sur une vérité terrain. La même source cartographique vérifiée est utilisée pour les deux périodes : il ne s'agit pas d'une validation indépendante de la carte, de l'accès, de la sécurité, ni d'une preuve prospective.
+
+## Protocole pilote fixé avant calcul
+
+- Dédoublonner les jours UTC, ordre chronologique, couper à plancher(0,7 × nombre de jours distincts). Jours d'entraînement et de contrôle disjoints ; 4 jours au minimum. Un même jour entier reste dans une seule période.
+- Utiliser uniquement les intervalles associés à une observation de segment source unique R29E, validée sur une sortie routière. Union des intervalles dans le même sens, le même jour et la même révision. Ne pas transférer la preuve à une voie entière ni à son sens inverse.
+- Candidat historique répété : au moins 2 jours anciens comportant chacun au moins 80 % du segment. Contrôle ultérieur positif de récurrence : au moins 1 jour récent à 80 % ; sinon séparer les observations partielles et les segments non revisités. Une récurrence n'est pas une validation de praticabilité ; les non-revisites ne sont jamais des échecs. Les segments récemment observés sans qualification ancienne sont comptés séparément. La séparation temporelle ne rend pas les itinéraires géographiquement indépendants.
+- Sensibilité descriptive sur toutes les dates : 2, 3 et 5 jours distincts à 80 %, puis 2 jours à 90 %. Comparer sans optimiser rétroactivement les seuils ; rester à 2 jours/80 % pour le diagnostic R29E jusqu'à qualification terrain.
+- Ventiler les routes ordinaires à revêtement inconnu répétées par classe highway et état du tag surface (absent, vide, unknown, unspecified). Les candidats à revêtement dur et les exclusions maintenues sont comptés à part. Agréger aussi les contradictions répétées selon le motif conservateur. Ne pas déduire une permission générale pour une classe de route, ni réhabiliter un sens interdit, une restriction réglementaire ou une surface explicitement exclue.
+- Longueurs exprimées en mètres de segments source orientés, pas kilomètres de trace ni routes physiques uniques. Les sorties agrégées n'exposent ni coordonnées, ni identifiants de voies, ni dates individuelles. Le code est défensif face aux incohérences de preuve ou au mélange de révisions ; la provenance géographique repose toujours sur le traitement R29E, non sur un champ booléen seul.
+
+## Limites et suites
+
+Les données historiques ne comprennent pas de négatifs annotés, donc ni taux de faux positifs, ni spécificité, ni seuil de sécurité calibré ne peuvent en être déduits. La récurrence observée est conditionnée par les choix de parcours du cycliste. Les classes de voies peu représentées, les territoires sans extrait et les chemins non parcourus restent inconnus. Une vérification cartographique/terrain indépendante doit précéder toute modification explicite de la politique. L'analyse des relations de restriction de transition, le contrôle du graphe et les qualifications A27-02 restent à faire. Aucune navigation ni activation autorisée.
