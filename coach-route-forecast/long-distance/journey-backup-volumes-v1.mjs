@@ -1,6 +1,7 @@
 // Additive large-volume journey adapter. R28S pins backup-v1, so that file remains
 // unchanged. Reuse its GPX metadata schema and validation semantics, not its envelope.
 import {createBackupVolumes,readBackupVolumes} from './backup-volumes-v1.mjs';
+import {withVolumeSpool} from './volume-spool-v1.mjs';
 import {fingerprintOriginal,hashObject,ORIGINAL_SCHEME} from './original-v1.mjs';
 import {verifySource} from './import-v1.mjs';
 import {readGPXEvents} from './gpx-stream-v1.mjs';
@@ -37,7 +38,10 @@ export async function restoreJourneyVolumes(store,files,password,{explicit=false
  // database until the authenticated close and full GPX check. Browser Blob backing
  // allocation is not guaranteed bounded, so Android memory still needs qualification.
  const parts=[],transport=await readBackupVolumes(files,password,{explicit:true,signal,progress,onPart:piece=>{parts.push(piece)}}),m=shape(transport.meta),original=new Blob(parts);
- ck(original.size===m.originalBytes&&original.size===transport.totalBytes,'SAUVEGARDE-TAILLE');
+ return restoreDecoded(store,original,m,transport.totalBytes,{resumeIncomplete,signal});
+}
+async function restoreDecoded(store,original,m,totalBytes,{resumeIncomplete=false,signal}={}){
+ ck(active(signal)&&original.size===m.originalBytes&&original.size===totalBytes,'SAUVEGARDE-TAILLE');
  const prior=await store.meta(m.id);
  ck(!prior||(resumeIncomplete===true&&store.supportsExactResume===true&&prior.status==='building'),'SAUVEGARDE-EXISTANTE');
  if(prior)ck(prior.originalDigest===m.originalDigest&&prior.originalScheme===m.originalScheme&&prior.originalBytes===m.originalBytes&&prior.selection===m.selection,'SAUVEGARDE-PREFIXE-CONFLIT');
@@ -49,4 +53,20 @@ export async function restoreJourneyVolumes(store,files,password,{explicit=false
  const read=await store.readProgress(m.id);
  ck(restored.id===m.id&&proof.sourceDecodingProven&&(saved?read?.journey===saved.journey&&read.revision===saved.revision&&JSON.stringify(read.token)===JSON.stringify({...saved.token,restored:true})&&read.navigationAuthorized===false&&read.activationAuthorized===false:read===null),'SAUVEGARDE-RELECTURE');
  return {meta:restored,proof,progress:await store.readProgress(m.id),mapsRequirePreparation:true,positionRequiresReconfirmation:true,...guard()};
+}
+
+// Preferred large-volume restoration pilot: no aggregate decrypted parts array.
+// The source File lives in origin-private storage, not a public download.
+export async function restoreJourneyVolumesDisk(store,files,password,{explicit=false,resumeIncomplete=false,signal,progress=()=>{},storage,locks}={}){
+ ck(explicit===true&&active(signal),'CONSENTEMENT');
+ const staged=await withVolumeSpool(async spool=>{
+  const transport=await readBackupVolumes(files,password,{explicit:true,signal,progress,onPart:(piece,h)=>spool.append(piece,h)}),m=shape(transport.meta);
+  const original=await spool.finish(transport.totalBytes);
+  return restoreDecoded(store,original,m,transport.totalBytes,{resumeIncomplete,signal});
+ },{explicit:true,signal,storage,locks});
+ // Proof AFTER removal of the temporary source: IndexedDB's permanent GPX
+ // must remain independently readable, not a reference to the vanished file.
+ const id=staged.result.meta.id,proof=await verifySource(store,id),saved=await store.readProgress(id);
+ ck(proof.sourceDecodingProven&&JSON.stringify(saved)===JSON.stringify(staged.result.progress),'SAUVEGARDE-RELECTURE-APRES-NETTOYAGE');
+ return {...staged.result,proof,temporaryRemoved:staged.temporaryRemoved,abandonedRemoved:staged.abandonedRemoved,stagedBytes:staged.bytes};
 }

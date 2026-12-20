@@ -112,6 +112,31 @@ export async function exerciseLongBackup(browser,root){
    await reject(()=>restoreJourneyVolumes(s,f,pass,{explicit:true,resumeIncomplete:true}),/SAUVEGARDE-EXISTANTE/);
    return true
   },large));
+  // R28U: actual browser-private disk spool. First exercise a working set above
+  // 256 MiB, then restore the genuine encrypted volumes and verify after deletion.
+  const disk=await q.evaluate(async large=>{
+   const base='/coach-route-forecast/long-distance/',{withVolumeSpool,cleanupVolumeSpool}=await import(base+'volume-spool-v1.mjs'),{restoreJourneyVolumesDisk}=await import(base+'journey-backup-volumes-v1.mjs'),{resumableJourneyStore}=await import(base+'storage-resume-v1.mjs');
+   const root=await navigator.storage.getDirectory(),dir=await root.getDirectoryHandle('cyclocoach-volume-spool-v1',{create:true});
+   const stale='stage-'+'c'.repeat(32)+'.tmp',keep='unrelated.txt';await dir.getFileHandle(stale,{create:true});await dir.getFileHandle(keep,{create:true});
+   const check=(v,m)=>{if(!v)throw Error(m)},reject=async(fn,pattern)=>{try{await fn()}catch(e){check(pattern.test(e.message),'unexpected '+e.message);return}throw Error('accepted bad spool')};
+   await navigator.locks.request('cyclocoach-long-volume-spool-v1',async()=>{await reject(()=>cleanupVolumeSpool({explicit:true}),/OCCUPE/)});
+   check((await dir.getFileHandle(stale)).kind==='file','concurrent cleanup');
+   const chunk=32*1024**2,total=264*1024**2,result=await withVolumeSpool(async spool=>{
+    for(let i=0,offset=0;offset<total;i++){const size=Math.min(chunk,total-offset),bytes=new Uint8Array(size).fill(i+1);await spool.append(new Blob([bytes]),{index:i,totalBytes:total});offset+=size}
+    const file=await spool.finish(total);check(file.size===total,'large file size');
+    for(let i=0,offset=0;offset<total;i++,offset+=chunk){const b=new Uint8Array(await file.slice(offset,offset+1).arrayBuffer());check(b[0]===i+1,'large file boundary')}
+    return true
+   },{explicit:true});
+   check(result.result&&result.bytes===total&&result.temporaryRemoved&&result.abandonedRemoved===1,'large spool');
+   const noTemp=async()=>{let names=[];for await(const [n] of dir.entries())names.push(n);check(names.length===1&&names[0]===keep,'temporary residue')};await noTemp();
+   const s=resumableJourneyStore({dbName:'cyclocoach-long-journeys-v1-fixture-volumes-disk'}),f=[...document.querySelector('#volumes').files],pass='synthetic only long password';
+   await reject(()=>restoreJourneyVolumesDisk(s,f.slice(0,-1),pass,{explicit:true}),/VOLUME-INCOMPLET/);check(await s.meta(large.id)===null,'partial wrote GPX');await noTemp();
+   const r=await restoreJourneyVolumesDisk(s,f,pass,{explicit:true});
+   check(r.temporaryRemoved&&r.stagedBytes>65536&&r.meta.status==='stored'&&r.progress.token.ordinal===2&&!r.activationAuthorized&&await (await s.original(large.id)).text()===large.xml,'disk restoration');
+   await noTemp();await dir.removeEntry(keep);return {id:large.id,xml:large.xml}
+  },large);
+  await q.reload();assert.ok(await q.evaluate(async disk=>{const {journeyStore}=await import('/coach-route-forecast/long-distance/storage-v1.mjs'),s=journeyStore({dbName:'cyclocoach-long-journeys-v1-fixture-volumes-disk'});return await (await s.original(disk.id)).text()===disk.xml&&(await s.readProgress(disk.id)).token.ordinal===2},disk));
+  console.log('RESULT-SPOOL R28U actual origin-private 264 MiB spool, exclusive lock, abandoned cleanup, incomplete restore cleanup, GPX/checkpoint readable after source deletion and reload');
   console.log('RESULT-VOLUMES R28T real downloaded set, separate profile, missing closure and out-of-order rejected before journey writes, exact GPX/progress');
   assert.equal(external.length,0);console.log('RESULT-BACKUP R28Q encrypted download, separate browser profile, exact GPX and progress, wrong password/tamper/truncation/duplicate rejected, reload; no external traffic');
  }finally{await src?.close();await dst?.close();await new Promise(r=>server.close(r));await rm(dir,{recursive:true,force:true})}
