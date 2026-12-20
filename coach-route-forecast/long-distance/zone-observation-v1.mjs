@@ -1,7 +1,8 @@
 // Passive, bounded pair observer. No navigation, voice, or live GPS acquisition.
 import {forward} from '../../coach-altitude-evidence/legacy/banc-r20e-axes-routiers/lambert93.mjs';
 import {verifyStage} from './stages-v1.mjs';
-import {pairObservationEvidence,rejoinPair} from './zone-rejoin-v1.mjs';
+import {pairObservationEvidence,rejoinPair,rejoinPairSide} from './zone-rejoin-v1.mjs';
+import {singleObservationEvidence,rejoinSingle} from './zone-single-v1.mjs';
 const ck=(b,m)=>{if(!b)throw Error(m)},finite=Number.isFinite,dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),dot=(a,b)=>a[0]*b[0]+a[1]*b[1],unit=(a,b,d)=>[(b[0]-a[0])/d,(b[1]-a[1])/d];
 const limits=Object.freeze({accuracyM:8,ageMs:10000,gapMs:15000,maxSpeed:25,nearM:15,farM:40,anchorM:45,edgeM:8,targetM:8,confirm:3,cell:50,maxRejoinM:5000});
 const guard=()=>({navigationAuthorized:false,routingAuthorized:false,activationAuthorized:false,voiceAllowed:false,cadenceTarget:null,gpsAssociationProven:false,roadIdentityProven:false});
@@ -24,25 +25,27 @@ function association(grid,a,b,u){if(!u)return null;const options=[];for(const e 
 export async function createPairObserver(cap,store,id,{anchorOrdinal,allowSecondAnchor=false}={}){
  const evidence=pairObservationEvidence(cap),{first,second}=evidence,m=await store.meta(id);ck(m?.status==='stored'&&m.originalDigest===first.originalDigest&&Number.isSafeInteger(anchorOrdinal)&&anchorOrdinal>=first.firstOrdinal&&anchorOrdinal<=(allowSecondAnchor===true?second.lastOrdinal:first.lastOrdinal),'OBSERVATION-ANCRE');
  const a=await windowPoints(store,id,first),b=await windowPoints(store,id,second);ck(sameP(a.at(-1),b[0]),'OBSERVATION-FRONTIERE');
- return makeObserver({cap,first,second,points:a.concat(b.slice(1)).map(xy),roadEvidence:evidence.roads,anchorOrdinal});
+ return makeObserver({cap,first,second,points:a.concat(b.slice(1)).map(xy),roadEvidence:evidence.roads,anchorOrdinal,local:(side,request)=>rejoinPairSide(cap,side,request)});
 }
-// Single-window passive observation, deliberately no rejoin or road association.
-export async function createSingleWindowObserver(window,store,id,{anchorOrdinal}={}){
+// Single-window passive observation and optional verified local candidate.
+export async function createSingleWindowObserver(window,store,id,{anchorOrdinal,cap}={}){
  const m=await store.meta(id);ck(m?.status==='stored'&&m.originalDigest===window.originalDigest&&Number.isSafeInteger(anchorOrdinal)&&anchorOrdinal>=window.firstOrdinal&&anchorOrdinal<=window.lastOrdinal,'OBSERVATION-ANCRE');
- const points=await windowPoints(store,id,window);return makeObserver({first:window,second:null,points:points.map(xy),roadEvidence:[[],[]],anchorOrdinal});
+ const points=await windowPoints(store,id,window),evidence=cap?singleObservationEvidence(cap):null;
+ if(evidence)ck(JSON.stringify(evidence.window)===JSON.stringify(window),'OBSERVATION-REVISION');
+ return makeObserver({first:window,second:null,points:points.map(xy),roadEvidence:[evidence?.roads??[],[]],anchorOrdinal,local:evidence?(_side,request)=>rejoinSingle(cap,request):null});
 }
-function makeObserver({cap,first,second,points,roadEvidence,anchorOrdinal}){
+function makeObserver({cap,first,second,points,roadEvidence,anchorOrdinal,local}){
  const segments=[],progress=[0],offset=first.firstOrdinal;let total=0;
  for(let i=1;i<points.length;i++){const p=points[i-1],q=points[i],len=dist(p,q);ck(len<=251,'OBSERVATION-LACUNE');if(len>=.001)segments.push({a:p,b:q,len,u:unit(p,q,len),start:total,i:i-1});total+=len;progress.push(total)}
  ck(segments.length&&total>0,'OBSERVATION-TRACE');
- const traceGrid=index(segments,limits.farM),roads=roadEvidence.map(roadRows),roadGrid=index(roads[0],limits.edgeM),targetGroups=new Map(),tangents=new Map(segments.map(s=>[s.i,s.u]));
- for(const e of roads[1]){
+ const traceGrid=index(segments,limits.farM),roads=roadEvidence.map(roadRows),roadGrids=roads.map(r=>index(r,limits.edgeM)),tangents=new Map(segments.map(s=>[s.i,s.u]));
+ const targetsBySide=roads.map((list,side)=>{const window=side===0?first:second,targetGroups=new Map();if(!window)return [];for(const e of list){
   const z=unique(near(traceGrid,e.a,limits.targetM));if(!z)continue;
   const i=z.t<.5?z.s.i:z.s.i+1,ordinal=offset+i,tangent=tangents.get(i);
-  if(!second||ordinal<second.firstOrdinal||ordinal>second.lastOrdinal||!tangent||dist(e.a,points[i])>limits.targetM||dot(tangent,e.u)<Math.cos(Math.PI/4))continue;
+  if(ordinal<window.firstOrdinal||ordinal>window.lastOrdinal||!tangent||dist(e.a,points[i])>limits.targetM||dot(tangent,e.u)<Math.cos(Math.PI/4))continue;
   if(!targetGroups.has(ordinal))targetGroups.set(ordinal,[]);targetGroups.get(ordinal).push({ordinal,outgoingEdge:{from:e.from,to:e.to,wayId:e.wayId},progressM:progress[i]})
  }
- const targets=[...targetGroups.values()].filter(x=>x.length===1).map(x=>x[0]);ck(targets.length<=10000,'OBSERVATION-CIBLES-LIMITE');
+ const targets=[...targetGroups.values()].filter(x=>x.length===1).map(x=>x[0]);ck(targets.length<=10000,'OBSERVATION-CIBLES-LIMITE');return targets});
  let confirmed=null,last=null,lastOn=null,run=0,provisional=null,off=0;
  const anchor=progress[anchorOrdinal-offset],reset=()=>{last=null;lastOn=null;run=0;provisional=null;off=0};
  const ordinalAt=m=>{let lo=0,hi=progress.length-1;while(lo<hi){const mid=Math.ceil((lo+hi)/2);if(progress[mid]<=m)lo=mid;else hi=mid-1}return offset+lo};
@@ -61,14 +64,17 @@ function makeObserver({cap,first,second,points,roadEvidence,anchorOrdinal}){
   run=0;provisional=null;
   if(!u||far.length){off=0;return result(all.length?'POSITION-AMBIGUE-OU-IMMOBILE':'PROXIMITE-INCERTAINE')}
   if(confirmed===null||!lastOn){off=0;return result('ANCRE-A-RECONFIRMER')}
-  if(!second)return result('HORS-TRACE-SANS-RACCORDEMENT');
-  if(ordinalAt(confirmed)>=second.firstOrdinal)return result('FENETRE-SUIVANTE-A-PREPARER');
+  const side=second&&ordinalAt(confirmed)>=second.firstOrdinal?1:0;
+  if(!local)return result('HORS-TRACE-SANS-RACCORDEMENT');
   if(++off<limits.confirm)return result('ECART-A-CONFIRMER');
-  const match=association(roadGrid,previous,f,u);if(!match)return result('HORS-TRACE-SANS-ASSOCIATION');
+  const match=association(roadGrids[side],previous,f,u);if(!match)return result('HORS-TRACE-SANS-ASSOCIATION');
   const remain=(1-match.t)*match.e.len;if(remain>=limits.maxRejoinM)return result('HORS-TRACE-SANS-RACCORDEMENT');
-  const candidate=rejoinPair(cap,{incomingEdge:match.e,currentOrdinal:ordinalAt(confirmed),targets:targets.filter(t=>t.progressM>=confirmed+20),maxDistanceM:limits.maxRejoinM-remain});
+  const request={incomingEdge:match.e,currentOrdinal:ordinalAt(confirmed),maxDistanceM:limits.maxRejoinM-remain};
+  // Preserve the established cross-window candidate as fallback only when a local route is absent.
+  let candidate=local(side,{...request,targets:targetsBySide[side].filter(t=>t.progressM>=confirmed+20)});
+  if(!candidate.route&&second&&side===0&&['AUCUNE-REPRISE-AVAL','AUCUN-RACCORDEMENT-DANS-ZONE'].includes(candidate.reason))candidate=rejoinPair(cap,{...request,targets:targetsBySide[1].filter(t=>t.progressM>=confirmed+20)});
   if(!candidate.route)return result('HORS-TRACE-SANS-RACCORDEMENT',{reason:candidate.reason});
   return result('RACCORDEMENT-CANDIDAT',{candidate:{entryEdge:{from:match.e.from,to:match.e.to,wayId:match.e.wayId,positionFraction:match.t,remainingM:remain},...candidate.route,totalM:remain+candidate.route.distanceM}})
  }
- return {observe,reset,get state(){return state()},targetCount:targets.length,...guard()}
+ return {observe,reset,get state(){return state()},targetCount:targetsBySide.reduce((n,x)=>n+x.length,0),...guard()}
 }

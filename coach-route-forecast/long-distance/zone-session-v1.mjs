@@ -2,7 +2,7 @@
 import {windowsFromJourney} from './zone-windows-v1.mjs';
 import {preparePair} from './zone-rejoin-v1.mjs';
 import {createPairObserver,createSingleWindowObserver} from './zone-observation-v1.mjs';
-import {verifySingleWindow} from './zone-single-v1.mjs';
+import {prepareSingleWindow} from './zone-single-v1.mjs';
 const ck=(b,m)=>{if(!b)throw Error(m)},guard=()=>({navigationAuthorized:false,routingAuthorized:false,activationAuthorized:false,voiceAllowed:false,cadenceTarget:null});
 const continuous=(a,b)=>a&&b&&b.reason==='CONTINUITE-TECHNIQUE'&&b.firstOrdinal===a.lastOrdinal&&b.index===a.index+1;
 const contains=(w,o)=>w&&o>=w.firstOrdinal&&o<=w.lastOrdinal;
@@ -47,7 +47,7 @@ export async function openLongSession({store,id,catalog,bindings,mapRevision,exp
  ck(!resumeExplicitBreak||resumeExplicitBreak===true&&old&&saved,'SESSION-RUPTURE-CONSENTEMENT');
  const anchor=saved?.token.ordinal??0,iterator=windowsFromJourney(store,id,{targetM,maxPoints,marginM,signal})[Symbol.asyncIterator]();
  let pair,observer,revision=saved?.revision??0,lastSaved=saved?.token.ordinal??-1,lastConfirmed=null,lastSaveNow=null,blocked=null,busy=false,closed=false,fresh=false,pendingBreak=resumeExplicitBreak===true;
- try{pair=pendingBreak?await locateAfterExplicitBreak(iterator,anchor):await locatePair(iterator,anchor,{allowSingle:true});const localAnchor=pendingBreak?pair.first.firstOrdinal:anchor;if(pair.second){const cap=await preparePair(pair.first,pair.second,pinned,{signal});observer=await createPairObserver(cap,store,id,{anchorOrdinal:localAnchor,allowSecondAnchor:localAnchor>pair.first.lastOrdinal})}else{await verifySingleWindow(pair.first,pinned,{signal});observer=await createSingleWindowObserver(pair.first,store,id,{anchorOrdinal:localAnchor})}await bindings.bind(requested,{explicit:true})}catch(e){await iterator.return?.();throw e}
+ try{pair=pendingBreak?await locateAfterExplicitBreak(iterator,anchor):await locatePair(iterator,anchor,{allowSingle:true});const localAnchor=pendingBreak?pair.first.firstOrdinal:anchor;if(pair.second){const cap=await preparePair(pair.first,pair.second,pinned,{signal});observer=await createPairObserver(cap,store,id,{anchorOrdinal:localAnchor,allowSecondAnchor:localAnchor>pair.first.lastOrdinal})}else{const cap=await prepareSingleWindow(pair.first,pinned,{signal});observer=await createSingleWindowObserver(pair.first,store,id,{anchorOrdinal:localAnchor,cap})}await bindings.bind(requested,{explicit:true})}catch(e){await iterator.return?.();throw e}
  const position=()=>({firstWindow:pair.first.index,secondWindow:pair.second?.index??null,pendingExplicitBreak:pendingBreak,checkpointOrdinal:lastSaved<0?null:lastSaved,checkpointRevision:revision,requiresPositionReconfirmation:!fresh,blocked,closed});
  const output=(mode,extra={})=>({mode,session:position(),...guard(),...extra});
  async function persist(now,force=false){

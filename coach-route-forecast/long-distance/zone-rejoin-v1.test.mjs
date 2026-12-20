@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {preparePair,rejoinPair} from './zone-rejoin-v1.mjs';
+import {preparePair,rejoinPair,rejoinPairSide} from './zone-rejoin-v1.mjs';
 import {sealPack} from '../../coach-route-choice/legacy/package.mjs';
 import {PROFILE} from '../../coach-route-choice/legacy/policy.mjs';
 import {revisionKey} from './map-catalog-v1.mjs';
@@ -30,4 +30,15 @@ test('known restricted way in either zone or unpaved seam cannot be crossed',asy
 });
 test('outgoing trace edge forbidden by conservative filter and reverse edge refused',async()=>{
  const bad=elements.map(e=>e.type==='way'&&e.id===15?{...e,tags:{...e.tags,bicycle:'no'}}:e);const cap=await preparePair(w0,w1,await provider(body('left',a,bad),body('right',b,bad)));assert.equal(rejoinPair(cap,request).reason,'AUCUNE-REPRISE-AVAL');
+});
+
+test('last window local candidate, exact entry and exit, no cross-side transition',async()=>{
+ const cap=await preparePair(w0,w1,await provider());const r=rejoinPairSide(cap,1,{incomingEdge:{from:3,to:4,wayId:13},currentOrdinal:5,targets:[{ordinal:8,outgoingEdge:{from:5,to:6,wayId:15}}],maxDistanceM:2000});assert.equal(r.reason,'RACCORDEMENT-CANDIDAT');assert.deepEqual(r.route.edges.map(e=>e.wayId),[14]);assert.equal(r.route.edges[0].window,1);assert.equal(r.route.edges[0].transition,false);assert.equal(r.navigationAuthorized,false);
+ assert.equal(rejoinPairSide(cap,1,{incomingEdge:{from:1,to:2,wayId:11},currentOrdinal:5,targets:[{ordinal:8,outgoingEdge:{from:5,to:6,wayId:15}}]}).reason,'DEPART-NON-CORROBORE');
+});
+test('single window retains exclusion of known restricted ways and missing coverage',async()=>{
+ const {prepareSingleWindow,rejoinSingle}=await import('./zone-single-v1.mjs'),bbox=[48.999,0,49.01,.012],w={...w0,bbox,lastOrdinal:10,pointCount:11,distanceM:800};
+ const relation={type:'relation',id:100,tags:{type:'restriction',restriction:'no_right_turn'},members:[{type:'way',ref:12,role:'from'},{type:'node',ref:3,role:'via'},{type:'way',ref:13,role:'to'}]},p=body('single',bbox,[...elements,relation]),raw=await sealPack(p),provider={state:{key:await revisionKey(p),generation:1},forWindow:async function*(){yield raw}};
+ const cap=await prepareSingleWindow(w,provider);assert.equal(rejoinSingle(cap,request).route,null);
+ await assert.rejects(prepareSingleWindow(w,{...provider,forWindow:async function*(){}}),/NON-COUVERTE/);
 });

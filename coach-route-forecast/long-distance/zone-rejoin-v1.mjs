@@ -4,6 +4,7 @@ import {verifyPack,buildCandidateGraph,segmentCovered,validBox} from '../../coac
 import {metres} from '../../coach-route-weather/legacy/gpx.mjs';
 import {coversBox,windowsFromJourney} from './zone-windows-v1.mjs';
 import {revisionKey} from './map-catalog-v1.mjs';
+import {localRejoin} from './local-rejoin-v1.mjs';
 const ck=(b,m)=>{if(!b)throw Error(m)}, key=e=>[e.from,e.to,e.wayId].join(':'),eq=(a,b)=>a.lat===b.lat&&a.lon===b.lon&&a.ele===b.ele;
 const prepared=new WeakMap();
 const guard=()=>({navigationAuthorized:false,routingAuthorized:false,activationAuthorized:false,voiceAllowed:false,cadenceTarget:null,roadIdentityProven:false,gpsAssociationProven:false,networkCompletenessProven:false});
@@ -74,4 +75,10 @@ export function pairObservationEvidence(cap){
  const p=prepared.get(cap);ck(p,'ZONE-GRAPHE');
  return {first:structuredClone(p.first),second:structuredClone(p.second),revision:p.revision,generation:p.generation,
   roads:p.sides.map(side=>[...side.values()].map(e=>({from:e.from,to:e.to,wayId:e.wayId,a:{lat:p.nodes.get(e.from).lat,lon:p.nodes.get(e.from).lon},b:{lat:p.nodes.get(e.to).lat,lon:p.nodes.get(e.to).lon}}))),...guard()}
+}
+
+// Local recalculation on either already verified side, without crossing a boundary.
+export function rejoinPairSide(cap,side,request){
+ const p=prepared.get(cap);ck(p&&[0,1].includes(side),'ZONE-GRAPHE');
+ return localRejoin({window:side===0?p.first:p.second,nodes:p.nodes,edges:p.sides[side],revision:p.revision,generation:p.generation,side},request)
 }
