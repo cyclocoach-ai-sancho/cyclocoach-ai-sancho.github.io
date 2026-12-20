@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {mapStore,testStore,DB} from './storage.mjs';import {demoBundle} from '../coach-map-review/fixture.mjs';
+test('foreign ZIP rejected before any database access',async()=>{const raw=await demoBundle(Date.now());await assert.rejects(mapStore.prepare(new Blob([raw])),/EMPREINTE/);await assert.rejects(mapStore.prepare(new Blob([])),/FICHIER/)});
+test('save requires genuine preview and explicit consent; test namespace cannot alias production',async()=>{await assert.rejects(mapStore.save({}, {explicit:true}),/CONSENTEMENT/);await assert.rejects(mapStore.save({}),/CONSENTEMENT/);assert.throws(()=>testStore(DB,'a'.repeat(64),()=>Date.now()),/TEST/)});
