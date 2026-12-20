@@ -1,0 +1,13 @@
+# R30E — contrat de démarrage après récupération (NON-ACTIVE)
+
+R29/R30 restent non actifs. R30D a testé trois coupures réelles d'un profil Chromium fictif. R30E prépare un barrage commun pour le futur point d'entrée de l'application. Aucun changement de page de terrain, aucun remplacement des chemins existants, aucune restauration réelle, aucun accès COROS ni activation coach/navigation.
+
+- Lecture conservatrice, sans création d'une base absente, d'un journal local dédié distinct du journal expérimental R30D. Schéma, version, clé unique, états et indicateurs vérifiés. Inventaire indisponible, incohérence ou interruption : pas de lecture par le contrôle de disponibilité enveloppé.
+- BUILDING / ROLLBACK / ROLLED_BACK : lecture fonctionnelle refusée. VERIFIED_PENDING_ADMISSION : nouvelle comparaison complète archive/reconstruction (V1, V2, V3), avec confirmation, sans admission automatique. Le test exige deux comparaisons avant une écriture explicite du marqueur réservée au profil fictif sur loopback.
+- ADMITTED : autorise uniquement la poursuite des contrôles passifs existants. L'historique peut légitimement évoluer après admission ; la comparaison à l'archive historique ne doit pas devenir un verrou permanent. Absence de journal : pas de récupération signalée, **pas** une preuve de l'intégrité de l'ensemble des données.
+- Nouvel export : adaptateur d'inventaire en lecture seule, vérification réitérée du journal dédié, exclusion de son nom exact uniquement après reconnaissance. Les sources inconnues restent refusées. L'export historique direct, sans cet adaptateur, refuse ce nouveau journal non inventorié ; il n'est pas réécrit. Aucun journal de contrôle dans l'archive personnelle.
+- Le journal est un état local de cohérence, non une frontière de sécurité contre un script de même origine arbitraire. Le test de comparaison et l'admission présupposent l'absence de mutation concurrente des sources (onglets arrêtés, verrou partagé pour les rédacteurs coopératifs) ; IndexedDB ne fournit pas de transaction atomique entre bases ou avec localStorage.
+- Le point d'entrée commun et l'adaptateur sont **préparés, non encore câblés aux anciennes pages**. Le rédacteur de journal/admission est exclusivement un test fictif ; aucune autorisation de récupération opérationnelle, aucun test Android, aucune preuve d'autonomie.
+- Préserve D68 et D69 : pas de retrait de fonction, pas de livraison intermédiaire ; session terrain R29A5 inchangée.
+
+Preuves : tests unitaires du barrage et de la couche historique ; workflow R30E avec navigateur isolé et données synthétiques hors ligne. Le résultat réel est celui des journaux CI, non une déclaration anticipée dans ce document.
