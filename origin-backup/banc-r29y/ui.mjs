@@ -1,4 +1,5 @@
 import {inspectOrigin} from '../inventory-v3.mjs';
+import {recoveryAwareSourceIdb} from '../../startup/recovery-gate-v1.mjs';
 import {exportWithReceipt,verifySavedOriginVolumes} from '../saved-copy-v1.mjs';
 import {confirmSecret} from '../../coach-route-forecast/long-distance/verified-seal-v1.mjs';
 const $=id=>document.getElementById(id),go=$('go'),stop=$('stop'),scope=new URL('./',import.meta.url),script=new URL('sw.mjs',scope).href,ck=(b,m)=>{if(!b)throw Error(m)};
@@ -21,7 +22,8 @@ async function run(fn){
  if(busy||!fn)return;busy=true;taskAbort=new AbortController();go.disabled=true;stop.disabled=false;
  try{await fn(taskAbort.signal)}catch(e){
   const failedPhase=phase,reason=taskAbort.signal.aborted?'INTERROMPU':String(e.message).slice(0,120);clearSecret();$('progress').textContent='';
-  if(failedPhase.startsWith('VERIFICATION')){display('VERIFICATION-REVIEW','Vérification non réussie','Aucune preuve positive. '+reason+'. Sélectionne le jeu complet et ressaisis la phrase secrète.',['filesPanel','secret'],'Réessayer la vérification',checkFiles)}
+  if(reason.startsWith('RECOVERY-')){await abandon();menu('Restauration à contrôler : aucun nouvel export complet ne sera créé. Tu peux toujours vérifier un jeu de sauvegarde existant. Ne rien effacer.','REVIEW')}
+  else if(failedPhase.startsWith('VERIFICATION')){display('VERIFICATION-REVIEW','Vérification non réussie','Aucune preuve positive. '+reason+'. Sélectionne le jeu complet et ressaisis la phrase secrète.',['filesPanel','secret'],'Réessayer la vérification',checkFiles)}
   else if(failedPhase==='EXPORT-PRET'&&!iterator){display('EXPORT-PRET','Sauvegarde chiffrée','Saisie ou confirmation non valide : '+reason+'. Vérifie la phrase et les conditions.',['idle','secret','confirmation'],'Créer le premier volume',startExport)}
   else{await abandon();if(prepared)menu('Opération interrompue ou refusée : '+reason+'. Aucun jeu incomplet ne doit être considéré comme sauvegardé.','REVIEW');else display('CACHE-REVIEW','Ressources non vérifiées','Préparation impossible : '+reason+'. Réessaie en ligne.','','Préparer les ressources hors connexion',install)}
  }finally{busy=false;taskAbort=null;go.disabled=!action;stop.disabled=!(iterator||prepared&&phase!=='CACHE-OK'&&phase!=='REVIEW')}
@@ -62,14 +64,14 @@ async function install(signal){
 async function choose(signal){
  ck(prepared,'CACHE');await cacheProof(signal);
  if($('mode').value==='verify'){receipt=null;showVerify();return}
- const inv=await inspectOrigin({explicit:true});ck(inv.unknownDatabases.length===0&&inv.unknownLocalKeys.length===0,'SOURCES-NON-QUALIFIEES');
+ const idb=await recoveryAwareSourceIdb({explicit:true,signal});const inv=await inspectOrigin({explicit:true,idb});ck(inv.unknownDatabases.length===0&&inv.unknownLocalKeys.length===0,'SOURCES-NON-QUALIFIEES');
  const n=inv.databases.filter(d=>d.version!==null).length,k=inv.localKeys.filter(d=>d.present).length;
  ck(n+k>0,'AUCUNE-DONNEE-LOCALE');
  display('EXPORT-PRET','Sauvegarde chiffrée',n+' base(s) et '+k+' clé(s) de réglage présentes sur cette origine. Ferme les autres onglets et saisis deux fois la phrase secrète.',['idle','secret','confirmation'],'Créer le premier volume',startExport)
 }
 async function startExport(signal){
  const pass=$('password').value,confirm=$('confirm').value;clearSecret();ck($('idleConfirmed').checked,'AUTRES-ONGLETS');confirmSecret(pass,confirm);
- await cacheProof(signal);exportAbort=new AbortController();iterator=exportWithReceipt(pass,confirm,{explicit:true,idleConfirmed:true,signal:exportAbort.signal,progress});await nextVolume(signal)
+ await cacheProof(signal);exportAbort=new AbortController();if(signal.aborted)exportAbort.abort();const idb=await recoveryAwareSourceIdb({explicit:true,signal:exportAbort.signal});ck(!signal.aborted,'INTERROMPU');iterator=exportWithReceipt(pass,confirm,{explicit:true,idleConfirmed:true,idb,signal:exportAbort.signal,progress});await nextVolume(signal)
 }
 async function nextVolume(signal){
  ck(iterator&&!signal.aborted,'EXPORT-INTERROMPU');clearVolume();display('EXPORT-EN-COURS','Création du volume','Chiffrement local et comparaison de la partie déchiffrée.',[], 'Traitement…',null);

@@ -1,5 +1,5 @@
 // Generated exact public resources. Manifest itself is a static module imported by the service worker and UI.
-export const cacheName="cyclocoach-origin-r29y-v1-341fe7e26a505fd0";
+export const cacheName="cyclocoach-origin-r29y-v1-be9fd490a95143a1";
 export const resources=Object.freeze([
   {
     "path": "coach-altitude-evidence/legacy/banc-r20e-axes-routiers/lambert93.mjs",
@@ -90,6 +90,10 @@ export const resources=Object.freeze([
     "sha256": "2855470a857c983db9c4827a40381eee65dc017031e8d1f3d80f850bb1d3e12d"
   },
   {
+    "path": "origin-backup/auto-increment-policy-v1.mjs",
+    "sha256": "ff230044b4a23cd6584cda3b1acf5e1823052a38c992cded654355084fee78e3"
+  },
+  {
     "path": "origin-backup/banc-r29y/cache.mjs",
     "sha256": "13fbe510d8f3a8a4a9e11a703d95a831584bd007185ed1bd97436eced878add0"
   },
@@ -103,7 +107,11 @@ export const resources=Object.freeze([
   },
   {
     "path": "origin-backup/banc-r29y/ui.mjs",
-    "sha256": "013c4202d43a2b9763bd7269a034be8a259d99a252753293a7cd623b49892aab"
+    "sha256": "c815e881043dda232940718a62510a1ed5e7c5ac928357c59d0da98dafdda2c5"
+  },
+  {
+    "path": "origin-backup/empty-origin-preflight-v1.mjs",
+    "sha256": "1d3c4bdcf28ce2f7e2b34e32ba6cae5d30cd843a8f83cabc4de9951a16b7531b"
   },
   {
     "path": "origin-backup/inventory-v1.mjs",
@@ -148,6 +156,10 @@ export const resources=Object.freeze([
   {
     "path": "origin-backup/v4-backup-validation.mjs",
     "sha256": "30f790e0aeab17466cbcc73e60d2b837f60cb32dc8538c1d792a39b6ca694540"
+  },
+  {
+    "path": "startup/recovery-gate-v1.mjs",
+    "sha256": "713ded5a5011b8a39cd2b9f02a56b9bda5db5bada588783f579e5f1e5e9c78ff"
   },
   {
     "path": "supplement/container.mjs",

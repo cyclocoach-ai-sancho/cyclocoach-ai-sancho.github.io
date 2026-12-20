@@ -35,6 +35,25 @@ try{
  // should fail and the explicit online repair should rebuild this bank's cache.
  await p.evaluate(async()=>{const name=(await caches.keys()).find(x=>x.startsWith('cyclocoach-origin-r29y-v1-'));const c=await caches.open(name);if(!await c.delete(new URL('./sw.mjs',location.href)))throw Error('cache fixture');});
  blocked=false;await context.setOffline(false);await p.reload();await wait(p,'CACHE-REVIEW');await go(p,'Préparer les ressources hors connexion');await wait(p,'CACHE-OK');checks.push('explicit-cache-repair');
+ // R30F: an interrupted restoration must not be re-exported as a new backup.
+ // Install an artificial marker only in this isolated synthetic profile.
+ blocked=true;await context.setOffline(true);
+ await p.evaluate(async()=>{
+  const r=indexedDB.open('cyclocoach-origin-recovery-journal-v1',1);r.onupgradeneeded=()=>r.result.createObjectStore('state').add({schema:'CCAI-origin-recovery-startup-v1',format:'CCAI-origin-snapshot-v3',id:crypto.randomUUID(),snapshotDigest:'a'.repeat(64),databases:1,rows:2,localKeys:1,state:'BUILDING',verified:false,admitted:false},'current');
+  await new Promise((ok,no)=>{r.onsuccess=()=>{r.result.close();ok()};r.onerror=()=>no(r.error)});
+ });
+ await p.locator('#mode').selectOption('export');await go(p,'Continuer');await wait(p,'REVIEW');assert.match(await p.locator('#info').textContent(),/Restauration à contrôler/);assert.equal(await p.locator('#secret').isVisible(),false);checks.push('recovery-blocks-export-before-secret');
+ // Reading separately selected existing encrypted files remains safe and available.
+ await p.locator('#mode').selectOption('verify');await go(p,'Continuer');await wait(p,'VERIFICATION-PRETE');await p.locator('#files').setInputFiles(files);await p.locator('#password').fill(pass);await go(p,'Vérifier la sauvegarde');await wait(p,'JEU-VALIDE');checks.push('recovery-preserves-existing-file-verification');
+ await go(p,'Revenir au menu');await p.evaluate(async()=>{
+  const r=indexedDB.open('cyclocoach-origin-recovery-journal-v1');const db=await new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+  try{await new Promise((ok,no)=>{const t=db.transaction('state','readwrite'),s=t.objectStore('state'),get=s.get('current');get.onsuccess=()=>s.put({...get.result,state:'ADMITTED',verified:true,admitted:true},'current');t.oncomplete=ok;t.onabort=()=>no(t.error)})}finally{db.close()}
+ });
+ await p.locator('#mode').selectOption('export');await go(p,'Continuer');await wait(p,'EXPORT-PRET');
+ // Revoke between the preflight and the confirmed start.
+ await p.evaluate(async()=>{const r=indexedDB.open('cyclocoach-origin-recovery-journal-v1');const db=await new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});try{await new Promise((ok,no)=>{const t=db.transaction('state','readwrite'),s=t.objectStore('state'),g=s.get('current');g.onsuccess=()=>s.put({...g.result,state:'ROLLBACK',verified:false,admitted:false},'current');t.oncomplete=ok;t.onabort=()=>no(t.error)})}finally{db.close()}});
+ await p.locator('#idleConfirmed').check();await p.locator('#password').fill(pass);await p.locator('#confirm').fill(pass);await go(p,'Créer le premier volume');await wait(p,'REVIEW');assert.match(await p.locator('#info').textContent(),/Restauration à contrôler/);assert.equal(await p.locator('#password').inputValue(),'');assert.equal(await p.locator('#confirm').inputValue(),'');checks.push('recovery-rechecked-at-export-start');
+ await p.evaluate(()=>new Promise((ok,no)=>{const r=indexedDB.deleteDatabase('cyclocoach-origin-recovery-journal-v1');r.onsuccess=ok;r.onerror=r.onblocked=no}));
  assert.equal(outside.length,0);checks.push('no-external-traffic');
  console.log(JSON.stringify({schema:'R29Y-synthetic-offline-ui-v1',checks,downloads:files.length,offline:true,viewportWidth:360,androidValidated:false,liveRestorePerformed:false,activationAuthorized:false}));
 }finally{await context?.close();await browser?.close();await new Promise(r=>server.close(r));await rm(dir,{recursive:true,force:true})}

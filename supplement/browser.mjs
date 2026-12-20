@@ -128,6 +128,21 @@ export const mapStore={readGraph:async()=>({status:'VERIFIED',view:{knownArchive
  await p.getByRole('button',{name:'Contrôler les copies'}).click();
  await p.getByText('R23A · REVIEW-RESSOURCES · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
  assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ // R30F: the real readiness UI must gate before touching any history/resource DB.
+ await p.evaluate(async()=>{
+  const {RECOVERY_JOURNAL_DB,RECOVERY_JOURNAL_SCHEMA}=await import('/startup/recovery-gate-v1.mjs'),{SNAPSHOT_SCHEMA}=await import('/origin-backup/snapshot-v3.mjs');
+  const r=indexedDB.open(RECOVERY_JOURNAL_DB,1);r.onupgradeneeded=()=>r.result.createObjectStore('state').add({schema:RECOVERY_JOURNAL_SCHEMA,format:SNAPSHOT_SCHEMA,id:crypto.randomUUID(),snapshotDigest:'a'.repeat(64),databases:1,rows:1,localKeys:0,state:'BUILDING',verified:false,admitted:false},'current');
+  await new Promise((ok,no)=>{r.onsuccess=()=>{r.result.close();ok()};r.onerror=()=>no(r.error)});
+ });
+ await p.reload();
+ await p.evaluate(()=>{window.openCalls=[];const open=indexedDB.open.bind(indexedDB);indexedDB.open=(...args)=>{openCalls.push(args[0]);return open(...args)}});
+ await p.getByRole('button',{name:'Contrôler les copies'}).click();
+ await p.getByText('R23A · RECOVERY-BLOCKED · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
+ assert.match(await p.locator('#info').textContent(),/aucun historique ni ressource/);
+ assert.deepEqual(await p.evaluate(()=>openCalls),['cyclocoach-origin-recovery-journal-v1']);
+ await p.evaluate(()=>new Promise((ok,no)=>{const r=indexedDB.deleteDatabase('cyclocoach-origin-recovery-journal-v1');r.onsuccess=ok;r.onerror=r.onblocked=no}));
+ assert.equal(await snapshot(),beforeFinal);assert.equal(outside,0);
+ console.log('RESULT-UI R30F readiness blocked before any source opening');
  // R23B: the actual reader is invoked from a worker, not a fixture override.
  await p.goto(next+'history/index.html');
  await p.getByRole('button',{name:'Ouvrir mon historique'}).click();

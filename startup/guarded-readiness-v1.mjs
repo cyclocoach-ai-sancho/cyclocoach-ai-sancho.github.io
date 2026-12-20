@@ -1,5 +1,5 @@
 // Future common entry: the restoration barrier precedes history/resource reads.
-// Legacy passive pages remain unchanged and no live module is enabled here.
+// R30F: the passive readiness page uses this wrapper; no live module enabled.
 import {evaluateRecoveryStartup} from './recovery-gate-v1.mjs';
 import {checkReadiness} from '../readiness/gate.mjs';
 export async function checkRecoveryAwareReadiness({explicit=false,idb=globalThis.indexedDB,signal,history,resources,progress=()=>{}}={}){
