@@ -61,7 +61,13 @@ export async function restoreJourneyVolumesDisk(store,files,password,{explicit=f
  ck(explicit===true&&active(signal),'CONSENTEMENT');
  const staged=await withVolumeSpool(async spool=>{
   const transport=await readBackupVolumes(files,password,{explicit:true,signal,progress,onPart:(piece,h)=>spool.append(piece,h)}),m=shape(transport.meta);
-  const original=await spool.finish(transport.totalBytes);
+  const temporary=await spool.finish(transport.totalBytes);
+  // Chromium may store an OPFS File as a reference to its backing file. Detach
+  // the permanent Blob through the browser's native stream consumer BEFORE
+  // passing it to IndexedDB. This is a whole-object materialization, not a
+  // promise of constant total memory; no aggregate plaintext JS array.
+  const original=await new Response(temporary.stream()).blob();
+  ck(active(signal)&&original.size===temporary.size,'SAUVEGARDE-COPIE-PERMANENTE');
   return restoreDecoded(store,original,m,transport.totalBytes,{resumeIncomplete,signal});
  },{explicit:true,signal,storage,locks});
  // Proof AFTER removal of the temporary source: IndexedDB's permanent GPX
