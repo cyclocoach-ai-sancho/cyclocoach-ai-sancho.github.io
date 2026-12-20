@@ -2,11 +2,11 @@ import {createServer} from 'node:http';
 import {readFile} from 'node:fs/promises';
 import {resolve,relative} from 'node:path';
 import assert from 'node:assert/strict';
-import {collect,content} from '../coach-route-forecast/session/v3/generate-manifest.mjs';
+import {collect,content} from '../coach-route-forecast/session/v4/generate-manifest.mjs';
 import {collect as collectOld,content as contentOld} from '../coach-route-forecast/session/generate-manifest.mjs';
 export async function exerciseSession(browser,root){
  let origin,manifest,oldManifest,blocked=false;const traffic=[];
- const oldScope='coach-route-forecast/session/',scope=oldScope+'v3/',prep='coach-route-forecast/prepare.html';
+ const oldScope='coach-route-forecast/session/',scope=oldScope+'v4/',prep='coach-route-forecast/prepare.html';
  const localRead=async path=>{
   if(path==='coach-map-storage/storage.mjs')return Buffer.from(`
 const graph={nodes:new Map([[1,{lat:48,lon:2}],[2,{lat:48.03,lon:2}],[3,{lat:48.03,lon:2.03}],[4,{lat:48,lon:2.03}]]),edges:[[1,2],[2,3],[3,4],[4,1]].map(([from,to])=>({from,to,wayId:1,elevationGain:null})),routingAuthorized:false,routeGuidanceActive:false};
@@ -19,7 +19,7 @@ import {propose,sportFixture} from '../coach-training-terrain/view.mjs';
 const date='2026-12-20',refs=propose({asOf:date,basis:'REFERENCE-HISTORIQUE',caution:'AUCUNE-ALERTE-DECLAREE',speedKmh:null,target:null,observedMinutes:null,trainingPrescribed:false,activationAuthorized:false},{asOf:date,from:'2026-11-08',roadCount:0,covered:0,days:[],activationAuthorized:false});
 self.onmessage=async({data})=>{const map=await mapStore.readGraph();const v=run(map.graph,data.items,refs);self.postMessage({...v,status:'OK',refs,reference:{schema:'R27G-speed-reference-v1',activationAuthorized:false,speed:null,days:0,referenceDate:null},altCoverage:{rides:0,records:0,valid:0,descriptive:0,strict:0,modes:{strict:0,'provisional-interior':0,'conditional-candidate':0,'declared-only':0}},fixture:data.type==='read'?sportFixture():null,mode:data.type})};
 `);
-  const b=await readFile(resolve(root,path));if(path===scope+'ui.mjs'||path===oldScope+'ui.mjs'||path==='coach-route-forecast/ui-session-v4.mjs')return Buffer.from(b.toString().replace("location.origin==='https://cyclocoach-ai-sancho.github.io'","location.origin==="+JSON.stringify(origin)));return b;
+  const b=await readFile(resolve(root,path));if(path===scope+'ui.mjs'||path===oldScope+'ui.mjs'||path==='coach-route-forecast/ui-session-v5.mjs')return Buffer.from(b.toString().replace("location.origin==='https://cyclocoach-ai-sancho.github.io'","location.origin==="+JSON.stringify(origin)));return b;
  };
  const server=createServer(async(req,res)=>{traffic.push({path:req.url,blocked,method:req.method,dest:req.headers['sec-fetch-dest'],worker:req.headers['service-worker']});if(blocked){res.writeHead(503);res.end('Offline');return}
   try{const u=new URL(req.url,origin),path=u.pathname.slice(1);if(u.search||relative(root,resolve(root,path)).startsWith('..'))throw Error();
@@ -33,9 +33,9 @@ self.onmessage=async({data})=>{const map=await mapStore.readGraph();const v=run(
  const outside=[];ctx.on('request',r=>{if(!r.url().startsWith(origin+'/'))outside.push(r.url())});
  p=await ctx.newPage();p.on('pageerror',e=>console.error('SESSION PAGE ERROR',e.message));
  await p.goto(origin+'/'+prep);
- const codes={ready:'R27W-A3 · SESSION-PREPAREE-OK · NON-ACTIVE',compare:'R28A1 · METEO-PARCOURS-OK · NON-ACTIVE',gpx:'R28A1 · GPX-METEO-PARCOURS-OK · NON-ACTIVE'};
+ const codes={ready:'R28B1 · SESSION-PREPAREE-OK · NON-ACTIVE',compare:'R28B1 · METEO-PARCOURS-OK · NON-ACTIVE',gpx:'R28B1 · GPX-METEO-PARCOURS-OK · NON-ACTIVE'};
  const input=await p.evaluate(async()=>{
-  const base='/coach-route-forecast/session/',{cacheName}=await import(base+'v3/install.mjs'),{makePackage,sha}=await import(base+'package.mjs'),{save}=await import(base+'storage.mjs'),{KNOWN_ARCHIVE}=await import('/coach-map-review/view.mjs');
+  const base='/coach-route-forecast/session/',{cacheName}=await import(base+'v4/install-observed-v1.mjs'),{makePackage,sha}=await import(base+'package.mjs'),{save}=await import(base+'storage.mjs'),{KNOWN_ARCHIVE}=await import('/coach-map-review/view.mjs');
   const gp=Array.from({length:41},(_,i)=>({lat:48+.03*i/40,lon:2,ele:null}));
   const xml='<gpx version="1.1" xmlns="http://www.topografix.com/GPX/1/1"><trk><trkseg>'+gp.map(x=>'<trkpt lat="'+x.lat+'" lon="'+x.lon+'"/>').join('')+'</trkseg></trk></gpx>';
   const bytes=new TextEncoder().encode(xml),blob=new Blob([bytes],{type:'application/gpx+xml'}),originalDigest=await sha(bytes);
@@ -58,23 +58,28 @@ self.onmessage=async({data})=>{const map=await mapStore.readGraph();const v=run(
  const records={...input,generated,imported,url};
  await p.goto(url+'#'+generated);await p.reload();await p.getByText(codes.ready,{exact:true}).waitFor({timeout:30000});
  await p.waitForLoadState('networkidle');await ctx.setOffline(true);await new Promise(r=>setTimeout(r,700));blocked=true;const count=traffic.length;
- await p.reload();await p.getByText('R27W-A3 · SESSION-HORS-LIGNE-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
- await p.goto(records.url+'#'+records.imported);await p.reload();await p.getByText('R27W-A3 · SESSION-HORS-LIGNE-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});assert.ok((await p.locator('#summary').textContent()).includes('itinéraire ouvert'));
+ await p.reload();await p.getByText('R28B1 · SESSION-HORS-LIGNE-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
+ await p.getByRole('button',{name:'Simuler le parcours hors connexion'}).click();await p.getByText('R28B1 · SIMULATION-HORS-LIGNE-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
+ await p.goto(records.url+'#'+records.imported);await p.reload();await p.getByText('R28B1 · SESSION-HORS-LIGNE-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});assert.ok((await p.locator('#summary').textContent()).includes('itinéraire ouvert'));
+ await p.getByRole('button',{name:'Simuler le parcours hors connexion'}).click();await p.getByText('R28B1 · SIMULATION-HORS-LIGNE-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
+ await ctx.grantPermissions(['geolocation'],{origin});await ctx.setGeolocation({latitude:48,longitude:2,accuracy:3});
+ await p.getByRole('button',{name:'Observer le GPS à l’arrêt'}).click();await p.locator('#gpsInfo').filter({hasText:'Observation :'}).waitFor({timeout:15000});
+ await p.getByRole('button',{name:'Arrêter l’observation GPS'}).click();assert.match(await p.locator('#gpsInfo').textContent(),/Observation arrêtée/);
  const checked=await p.evaluate(async r=>{const {read}=await import('/coach-route-forecast/session/storage.mjs');const x=await read(r.imported,r.cacheName);const {sha}=await import('/coach-route-forecast/session/package.mjs');return await sha(await x.original.arrayBuffer())===r.originalDigest},records);assert.equal(checked,true);
  // Corrupted non-entry resource rejected by the full manifest check without fallback.
  await p.evaluate(async name=>{const c=await caches.open(name);await c.put('/coach-route-weather/legacy/gpx.mjs',new Response('corrupt'))},records.cacheName);
  // The controlled proof endpoint must reject corruption without a worker message or network fallback.
- await p.getByRole('button',{name:'Copier le résultat'}).waitFor();const proof=await p.evaluate(async()=>{const r=await fetch('./proof.json',{cache:'no-store',credentials:'omit'});return {status:r.status,body:await r.json(),local:r.headers.get('X-CycloCoach-Local')}});assert.equal(proof.status,503);assert.equal(proof.body.status,'REVIEW');assert.equal(proof.local,'R27W-A3');
+ await p.getByRole('button',{name:'Copier le résultat'}).waitFor();const proof=await p.evaluate(async()=>{const r=await fetch('./proof.json',{cache:'no-store',credentials:'omit'});return {status:r.status,body:await r.json(),local:r.headers.get('X-CycloCoach-Local')}});assert.equal(proof.status,503);assert.equal(proof.body.status,'REVIEW');assert.equal(proof.local,'R28B1');
  const unexpected=traffic.slice(count).filter(r=>!(r.blocked&&r.method==='GET'&&r.dest==='serviceworker'&&((r.path==='/'+scope+'sw.mjs'&&r.worker==='script')||([scope+'manifest.mjs',scope+'cache.mjs',oldScope+'manifest.mjs'].some(x=>r.path==='/'+x)&&!r.worker)||(r.path==='/'+oldScope+'sw.mjs'&&r.worker==='script'))));assert.deepEqual(unexpected,[]);assert.deepEqual(outside,[]);
- blocked=false;await ctx.setOffline(false);await p.goto(origin+'/'+prep);await p.evaluate(async()=>{const {install}=await import('/coach-route-forecast/session/v3/install.mjs');await install()});
+ blocked=false;await ctx.setOffline(false);await p.goto(origin+'/'+prep);await p.evaluate(async()=>{const {install}=await import('/coach-route-forecast/session/v4/install-observed-v1.mjs');await install()});
  assert.equal(await p.evaluate(async()=>await(await(await caches.open('fixture-unrelated-session')).match('/unrelated')).text()),'untouched');assert.equal(await p.evaluate(async name=>await caches.has(name),records.oldCache),true);
- await p.goto(records.url+'#'+records.imported);await p.getByText('R27W-A3 · SESSION-PREPAREE-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
+ await p.goto(records.url+'#'+records.imported);await p.getByText('R28B1 · SESSION-PREPAREE-OK · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
  // A deterministic registration refusal exposes a local diagnostic, including completed map stage.
  await p.goto(origin+'/'+prep);await p.getByRole('button',{name:'Comparer et préparer un parcours'}).click();await p.getByText(codes.compare,{exact:true}).waitFor({timeout:30000});
  await p.evaluate(()=>{ServiceWorkerContainer.prototype.register=async()=>{throw Error('fixture refusal')};Object.defineProperty(navigator,'clipboard',{value:{writeText:async()=>{throw Error('fixture clipboard refusal')}}})});
- await p.getByRole('button',{name:'Préparer ce parcours hors connexion'}).click();await p.getByText('R28A1 · REVIEW-CACHE-CONTROLE · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
+ await p.getByRole('button',{name:'Préparer ce parcours hors connexion'}).click();await p.getByText('R28B1 · REVIEW-CACHE-CONTROLE · NON-ACTIVE',{exact:true}).waitFor({timeout:30000});
  await p.getByRole('button',{name:'Copier le diagnostic local'}).click();const log=JSON.parse(await p.locator('#diagnosticText').textContent());assert.ok(log.events.some(e=>e.code==='map-ok'));assert.ok(log.events.some(e=>e.code==='failure'&&e.stage==='CACHE'));assert.ok(!JSON.stringify(log).includes(origin));
- console.log('RESULT-UI R28A1 diagnostic export on forced registration refusal, no personal fields, strict and descriptive coverage displayed separately');
- console.log('RESULT-UI R27W-A3 actual buttons, disabled postMessage, previous scope preserved, controlled local proof endpoint, generated loop and unmodified original open GPX, verified route/map reload offline, corruption refusal, online repair, unrelated cache untouched');
+ console.log('RESULT-UI R28B1 diagnostic export on forced registration refusal, no personal fields, strict and descriptive coverage displayed separately');
+ console.log('RESULT-UI R28B1 actual buttons, disabled postMessage, previous scope preserved, controlled local proof endpoint, generated loop and unmodified original open GPX, verified route/map reload offline, corruption refusal, online repair, unrelated cache untouched');
  }catch(e){console.error('SESSION DEBUG',JSON.stringify(traffic.slice(-15)),p?await p.locator('body').innerText({timeout:2000}).catch(()=>'-'):'-');throw e}finally{await ctx.close();server.closeAllConnections();await new Promise(ok=>server.close(ok))}
 }
