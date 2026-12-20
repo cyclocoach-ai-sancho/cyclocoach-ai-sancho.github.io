@@ -1,5 +1,5 @@
 // Generated exact public resources. Manifest itself is a static module imported by the service worker and UI.
-export const cacheName="cyclocoach-origin-r29y-v1-4c1ad3ef18bc9f7f";
+export const cacheName="cyclocoach-origin-r29y-v1-341fe7e26a505fd0";
 export const resources=Object.freeze([
   {
     "path": "coach-altitude-evidence/legacy/banc-r20e-axes-routiers/lambert93.mjs",
@@ -103,7 +103,7 @@ export const resources=Object.freeze([
   },
   {
     "path": "origin-backup/banc-r29y/ui.mjs",
-    "sha256": "6157459c3505a3bf4e65b2f1c559b2bbc2a2ea9fad2a47f1a3d68272e20ef1c8"
+    "sha256": "013c4202d43a2b9763bd7269a034be8a259d99a252753293a7cd623b49892aab"
   },
   {
     "path": "origin-backup/inventory-v1.mjs",

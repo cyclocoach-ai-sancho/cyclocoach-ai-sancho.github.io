@@ -41,3 +41,5 @@ Ouvert : intégration de la restauration isolée guidée et qualification
 Android sur données personnelles. Ce banc ne réhydrate aucune base
 opérationnelle. A27-09 reste ouvert. Aucune action sur le téléphone pour
 cette étape.
+
+Correction R29Y1 : après refus, la nouvelle vérification change d’état synchroniquement et masque les champs avant le premier await ; la saisie suivante ne peut pas être effacée par la tentative précédente.

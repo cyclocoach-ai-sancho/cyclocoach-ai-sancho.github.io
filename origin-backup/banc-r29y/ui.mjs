@@ -90,9 +90,12 @@ function showVerify(){
  display('VERIFICATION-PRETE','Vérifier les fichiers',receipt?'Sélectionne les fichiers que tu viens de télécharger et ressaisis ta phrase secrète. Nous comparerons le jeu complet à celui généré.':'Sélectionne tous les fichiers d’un même jeu. Nous vérifierons leur intégrité, sans prétendre qu’il s’agit de ton dernier export.',['filesPanel','secret'],'Vérifier la sauvegarde',checkFiles)
 }
 async function checkFiles(signal){
- const pass=$('password').value,files=[...$('files').files];clearSecret();ck(files.length>0,'FICHIERS-ABSENTS');ck([...pass].length>=12&&pass.length<=256,'MOT-DE-PASSE');
- await cacheProof(signal);
+ const pass=$('password').value,files=[...$('files').files];clearSecret();
+ // Change phase synchronously, before any await. The previous REVIEW must not
+ // remain visible or allow typing a new secret while a retry is running.
  display('VERIFICATION-EN-COURS','Contrôle intégral','Authentification et vérification de chaque enregistrement sur stockage temporaire privé.',[],'Traitement…',null);
+ ck(files.length>0,'FICHIERS-ABSENTS');ck([...pass].length>=12&&pass.length<=256,'MOT-DE-PASSE');
+ await cacheProof(signal);
  const r=await verifySavedOriginVolumes(files,pass,{explicit:true,receipt,signal,progress});
  ck(r.selectedFilesVerified&&r.temporaryRemoved&&(!receipt||r.exactGeneratedSetVerified),'RELECTURE');
  $('progress').textContent='';$('files').value='';receipt=null;
