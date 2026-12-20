@@ -1,0 +1,33 @@
+{
+  "schema": "CCAI-R31F-field-addendum-v1",
+  "date": "2026-12-20",
+  "baseProtocolSha256": "98e99c69a38abdf7b52a2363765799f55bbac0e402143bdd86c8f420775d7720",
+  "pointScreening": {
+    "sites": 24,
+    "sitesPerCanonicalBand": 3,
+    "readingsPerDirectionPerSite": 3,
+    "directions": ["forward", "reverse"],
+    "flatCalibrationReadingsPerOrientation": 3,
+    "maxFlatResidualDeg": 0.1,
+    "maxNormalizedDirectionMedianDifferenceDeg": 0.2,
+    "sameSupportRequired": true,
+    "excludeBridgeDeepCutDenseCover": true,
+    "safeStationaryOffTrafficRequired": true
+  },
+  "fieldContext": {
+    "androidVersionDeclared": true,
+    "chromeVersionDeclared": true,
+    "launchModeDeclared": true,
+    "batteryOptimizationStateDeclared": true,
+    "preciseLocationStateDeclared": true,
+    "soundTestHeardDeclared": true,
+    "externalTimerDeclared": true,
+    "phoneFixedDeclared": true,
+    "networkConfigurationDeclared": true,
+    "captureBeforePhase": true
+  },
+  "baseCriteriaUnchanged": true,
+  "qualificationAuthorized": false,
+  "activationAuthorized": false,
+  "navigationAuthorized": false
+}
