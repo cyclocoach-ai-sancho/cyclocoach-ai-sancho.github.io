@@ -1,4 +1,5 @@
 import {cacheName,install} from './session/install.mjs';
+import {makePackage} from './session/package.mjs';
 import {save} from './session/storage.mjs';
 import {KNOWN_ARCHIVE} from '../coach-map-review/view.mjs';
 import {diagnostic,prepareBatch,requestBatch,reviewBatchWeather} from './view-session-v1.mjs';
@@ -72,13 +73,14 @@ async function prepareWeather(r,name){
 
 let preparingSession=false;
 function timed(p,ms,code){let timer;return Promise.race([p,new Promise((_,no)=>{timer=setTimeout(()=>no(Error(code)),ms)})]).finally(()=>clearTimeout(timer))}
-function prepareRecord(input,progress){return new Promise((ok,no)=>{const worker=new Worker('./worker-prepare-session-v2.mjs',{type:'module'});let phase='TRACE',closed=false;const finish=(error,record)=>{if(closed)return;closed=true;clearTimeout(timer);worker.terminate();error?no(Error(error)):ok(record)};const timer=setTimeout(()=>finish('DELAI-'+phase),90000);worker.onmessage=({data})=>{if(data.progress){phase=data.stage;progress(data.progress);return}finish(data.status==='OK'?null:'REVIEW-'+data.stage,data.record)};worker.onerror=()=>finish('WORKER-'+phase);worker.onmessageerror=()=>finish('TRANSFERT-'+phase);try{worker.postMessage(input)}catch{finish('TRANSFERT-'+phase)}})}
+function prepareRecord(input,progress){return new Promise((ok,no)=>{const worker=new Worker('./worker-prepare-session-v2.mjs',{type:'module'});let phase='CARTE',closed=false;const finish=(error,record)=>{if(closed)return;closed=true;clearTimeout(timer);worker.terminate();error?no(Error(error)):ok(record)};const timer=setTimeout(()=>finish('DELAI-'+phase),90000);worker.onmessage=({data})=>{if(data.progress){phase=data.stage;progress(data.progress);return}finish(data.status==='OK'?null:'REVIEW-'+data.stage,data.record)};worker.onerror=()=>finish('WORKER-'+phase);worker.onmessageerror=()=>finish('TRANSFERT-'+phase);try{worker.postMessage(input)}catch{finish('TRANSFERT-'+phase)}})}
 async function prepareSelected(selected,row,batch){
  if(preparingSession||busy)return;if(!navigator.onLine){info.textContent='Reconnecte Internet avant de préparer ce parcours.';return}preparingSession=true;const buttons=[...$('routes').querySelectorAll('button')];buttons.forEach(b=>b.disabled=true);file.disabled=true;$('weatherGo').disabled=true;go.disabled=true;let phase='TRACE';
  try{
   resetWeather();result.textContent='R27W-A2 · PREPARATION-EN-COURS · NON-ACTIVE';info.textContent='1/4 — Vérification du tracé…';
   const originalItem=batch?.items.find(i=>i.id===selected.id),original=originalItem?batch.files[originalItem.fileIndex]:null;
-  const record=await prepareRecord({item:selected.item,source:row.source,original,originalDigest:originalItem?.originalDigest??null,traceIndex:originalItem?.traceIndex??null,cacheRevision:cacheName,mapDigest:KNOWN_ARCHIVE},msg=>{info.textContent=msg});
+  const record=await timed(makePackage({item:selected.item,source:row.source,original,originalDigest:originalItem?.originalDigest??null,traceIndex:originalItem?.traceIndex??null,cacheRevision:cacheName,mapDigest:KNOWN_ARCHIVE}),30000,'DELAI-TRACE');
+  phase='CARTE';info.textContent='2/4 — Relecture de la carte locale…';await prepareRecord({trace:record.trace},msg=>{info.textContent=msg});
   phase='CACHE';info.textContent='3/4 — Installation des ressources hors connexion…';
   const url=await install(step=>{info.textContent='3/4 — '+step});
   phase='STOCKAGE';info.textContent='4/4 — Enregistrement et relecture…';
