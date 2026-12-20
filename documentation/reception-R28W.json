@@ -1,0 +1,35 @@
+{
+  "schema": "CycloCoach-R28-reception-public-v1",
+  "date": "2026-12-20",
+  "testedCodeRef": "38108c05703ac178e32210af0c65e4ad9e3a1c7f",
+  "scope": "Banc statique Android hors connexion, données exclusivement synthétiques; aucune donnée personnelle, mesure brute ni trace publiée.",
+  "receipt": "R28W · LONGUE-DISTANCE-OK · NON-ACTIVE",
+  "checks": {
+    "syntheticOffline": true,
+    "exactRestoreBothFixtures": true,
+    "optionalSpoolTestPassed": true,
+    "syntheticCleanupPassed": true
+  },
+  "localRegression": {
+    "supplement": {
+      "passed": 379,
+      "failed": 0
+    },
+    "base": {
+      "passed": 40,
+      "failed": 0
+    }
+  },
+  "ci": {
+    "run": 50626876958,
+    "job": 156216683667,
+    "conclusion": "success"
+  },
+  "limits": [
+    "Pas de preuve de RAM totale, autonomie, navigation en circulation ou capteurs simultanés.",
+    "Sauvegarde globale personnelle et qualification de pente D63 restent ouvertes.",
+    "D71: aucune activation avant réception dédiée."
+  ],
+  "activationAuthorized": false,
+  "navigationAuthorized": false
+}
