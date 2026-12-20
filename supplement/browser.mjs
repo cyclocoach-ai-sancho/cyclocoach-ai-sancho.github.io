@@ -758,6 +758,21 @@ export const mapStore={readGraph:async()=>({status:'VERIFIED',view:{knownArchive
   let refused=false;try{await mapCatalog({dbName}).readPack(revision,'a-local')}catch{refused=true}if(!refused)throw Error('R28J CORRUPTION');
  },catalogReview);
  console.log('RESULT-UI R28J isolated durable local catalog, 66 packs paged, exact version pin, replay/conflict, old ZIP, offline reread and corruption refusal');
+ const pairFixture=await p.evaluate(async()=>{
+  const {mapCatalog}=await import('/coach-route-forecast/long-distance/map-catalog-v1.mjs'),{journeyStore}=await import('/coach-route-forecast/long-distance/storage-v1.mjs'),{importJourney}=await import('/coach-route-forecast/long-distance/import-v1.mjs'),{pairFromJourney}=await import('/coach-route-forecast/long-distance/zone-rejoin-v1.mjs'),{sealPack}=await import('/coach-route-choice/legacy/package.mjs'),{PROFILE}=await import('/coach-route-choice/legacy/policy.mjs');
+  const points=Array.from({length:11},(_,i)=>({lat:49,lon:.001*(i+1)})),xml='<gpx><trk><trkseg>'+points.map(p=>'<trkpt lat="'+p.lat+'" lon="'+p.lon+'"/>').join('')+'</trkseg></trk></gpx>';
+  const journeys=journeyStore({dbName:'cyclocoach-long-journeys-v1-fixture-rejoin'}),complete=await importJourney(journeys,new Blob([xml]),{selection:'track-0',explicit:true}),id=complete.meta.id,windows=await pairFromJourney(journeys,id,0,{targetM:350,marginM:200});
+  const catalog=mapCatalog({dbName:'cyclocoach-map-catalog-v1-fixture-rejoin'}),elements=[...points.map((p,i)=>({type:'node',id:i+1,...p,tags:{}})),{type:'way',id:100,nodes:points.map((_,i)=>i+1),tags:{highway:'residential',surface:'asphalt',oneway:'yes'}}];let revision;
+  for(const w of windows){const raw=await sealPack({schema:'cyclocoach-map-pack-v1',profile:PROFILE,id:'rejoin-'+w.index,dataset:'fixture',snapshot:'2026-12-01T00:00:00Z',source:'fictional',bbox:w.bbox,elements,elevations:[]});revision=(await catalog.install(raw,{explicit:true,expectedSha:JSON.parse(raw).sha256})).revision}
+  return {id,revision}
+ });
+ await p.reload();
+ await p.evaluate(async({id,revision})=>{
+  const {mapCatalog}=await import('/coach-route-forecast/long-distance/map-catalog-v1.mjs'),{journeyStore}=await import('/coach-route-forecast/long-distance/storage-v1.mjs'),{pairFromJourney,preparePair,rejoinPair}=await import('/coach-route-forecast/long-distance/zone-rejoin-v1.mjs');
+  globalThis.r28kOffline=async()=>{const store=journeyStore({dbName:'cyclocoach-long-journeys-v1-fixture-rejoin'}),catalog=mapCatalog({dbName:'cyclocoach-map-catalog-v1-fixture-rejoin'}),pair=await pairFromJourney(store,id,0,{targetM:350,marginM:200}),cap=await preparePair(...pair,await catalog.provider(revision));const r=rejoinPair(cap,{incomingEdge:{from:1,to:2,wayId:100},currentOrdinal:1,targets:[{ordinal:7,outgoingEdge:{from:8,to:9,wayId:100}}]});return {reason:r.reason,transitions:r.route?.edges.filter(e=>e.transition).length,ordinal:r.route?.rejoinOrdinal,active:r.navigationAuthorized,packs:cap.packCount}};
+ },pairFixture);
+ await ctx.setOffline(true);try{const result=await p.evaluate(()=>globalThis.r28kOffline());assert.deepEqual(result,{reason:'RACCORDEMENT-CANDIDAT',transitions:1,ordinal:7,active:false,packs:2})}finally{await ctx.setOffline(false)}
+ console.log('RESULT-UI R28K local original, adjacent windows, immutable two-pack catalog reloaded, offline directed seam candidate with no activation');
  const {exerciseSession}=await import('./session-browser.mjs');await exerciseSession(browser,root);
  console.log('RESULT-UI R27U shared context, route weather preparation without consent no request, optional GPX, unchanged copies');
  console.log('RESULT-UI R27T real archive-context worker with synthetic map, terrain inventory, distinct fictional terrain goal, optional GPX, unchanged copies and no outside calls');
