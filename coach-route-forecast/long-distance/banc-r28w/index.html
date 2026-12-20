@@ -1,0 +1,13 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'"><title>CycloCoach AI — Contrôle longue distance</title>
+<style>body{margin:0;background:#f2f6f5;color:#18362e;font:16px/1.5 system-ui,sans-serif}main{max-width:45rem;margin:auto;padding:20px}h1{font-size:30px;color:#09644f;margin:0}h2{font-size:20px;margin-top:0}section{background:white;border:1px solid #d5e1df;border-radius:16px;padding:16px;margin:12px 0}output{display:block;font-weight:700;overflow-wrap:anywhere}button,input,select{box-sizing:border-box;width:100%;padding:12px;font:inherit;border:1px solid #b1c4be;border-radius:9px;margin:4px 0 9px}button{background:#09644f;color:white;font-weight:700;border:0}button:disabled{background:#e2e8e7;color:#49616b}button.secondary{background:#e5efeb;color:#174a3b}button.secondary:disabled{color:#7b8b85}label{display:block;font-weight:600}small{display:block;color:#4d635c}a{color:#09644f}[hidden]{display:none!important}.warning{background:#fff5da;padding:9px;border-radius:8px}p{overflow-wrap:anywhere}</style></head>
+
+
+<body><main><h1>CycloCoach AI</h1><p>Contrôle Android longues distances — R28W</p>
+<p class="warning">Données entièrement fictives. À effectuer à l’arrêt. Aucun capteur, GPS, parcours personnel ni consigne sportive.</p>
+<section><output id="result" aria-live="polite">R28W · NON-ACTIVE</output><p id="info" aria-live="polite">Vérification des ressources locales…</p>
+<div id="options" hidden><label><input id="stress" type="checkbox" style="width:auto"> Ajouter le test facultatif de stockage temporaire (264 Mio)</label><small>Ce test requiert au moins 500 Mio d’espace estimé disponible. Les deux GPX fictifs, de 150 km et plus de 1 000 km, sont testés dans les deux cas.</small></div>
+<p id="progress" aria-live="polite"></p>
+<button id="go" disabled>Vérification…</button><button id="cancel" class="secondary" hidden>Interrompre</button>
+</section>
+<section id="report" hidden><h2>Compte rendu à copier</h2><textarea id="reportText" rows="12" readonly style="box-sizing:border-box;width:100%;font:13px/1.5 monospace"></textarea><button id="copy">Copier le résultat</button><p id="copyStatus" aria-live="polite"></p></section>
+</main><script type="module" src="./ui.mjs"></script></body></html>
