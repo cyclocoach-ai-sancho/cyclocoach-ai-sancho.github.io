@@ -8,6 +8,11 @@
 
 Statuts distincts : BANC-OK (périmètre et preuve précisés) ; INTEGRATION-A-FAIRE ; PRET-ESSAI après banc intégré et préparation vérifiée ; ANDROID-A-L-ARRET (contrôle réussi sur le téléphone, distinct du terrain) ; TERRAIN-A-FAIRE ; TERRAIN-OBSERVE ; TERRAIN-OK seulement pour le critère individuel effectivement satisfait ; REVIEW / BLOQUE (raison) ; NON-OBSERVE (ex. absence naturelle d'écart ou de perte GPS) ; SANS-OBJET. Ne pas cumuler les succès de versions incompatibles. Réserver la qualification opérationnelle D71 à une réception dédiée, jamais au seul rapport passif.
 
+
+### Mention obligatoire à la clôture de chaque module
+
+Chaque bilan de clôture doit comporter une ligne explicite : **Sortie extérieure nécessaire : NON** (indiquer brièvement pourquoi les contrôles à domicile/en banc suffisent pour le périmètre du module), ou **Sortie extérieure nécessaire : OUI** (inscrire les essais à réaliser, la version, les prérequis, les critères et les preuves au programme de la prochaine sortie compatible). Si un essai est bloqué ou déjà couvert par une preuve terrain pertinente, préciser le motif et ne pas le compter comme un nouveau succès. Distinguer une validation de banc et une validation réelle ; une sortie nécessaire reste en attente jusqu'à son exécution ou une décision motivée. Regrouper les essais compatibles sans imposer de date ou de sortie supplémentaire inutile. La mention s'applique à tout module, y compris ceux sans composante GPS.
+
 ## Registre GPS : prochaine sortie extérieure
 
 Référence de départ : R32J2, commit 83edcc077712c625793119caffe4351f3816c45a. CI 50837766349 (20/20 ciblés + Chromium) et Pages 50837763953 réussies. Les 40 ressources du banc ont été reçues sur téléphone ; cela ne vérifie ni le roulage ni la préparation d'un parcours particulier. R32J est une observation avec GPS habituel de référence ; ne pas le présenter comme guidage.
