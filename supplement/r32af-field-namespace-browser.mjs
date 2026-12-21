@@ -32,7 +32,7 @@ try{
    try{saved=await bank.store.start({at});const id=saved.header.id;ids.push(id);const written=await bank.store.append(id,{expectedHead:saved.header.head,events:sampleEvents({start:at,n:20})});
     if(i<3){const stop=await bank.store.finish(id,{at:at+21000,expectedHead:written.header.head});if(stop.header.status!=='STOPPED')throw Error('STOP');heads.push(stop.header.head);await reports.save(id,{explicit:true})}
     else heads.push(written.header.head);
-   }finally{release()}
+   }finally{release();await navigator.locks.request('cyclocoach-terrain-ble-owner-v1',{mode:'exclusive'},()=>{})}
   }
   const fieldDir=await ns.storage.getDirectory(),marker=await fieldDir.getFileHandle('retained.txt',{create:true}),m=await marker.createWritable();await m.write('field-only');await m.close();
   return {ids,heads,opens,sentinels,fieldNames:(await ns.idb.databases()).map(x=>x.name).sort(),publicAccessAuthorized:ns.publicAccessAuthorized}
@@ -48,7 +48,7 @@ try{
   if(list.length!==4||list.filter(h=>h.status==='RECORDING').length!==1)throw Error('LIST');
   let release=await bank.acquire();try{const id=ids[3],v=await bank.store.read(id),at=v.header.lastAt+1000,interrupted=await bank.store.recover(id,{at,expectedHead:v.header.head});if(interrupted.header.status!=='INTERRUPTED')throw Error('INTERRUPT');
    const saved=await bank.store.finish(id,{at:at+1000,expectedHead:interrupted.header.head});if(saved.header.status!=='STOPPED')throw Error('STOP');await reports.save(id,{explicit:true});
-  }finally{release()}
+  }finally{release();await navigator.locks.request('cyclocoach-terrain-ble-owner-v1',{mode:'exclusive'},()=>{})}
   for(const id of ids){const r=await reports.read(id);if(!r?.verified)throw Error('REPORT')}
   release=await bank.acquire();let rows,volumes,candidates;try{
    const capture={explicit:true,idleConfirmed:true,idb:ns.idb,storage:ns.settings},before=await captureSnapshot(capture),files=[];let receipt;
@@ -58,7 +58,7 @@ try{
    await assertExactBlob(before.blob,(await captureSnapshot(capture)).blob);
    candidates=await listAllRecoveryCandidates({explicit:true,idb:ns.idb});if(candidates.length!==1||candidates[0].status!=='VERIFIED')throw Error('CANDIDATE');
    rows=copy.rows;volumes=files.length;
-  }finally{release()}
+  }finally{release();await navigator.locks.request('cyclocoach-terrain-ble-owner-v1',{mode:'exclusive'},()=>{})}
   const fieldDir=await ns.storage.getDirectory(),marker=await(await fieldDir.getFileHandle('retained.txt')).getFile();if(await marker.text()!=='field-only')throw Error('FIELD-RETAINED');
   const inv=classifyNames(await indexedDB.databases(),[]);if(!inv.unknownDatabases.some(x=>x.startsWith(FIELD_PREFIX)))throw Error('PRODUCTION-FAIL-CLOSED');
   const req=r=>new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});let unchanged=0;
