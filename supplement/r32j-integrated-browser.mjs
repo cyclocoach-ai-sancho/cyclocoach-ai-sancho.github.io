@@ -18,7 +18,10 @@ try{
    const {listPrepared,loadPrepared}=await import('/coach-route-forecast/session/r32j/source.mjs'),{createApp}=await import('/coach-route-forecast/r32j/app.mjs');
    const o=forward(48,2),loc=(x,y)=>({...inverse(o[0]+x,o[1]+y),ele:null}),xy=Array.from({length:12},(_,i)=>[i*100,0]),nodes=new Map(xy.map(([x,y],i)=>[i+1,loc(x,y)])),edges=xy.slice(1).map((_,i)=>({from:i+1,to:i+2,wayId:1})),trace={type:'trace',segments:[xy.map(([x,y])=>loc(x,y))]};
    const graph={nodes,edges,routingAuthorized:false,routeGuidanceActive:false},revision='cyclocoach-session-r29-v4-0000000000000000';
-   if(seed){const record=await makePackage({item:trace,source:'generated',cacheRevision:revision,mapDigest:KNOWN_ARCHIVE});await save(record,revision,{explicit:true})}
+   if(seed){const record=await makePackage({item:trace,source:'generated',cacheRevision:revision,mapDigest:KNOWN_ARCHIVE});await save(record,revision,{explicit:true});
+    const {saveReport}=await import('/coach-route-forecast/session/passive-storage-multi-v1.mjs');
+    for(const [i,mode] of ['SCREEN-VISIBLE-DIMMED-DECLARED','SCREEN-HIDDEN-DECLARED'].entries())await saveReport(String(1234567890123+i).padStart(15,'0')+'-00000000-0000-4000-8000-00000000000'+i,{schema:'CCAI-passive-evidence-v2',mode,rawDataRetained:false,activationAuthorized:false,syntheticLegacy:true});
+   }
    // Real AutoChannel, real readers, fake GATT devices and notification characteristics.
    function device(id){
     const d=new EventTarget(),c=new EventTarget();c.startNotifications=async()=>c;d.id=id;
@@ -47,8 +50,9 @@ try{
  await p.getByRole('button',{name:'J’ai entendu le bip',exact:true}).click();await p.getByRole('button',{name:'Autoriser Polar',exact:true}).click();await p.getByRole('button',{name:'Autoriser Wahoo',exact:true}).click();await wait(p,'CAPTEURS-A-CONNECTER');await p.getByRole('button',{name:'Connecter les capteurs',exact:true}).click();
  await p.locator('#dura').waitFor({state:'visible',timeout:20000});await p.locator('#dura').check();await p.getByRole('button',{name:'Démarrer le test',exact:true}).click();await wait(p,'RUNNING');
  await p.evaluate(()=>window.fixture.move());await p.getByText('129 bpm',{exact:true}).waitFor();await p.getByText('94 tr/min',{exact:true}).waitFor();await p.getByText(/Progression [0-9]/).waitFor();
- assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
- await p.setViewportSize({width:740,height:360});assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);await p.setViewportSize({width:360,height:740});
+ const visibleNumbers=()=>p.evaluate(()=>{const a=[...document.querySelectorAll('#screen section[aria-label="Mesures réelles des capteurs"] strong')];return a.length===2&&a.every(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&r.top>=0&&r.bottom<=innerHeight&&r.left>=0&&r.right<=innerWidth})});
+ assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);assert.equal(await visibleNumbers(),true,'portrait live numbers must be in initial viewport');
+ await p.setViewportSize({width:740,height:360});assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);assert.equal(await visibleNumbers(),true,'landscape live numbers must be in initial viewport');await p.setViewportSize({width:360,height:740});
  await p.evaluate(()=>window.fixture.loss());await p.getByText('— tr/min',{exact:true}).waitFor({timeout:12000});await p.getByText('Progression — | Reste —',{exact:true}).waitFor({timeout:12000});await p.getByText('129 bpm',{exact:true}).waitFor();
  await p.evaluate(()=>window.fixture.recover());await p.getByText('94 tr/min',{exact:true}).waitFor({timeout:12000});
  await p.evaluate(()=>window.fixture.wakeLoss());await p.getByText('Maintien écran : verrou acquis',{exact:true}).waitFor();
@@ -56,6 +60,9 @@ try{
  const r=JSON.parse(await readFile(resolve(dir,'report.json'),'utf8'));assert.equal(r.integrated.plannedMinutes,30);assert.ok(r.integrated.observations.reasons.includes('DUREE-PARTIELLE'));assert.equal(r.integrated.cadenceMeasurementObserved,true);assert.equal(r.integrated.heartMeasurementObserved,true);assert.ok(r.integrated.firstSimultaneousMs!==null);assert.ok(r.integrated.wakeLosses>=1);assert.equal(r.rawDataRetained,false);assert.equal(r.navigationAuthorized,false);assert.equal(r.cadenceTarget,null);assert.equal(r.integrated.legacyTwoConditionsQualified,false);
  // Reopen offline and verify exact saved report, plus source remains.
  await p.reload();await inject(false);await wait(p,'PARCOURS-A-CHOISIR');const reread=await p.evaluate(async()=>{const {lastIntegrated}=await import('/coach-route-forecast/session/r32j/report-storage.mjs');return lastIntegrated({explicit:true})});assert.deepEqual(reread,r);assert.ok(await p.locator('#recover').isVisible());assert.equal(await p.locator('#route option').count(),2);
+ const legacy=await p.evaluate(async()=>{const d=await new Promise((ok,no)=>{const q=indexedDB.open('cyclocoach-passive-r29-multi-v1');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});try{return await new Promise((ok,no)=>{const t=d.transaction('reports','readonly'),q=t.objectStore('reports').openCursor(null,'prev'),a=[];q.onsuccess=()=>{if(q.result&&a.length<2){a.push(q.result.value);q.result.continue()}};t.oncomplete=()=>ok(a);t.onabort=()=>no(t.error)})}finally{d.close()}});
+ assert.deepEqual(legacy.map(x=>x.mode),['SCREEN-HIDDEN-DECLARED','SCREEN-VISIBLE-DIMMED-DECLARED']);assert.ok(legacy.every(x=>x.syntheticLegacy));
+ 
  assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
- console.log('R32J_REPORT '+JSON.stringify({synthetic:true,resources,offlineReload:true,exactSelectedGPX:exact,preparedSourcePreserved:true,simultaneousRealReadersSyntheticFrames:true,gpsAndCadenceStaleCleared:true,heartRemainsVisible:true,wakeLossAndReacquisitionObserved:true,portraitLandscapeFits:true,compactReportExactAfterReload:true,partialNotQualified:true,externalRequests:0,activationAuthorized:false,navigationAuthorized:false,androidValidated:false,physicalSoundVerified:false}));
+ console.log('R32J_REPORT '+JSON.stringify({synthetic:true,resources,offlineReload:true,exactSelectedGPX:exact,preparedSourcePreserved:true,legacyReportsPreserved:true,simultaneousRealReadersSyntheticFrames:true,gpsAndCadenceStaleCleared:true,heartRemainsVisible:true,wakeLossAndReacquisitionObserved:true,portraitLandscapeFits:true,liveNumbersInitiallyInViewportBothOrientations:true,compactReportExactAfterReload:true,partialNotQualified:true,externalRequests:0,activationAuthorized:false,navigationAuthorized:false,androidValidated:false,physicalSoundVerified:false}));
 }finally{await ctx?.close();await browser?.close();await new Promise(r=>server.close(r));await rm(dir,{recursive:true,force:true})}
