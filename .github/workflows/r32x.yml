@@ -1,0 +1,27 @@
+name: CycloCoach AI — R32X sauvegarde V5 rapports et FIT
+on:
+  push:
+    paths:
+      - 'native-activity/r32x/**'
+      - 'origin-backup/*v5*'
+      - 'origin-backup/coach-report-validation-v1.mjs'
+      - 'startup/recovery-source-v5.mjs'
+      - 'supplement/r32x-report-backup-browser.mjs'
+      - '.github/workflows/r32x.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node --test origin-backup/backup-v5.test.mjs origin-backup/backup-v4.test.mjs native-activity/r32x/*.test.mjs native-activity/r32w/*.test.mjs native-activity/r32r/*.test.mjs startup/recovery-gate-v1.test.mjs
+      - run: find . -name '*.test.mjs' -print0 | xargs -0 node --test
+      - run: |
+          npm install --prefix "$RUNNER_TEMP/cyclocoach-ci" --no-audit --no-fund --save-exact playwright@1.56.1
+          "$RUNNER_TEMP/cyclocoach-ci/node_modules/.bin/playwright" install chromium
+      - run: CYCLOCOACH_PLAYWRIGHT="$RUNNER_TEMP/cyclocoach-ci" node supplement/r32x-report-backup-browser.mjs
