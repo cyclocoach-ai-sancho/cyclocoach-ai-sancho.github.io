@@ -1,3 +1,4 @@
+import {inspectRestoreBudget,restoreBudgetMessage} from '../backup-budget-v1.mjs';
 import {createEncryptedIntake} from '../picker-intake-v1.mjs';
 import {restoreSelectedOriginVolumes} from '../selected-restore-readable-v1.mjs';
 import {verify,cacheName,urls} from './cache.mjs';
@@ -13,6 +14,10 @@ function controls(){
 }
 function main(label,fn){go.textContent=label;action=fn;controls()}
 function count(){const r=intake?.summary();$('count').textContent=(r?.count??0)+' fichier(s) reçu(s) et relu(s) localement · '+((r?.bytes??0)/1048576).toFixed(1)+' Mio'}
+async function refreshBudget(){
+ const bytes=intake?.summary().bytes??0,box=$('budget');box.hidden=!bytes;box.textContent='';
+ if(bytes){try{box.textContent=restoreBudgetMessage(await inspectRestoreBudget(bytes))}catch{box.textContent='Diagnostic de stockage indisponible. Aucune garantie d’espace.'}}
+}
 function clearSecret(){$('password').value='';$('confirmed').checked=false}
 function code(e){return String(e?.message??'ERREUR').slice(0,100)}
 async function run(fn){
@@ -59,12 +64,12 @@ files.onchange=()=>{
    try{const r=await intake.add(chosen[i],{signal});if(r.duplicate)duplicates++}catch(e){refused.push((i+1)+' : '+code(e));if(intake.summary().cleanupRequired)break}
    count();
   }
-  files.value='';$('progress').textContent='';selection((signal.aborted?'Réception interrompue. ': '')+(refused.length?'Fichier(s) refusé(s) dans cette sélection : '+refused.join(' ; ')+'. Ajoute les fichiers manquants de nouveau, éventuellement un par un. ':'Réception terminée. ')+(duplicates?duplicates+' doublon(s) identique(s) ignoré(s). ':'')+'Lorsque le jeu est complet, confirme la copie et saisis la phrase secrète.');
+  files.value='';$('progress').textContent='';await refreshBudget();selection((signal.aborted?'Réception interrompue. ': '')+(refused.length?'Fichier(s) refusé(s) dans cette sélection : '+refused.join(' ; ')+'. Ajoute les fichiers manquants de nouveau, éventuellement un par un. ':'Réception terminée. ')+(duplicates?duplicates+' doublon(s) identique(s) ignoré(s). ':'')+'Lorsque le jeu est complet, confirme la copie et saisis la phrase secrète.');
  });
 };
 reset.onclick=()=>run(async()=>{
  clearSecret();status('NETTOYAGE','Effacement ciblé','Supprime seulement les copies chiffrées temporaires de cette sélection.');
- await intake.close();intake=null;intake=await createEncryptedIntake({explicit:true});selection('Sélection temporaire effacée. Les fichiers d’origine sont inchangés.');
+ await intake.close();intake=null;intake=await createEncryptedIntake({explicit:true});await refreshBudget();selection('Sélection temporaire effacée. Les fichiers d’origine sont inchangés.');
 });
 async function restore(signal){
  const password=$('password').value,confirmed=$('confirmed').checked;clearSecret();ck([...password].length>=12&&password.length<=256&&confirmed,'PHRASE-OU-CONFIRMATION');

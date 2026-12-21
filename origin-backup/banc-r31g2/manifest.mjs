@@ -1,5 +1,5 @@
 // Generated exact public resources. Manifest itself is a static module imported by the service worker and UI.
-export const cacheName="cyclocoach-origin-r31g2-v1-cb1ab6d2ae8052a1";
+export const cacheName="cyclocoach-origin-r31g2-v1-b9a026a9b19bdbf1";
 export const resources=Object.freeze([
   {
     "path": "coach-altitude-evidence/legacy/banc-r20e-axes-routiers/lambert93.mjs",
@@ -90,12 +90,16 @@ export const resources=Object.freeze([
     "sha256": "2855470a857c983db9c4827a40381eee65dc017031e8d1f3d80f850bb1d3e12d"
   },
   {
+    "path": "origin-backup/backup-budget-v1.mjs",
+    "sha256": "244e7c145fee09429c2c14533755833d88bcc0534220dce513d08b29fa1c3b3f"
+  },
+  {
     "path": "origin-backup/banc-r31g2/cache.mjs",
     "sha256": "13fbe510d8f3a8a4a9e11a703d95a831584bd007185ed1bd97436eced878add0"
   },
   {
     "path": "origin-backup/banc-r31g2/index.html",
-    "sha256": "1a00d92c3ef1d1a7737fcd3ecbbdca32aef1c289ddd4c5f44b95075a789c9b1c"
+    "sha256": "7ceacb621784dd4465f0c10a9772d8a4687bd86c8655357b57f1ada4bedba518"
   },
   {
     "path": "origin-backup/banc-r31g2/sw.mjs",
@@ -103,7 +107,7 @@ export const resources=Object.freeze([
   },
   {
     "path": "origin-backup/banc-r31g2/ui.mjs",
-    "sha256": "34316fd1b178d308e54257b1a73083ced9737c95504be9def074a175998f87fd"
+    "sha256": "2296e970d2437f7db2f63a3ce7f7c7161d37b588dcfad99911f6d40d3e1c2853"
   },
   {
     "path": "origin-backup/inventory-v1.mjs",

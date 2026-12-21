@@ -1,0 +1,35 @@
+name: CycloCoach AI — R32I sauvegardes volumineuses et redémarrage
+on:
+  push:
+    paths:
+      - 'origin-backup/backup-budget-v1*'
+      - 'origin-backup/banc-r31g2/**'
+      - 'supplement/r32i-volume-*'
+      - '.github/workflows/r32i.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node --test origin-backup/*.test.mjs origin-backup/banc-r31g2/manifest.test.mjs
+  volume:
+    strategy:
+      fail-fast: false
+      matrix:
+        multiplier: [1, 2, 4]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          npm install --prefix "$RUNNER_TEMP/cyclocoach-ci" --no-audit --no-fund --save-exact playwright@1.56.1
+          "$RUNNER_TEMP/cyclocoach-ci/node_modules/.bin/playwright" install chromium
+      - run: CYCLOCOACH_PLAYWRIGHT="$RUNNER_TEMP/cyclocoach-ci" node supplement/r32i-volume-browser.mjs ${{ matrix.multiplier }}
