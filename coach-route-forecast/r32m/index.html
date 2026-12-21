@@ -1,0 +1,49 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'"><title>CycloCoach AI — Essai terrain intégré R32M</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6f5;color:#18362e;font:16px/1.45 system-ui,sans-serif}main{max-width:48rem;margin:auto;padding:12px}h1{font-size:clamp(23px,6vw,32px);line-height:1.15;margin:6px 0;color:#09644f}h2{font-size:20px;margin:6px 0}section{border:1px solid #d5e1df;border-radius:12px;background:white;padding:12px;margin:8px 0}output{display:block;font-weight:750;color:#09644f;overflow-wrap:anywhere}p{margin:6px 0;overflow-wrap:anywhere}button,select,input:not([type=checkbox]){width:100%;font:inherit;padding:12px;border-radius:9px;border:1px solid #aebfb7;min-height:44px;margin:5px 0;background:#fff;color:inherit}button{background:#09644f;color:white;font-weight:730;border:0}button:disabled{background:#e2e8e7;color:#49616b}#stop{background:#fff;border:2px solid #a56a45;color:#763c1b}#stop:disabled{border-color:#d5e1df;color:#82938d}input[type=checkbox]{width:21px;height:21px;vertical-align:middle}label{display:block;margin:7px 0}small{color:#4d625b;display:block}canvas{display:block;max-height:42vh;object-fit:contain;background:#edf4f1;border-radius:8px}#screen>section{margin:0;padding:7px}#screen section[aria-label="Mesures réelles des capteurs"]{display:grid;grid-template-columns:1fr 1fr;gap:6px;border:0;padding:0}#screen section[aria-label="Mesures réelles des capteurs"]>div{background:#f0f7f3;border-radius:8px;padding:4px;text-align:center;min-width:0}#screen strong{line-height:1.1}#screen p{font-size:14px}#guide{border-left:4px solid #09644f;padding:8px;background:#eef8ec}#timer{font-size:clamp(20px,5vw,28px);font-variant-numeric:tabular-nums}#wake[data-warning="true"]{color:#a0390f;font-weight:750}body.running #screen>section{display:flex;flex-direction:column}body.running #screen section[aria-label="Mesures réelles des capteurs"]{order:-1}body.running header p,body.running footer{display:none}body.running #screen>section>p:first-child{display:none}#report{white-space:pre-wrap;overflow-wrap:anywhere;max-height:45vh;overflow:auto}[hidden]{display:none!important}a{color:#09644f}
+@media(min-width:650px) and (max-height:520px){main{max-width:none;padding:6px}#screen>section{display:grid;grid-template-columns:1.3fr 1fr;column-gap:8px}#screen>section>div{grid-row:span 4}canvas{max-height:60vh}#screen section[aria-label="Mesures réelles des capteurs"]{grid-column:2}#screen strong{font-size:1.65rem!important}}
+
+body.running header h1{font-size:20px;margin:3px 0}
+body.running #go{display:none}
+body.running main>section:first-of-type{padding:7px;margin:4px 0}
+body.running #guide{padding:5px}
+body.running #guide h2{font-size:17px}
+body.running #guide p,body.running #sound{font-size:13px;margin:3px 0}
+body.running #screen>section>p:nth-of-type(2){display:none}
+body.running #screen>section>p:nth-of-type(3),body.running #screen>section>p:nth-of-type(4){order:-1}
+body.running #screen section[aria-label="Mesures réelles des capteurs"]{order:-2}
+body.running #screen section[aria-label="Mesures réelles des capteurs"] p{margin:2px 0}
+@media(min-width:650px) and (max-height:520px){
+ body.running main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start;gap:6px}
+ body.running header{grid-column:1/-1}
+ body.running #screen{grid-column:1;grid-row:2/span 2;min-width:0}
+ body.running main>section:first-of-type{grid-column:2;grid-row:2;margin:0}
+ body.running #checks{grid-column:2;grid-row:3;margin:0;padding:6px;font-size:12px}
+ body.running #screen canvas{max-height:34vh}
+ body.running #screen section[aria-label="Mesures réelles des capteurs"]>div{padding:3px}
+ body.running #screen>section{padding:5px}
+ body.running #screen p{font-size:12px;margin:3px 0}
+ body.running #timer{font-size:22px}
+}
+
+.map-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.map-controls button{margin:0;min-height:44px;padding:8px;font-size:14px}.map-controls button:last-child{grid-column:1/-1}.map-controls[hidden]{display:none!important}.map-course,.map-view{font-size:13px;font-weight:650;margin:2px 0}.map-view{color:#4d625b}body.running .map-view{display:none}body.running .map-course{font-size:12px;margin:2px 0}body.running header h1{font-size:18px}body.running #screen canvas{max-height:34vh}
+</style></head><body><main>
+<header><h1>CycloCoach AI · R32M</h1><p>Essai terrain intégré — cartographie et hydratation en observation</p></header>
+<section><output id="result" aria-live="polite">R32M · NON-ACTIVE</output><div id="guide"><h2 id="title">Préparation</h2><p id="info" aria-live="polite">Prépare les ressources en ligne, à l’arrêt.</p><output id="timer" hidden></output></div><p id="sound" aria-live="polite"></p><button id="go" disabled>Préparation…</button><button id="stop" disabled>Arrêter le test à l’arrêt</button></section>
+<section id="routes" hidden><label for="route">Parcours R29A5 déjà préparé</label><select id="route"><option value="">Choisir un parcours</option></select><p id="routeInfo"></p><p><a id="prepareLink" href="../prepare-r29-multi.html">Préparer un nouveau parcours R29A5 (en ligne)</a></p><button id="gpx" disabled>Télécharger le tracé GPX sélectionné</button><small>Copie de la trace seule pour ton GPS habituel, pas des instructions de direction. Vérifie le même trajet sur ton GPS avant de partir.</small></section>
+<div id="screen" hidden></div>
+<section id="setup" hidden><label>Durée indicative du test <select id="minutes"><option value="30">30 min</option><option value="60">60 min</option><option value="90" selected>90 min</option><option value="180">180 min — 3 h écran allumé</option></select></label>
+<label>Batterie avant (%) <input id="before" type="number" min="0" max="100" step="1" inputmode="numeric"></label>
+<label>Android (version affichée, facultatif)<input id="android" maxlength="40" placeholder="Inconnu"></label><label>Chrome (version affichée, facultatif)<input id="chrome" maxlength="40" placeholder="Inconnu"></label>
+<label>Application <select id="displayMode"><option>UNKNOWN</option><option>Onglet Chrome</option><option>Application installée</option></select></label>
+<label>Optimisation batterie <select id="batteryOptimization"><option>UNKNOWN</option><option>Désactivée vérifiée</option><option>Activée</option></select></label>
+<label>Permission de position <select id="preciseLocation"><option>UNKNOWN</option><option>Précise vérifiée</option><option>Approximative</option></select></label>
+<label><input id="sameRoute" type="checkbox"> Je suivrai cette trace avec un GPS habituel ou sur des routes connues et sûres ; pas de guidage CycloCoach.</label>
+<label><input id="alarm" type="checkbox"> Minuteur indépendant réglé à la durée choisie + 5 min, son audible. Téléphone fixé, Dura encore éteint.</label>
+</section>
+<section id="voicePanel" hidden><p id="voiceInfo"></p><label id="voiceFileRow" hidden>Bibliothèque Antoine originale (fichier local, jamais envoyé)<input id="voiceFile" type="file"></label><button id="voiceSkip" hidden>Continuer sans voix Antoine</button></section>
+<section id="checks" hidden><p id="hydrationStatus" role="status">Hydratation : non préparée.</p><p id="wake" role="status">Maintien écran non demandé.</p><p id="storage"></p><p id="preflight" role="status"></p><label id="duraRow" hidden><input id="dura" type="checkbox"> Dura démarré et enregistrement lancé après la connexion de CycloCoach.</label><button id="retryWake" hidden disabled>Réessayer le maintien écran à l’arrêt</button></section>
+<section id="end" hidden><label>Batterie après (%) <input id="after" type="number" min="0" max="100" step="1" inputmode="numeric"></label><label><input id="noCharge" type="checkbox"> Aucune recharge durant le test.</label><label>Ai-je réellement suivi le tracé préparé ? <select id="followed"><option value="">Non renseigné</option><option value="yes">Oui</option><option value="no">Non</option></select></label><label>Bips d’étapes entendus ? <select id="heard"><option value="">Non renseigné</option><option value="yes">Oui</option><option value="no">Pas tous</option></select></label><label>Rappels « Hydratation » entendus en circulation ? <select id="hydrationHeard"><option value="">Non renseigné</option><option value="all">Tous</option><option value="some">Certains seulement</option><option value="none">Aucun entendu</option><option value="no-slot">Aucun rappel attendu / non testé</option></select></label><pre id="report" hidden></pre></section>
+<section id="recovery" hidden><p id="recoveryInfo"></p><button id="recover" disabled>Exporter le dernier rapport local</button></section>
+<footer><small>Manipulations à l’arrêt uniquement. En cas d'incertitude, suis ton GPS habituel et les règles de circulation. Ne provoque pas de déconnexion ou d’écart. Commandes de carte réservées à la préparation à l’arrêt. Aucune cadence cible, pente qualifiée, instruction de direction ou activation du coach. Le test écran éteint reste séparé.</small></footer>
+</main><script type="module" src="./ui.mjs"></script></body></html>
