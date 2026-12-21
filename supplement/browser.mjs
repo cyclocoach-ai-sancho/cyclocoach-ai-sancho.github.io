@@ -3,6 +3,7 @@ import {resolve,relative} from 'node:path';
 import {pathToFileURL,fileURLToPath} from 'node:url';
 import assert from 'node:assert/strict';
 import {fixture} from '../migration/fixture.mjs';
+import {fixtureAvailabilityDay} from './fixture-calendar-v1.mjs';
 const {chromium}=await import(pathToFileURL(resolve(process.env.CYCLOCOACH_PLAYWRIGHT,'node_modules/playwright/index.mjs')).href);
 const old='https://sancho-svg.github.io/cyclocoach-test/',next='https://cyclocoach-ai-sancho.github.io/',root=fileURLToPath(new URL('../',import.meta.url));
 const browser=await chromium.launch({headless:true});
@@ -60,7 +61,7 @@ export const mapStore={readGraph:async()=>({status:'VERIFIED',view:{knownArchive
  await p.goto(next+'patch/seed.html');
  await p.evaluate(async binary=>{const {stageBackup}=await import('/migration/stage.mjs');const r=await stageBackup(new Blob([new Uint8Array(binary)]),'2026-12-18');if(r.status!=='STAGED')throw Error(r.status)},binary);
  await p.goto(old+'migration-r22k/seed.html');
- await p.evaluate(async binary=>{
+ await p.evaluate(async ({binary,fixtureDay})=>{
   const {readBackup}=await import('../banc-r9n-backup/backup.mjs');const {seed,collection}=await readBackup(new Blob([new Uint8Array(binary)]));
   const {qualifiedFixture}=await import('../banc-r4p18/historique/a22v3--a09--qualified-fixtures.mjs'),{hash}=await import('../banc-r8f2-stockage/storage.mjs'),{buildCatalog}=await import('../banc-r9j-collection/collection.mjs');
   const added=qualifiedFixture({start:1165502800});
@@ -70,8 +71,8 @@ export const mapStore={readGraph:async()=>({status:'VERIFIED',view:{knownArchive
   await setup('cyclocoach-r8f-archives-isolated-v1',db=>db.createObjectStore('archive').put(seed,'candidate'));
   await setup('cyclocoach-r9k-independent-fits-v1',db=>{const s=db.createObjectStore('fits');collection.files.forEach((f,i)=>s.add(f,i+1));s.put(collection.head,'head')});
   const doc=JSON.parse(await seed.json.text());
-  await setup('CycloCoach',db=>{const r=db.createObjectStore('rides',{keyPath:'id'}),s=db.createObjectStore('settings',{keyPath:'id'});for(const x of doc.rides)r.add({id:x.id,buffer:Uint8Array.from(x.fit.match(/../g),h=>parseInt(h,16)).buffer,report:x.report??null});r.add({id:idAdded,buffer:added,report:{example:'fictitious'}});for(const x of doc.settings)s.add(x);s.add({id:'availability',value:{'2026-12-20':90}});s.add({id:'wellness',value:{journal:[],goals:[]}})});
- },binary);
+  await setup('CycloCoach',db=>{const r=db.createObjectStore('rides',{keyPath:'id'}),s=db.createObjectStore('settings',{keyPath:'id'});for(const x of doc.rides)r.add({id:x.id,buffer:Uint8Array.from(x.fit.match(/../g),h=>parseInt(h,16)).buffer,report:x.report??null});r.add({id:idAdded,buffer:added,report:{example:'fictitious'}});for(const x of doc.settings)s.add(x);s.add({id:'availability',value:{[fixtureDay]:90}});s.add({id:'wellness',value:{journal:[],goals:[]}})});
+ },{binary,fixtureDay:fixtureAvailabilityDay()});
  await p.goto(old+'migration-r22k/export.html');const pass='phrase fictive assez longue';await p.locator('#pass').fill(pass);await p.locator('#repeat').fill(pass);await p.getByRole('button',{name:'Préparer la sauvegarde chiffrée'}).click();
  const download=p.getByRole('button',{name:'Télécharger le complément privé'});await download.waitFor({timeout:30000});const [d]=await Promise.all([p.waitForEvent('download'),download.click()]);const buf=await readFile(await d.path());assert.equal(d.suggestedFilename(),'CycloCoach-complement-PRIVE.ccdelta');assert.ok(!buf.includes(Buffer.from('wellness')));
  assert.equal(await p.evaluate(async()=>(await indexedDB.databases()).length),3);
