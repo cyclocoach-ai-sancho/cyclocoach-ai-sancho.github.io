@@ -62,7 +62,8 @@ export function createAscentObservation(profile,start){
  const sent=new Set(),encountered=new Set(),events=[];
  function add(kind,now,m,c){if(!finite(now)||now<start)return;const e={kind,elapsedS:Math.round((now-start)/1000),alongM:finite(m)?approx(m):null,climbStartM:c?approx(c.startM):null,climbEndM:c?approx(c.endM):null};if(events.length<maxEvents)events.push(e);else omitted++}
  const fallback=()=>({...guards(),mode:'map',positionM:null,altitudeM:null,climb:null,remainingM:null,approachM:null});
- function invalidate(now){if(closed)return fallback();if(active!==null){losses++;add('ASCENT-PROJECTION-PERDUE',now,last?.m,active)}active=null;last=null;streak=[];return fallback()}
+ function loseActive(now){if(active!==null){losses++;add('ASCENT-PROJECTION-PERDUE',now,last?.m,active);active=null}}
+ function invalidate(now){if(closed)return fallback();loseActive(now);last=null;streak=[];return fallback()}
  function observe(r,now,accuracy){
   if(closed)return fallback();
   if(!finite(now)||now<=lastNow||!['SUR-TRACE','ARRIVEE-CANDIDATE'].includes(r?.mode)||!finite(r.progressM)||r.progressM<0||r.progressM>profile.totalM+1e-6||!finite(accuracy)||accuracy<=0||accuracy>8)return invalidate(now);
@@ -71,7 +72,7 @@ export function createAscentObservation(profile,start){
   // the old matcher holds a monotonic anchor during a stop/reverse motion.
   if(!last||now-last.t>4000||m-last.m<=1||m-last.m>25*(now-last.t)/1000+15){invalidate(now);last={t:now,m,a:accuracy};streak=[last];return fallback()}
   last={t:now,m,a:accuracy};streak.push(last);if(streak.length>3)streak.shift();
-  if(streak.length<3||last.m-streak[0].m<Math.max(8,accuracy+streak[0].a))return fallback();
+  if(streak.length<3||last.m-streak[0].m<Math.max(8,accuracy+streak[0].a)){loseActive(now);return fallback()}
   const z=altitudeAt(profile,m);
   const c=profile.climbs.find(c=>m>=c.startM&&m<c.endM)??null;
   if(active!==null&&active!==c){exits++;add('ASCENT-FIN-PROJETEE',now,m,active);active=null}
