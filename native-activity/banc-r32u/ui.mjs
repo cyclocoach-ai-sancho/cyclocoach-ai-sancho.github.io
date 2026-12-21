@@ -126,9 +126,12 @@ function showFiles(restore){restoreMode=restore;clearSecret();$('files').value='
  display(restore?'RESTAURATION-PRETE':'VERIFICATION-PRETE',restore?'Restaurer une copie isolée':'Vérifier les fichiers',restore?'Aucune donnée en service ne sera remplacée.':'Sélectionne le jeu complet et ressaisis la phrase secrète.',restore?['filesPanel','secret','idle']:['filesPanel','secret'],restore?'Contrôler et restaurer la copie':'Vérifier la sauvegarde',checkFiles,'Annuler',()=>menu())
 }
 async function checkFiles(signal){
- const pass=$('password').value,files=[...$('files').files];clearSecret();ck(files.length>0&&[...pass].length>=12&&pass.length<=256,'FICHIERS-OU-PHRASE');
- if(restoreMode)ck($('idleConfirmed').checked,'AUTRES-ONGLETS');await cacheProof(signal);requireSourcesStopped();lease=await acquireRecorderLease();
+ const pass=$('password').value,files=[...$('files').files],idleConfirmed=$('idleConfirmed').checked;clearSecret();
+ // Hide the previous review synchronously before any asynchronous proof, so
+ // a retry cannot re-use an old state or clear a newly entered passphrase.
  display(restoreMode?'RESTAURATION-EN-COURS':'VERIFICATION-EN-COURS','Contrôle intégral','Authentification et vérification de tous les enregistrements.',[],'Traitement…',null);
+ ck(files.length>0&&[...pass].length>=12&&pass.length<=256,'FICHIERS-OU-PHRASE');
+ if(restoreMode)ck(idleConfirmed,'AUTRES-ONGLETS');await cacheProof(signal);requireSourcesStopped();lease=await acquireRecorderLease();
  const r=restoreMode?await restoreSelectedOriginVolumes(files,pass,{explicit:true,isolatedConfirmed:true,signal,progress}):await verifySavedOriginVolumes(files,pass,{explicit:true,receipt,signal,progress});
  if(restoreMode)ck(r.status==='VERIFIED'&&r.verifiedAfterTemporaryRemoval&&r.liveRestorePerformed===false,'RESTAURATION-PREUVE');else ck(r.selectedFilesVerified&&r.temporaryRemoved&&(!receipt||r.exactGeneratedSetVerified),'RELECTURE');
  lease?.();lease=null;receipt=null;$('progress').textContent='';$('files').value='';

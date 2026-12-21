@@ -1,5 +1,5 @@
 // Generated exact public resources. Manifest itself is a static module imported by the service worker and UI.
-export const cacheName="cyclocoach-native-r32u-v1-02e8530f802c3dde";
+export const cacheName="cyclocoach-native-r32u-v1-0bcedd4803b7796d";
 export const resources=Object.freeze([
   {
     "path": "clock/paris-clock-v1.mjs",
@@ -115,7 +115,7 @@ export const resources=Object.freeze([
   },
   {
     "path": "native-activity/banc-r32u/ui.mjs",
-    "sha256": "ed590f19ae4d481bdf185d8359ddb8a5a0873addc0154ecdd0cc0b247fc7f66a"
+    "sha256": "388f10f393ade59270f2cd2671a0c45dbb963e1f4d35bce3d85391c23cf022c6"
   },
   {
     "path": "native-activity/r32r/analysis.mjs",
