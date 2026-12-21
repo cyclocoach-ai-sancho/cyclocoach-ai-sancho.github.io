@@ -1,0 +1,28 @@
+name: CycloCoach AI — R32F horloge et calendrier
+on:
+  push:
+    paths:
+      - 'clock/**'
+      - 'supplement/fixture-calendar-v1*'
+      - 'coach-route-forecast/session/r32/route-screen*'
+      - '.github/workflows/r32f.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    strategy:
+      fail-fast: false
+      matrix:
+        tz: [Europe/Paris, UTC, America/Los_Angeles, Asia/Tokyo]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      TZ: ${{ matrix.tz }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          echo "TZ=$TZ"
+          node --test clock/*.test.mjs supplement/fixture-calendar-v1.test.mjs coach-availability/state.test.mjs coach-route-weather/view.test.mjs coach-weather-live/view.test.mjs coach-route-forecast/view.test.mjs coach-route-forecast/session/r32/*.test.mjs

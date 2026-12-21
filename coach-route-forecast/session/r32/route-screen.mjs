@@ -3,6 +3,7 @@
 import {forward} from '../../../coach-altitude-evidence/legacy/banc-r20e-axes-routiers/lambert93.mjs';
 import {buildTrace,createObserver} from '../navigation-observation-v1.mjs';
 import {attachLiveTelemetry} from './live-telemetry.mjs';
+import {createClock} from '../../../clock/paris-clock-v1.mjs';
 const ok=Number.isFinite, safeModes=new Set(['SUR-TRACE','ARRIVEE-CANDIDATE']);
 const statuses={
  'GPS-INDISPONIBLE':'GPS indisponible', 'GPS-DISCONTINU':'Position discontinue',
@@ -19,7 +20,7 @@ export function observationDisplay(r){
  const qualified=safeModes.has(r?.mode)&&ok(r?.progressM)&&ok(r?.remainingM)&&r.progressM>=0&&r.remainingM>=0;
  return {status:statuses[r?.mode]??'GPS indisponible',progressM:qualified?r.progressM:null,remainingM:qualified?r.remainingM:null,navigationAuthorized:false};
 }
-export function attachRouteScreen(container,{trace,index,document=container?.ownerDocument,clock=()=>Date.now()}){
+export function attachRouteScreen(container,{trace,index,document=container?.ownerDocument,clock=createClock().now}){
  ck(document&&container&&index?.graph?.routingAuthorized===false&&index.graph.routeGuidanceActive===false&&Array.isArray(index.edges),'ÉCRAN');
  // Clone once so calling code cannot silently replace the route during observation.
  const selected=structuredClone(trace), projected=buildTrace(selected);let observer=createObserver(selected,index);
