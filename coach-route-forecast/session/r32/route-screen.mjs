@@ -20,7 +20,7 @@ export function observationDisplay(r){
  const qualified=safeModes.has(r?.mode)&&ok(r?.progressM)&&ok(r?.remainingM)&&r.progressM>=0&&r.remainingM>=0;
  return {status:statuses[r?.mode]??'GPS indisponible',progressM:qualified?r.progressM:null,remainingM:qualified?r.remainingM:null,navigationAuthorized:false};
 }
-export function attachRouteScreen(container,{trace,index,document=container?.ownerDocument,clock=createClock().now}){
+export function attachRouteScreen(container,{trace,index,document=container?.ownerDocument,clock=createClock().now,follow=false}){
  ck(document&&container&&index?.graph?.routingAuthorized===false&&index.graph.routeGuidanceActive===false&&Array.isArray(index.edges),'ÉCRAN');
  // Clone once so calling code cannot silently replace the route during observation.
  const selected=structuredClone(trace), projected=buildTrace(selected);let observer=createObserver(selected,index);
@@ -47,19 +47,32 @@ export function attachRouteScreen(container,{trace,index,document=container?.own
  bg.strokeStyle='#a2aab3';bg.lineWidth=1;bg.stroke();
  stroke(bg,routePoints,'#1769c2',4);
  for(const [p,color] of [[routePoints[0],'#128246'],[routePoints.at(-1),'#8540a4']]){bg.beginPath();bg.arc(...point(p),5,0,Math.PI*2);bg.fillStyle=color;bg.fill()}
- let latest=null,lastT=null;
+ let latest=null,lastT=null,followMode=follow===true;
  function paint(raw=null){ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(back,0,0);
-  if(!raw)return false;const [x,y]=point(raw.p);
+  if(!raw)return false;let [x,y]=point(raw.p),markerScale=scale;
+  if(followMode){
+   // Local north-up schematic, centred on the actual GPS fix, not snapped to a road.
+   // Fixed 600 m view width; fetch no map tiles and draw only nearby indexed arcs.
+   markerScale=canvas.width/600;const local=([px,py])=>[canvas.width/2+(px-raw.p[0])*markerScale,canvas.height/2-(py-raw.p[1])*markerScale];
+   const halfX=300,halfY=canvas.height/(2*markerScale),boxes=(grid,step,visit)=>{
+    for(let i=Math.floor((raw.p[0]-halfX)/step);i<=Math.floor((raw.p[0]+halfX)/step);i++)for(let j=Math.floor((raw.p[1]-halfY)/step);j<=Math.floor((raw.p[1]+halfY)/step);j++)for(const e of grid.get(i+','+j)??[])visit(e)
+   };
+   ctx.fillStyle='#f0f3f5';ctx.fillRect(0,0,canvas.width,canvas.height);
+   const draw=(segments,color,width)=>{ctx.beginPath();for(const e of segments){ctx.moveTo(...local(e.a));ctx.lineTo(...local(e.b))}ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke()};
+   const roads=new Map(),route=new Set();boxes(index.grid,25,e=>roads.set(e.physical,e));boxes(projected.grid,50,e=>route.add(e));draw(roads.values(),'#a2aab3',2);draw(route,'#1769c2',5);
+   for(const [p,color] of [[routePoints[0],'#128246'],[routePoints.at(-1),'#8540a4']]){const pt=local(p);if(pt[0]>=0&&pt[0]<=canvas.width&&pt[1]>=0&&pt[1]<=canvas.height){ctx.beginPath();ctx.arc(...pt,5,0,Math.PI*2);ctx.fillStyle=color;ctx.fill()}}
+   [x,y]=local(raw.p);
+  }
   if(x<0||x>canvas.width||y<0||y>canvas.height)return false;
-  ctx.beginPath();ctx.arc(x,y,Math.max(4,raw.accuracy*scale),0,Math.PI*2);ctx.strokeStyle='#1769c2';ctx.stroke();ctx.beginPath();ctx.arc(x,y,5,0,Math.PI*2);ctx.fillStyle='#1769c2';ctx.fill();return true
+  ctx.beginPath();ctx.arc(x,y,Math.max(4,raw.accuracy*markerScale),0,Math.PI*2);ctx.strokeStyle='#1769c2';ctx.stroke();ctx.beginPath();ctx.arc(x,y,5,0,Math.PI*2);ctx.fillStyle='#1769c2';ctx.fill();return true
  }
  const validClock=(t,now)=>ok(t)&&ok(now)&&t<=now+1000&&now-t<=4000;
  const km=m=>(m/1000).toFixed(2)+' km';
  function render(now=clock()){
-  if(!latest||!validClock(latest.t,now)){latest=null;observer.resetFix();paint();status.textContent='GPS indisponible ou périmé';distance.textContent='Progression — | Reste —';return observationDisplay(null)}
+  if(!latest||!validClock(latest.t,now)){latest=null;observer.resetFix();paint();status.textContent='GPS indisponible ou périmé';distance.textContent='Progression — | Reste —';return {...observationDisplay(null),mode:'GPS-INDISPONIBLE',positionAvailable:false}}
   const data=observationDisplay(latest.result),plotted=paint(latest.position);
   status.textContent=data.status+(plotted?'':' — position hors cadre');distance.textContent=data.progressM===null?'Progression — | Reste —':'Progression '+km(data.progressM)+' | Reste '+km(data.remainingM);
-  return data
+  return {...data,mode:latest.result.mode,positionAvailable:true}
  }
  function fix(raw,now=clock()){
   let p=null;if(raw&&validClock(raw.timestamp,now)&&ok(raw.accuracy)&&raw.accuracy>0&&raw.accuracy<=12&&(lastT===null||raw.timestamp>lastT)){try{p=forward(raw.lat,raw.lon)}catch{}}
@@ -71,5 +84,5 @@ export function attachRouteScreen(container,{trace,index,document=container?.own
  function refresh(channels={},now=clock()){telemetry.refresh(channels);return render(now)}
  function clear(){latest=null;lastT=null;observer=createObserver(selected,index);telemetry.clear();return render()}
  refresh();
- return Object.freeze({fix,refresh,clear,remove(){clear();section.remove()},navigationAuthorized:false})
+ return Object.freeze({fix,refresh,clear,setFollow(v){followMode=v===true;return render()},remove(){clear();section.remove()},navigationAuthorized:false})
 }
