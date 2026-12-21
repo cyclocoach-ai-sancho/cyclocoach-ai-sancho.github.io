@@ -1,0 +1,25 @@
+name: CycloCoach AI — R32S sauvegarde des activités natives
+on:
+  push:
+    paths:
+      - 'origin-backup/*v4*.mjs'
+      - 'origin-backup/native-activity-validation-v1.mjs'
+      - 'supplement/r32s-native-backup-browser.mjs'
+      - '.github/workflows/r32s.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node --test origin-backup/backup-v4.test.mjs native-activity/r32r/*.test.mjs origin-backup/backup-v3.test.mjs origin-backup/backup-v2.test.mjs
+      - run: find . -name '*.test.mjs' -print0 | xargs -0 node --test
+      - run: |
+          npm install --prefix "$RUNNER_TEMP/cyclocoach-ci" --no-audit --no-fund --save-exact playwright@1.56.1
+          "$RUNNER_TEMP/cyclocoach-ci/node_modules/.bin/playwright" install chromium
+      - run: CYCLOCOACH_PLAYWRIGHT="$RUNNER_TEMP/cyclocoach-ci" node supplement/r32s-native-backup-browser.mjs
