@@ -1,0 +1,24 @@
+name: CycloCoach AI — R32W analyse 12 rubriques et rapprochement FIT
+on:
+  push:
+    paths:
+      - 'native-activity/r32w/**'
+      - 'supplement/r32w-coach-report-browser.mjs'
+      - '.github/workflows/r32w.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node --test native-activity/r32w/*.test.mjs native-activity/r32v/*.test.mjs native-activity/r32r/*.test.mjs history-slopes/slopes-v2.test.mjs history-analysis/analysis.test.mjs
+      - run: find . -name '*.test.mjs' -print0 | xargs -0 node --test
+      - run: |
+          npm install --prefix "$RUNNER_TEMP/cyclocoach-ci" --no-audit --no-fund --save-exact playwright@1.56.1
+          "$RUNNER_TEMP/cyclocoach-ci/node_modules/.bin/playwright" install chromium
+      - run: CYCLOCOACH_PLAYWRIGHT="$RUNNER_TEMP/cyclocoach-ci" node supplement/r32w-coach-report-browser.mjs
