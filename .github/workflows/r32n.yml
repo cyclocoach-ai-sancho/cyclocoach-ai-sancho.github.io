@@ -1,0 +1,24 @@
+name: CycloCoach AI — R32N carrefours et raccordements en observation
+on:
+  push:
+    paths:
+      - 'coach-route-forecast/r32n/**'
+      - 'coach-route-forecast/session/r32n/**'
+      - 'supplement/r32n-integrated-browser.mjs'
+      - '.github/workflows/r32n.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node --test coach-route-forecast/session/r32n/*.test.mjs coach-route-forecast/session/r32m/*.test.mjs coach-route-forecast/session/r32l/*.test.mjs coach-route-forecast/r32n/manifest.test.mjs coach-route-forecast/session/r32/*.test.mjs coach-route-forecast/session/navigation-observation-v1.test.mjs coach-route-forecast/session/passive-evidence-v2.test.mjs
+      - run: |
+          npm install --prefix "$RUNNER_TEMP/cyclocoach-ci" --no-audit --no-fund --save-exact playwright@1.56.1
+          "$RUNNER_TEMP/cyclocoach-ci/node_modules/.bin/playwright" install chromium
+      - run: CYCLOCOACH_PLAYWRIGHT="$RUNNER_TEMP/cyclocoach-ci" node supplement/r32n-integrated-browser.mjs
