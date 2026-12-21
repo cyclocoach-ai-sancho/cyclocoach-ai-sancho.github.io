@@ -1,0 +1,21 @@
+name: CycloCoach AI — R32O1 seuils explicites d'analyse des pentes
+on:
+  push:
+    paths:
+      - 'coach-altitude-evidence/grade-analysis-policy-v2.mjs'
+      - 'history-slopes/*-v2.mjs'
+      - 'history-slopes/slopes-v2.test.mjs'
+      - '.github/workflows/r32o1.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node --test history-slopes/slopes*.test.mjs coach-altitude-evidence/grade-class-v1.test.mjs coach-route-forecast/session/r32o/altitude-profile.test.mjs
+      - run: find . -name '*.test.mjs' -print0 | xargs -0 node --test
