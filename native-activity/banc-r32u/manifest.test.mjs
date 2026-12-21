@@ -9,3 +9,8 @@ test('verification retry clears previous REVIEW before awaiting cache or lease',
  assert.ok(section.indexOf("display(restoreMode?'RESTAURATION-EN-COURS':'VERIFICATION-EN-COURS'")<section.indexOf('await cacheProof(signal)'));
  assert.ok(section.indexOf('clearSecret()')<section.indexOf('await cacheProof(signal)'));
 });
+test('menu captures chosen operation and removes stale refusal before any asynchronous check',async()=>{
+ const ui=await readFile(new URL('./ui.mjs',import.meta.url),'utf8'),section=ui.slice(ui.indexOf('async function choose(signal)'),ui.indexOf('async function prepareRide'));
+ assert.ok(section.indexOf("const mode=$('mode').value")<section.indexOf('await cacheProof(signal)'));
+ assert.ok(section.indexOf("display('OPERATION-EN-COURS'")<section.indexOf('await cacheProof(signal)'));
+});

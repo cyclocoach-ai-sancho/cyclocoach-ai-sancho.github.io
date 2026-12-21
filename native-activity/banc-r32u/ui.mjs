@@ -62,7 +62,10 @@ async function sourceInventory(signal){
 }
 function requireSourcesStopped(){ck(!source||source.status().state==='IDLE','ATTENDRE-ARRET-CAPTEURS')}
 async function choose(signal){
- ck(prepared,'CACHE');await cacheProof(signal);requireSourcesStopped();const mode=$('mode').value;
+ ck(prepared,'CACHE');const mode=$('mode').value;
+ // Lock the selection and remove any previous menu/refusal synchronously.
+ display('OPERATION-EN-COURS','Contrôle préalable','Vérification des ressources et des conditions.',[],'Traitement…',null);
+ await cacheProof(signal);requireSourcesStopped();
  if(mode==='ride'){
   await sourceInventory(signal);source=createBrowserObservations();recorder=createNativeRecorderDeviceBank({explicit:true,store:createNativeActivityDeviceBank({explicit:true}),source});
   display('RIDE-PREPARATION','Préparer la sortie libre','Sans parcours ni entraînement. Prépare le GPS et les appareils déjà associés, à l’arrêt.',['telemetry'],'Préparer GPS et capteurs',prepareRide,'Annuler',cancelReview)
