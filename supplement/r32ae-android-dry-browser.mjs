@@ -4,7 +4,7 @@ import {createServer} from 'node:http';import {readFile} from 'node:fs/promises'
 const require=createRequire(import.meta.url),{chromium}=process.env.CYCLOCOACH_PLAYWRIGHT?require(resolve(process.env.CYCLOCOACH_PLAYWRIGHT,'node_modules/playwright')):require('playwright');
 const root=resolve('.'),outside=[],checks=[];let origin,blocked=false,browser,context;
 const server=createServer(async(req,res)=>{if(blocked){res.writeHead(503);res.end('Offline');return}
- try{const u=new URL(req.url,origin),p=u.pathname.slice(1),absolute=resolve(root,p);if(u.search||relative(root,absolute).startsWith('..'))throw Error();if(p==='fixture.html'){res.writeHead(200,{'Content-Type':'text/html'});res.end('<!doctype html><title>Sentinel fixture</title>');return}const bytes=await readFile(absolute);res.writeHead(200,{'Content-Type':p.endsWith('.html')?'text/html':'text/javascript','Cache-Control':'no-store'});res.end(bytes)}catch{res.writeHead(404);res.end('not found')}});
+ try{const u=new URL(req.url,origin),p=u.pathname.slice(1),absolute=resolve(root,p);if((u.search&&!['native-activity/banc-r32ae/index.html','native-activity/ouvrir-r32ae.html'].includes(p))||relative(root,absolute).startsWith('..'))throw Error();if(p==='fixture.html'){res.writeHead(200,{'Content-Type':'text/html'});res.end('<!doctype html><title>Sentinel fixture</title>');return}const bytes=await readFile(absolute);res.writeHead(200,{'Content-Type':p.endsWith('.html')?'text/html':'text/javascript','Cache-Control':'no-store'});res.end(bytes)}catch{res.writeHead(404);res.end('not found')}});
 await new Promise(r=>server.listen(0,'127.0.0.1',r));origin='http://127.0.0.1:'+server.address().port;
 const path=origin+'/native-activity/banc-r32ae/index.html',wait=async(p,s)=>{try{await p.getByText('R32AE · '+s+' · NON-ACTIVE',{exact:true}).waitFor({timeout:90000});console.log('fixture: '+s)}catch(e){console.log('fixture: unexpected UI state',await p.locator('#result').textContent(),await p.locator('#info').textContent(),await p.locator('#progress').textContent());throw e}},go=(p,n)=>p.getByRole('button',{name:n,exact:true}).click();
 try{
@@ -17,6 +17,13 @@ try{
   Storage.prototype.getItem=function(k){audit.reads.push(k);return get.call(this,k)};
   Storage.prototype.setItem=function(k,v){audit.writes.push(k);return set.call(this,k,v)}
  });
+ const probe=await context.newPage();await probe.goto(path+'?utm_source=chatgpt.com');await wait(probe,'BANC-VERROUILLE');assert.equal(await probe.locator('#go').isDisabled(),true);
+ await probe.goto(origin+'/native-activity/ouvrir-r32ae.html?utm_source=chatgpt.com&ref=example');
+ const [clean]=await Promise.all([context.waitForEvent('page'),probe.getByRole('link',{name:'Ouvrir le banc R32AE'}).click()]);
+ await wait(clean,'CACHE-A-PREPARER');assert.equal(clean.url(),path);assert.equal(await clean.evaluate(()=>window.opener===null&&window.top===window.self),true);
+ assert.equal(await clean.getByRole('button',{name:'Préparer les ressources'}).isEnabled(),true);
+ assert.deepEqual(await clean.evaluate(async()=>({dbs:(await indexedDB.databases()).length,caches:(await caches.keys()).length,storage:localStorage.length,opens:audit.opens})),{dbs:0,caches:0,storage:0,opens:[]});
+ assert.ok(await probe.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await probe.close();await clean.close();checks.push('entry-query-lock-reproduction-clean-new-tab-no-storage');
  const p=await context.newPage();await p.goto(origin+'/fixture.html');
  await p.evaluate(async()=>{
   const r=indexedDB.open('cyclocoach-native-activities-v1',1);r.onupgradeneeded=()=>r.result.createObjectStore('sentinel').add({private:'unchanged'},'key');await new Promise((ok,no)=>{r.onsuccess=()=>{r.result.close();ok()};r.onerror=()=>no(r.error)});
