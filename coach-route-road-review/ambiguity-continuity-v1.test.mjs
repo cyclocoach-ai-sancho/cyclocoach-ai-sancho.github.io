@@ -36,3 +36,11 @@ test('graph-only distinct anchors can resolve a unique feasible way sequence; fo
  assert.equal(resolveAmbiguousRuns(a,{transition:()=>false}).suggestedM,0);
  a[1].candidates.push(arc(4,'b','c'));assert.equal(resolveAmbiguousRuns(a,{transition:()=>true}).suggestedM,0);
 });
+test('optional local observer emits proposed ways without changing baseline aggregate or promoting identity',()=>{
+ const a=scenario(),runs=[],baseline=resolveAmbiguousRuns(a),withObserver=resolveAmbiguousRuns(a,{onRun:r=>runs.push(r)});
+ assert.deepEqual(withObserver,baseline);assert.equal(runs.length,1);assert.deepEqual(runs[0].suggestedWays,[1]);assert.equal(runs[0].start,1);assert.equal(runs[0].end,2);assert.equal(runs[0].roadIdentityProven,false);
+ const b=[unique(arc(1,'a','b')),amb(arc(4,'b','c'),arc(3,'b','e')),amb(arc(5,'c','d'),arc(6,'q','r')),unique(arc(2,'d','f'))];
+ const graphRuns=[];assert.equal(resolveAmbiguousRuns(b,{transition:()=>true,onRun:r=>graphRuns.push(r)}).suggestedM,10);
+ assert.deepEqual(graphRuns[0].suggestedWays,[4,5]);assert.equal(graphRuns[0].outcome,'CONTINUITY-GRAPH-TRANSITIONS');
+ const refused=[];resolveAmbiguousRuns(b,{transition:()=>false,onRun:r=>refused.push(r)});assert.equal(refused[0].suggestedWays,null);
+});

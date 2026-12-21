@@ -55,10 +55,13 @@ function uniqueCrossWay(run,left,right,a,b,transition){
  const layers=[good(left,a),...run.map(r=>r.candidates.filter(x=>x.allowed&&!x.conflict)),good(right,b)];
  const link=(x,y)=>same(x,y)||x.to===y.from&&transition(x,y);
  const forward=[layers[0]];
- for(let i=1;i<layers.length;i++){forward[i]=layers[i].filter(y=>forward[i-1].some(x=>link(x,y)));if(!forward[i].length)return false}
- let viable=forward.at(-1);
- for(let i=forward.length-2;i>=0;i--){viable=forward[i].filter(x=>viable.some(y=>link(x,y)));if(!viable.length||new Set(viable.map(x=>x.way)).size!==1)return false}
- return true;
+ for(let i=1;i<layers.length;i++){forward[i]=layers[i].filter(y=>forward[i-1].some(x=>link(x,y)));if(!forward[i].length)return null}
+ let viable=forward.at(-1);const ways=Array(layers.length);ways[ways.length-1]=b;
+ for(let i=forward.length-2;i>=0;i--){
+  viable=forward[i].filter(x=>viable.some(y=>link(x,y)));
+  const unique=new Set(viable.map(x=>x.way));if(!viable.length||unique.size!==1)return null;ways[i]=[...unique][0]
+ }
+ return ways.slice(1,-1);
 }
 function anchor(row){
  if(!row||!isUnique(row.status)||!row.candidates.length||row.candidates.some(x=>x.conflict))return null;
@@ -72,17 +75,20 @@ function margin(row,way){
 // can receive a suggestion. The candidate must form a continuous directed
 // chain over every sample; no bridge across missing data or gaps. Graph-only
 // distinct anchors require a single surviving way per sample and valid transitions.
-export function resolveAmbiguousRuns(observations,{transition=null}={}){
+// Optional local-only run observer: exposes the proposed way sequence for relative
+// validation, not a certified identity. The aggregate return stays unchanged.
+export function resolveAmbiguousRuns(observations,{transition=null,onRun=null}={}){
+ ck(onRun===null||typeof onRun==='function','RUN-OBSERVER');
  const out={baselineAmbiguousM:0,suggestedM:0,unresolvedM:0,suggestedRuns:0,unresolvedRuns:0,byCategory:{},byOutcome:{},joint:{},...guards()},add=(o,k,d)=>o[k]=(o[k]??0)+d;
  for(let i=0;i<observations.length;){
   if(observations[i]?.status!=='AMBIGUOUS'){i++;continue}
   let j=i,d=0;while(j<observations.length&&observations[j]?.status==='AMBIGUOUS'){d+=observations[j].lengthM;j++}
   const run=observations.slice(i,j),left=observations[i-1],right=observations[j],a=anchor(left),b=anchor(right);
-  let outcome='CONTINUITY-CANDIDATE';
+  let outcome='CONTINUITY-CANDIDATE',suggestedWays=null;
   if(d>ambiguityPolicy.maxRunM)outcome='RUN-TOO-LONG';
   else if(run.some(r=>['CONFLICT','TOO-MANY','SAME-WAY-COMPLEX'].includes(r.category)))outcome='SOURCE-OR-CHAIN-CONFLICT';
   else if(a===null||b===null)outcome='ANCHOR-MISSING';
-  else if(a!==b)outcome=transition&&uniqueCrossWay(run,left,right,a,b,transition)?'CONTINUITY-GRAPH-TRANSITIONS':'ANCHORS-DIFFER';
+  else if(a!==b){suggestedWays=transition?uniqueCrossWay(run,left,right,a,b,transition):null;outcome=suggestedWays?'CONTINUITY-GRAPH-TRANSITIONS':'ANCHORS-DIFFER'}
   else {
    let frontier=good(left,a);
    for(const r of [...run,right]){
@@ -91,6 +97,8 @@ export function resolveAmbiguousRuns(observations,{transition=null}={}){
    if(outcome==='CONTINUITY-CANDIDATE'&&run.every(r=>margin(r,a)))outcome='CONTINUITY-AND-CAP-DISTANCE';
   }
   const suggested=outcome.startsWith('CONTINUITY-');
+  if(suggested&&suggestedWays===null&&onRun)suggestedWays=run.map(()=>a);
+  if(onRun)onRun({start:i,end:j,outcome,suggestedWays:suggested?suggestedWays:null,roadIdentityProven:false,navigationAuthorized:false,activationAuthorized:false});
   out.baselineAmbiguousM+=d;out[suggested?'suggestedM':'unresolvedM']+=d;out[suggested?'suggestedRuns':'unresolvedRuns']++;
   add(out.byOutcome,outcome,d);for(const r of run){add(out.byCategory,r.category,r.lengthM);add(out.joint,r.category+'|'+outcome,r.lengthM)}
   i=j;
