@@ -1,0 +1,25 @@
+name: CycloCoach AI — R33F interface continuité téléphone unique
+on:
+  push:
+    paths:
+      - 'origin-backup/banc-r33f/**'
+      - 'origin-backup/ouvrir-r33f.html'
+      - 'supplement/r33f-migration-ui-browser.mjs'
+      - '.github/workflows/r33f.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node --test origin-backup/banc-r33f/manifest.test.mjs supplement/migration-v6-r33e.test.mjs native-activity/frozen-r32-field.test.mjs
+      - run: find . -name '*.test.mjs' -print0 | xargs -0 node --test
+      - run: |
+          npm install --prefix "$RUNNER_TEMP/cyclocoach-ci" --no-audit --no-fund --save-exact playwright@1.56.1
+          "$RUNNER_TEMP/cyclocoach-ci/node_modules/.bin/playwright" install chromium
+      - run: CYCLOCOACH_PLAYWRIGHT="$RUNNER_TEMP/cyclocoach-ci" node supplement/r33f-migration-ui-browser.mjs
