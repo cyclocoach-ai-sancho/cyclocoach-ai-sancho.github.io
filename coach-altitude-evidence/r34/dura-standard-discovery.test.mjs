@@ -65,3 +65,15 @@ test('chooser rejection not presented as absence of service',async()=>{
  const r=await inspectStandardDuraServices({...all,bluetooth:{requestDevice:async()=>{throw Object.assign(new Error(),{name:'NotFoundError'})}}});
  assert.equal(r.status,'CHOOSER-CANCELLED-OR-NO-DEVICE');assert.equal(r.services.length,0);assert.equal(r.absenceConclusive,false);
 });
+test('stop while awaiting chooser does not touch the selected device',async()=>{
+ const ctrl=new AbortController(),m=mock();
+ const delayed={async requestDevice(options){await new Promise(r=>setTimeout(r,25));return m.bluetooth.requestDevice(options)}};
+ const p=inspectStandardDuraServices({...all,bluetooth:delayed,signal:ctrl.signal});ctrl.abort();
+ assert.equal((await p).status,'USER-STOP');assert.equal(m.calls.length,1);assert.equal(m.gatt.connected,false);
+});
+test('stop during pending GATT connection releases late completion',async()=>{
+ const ctrl=new AbortController(),m=mock({connectDelay:40});
+ const p=run(m,{signal:ctrl.signal});await new Promise(r=>setTimeout(r,5));ctrl.abort();
+ assert.equal((await p).status,'USER-STOP');await new Promise(r=>setTimeout(r,60));
+ assert.equal(m.gatt.connected,false);assert.equal(m.calls.some(Number.isInteger),false);
+});

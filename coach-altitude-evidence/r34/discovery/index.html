@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="robots" content="noindex,nofollow">
+<title>CycloCoach AI — Diagnostic Dura</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="ui.mjs"></script>
+</head>
+<body>
+<main>
+<header><p class="brand">CycloCoach AI</p><h1>Diagnostic Bluetooth Dura</h1><p class="note">Banc indépendant à l'arrêt — aucune consigne sportive</p></header>
+<section class="panel" aria-labelledby="prepare">
+<h2 id="prepare">Préparer le test</h2>
+<p>Allume le Dura. Garde son association habituelle. Si le téléphone propose un nouveau jumelage ou si le compteur est perturbé, annule et arrête le test.</p>
+<label class="confirm"><input type="checkbox" id="confirm"> <span>Je suis à l'arrêt et j'autorise uniquement l'inventaire des services Bluetooth standard.</span></label>
+<button id="start" type="button" disabled>Rechercher le Dura</button>
+<button id="stop" type="button" disabled>Arrêter le diagnostic</button>
+<p id="progress" role="status" aria-live="polite">En attente de ton autorisation.</p>
+</section>
+<section class="panel" id="results" aria-labelledby="report" hidden>
+<h2 id="report">Résultat du diagnostic</h2>
+<p id="summary" class="summary"></p>
+<ul id="services" aria-label="Services standard examinés"></ul>
+<p>Un service visible ne valide ni une mesure en direct ni la pente. Un service absent ne prouve pas qu'aucun autre canal n'existe.</p>
+</section>
+<p class="foot">Aucune mesure, aucun fichier et aucun identifiant d'appareil enregistrés. Le GPS de CycloCoach AI n'est pas modifié.</p>
+</main>
+</body>
+</html>

@@ -26,3 +26,4 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/cyclocoach-ci" --no-audit --no-fund --save-exact playwright@1.56.1
           "$RUNNER_TEMP/cyclocoach-ci/node_modules/.bin/playwright" install chromium
       - run: CYCLOCOACH_PLAYWRIGHT="$RUNNER_TEMP/cyclocoach-ci" node supplement/r34-route-preview-browser.mjs
+      - run: CYCLOCOACH_PLAYWRIGHT="$RUNNER_TEMP/cyclocoach-ci" node supplement/r34-dura-discovery-browser.mjs
