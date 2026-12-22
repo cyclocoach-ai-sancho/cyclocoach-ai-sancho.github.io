@@ -1,0 +1,28 @@
+name: CycloCoach AI — R32AM écran, son et hydratation en observation
+on:
+  push:
+    paths:
+      - 'native-activity/banc-r32am/**'
+      - 'native-activity/r32am/**'
+      - 'supplement/r32am-public-origin-browser.mjs'
+      - 'native-activity/ouvrir-r32am.html'
+      - 'supplement/r32am-field-ui-browser.mjs'
+      - '.github/workflows/r32am.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node --test native-activity/r32am/*.test.mjs native-activity/r32af/*.test.mjs native-activity/r32ag/*.test.mjs native-activity/r32ah/*.test.mjs native-activity/banc-r32am/*.test.mjs origin-backup/backup-v6.test.mjs
+      - run: find . -name '*.test.mjs' -print0 | xargs -0 node --test
+      - run: |
+          npm install --prefix "$RUNNER_TEMP/cyclocoach-ci" --no-audit --no-fund --save-exact playwright@1.56.1
+          "$RUNNER_TEMP/cyclocoach-ci/node_modules/.bin/playwright" install chromium
+      - run: CYCLOCOACH_PLAYWRIGHT="$RUNNER_TEMP/cyclocoach-ci" node supplement/r32am-field-ui-browser.mjs
+      - run: CYCLOCOACH_PLAYWRIGHT="$RUNNER_TEMP/cyclocoach-ci" node supplement/r32am-public-origin-browser.mjs
