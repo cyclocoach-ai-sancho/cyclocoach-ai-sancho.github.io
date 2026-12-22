@@ -24,8 +24,9 @@ try{
 
  await go(p,'Revenir au menu');
  const ordinaryBefore=await p.evaluate(async()=>{
-  const {createNativeActivityDeviceBank}=await import('/native-activity/r32u/device-store-bank.mjs');
-  const bank=createNativeActivityDeviceBank({explicit:true}),id='10000000-0000-4000-8000-000000000077',x=await bank.start({id,at:1800000000000});return {id,head:x.header.head}
+  const {beginJournal}=await import('/native-activity/r32r/journal.mjs'),{ACTIVITY_DB,ACTIVITY_STORES}=await import('/origin-backup/native-activity-validation-v1.mjs'),id='10000000-0000-4000-8000-000000000077',x=await beginJournal(id,1800000000000,{provenance:'DEVICE'});
+  const q=indexedDB.open(ACTIVITY_DB,1);q.onupgradeneeded=()=>{for(const n of ACTIVITY_STORES)q.result.createObjectStore(n)};const db=await new Promise((ok,no)=>{q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
+  try{const t=db.transaction(['sessions','events'],'readwrite');t.objectStore('sessions').add(x.header,id);t.objectStore('events').add(x.row,[id,0]);await new Promise((ok,no)=>{t.oncomplete=ok;t.onabort=()=>no(t.error)});return {id,head:x.header.head}}finally{db.close()}
  });
  const payload=(name,b)=>({name,mimeType:'application/octet-stream',buffer:Buffer.from(b)}),json=(name,obj)=>payload(name,JSON.stringify(obj));
  const selectMode=async mode=>{await p.locator('#mode').selectOption(mode);await go(p,'Continuer')};
@@ -100,7 +101,7 @@ try{
  await p.locator('#mode').selectOption('ride');await go(p,'Continuer');await p.getByText(/RECOVERY-SOURCE-BLOQUEE/).waitFor();await wait(p,'CACHE-OK');
  await p.locator('#mode').selectOption('export');await go(p,'Continuer');await p.getByText(/RECOVERY-SOURCE-BLOQUEE/).waitFor();await wait(p,'CACHE-OK');await p.locator('#mode').selectOption('reports');await go(p,'Continuer');await p.getByText(/RECOVERY-SOURCE-BLOQUEE/).waitFor();await wait(p,'CACHE-OK');checks.push('recovery-gate-blocks-recording-reports-and-export');
  await p.locator('#mode').selectOption('verify');await go(p,'Continuer');await wait(p,'VERIFICATION-PRETE');await selectFiles(files,files.length);await p.locator('#password').fill(pass);await go(p,'Vérifier la sauvegarde');await wait(p,'JEU-VALIDE');checks.push('blocked-recovery-still-allows-independent-file-verification');
- const ordinaryAfter=await p.evaluate(async id=>{const {createNativeActivityDeviceBank}=await import('/native-activity/r32u/device-store-bank.mjs');const b=createNativeActivityDeviceBank({explicit:true});const rows=await b.list(),j=await b.read(id);return {id,head:j.header.head,count:rows.length}},ordinaryBefore.id);
+ const ordinaryAfter=await p.evaluate(async id=>{const {ACTIVITY_DB}=await import('/origin-backup/native-activity-validation-v1.mjs'),{verifyJournal}=await import('/native-activity/r32r/journal.mjs'),req=r=>new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});const db=await req(indexedDB.open(ACTIVITY_DB));try{const t=db.transaction(['sessions','events']),s=t.objectStore('sessions'),[h,count,rows]=await Promise.all([req(s.get(id)),req(s.count()),req(t.objectStore('events').getAll(IDBKeyRange.bound([id,0],[id,Number.MAX_SAFE_INTEGER])))]);await verifyJournal(h,rows);return {id,head:h.head,count}}finally{db.close()}},ordinaryBefore.id);
  assert.deepEqual(ordinaryAfter,{...ordinaryBefore,count:1});checks.push('ordinary-native-journal-unchanged');
  assert.equal(outside.length,0);
  console.log(JSON.stringify({schema:'R32AJ-synthetic-report-ui-offline-v1',checks,assets,downloads:files.length,ordinaryDownloads:habitual.length,activity,final,externalRequests:outside.length,androidValidated:false,physicalSensorsValidated:false,publicWriterAuthorized:false,liveRestorePerformed:false,activationAuthorized:false}));
