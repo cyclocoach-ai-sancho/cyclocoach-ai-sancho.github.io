@@ -6,6 +6,7 @@ on:
       - 'native-activity/altitude-after-ride-r34g*'
       - 'startup/origin-continuity-r34d.mjs'
       - 'origin-backup/backup-freshness-r34e.mjs'
+      - 'origin-backup/backup-freshness-bound-r34n*'
       - 'supplement/current-edition-r34f.mjs'
       - 'supplement/r34-*'
       - '.github/workflows/r34-abcd-efg.yml'
@@ -27,3 +28,4 @@ jobs:
           "$RUNNER_TEMP/cyclocoach-ci/node_modules/.bin/playwright" install chromium
       - run: CYCLOCOACH_PLAYWRIGHT="$RUNNER_TEMP/cyclocoach-ci" node supplement/r34-route-preview-browser.mjs
       - run: CYCLOCOACH_PLAYWRIGHT="$RUNNER_TEMP/cyclocoach-ci" node supplement/r34-dura-discovery-browser.mjs
+      - run: CYCLOCOACH_PLAYWRIGHT="$RUNNER_TEMP/cyclocoach-ci" node supplement/r34-backup-freshness-browser.mjs
