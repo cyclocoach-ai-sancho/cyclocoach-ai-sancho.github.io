@@ -1,0 +1,6 @@
+# R33M — Réception documentaire effective
+22 décembre 2026 · R33 CLÔTURÉ sur son périmètre logiciel et documentaire · NON-ACTIVE.
+
+La référence gelée `f0473e79ec21f6e2c12246bfa48ee6df2afaf857` (arbre `6cef3a2ac7302cdc618435a2007bfca7333ef7eb`) reste celle du dossier maître V0.43. Après scellement et contrôle R33B, les trois éditions complètes V3.34/V0.43/R33 ont été enregistrées en bibliothèque privée et relues sur trois copies indépendantes distinctes ; tailles et empreintes exactes, 3/3 relectures conformes, aucun constat bloquant. Contrôle de couverture 593 unités d'octets; maîtrise AES-256 déchiffrée, 1 645 membres manifestés et 1 557 chemins antérieurs (manifeste inclus) restituables. Exceptions documentaires de budget motivées, aucun retrait. Preuves de livraison privées ; aucune donnée personnelle, empreinte privée, identifiant de bibliothèque ou phrase dans le dépôt. Ce reçu postérieur n'altère pas le gel contenu dans V0.43.
+
+1 053/1 053 tests R33K ; aucune activation. R32 physique reste ouvert, R32AN/AQ gelés, A27-01…10 ouverts. D75 : remplacement futur uniquement ; D76 : PWA Chrome à qualifier. Manipulation téléphone maintenant : NON ; sortie intégrée R32 à disponibilité sûre.
