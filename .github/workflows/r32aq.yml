@@ -1,0 +1,26 @@
+name: CycloCoach AI — R32AQ écran de revue terrain distinct
+on:
+  push:
+    paths:
+      - 'native-activity/r32aq/**'
+      - 'native-activity/banc-r32aq/**'
+      - 'native-activity/ouvrir-r32aq.html'
+      - 'supplement/r32aq-review-ui-browser.mjs'
+      - '.github/workflows/r32aq.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node --test native-activity/banc-r32aq/*.test.mjs native-activity/r32ao/*.test.mjs native-activity/r32ap/*.test.mjs
+      - run: find . -name '*.test.mjs' -print0 | xargs -0 node --test
+      - run: |
+          npm install --prefix "$RUNNER_TEMP/cyclocoach-ci" --no-audit --no-fund --save-exact playwright@1.56.1
+          "$RUNNER_TEMP/cyclocoach-ci/node_modules/.bin/playwright" install chromium
+      - run: CYCLOCOACH_PLAYWRIGHT="$RUNNER_TEMP/cyclocoach-ci" node supplement/r32aq-review-ui-browser.mjs
