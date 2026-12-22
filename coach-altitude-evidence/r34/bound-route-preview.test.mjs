@@ -4,6 +4,8 @@ import {prepareRoutePreview,previewForPosition,readPreviewGeometry} from './rout
 import {createPreviewPositionReplay,replayBoundRoutePreview} from './bound-route-preview.mjs';
 import {prepareRouteContext,makeReservation} from '../../native-activity/r32ab/context.mjs';
 import {prepareTerrainOriginal,terrainOriginalRow,makeDeviceReservation} from '../../native-activity/r32ac/device-context.mjs';
+import {preparePersonalEdgeStudy} from './personal-edge-grade.mjs';
+import {makePackV4} from '../../coach-route-choice/policy-v4/pack-v4.mjs';
 import {makePackage} from '../../coach-route-forecast/session/package-r29-multi-v1.mjs';
 import {KNOWN_ARCHIVE} from '../../coach-map-review/view.mjs';
 import {point,plan,makeTiff,makeManifest} from '../../coach-route-forecast/route-use-v4/fixtures.mjs';
@@ -81,4 +83,19 @@ test('parallel trace branches remain ambiguous, regardless of earlier route prog
  const o=createPreviewPositionReplay(p,{explicit:true});
  assert.equal(o.accept(sample(1,0,{dy:3})).status,'AMBIGUOUS-TRACE');
  assert.equal(o.accept(sample(2,6,{dy:3})).currentBand,null);
+});
+
+test('bound replay refuses an upcoming transition when exact personal FIT-versus-MNT disagrees',async()=>{
+ const box=[46.48,2.98,46.52,3.03],nodes=item.segments[0].map((p,i)=>({type:'node',id:i+1,lat:p.lat,lon:p.lon,tags:{}}));
+ const pack=await makePackV4({dataset:'osm-'+'a'.repeat(64),snapshot:'2026-01-01T00:00:00Z',boxes:[box],nodes,ways:[{type:'way',id:10,nodes:nodes.map(n=>n.id),tags:{highway:'tertiary',surface:'asphalt'}}],relations:[]},box,{id:'fixture',source:'synthetic'});
+ const study=await preparePersonalEdgeStudy([pack]);
+ for(let i=1;i<=3;i++){
+  const seg=Array.from({length:13},(_,j)=>{const m=204+j*92/12;return {...loc(m),alt:200+i*3+m*.055,time:j+100}});
+  assert.equal(study.addRide({id:'ride'+i,day:'2026-01-0'+i,activityKind:'road',altitudeSource:'FIT-BAROMETRIC-DECLARED',segments:[seg]}).passes,1)
+ }
+ const evaluation=study.evaluate({terrain:ground,explicitTerrain:true});assert.equal(evaluation.rows[0].fitMntStatus,'FIT-MNT-DISAGREEMENT');
+ const j=await journal(),r=await replayBoundRoutePreview({reservation:record,journal:j,terrain:ground,explicit:true,personalEvidence:{study,evaluation,explicit:true}});
+ assert.equal(r.personalEvidenceApplied,true);assert.ok(r.personalEvidenceMetres['SOURCES-DISAGREE']>0);
+ assert.ok(r.statusCounts['PERSONAL-UPCOMING-CONFLICT']>0);assert.ok(r.statusCounts['PERSONAL-CURRENT-CONFLICT']>0);
+ assert.equal(r.leadCandidates.some(x=>Math.abs(x.transitionM-200)<.01),false);assert.equal(r.cadenceTarget,null);
 });

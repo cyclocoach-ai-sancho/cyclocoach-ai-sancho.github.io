@@ -1,5 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {preparePersonalEdgeStudy} from './personal-edge-grade.mjs';
+import {preparePersonalEdgeStudy,previewWithPersonalEvidence} from './personal-edge-grade.mjs';
+import {prepareRoutePreview} from './route-grade-preview.mjs';
 import {makePackV4} from '../../coach-route-choice/policy-v4/pack-v4.mjs';
 import {makeManifest,makeTiff,point} from '../../coach-route-forecast/route-use-v4/fixtures.mjs';
 import {prepareGeoTiffTerrain} from '../../coach-route-forecast/route-use-v4/geotiff.mjs';
@@ -51,4 +52,45 @@ test('read and write budgets fail closed, interrupted ride not partially registe
  assert.equal(s.evaluate().eligibleRideCount,0);for(let i=1;i<=3;i++)s.addRide(ride(i));
  assert.equal(s.evaluate({terrain:await terrain(),explicitTerrain:true,maxCoverageChecks:0}).rows[0].status,'MNT-UNAVAILABLE');
  await assert.rejects(async()=>s.evaluate({terrain:await terrain()}),/TERRAIN/);
+});
+
+const profileFor=async(t,reverse=false)=>prepareRoutePreview({mode:'TRAINING-GENERATED',routeId:'fixture',revision:'1',generated:{type:'trace',segments:[(reverse?[700200,700000]:[700000,700200]).map(x=>point(x))]},terrain:t,explicit:true,explicitTerrain:true});
+const position=(p,lo,hi)=>({routeId:p.routeId,revision:p.revision,identity:p.identity,lowerM:lo,upperM:hi,onRoute:true,forward:true,fresh:true,unique:true});
+test('exact personal profile corroboration on common support, reverse sign, still no qualified grade',async()=>{
+ const s=await setup();for(let i=1;i<=3;i++)s.addRide(ride(i,{reverse:i===2}));
+ const t=await terrain(),e=s.evaluate({terrain:t,explicitTerrain:true}),p=await profileFor(t),m=s.corroborateProfile(p,{evaluation:e,explicit:true});
+ assert.equal(m.blocks[3].status,'CORROBORATED-DESCRIPTIVE');assert.equal(m.blocks[3].band,4);
+ assert.equal(m.blocks[0].status,'UNCORROBORATED-DESCRIPTIVE');assert.ok(m.metresByReason['OUTSIDE-COMMON-FIT-SUPPORT']>0);
+ const pk=previewWithPersonalEvidence(p,position(p,65,68),m);assert.equal(pk.currentBand,4);checkNoActivation(pk);
+ const reverse=await profileFor(t,true),rev=s.corroborateProfile(reverse,{evaluation:e,explicit:true});assert.equal(rev.blocks[3].band,0);assert.equal(rev.blocks[3].status,'CORROBORATED-DESCRIPTIVE');
+});
+test('unknown FIT provenance agreement recorded but never promoted; mismatch masks route candidate',async()=>{
+ const s=await setup();for(let i=1;i<=3;i++)s.addRide(ride(i,{source:'FIT-ALTITUDE-UNKNOWN'}));
+ const t=await terrain(),p=await profileFor(t),e=s.evaluate({terrain:t,explicitTerrain:true});
+ const m=s.corroborateProfile(p,{evaluation:e,explicit:true});assert.ok(m.metresByReason['AGREEMENT-PROVENANCE-UNKNOWN']>0);assert.equal(m.gradeQualified,false);
+ const t2=await terrain(2),p2=await profileFor(t2),e2=s.evaluate({terrain:t2,explicitTerrain:true});
+ const m2=s.corroborateProfile(p2,{evaluation:e2,explicit:true});
+ assert.equal(m2.blocks[3].status,'CONFLICT-REVIEW');
+ const r=previewWithPersonalEvidence(p2,position(p2,65,68),m2);assert.equal(r.status,'PERSONAL-CURRENT-CONFLICT');assert.equal(r.currentBand,null);assert.equal(r.cadenceTarget,null);
+ assert.throws(()=>s.corroborateProfile(p2,{evaluation:e,explicit:true}),/MNT-DIFFERENT/);
+});
+test('same average is not proof of short local ramp; no replacing local profile by edge mean',async()=>{
+ const s=await setup();for(let i=1;i<=3;i++)s.addRide(ride(i));
+ const fn=x=>{const d=x-700000;return 100+.03*d+.05*(Math.max(0,Math.min(50,d-50))+Math.max(0,Math.min(50,d-150)))};
+ const rs=new Map([['a.tif',makeTiff({fn})]]),{manifest,sha}=await makeManifest(rs),t=await prepareGeoTiffTerrain(manifest,id=>rs.get(id),{explicit:true,expectedManifestSha:sha});
+ const e=s.evaluate({terrain:t,explicitTerrain:true});assert.equal(e.rows[0].fitMntStatus,'DESCRIPTIVE-AGREEMENT');
+ const p=await profileFor(t),m=s.corroborateProfile(p,{evaluation:e,explicit:true});
+ assert.equal(m.blocks[3].status,'CONFLICT-REVIEW');assert.ok(m.blocks[3].reasons.includes('LOCAL-BAND-DIFFERENCE'));assert.equal(m.blocks[3].band,null);
+});
+test('forged/copied, stale, wrong route, missing consent and bounded masks refused',async()=>{
+ const s=await setup();for(let i=1;i<=3;i++)s.addRide(ride(i));
+ const t=await terrain(),e=s.evaluate({terrain:t,explicitTerrain:true}),p=await profileFor(t);
+ assert.throws(()=>s.corroborateProfile(p,{evaluation:structuredClone(e),explicit:true}),/EVALUATION/);
+ assert.throws(()=>s.corroborateProfile(p,{evaluation:e,explicit:true,maxSamples:2}),/BUDGET/);
+ const m=s.corroborateProfile(p,{evaluation:e,explicit:true});
+ assert.throws(()=>previewWithPersonalEvidence(p,position(p,65,68),structuredClone(m)),/MASK/);
+ assert.throws(()=>previewWithPersonalEvidence({...p},position(p,65,68),m),/MASK/);
+ // Public JSON is not the internal evaluation.
+ e.rows[0].grade=99;assert.equal(s.corroborateProfile(p,{evaluation:e,explicit:true}).blocks[3].status,'CORROBORATED-DESCRIPTIVE');
+ s.addRide(ride(4));assert.throws(()=>s.corroborateProfile(p,{evaluation:e,explicit:true}),/PERIMEE/);assert.throws(()=>previewWithPersonalEvidence(p,position(p,65,68),m),/PERIMEE/);
 });

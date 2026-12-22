@@ -7,6 +7,7 @@ import {verifyReservation} from '../../native-activity/r32ab/context.mjs';
 import {verifyDeviceReservation,inspectTerrainRow} from '../../native-activity/r32ac/device-context.mjs';
 import {buildTrace,createObserver,limits as observerLimits} from '../../coach-route-forecast/session/r32n/navigation-observation.mjs';
 import {forward} from '../legacy/banc-r20e-axes-routiers/lambert93.mjs';
+import {previewWithPersonalEvidence} from './personal-edge-grade.mjs';
 import {isPreparedGeoTiff} from '../../coach-route-forecast/route-use-v4/geotiff.mjs';
 
 const ck=(b,m)=>{if(!b)throw Error(m)},finite=Number.isFinite,integer=Number.isSafeInteger;
@@ -32,7 +33,7 @@ function interval(trace,xy,r){
 }
 // Pure candidate-position study on the exact prepared profile geometry.
 // The journal binding is verified by replayBoundRoutePreview below.
-export function createPreviewPositionReplay(profile,{explicit=false,lookaheadM=PREVIEW_STUDY.lookaheadM}={}){
+export function createPreviewPositionReplay(profile,{explicit=false,lookaheadM=PREVIEW_STUDY.lookaheadM,personalMask=null}={}){
  ck(explicit===true&&finite(lookaheadM)&&lookaheadM>=0&&lookaheadM<=PREVIEW_STUDY.maxLookaheadM,'PREVIEW-CONSENTEMENT');
  const item=readPreviewGeometry(profile,{explicit:true}),trace=buildTrace(item);
  ck(Math.abs(trace.total-profile.distanceM)<.01,'PROFILE-DISTANCE-AXIS');
@@ -59,7 +60,9 @@ export function createPreviewPositionReplay(profile,{explicit=false,lookaheadM=P
   const forwardObserved=past.some(x=>p.lowerM>x.upperM+P.minAdvanceM)&&old&&p.centerM>old.centerM+P.minAdvanceM;
   past.push({...p,at:g.timestamp});
   if(!forwardObserved)return no('DIRECTION-UNCONFIRMED');
-  return {...previewForPosition(profile,{routeId:profile.routeId,revision:profile.revision,identity:profile.identity,lowerM:p.lowerM,upperM:p.upperM,onRoute:true,forward:true,fresh:true,unique:true},{lookaheadM}),positionProxyWidthM:p.upperM-p.lowerM,...flags()};
+  const position={routeId:profile.routeId,revision:profile.revision,identity:profile.identity,lowerM:p.lowerM,upperM:p.upperM,onRoute:true,forward:true,fresh:true,unique:true};
+  const r=personalMask===null?previewForPosition(profile,position,{lookaheadM}):previewWithPersonalEvidence(profile,position,personalMask,{lookaheadM});
+  return {...r,positionProxyWidthM:p.upperM-p.lowerM,...flags()};
  }
  return Object.freeze({accept,reset,...flags()});
 }
@@ -79,10 +82,10 @@ function summarize(profile,rows,opts){
 // Reopen reservation and journal independently. Imported GPX and selected
 // item index are re-read from the exact archived artifact. Fixture and device
 // journals cannot be interchanged. Refuse missing original terrain.
-export async function replayBoundRoutePreview({reservation=null,journal,terrain=null,terrainRow=null,explicit=false,lookaheadM=PREVIEW_STUDY.lookaheadM,signal}={}){
+export async function replayBoundRoutePreview({reservation=null,journal,terrain=null,terrainRow=null,explicit=false,lookaheadM=PREVIEW_STUDY.lookaheadM,personalEvidence=null,signal}={}){
  ck(explicit===true&&journal?.rows&&journal.rows.length<=P.maxSamples+1000,'REPLAY-CONSENTEMENT-OU-BUDGET');ck(!signal?.aborted,'INTERRUPTED');
  const saved=await verifyJournal(journal.header,journal.rows);ck(saved.header.status==='STOPPED','REPLAY-STOP-REQUIRED');
- if(!reservation){ck(terrain===null&&terrainRow===null,'UNBOUND-TERRAIN');return {status:'NO-BOUND-ROUTE',mode:null,sourceHead:saved.header.head,routeRequiredForPreview:true,sampleCount:saved.rows.filter(r=>r.event.kind==='SAMPLE').length,...flags()}}
+ if(!reservation){ck(terrain===null&&terrainRow===null&&personalEvidence===null,'UNBOUND-EVIDENCE');return {status:'NO-BOUND-ROUTE',mode:null,sourceHead:saved.header.head,routeRequiredForPreview:true,sampleCount:saved.rows.filter(r=>r.event.kind==='SAMPLE').length,...flags()}}
  // Detach originals against mutation during asynchronous verification.
  const r=structuredClone(reservation);let v,t=terrain;
  if(saved.header.provenance==='DEVICE'){
@@ -109,6 +112,13 @@ export async function replayBoundRoutePreview({reservation=null,journal,terrain=
  ck(profile.source===expectedSource&&finite(v.plannedProfile.distanceM)&&Math.abs(v.plannedProfile.distanceM-profile.distanceM)<.01,'REPLAY-PROFILE-AXIS');
  const identity=r.body.descriptors.find(x=>x.id===a.id).identity;
  ck(a.source==='generated'?profile.identity===identity.generatedDigest:profile.identity===identity.originalSha256&&profile.itemIndex===identity.itemIndex,'ROUTE-IDENTITY');
+ let personalMask=null;
+ if(personalEvidence!==null){
+  ck(personalEvidence.explicit===true&&typeof personalEvidence.study?.corroborateProfile==='function','PERSONAL-EVIDENCE-CONSENTEMENT');
+  personalMask=personalEvidence.study.corroborateProfile(profile,{explicit:true,evaluation:personalEvidence.evaluation,signal});
+  // Confirm that the object is the locally issued, current identity token.
+  previewWithPersonalEvidence(profile,null,personalMask,{lookaheadM});
+ }
  ck(!signal?.aborted,'INTERRUPTED');
- return {status:'BOUND-REPLAY-DESCRIPTIVE',mode:v.mode,profileSource:profile.source,sourceHead:saved.header.head,routeContextDigest:v.binding.contextDigest,selectionReplayed:true,provenance:saved.header.provenance,lookaheadM,...summarize(profile,saved.rows,{explicit:true,lookaheadM,signal}),...flags()};
+ return {status:'BOUND-REPLAY-DESCRIPTIVE',mode:v.mode,profileSource:profile.source,sourceHead:saved.header.head,routeContextDigest:v.binding.contextDigest,selectionReplayed:true,provenance:saved.header.provenance,lookaheadM,personalEvidenceApplied:personalMask!==null,personalEvidenceMetres:personalMask?.metresByReason??null,...summarize(profile,saved.rows,{explicit:true,lookaheadM,personalMask,signal}),...flags()};
 }

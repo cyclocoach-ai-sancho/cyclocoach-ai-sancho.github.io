@@ -5,6 +5,8 @@ import {projectSourceWay,buildHistoryIndex,prepareTimedPair,matchHistoricalSampl
 import {coversBox} from '../../coach-route-forecast/long-distance/zone-windows-v1.mjs';
 import {isPreparedGeoTiff,checkGeoTiffSegment,sampleGeoTiffXY,TIFF_RULES} from '../../coach-route-forecast/route-use-v4/geotiff.mjs';
 import {analysisBand} from '../grade-analysis-policy-v2.mjs';
+import {readPreviewGeometry,previewForPosition,PREVIEW_STUDY} from './route-grade-preview.mjs';
+import {forward} from '../legacy/banc-r20e-axes-routiers/lambert93.mjs';
 export const pilot=Object.freeze({minEdgeM:40,minCoverage:.90,endpointFraction:.05,minPassPoints:5,minDays:3,maxSpreadPP:2,maxDifferencePP:2,maxAbsGrade:30,maxGapS:5,maxSpeedMps:30,maxVerticalMps:5,maxSamplesPerRide:250000});
 const P=pilot,ck=(v,m)=>{if(!v)throw Error(m)},finite=Number.isFinite,validZ=z=>finite(z)&&z>=-500&&z<=9000;
 const directed=(a,b,w)=>a+':'+b+':'+w;
@@ -12,6 +14,11 @@ const median=arr=>{const a=[...arr].sort((a,b)=>a-b),i=Math.floor(a.length/2);re
 const extrema=a=>a.reduce(([lo,hi],x)=>[Math.min(lo,x),Math.max(hi,x)],[Infinity,-Infinity]);
 const spread=a=>{const [lo,hi]=extrema(a);return hi-lo};
 const flags=()=>({gradeQualified:false,roadIdentityProven:false,referenceIndependentProven:false,roadElevationProven:false,cadenceTarget:null,voiceAllowed:false,navigationAuthorized:false,activationAuthorized:false});
+// Live admission remains false. These private object-identity tokens prevent
+// a copied/edited JSON result or a stale map/history snapshot from driving a mask.
+const masks=new WeakMap();
+const refusalStates=new Set(['SOURCES-DISAGREE','HISTORICAL-INCONSISTENCY','CLASS-BOUNDARY-UNCERTAIN','LOCAL-BAND-DIFFERENCE']);
+export const PERSONAL_ROUTE_STUDY=Object.freeze({stepM:8,maxSamples:250000,minFractionTolerance:1e-8});
 const sources=new Set(['FIT-ALTITUDE-UNKNOWN','FIT-BAROMETRIC-DECLARED','FIT-MNT-CORRECTED']);
 const dayOK=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d))&&new Date(Date.parse(d)).toISOString().slice(0,10)===d;
 export async function preparePersonalEdgeStudy(raws,{maxIndexEntries=2500000,signal}={}){
@@ -26,6 +33,7 @@ export async function preparePersonalEdgeStudy(raws,{maxIndexEntries=2500000,sig
   byKey.set(r.key,{...r,from:a.id,to:b.id,forward:allowed.has(directed(a.id,b.id,w.id)),reverse:allowed.has(directed(b.id,a.id,w.id)),ambiguous:false});
  }
  const index=buildHistoryIndex(records,{maxEntries:maxIndexEntries}), rides=new Set(), observations=new Map();
+ const evaluations=new WeakMap();
  let acceptedPairM=0, withinMapPairM=0, matchedPairM=0, acceptedPasses=0, acceptedPassM=0, eligibleRideCount=0;
  function covered(a,b){const lat=[a.lat,b.lat],lon=[a.lon,b.lon];const d=10/110000,q=10/(110000*Math.cos((Math.max(...lat.map(Math.abs))+d)*Math.PI/180));if(!finite(q)||q<=0)return false;const box=[Math.min(...lat)-d,Math.min(...lon)-q,Math.max(...lat)+d,Math.max(...lon)+q];return source.boxes.some(x=>box[0]>=x[0]&&box[1]>=x[1]&&box[2]<=x[2]&&box[3]<=x[3])||coversBox(box,source.boxes)}
  function addRide(ride,{maxSamples=P.maxSamplesPerRide,signal:rideSignal}={}){
@@ -83,7 +91,7 @@ export async function preparePersonalEdgeStudy(raws,{maxIndexEntries=2500000,sig
  }
  function evaluate({terrain=null,explicitTerrain=false,maxCoverageChecks=TIFF_RULES.maxCoverageChecks,signal:readSignal}={}){
   ck(terrain===null||explicitTerrain===true&&isPreparedGeoTiff(terrain),'TERRAIN');ck(Number.isSafeInteger(maxCoverageChecks)&&maxCoverageChecks>=0&&maxCoverageChecks<=TIFF_RULES.maxCoverageChecks,'TERRAIN-BUDGET');
-  let checks=0;const rows=[],statusCounts={};const on=()=>ck(!readSignal?.aborted&&!signal?.aborted,'INTERRUPTED');
+  let checks=0;const rows=[],statusCounts={},internalRows=new Map();const on=()=>ck(!readSignal?.aborted&&!signal?.aborted,'INTERRUPTED');
   const xy=(row,f)=>[row.a[0]+(row.b[0]-row.a[0])*f,row.a[1]+(row.b[1]-row.a[1])*f];
   function mnt(row,lo,hi){if(!terrain)return null;const a=xy(row,lo),b=xy(row,hi),c=checkGeoTiffSegment(terrain,...a,...b,{explicit:true,maxChecks:maxCoverageChecks-checks,signal:readSignal});checks+=c.checks;if(c.status!=='CANDIDATE')return null;const za=sampleGeoTiffXY(terrain,...a),zb=sampleGeoTiffXY(terrain,...b);return za.status==='CANDIDATE'&&zb.status==='CANDIDATE'?100*(zb.altitudeM-za.altitudeM)/((hi-lo)*row.len):null}
   for(const [key,passes] of observations){
@@ -114,10 +122,79 @@ export async function preparePersonalEdgeStudy(raws,{maxIndexEntries=2500000,sig
     }
    }
    statusCounts[status]=(statusCounts[status]??0)+1;
-   rows.push({edge:{from:row.from,to:row.to,wayId:row.wayId,lengthM:row.len},days:days.size,passes:passes.length,forwardPasses:passes.filter(p=>p.direction==='forward').length,reversePasses:passes.filter(p=>p.direction==='reverse').length,personalGrade,terrainGrade,grade,status,fitMntStatus,diagnosticAgreement,declaredBarometric,provenanceVerified:false,...flags()});
+   const evaluated={edge:{from:row.from,to:row.to,wayId:row.wayId,lengthM:row.len},days:days.size,passes:passes.length,forwardPasses:passes.filter(p=>p.direction==='forward').length,reversePasses:passes.filter(p=>p.direction==='reverse').length,personalGrade,terrainGrade,grade,status,fitMntStatus,diagnosticAgreement,declaredBarometric,provenanceVerified:false,...flags()};rows.push(evaluated);
+   internalRows.set(key,{...structuredClone(evaluated),commonLo:passes.reduce((x,p)=>Math.max(x,p.lo),0),commonHi:passes.reduce((x,p)=>Math.min(x,p.hi),1)});
   }
   on();
-  return {schema:'R34A-private-edge-study-v1',descriptor:[...descriptor],terrainManifestSha:terrain?.manifestSha??null,eligibleRideCount,acceptedPairM,withinMapPairM,matchedPairM,matchedShare:acceptedPairM?matchedPairM/acceptedPairM:null,matchedWithinMapShare:withinMapPairM?matchedPairM/withinMapPairM:null,acceptedPasses,acceptedPassM,observedEdges:rows.length,statusCounts,checks,rows,...flags()};
+  const result={schema:'R34A-private-edge-study-v1',descriptor:[...descriptor],terrainManifestSha:terrain?.manifestSha??null,eligibleRideCount,acceptedPairM,withinMapPairM,matchedPairM,matchedShare:acceptedPairM?matchedPairM/acceptedPairM:null,matchedWithinMapShare:withinMapPairM?matchedPairM/withinMapPairM:null,acceptedPasses,acceptedPassM,observedEdges:rows.length,statusCounts,checks,rows,...flags()};
+  evaluations.set(result,{version:eligibleRideCount,terrainManifestSha:terrain?.manifestSha??null,rows:internalRows});
+  return result;
  }
- return Object.freeze({addRide,evaluate});
+ function corroborateProfile(profile,{evaluation,explicit=false,maxSamples=PERSONAL_ROUTE_STUDY.maxSamples,signal:routeSignal}={}){
+  const ev=evaluations.get(evaluation);ck(explicit===true&&ev&&ev.version===eligibleRideCount,'PERSONAL-EVALUATION-ABSENT-OU-PERIMEE');
+  ck(profile?.terrainDigest===null||profile.terrainDigest===ev.terrainManifestSha,'PERSONAL-MNT-DIFFERENT');
+  ck(Number.isSafeInteger(maxSamples)&&maxSamples>0&&maxSamples<=PERSONAL_ROUTE_STUDY.maxSamples,'PERSONAL-PROFILE-BUDGET');
+  const on=()=>ck(!signal?.aborted&&!routeSignal?.aborted,'INTERRUPTED');
+  const geometry=readPreviewGeometry(profile,{explicit:true}),pts=geometry.segments[0],xy=pts.map(p=>forward(p.lat,p.lon));
+  const summaries=profile.blocks.map(b=>({startM:b.startM,endM:b.endM,band:b.band,metres:0,states:new Map()}));
+  let total=0,samples=0;
+  function classify(m,s){
+   if(m.status!=='UNIQUE-SOURCE-CHAIN'||!m.segmentObservation)return 'GRAPH-UNCERTAIN';
+   const o=m.segmentObservation,row=byKey.get(o.segmentKey);
+   if(!row||row.ambiguous||!row[o.direction]||o.candidateType!=='TAG-CANDIDATE')return 'GRAPH-UNCERTAIN';
+   const e=ev.rows.get(o.segmentKey);
+   if(!e)return 'NO-PERSONAL-PASSAGE';
+   // An averaged near-full edge is not a measurement of every short ramp.
+   // Require the subinterval to be inside ALL accepted passage fractions.
+   if(o.from<e.commonLo-PERSONAL_ROUTE_STUDY.minFractionTolerance||o.to>e.commonHi+PERSONAL_ROUTE_STUDY.minFractionTolerance)return 'OUTSIDE-COMMON-FIT-SUPPORT';
+   if(e.status==='INCONSISTENT-FIT')return 'HISTORICAL-INCONSISTENCY';
+   if(e.fitMntStatus==='FIT-MNT-DISAGREEMENT')return 'SOURCES-DISAGREE';
+   if(e.fitMntStatus==='BOUNDARY-UNCERTAIN')return 'CLASS-BOUNDARY-UNCERTAIN';
+   if(e.fitMntStatus!=='DESCRIPTIVE-AGREEMENT')return e.fitMntStatus==='MNT-UNAVAILABLE'?'NO-MNT-CORROBORATION':'INSUFFICIENT-HISTORY';
+   if(s.band===null)return 'PROFILE-UNKNOWN';
+   const dir=o.direction==='forward'?1:-1;
+   if(analysisBand(dir*e.personalGrade).band!==s.band||analysisBand(dir*e.terrainGrade).band!==s.band)return 'LOCAL-BAND-DIFFERENCE';
+   // These remain explicitly descriptive, even with declared barometry.
+   return e.diagnosticAgreement?'DECLARED-SOURCES-AGREE':'AGREEMENT-PROVENANCE-UNKNOWN';
+  }
+  for(let i=1;i<xy.length;i++){
+   on();const a=xy[i-1],b=xy[i],d=Math.hypot(b[0]-a[0],b[1]-a[1]);if(d<.001)continue;
+   const inMap=covered(pts[i-1],pts[i]);
+   let offset=0;
+   while(offset<d-1e-7){
+    on();ck(++samples<=maxSamples,'PERSONAL-PROFILE-BUDGET');
+    const start=total+offset,at=Math.min(summaries.length-1,Math.floor((start+1e-8)/PREVIEW_STUDY.blockM)),s=summaries[at];
+    ck(s&&start>=s.startM-.001&&start<s.endM+1e-6,'PROFILE-AXIS');
+    const len=Math.min(d-offset,PERSONAL_ROUTE_STUDY.stepM,s.endM-start);
+    if(len<=1e-8){offset+=Math.min(d-offset,1e-7);continue}
+    const xyAt=f=>[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f];
+    const sample={a:xyAt(offset/d),b:xyAt((offset+len)/d)};
+    const status=!inMap?'GRAPH-COVERAGE-UNAVAILABLE':d>PREVIEW_STUDY.maxEdgeM?'PROFILE-GAP':classify(matchHistoricalSample(index,sample),s);
+    s.metres+=len;s.states.set(status,(s.states.get(status)??0)+len);offset+=len;
+   }total+=d;
+  }
+  ck(Math.abs(total-profile.distanceM)<.01,'PROFILE-AXIS');
+  const lengths={},blocks=summaries.map(s=>{
+   ck(Math.abs(s.metres-(s.endM-s.startM))<.01,'PROFILE-BLOCK-COVERAGE');
+   const statuses=[...s.states.keys()];for(const [k,v] of s.states)lengths[k]=(lengths[k]??0)+v;
+   const conflict=statuses.some(x=>refusalStates.has(x)),known=s.band!==null,allAgree=statuses.length>0&&statuses.every(x=>['DECLARED-SOURCES-AGREE','AGREEMENT-PROVENANCE-UNKNOWN'].includes(x));
+   return Object.freeze({startM:s.startM,endM:s.endM,band:conflict?null:s.band,originalBand:s.band,status:conflict?'CONFLICT-REVIEW':!known?'PROFILE-UNKNOWN':allAgree?'CORROBORATED-DESCRIPTIVE':'UNCORROBORATED-DESCRIPTIVE',reasons:Object.freeze(statuses),...flags()})
+  });
+  const result=Object.freeze({schema:'R34J-personal-profile-mask-v1',routeId:profile.routeId,revision:profile.revision,identity:profile.identity,terrainManifestSha:ev.terrainManifestSha,blocks:Object.freeze(blocks),sampleCount:samples,routeDistanceM:total,metresByReason:Object.freeze(lengths),...flags()});
+  masks.set(result,{profile,blocks,version:ev.version,current:()=>eligibleRideCount});return result;
+ }
+ return Object.freeze({addRide,evaluate,corroborateProfile});
+}
+
+export function previewWithPersonalEvidence(profile,position,mask,options={}){
+ const x=masks.get(mask);ck(x&&x.profile===profile&&x.version===x.current(),'PERSONAL-MASK-PERIMEE-OU-TRACE-DIFFERENTE');
+ const r=previewForPosition(profile,position,options);
+ if(r.currentBand===null)return {...r,personalEvidenceApplied:true,...flags()};
+ const i=Math.floor(position.lowerM/PREVIEW_STUDY.blockM),j=Math.floor(position.upperM/PREVIEW_STUDY.blockM),current=x.blocks.slice(i,j+1);
+ if(current.some(b=>b.status==='CONFLICT-REVIEW'))return {...r,status:'PERSONAL-CURRENT-CONFLICT',currentBand:null,upcomingBand:null,transitionM:null,distanceRangeM:null,personalEvidenceApplied:true,...flags()};
+ if(r.upcomingBand!==null){
+  const ahead=x.blocks.slice(j,Math.floor(r.transitionM/PREVIEW_STUDY.blockM)+1);
+  if(ahead.some(b=>b.status==='CONFLICT-REVIEW'))return {...r,status:'PERSONAL-UPCOMING-CONFLICT',upcomingBand:null,transitionM:null,distanceRangeM:null,personalEvidenceApplied:true,...flags()};
+ }
+ return {...r,personalEvidenceApplied:true,...flags()};
 }
