@@ -46,18 +46,25 @@ export async function prepareRoutePreview({mode,routeId,revision,gpxBytes=null,i
  // Complete MNT alternative; do not silently splice GPX and terrain vertical datums.
  if(terrain!==null){ck(explicitTerrain===true&&isPreparedGeoTiff(terrain),'MNT-CONSENTEMENT');const t=buildGeoTiffOverlay(terrain,item,{explicit:true,signal});if(t.denseOverlay&&t.denseKnownPoints>0){points=t.denseOverlay.segments[0];source='MNT-CANDIDATE';terrainDigest=terrain.manifestSha}}
  ck(!signal?.aborted,'INTERRUPTED');const {total,blocks}=profileBlocks(points);
- const ref=Object.freeze({status:'PREVIEW-PREPARED',mode,routeId,revision,identity,source,terrainDigest,distanceM:total,blocks:Object.freeze(blocks),...flags()});prepared.set(ref,true);return ref;
+ const ref=Object.freeze({status:'PREVIEW-PREPARED',mode,routeId,revision,identity,itemIndex:mode==='TRAINING-GENERATED'?null:itemIndex??0,source,terrainDigest,distanceM:total,blocks:Object.freeze(blocks),...flags()});
+ // Keep the exact geometry of the profile distance axis privately, including
+ // densified MNT geometry; never reinterpret an original trace's chainage.
+ prepared.set(ref,{type:'trace',segments:[points.map(p=>({lat:p.lat,lon:p.lon,ele:null}))]});return ref;
 }
+export function readPreviewGeometry(profile,{explicit=false}={}){ck(explicit===true&&prepared.has(profile),'PREVIEW-GEOMETRY');return structuredClone(prepared.get(profile))}
 export function previewForPosition(profile,position,{lookaheadM=PREVIEW_STUDY.lookaheadM}={}){
  ck(prepared.has(profile)&&finite(lookaheadM)&&lookaheadM>=0&&lookaheadM<=PREVIEW_STUDY.maxLookaheadM,'PREVIEW');
  const result=(status,extra={})=>({status,currentBand:null,upcomingBand:null,transitionM:null,...extra,...flags()});
  // This is a declared diagnostic position contract, not GPS qualification;
  // require exact route/revision/identity and a bounded unambiguous position.
  if(!position||position.routeId!==profile.routeId||position.revision!==profile.revision||position.identity!==profile.identity||position.onRoute!==true||position.forward!==true||position.fresh!==true||position.unique!==true||!finite(position.lowerM)||!finite(position.upperM)||position.lowerM<0||position.upperM<position.lowerM||position.upperM>=profile.distanceM)return result('POSITION-UNCERTAIN');
- const bs=profile.blocks,lo=position.lowerM,hi=position.upperM,idx=bs.findIndex(b=>lo>=b.startM&&hi<b.endM);
- if(idx<0||bs[idx].band===null)return result('CURRENT-INTERVAL-UNCERTAIN');
- const current=bs[idx].band;
- for(let i=idx+1;i<bs.length;i++){
+ const bs=profile.blocks,lo=position.lowerM,hi=position.upperM,first=Math.floor(lo/PREVIEW_STUDY.blockM),last=Math.floor(hi/PREVIEW_STUDY.blockM);
+ // Crossing an artificial 20 m block boundary is not a class transition.
+ // Accept an interval spanning multiple blocks ONLY if every block is known
+ // and has the same descriptive class; a real class boundary remains silent.
+ if(!bs[first]||!bs[last]||lo<bs[first].startM||hi>=bs[last].endM||bs[first].band===null)return result('CURRENT-INTERVAL-UNCERTAIN');
+ const current=bs[first].band;for(let i=first+1;i<=last;i++)if(bs[i].band!==current)return result('CURRENT-INTERVAL-UNCERTAIN');
+ for(let i=last+1;i<bs.length;i++){
   const b=bs[i];if(b.startM-lo>lookaheadM)return result('NO-TRANSITION-IN-LOOKAHEAD',{currentBand:current});
   if(b.band===null)return result('PROFILE-GAP',{currentBand:current});
   if(b.band!==current)return result('UPCOMING-DESCRIPTIVE',{currentBand:current,upcomingBand:b.band,transitionM:b.startM,distanceRangeM:[b.startM-hi,b.startM-lo]});
