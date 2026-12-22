@@ -12,5 +12,5 @@ test('prévol indépendant : lien unique vers R32AN exact, aucun paramètre ni d
   assert.match(html,/default-src 'none'; script-src 'none'/);
 });
 test('quatre configurations préservées, défaut consultatif FREE-GPS sans activation',()=>{
-  for(const s of ['Sortie libre · GPS sans parcours','Ni entraînement ni durée imposée','Autre mode','même tracé et sens sur le Dura','143 ressources','Capteur absent = non testé','Dura prioritaire','écran allumé','Aucune manipulation','STOP','copier le bilan','journal terrain CCFT séparé','FIT Dura si disponible','Écran éteint : test séparé','NON-ACTIVE'])assert.ok(html.includes(s),s);
+  for(const s of ['Sortie libre · GPS sans parcours','Ni entraînement ni durée imposée','Autre mode','même tracé et sens sur le Dura','143 ressources','Capteur absent = non testé','Dura prioritaire','écran allumé','Aucune manipulation','STOP','copier le bilan','CCFT terrain séparé','FIT Dura si disponible','Écran éteint : test séparé','NON-ACTIVE'])assert.ok(html.includes(s),s);
 });
