@@ -54,15 +54,19 @@ test('contradictory synchronized values refused; no averaging or inferred grade;
  r=o.read(sample(3),{fixtureFrame:frame(3,{grade:null,cadence:null})});assert.equal(r.observations.grade.value,null);assert.equal(r.observations.cadence.value,null);assert.equal(r.observations.cadence.status,'UNAVAILABLE')
 });
 test('wrong units, invented coordinates, future timestamps, packet gaps, conflicting duplicate and distance regression hold',()=>{
+ const wrongUnit=frame(2);wrongUnit.fields.grade.unit='degree';
+ const falseZero=frame(2,{cadence:0});falseZero.fields.cadence.zeroConfirmed=false;
+ const sameStamp=frame(2,{measuredAt:t+1000,grade:6,distance:10});
  const invalids=[
-  frame(2,{grade:value(5,'degree',t+2000)}), // grade object instead of percent number
+  wrongUnit,
   frame(2,{grade:50}),
   {...frame(2),lat:48,lon:2},
   frame(2,{measuredAt:t+3000}),
   frame(2,{seq:4}),
   frame(2,{seq:1}),
   frame(2,{distance:1}),
-  frame(2,{cadence:{value:0,unit:'rpm',measuredAt:t+2000,zeroConfirmed:false}})
+  falseZero,
+  sameStamp
  ];
  for(const f of invalids){const o=make();select(o);o.read(sample(1),{fixtureFrame:frame(1)});const r=o.read(sample(2),{fixtureFrame:f});assert.equal(r.telemetryStatus,'HOLD-RESELECT-AT-REST');assert.equal(r.observations.grade.value,null);assert.ok(r.navigationFix)}
 });
