@@ -1,0 +1,25 @@
+name: CycloCoach AI — R33H et R33I contrat PWA et relecture
+on:
+  push:
+    paths:
+      - 'startup/pwa-release-r33h*'
+      - 'supplement/migration-relink-r33i*'
+      - 'supplement/r33i-relink-browser.mjs'
+      - '.github/workflows/r33hi.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node --test startup/pwa-release-r33h.test.mjs supplement/migration-relink-r33i.test.mjs native-activity/frozen-r32-field.test.mjs
+      - run: find . -name '*.test.mjs' -print0 | xargs -0 node --test
+      - run: |
+          npm install --prefix "$RUNNER_TEMP/cyclocoach-ci" --no-audit --no-fund --save-exact playwright@1.56.1
+          "$RUNNER_TEMP/cyclocoach-ci/node_modules/.bin/playwright" install chromium
+      - run: CYCLOCOACH_PLAYWRIGHT="$RUNNER_TEMP/cyclocoach-ci" node supplement/r33i-relink-browser.mjs
