@@ -1,0 +1,16 @@
+# R34L — préparation de l'inventaire Bluetooth standard (NON-ACTIVE)
+22 décembre 2026 ; continuité R34K. Aucun lien utilisateur, ni droit Bluetooth demandé, ni connexion physique, ni changement de PWA/service worker/origine. Ne pas lancer sur le téléphone pour l'instant (D74/D75).
+
+## Recherche complémentaire
+COROS confirme la synchronisation d'activités terminées avec les applications tierces :
+https://support.coros.com/hc/fr/articles/27064067866004-Synchronisation-de-vos-activit%C3%A9s-DURA-avec-des-applications-tierces ; https://support.coros.com/hc/fr/articles/360040256591-Synchronisation-avec-des-applications-tierces. Pas d'interface de télémétrie locale tierce publiée identifiée. Le suivi groupe officiel reste une preuve limitée ; un flux de toutes les mesures n'est pas démontré. Une demande technique au fabricant n'a pas été envoyée (pas de canal de messagerie technique utilisable ici ; ne pas convertir une question en signalement produit). Aucun privilège spécial ou protocole propriétaire présumé.
+
+## Test préparatoire indépendant
+dura-standard-discovery.mjs : fonction d'inventaire de services standard Bluetooth SIG seulement (FC, vitesse/cadence, puissance, localisation/navigation, environnement, fitness machine, batterie). Référence des UUID : https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Assigned_Numbers/out/en/index-en.html ; contrat Chrome/Web Bluetooth : https://developer.mozilla.org/en-US/docs/Web/API/Bluetooth/requestDevice . Pas d'UUID spécifique COROS inventé.
+- Autorisation explicite, contexte HTTPS, à l'arrêt, test isolé, sélection manuelle ; un nom DURA seul n'authentifie pas le modèle. Aucun changement de jumelage volontaire ; annuler tout dialogue OS de jumelage et arrêter si l'application COROS est perturbée.
+- Métadonnées de services/characteristics et capacités lecture/notifications uniquement ; ni valeurs, ni abonnement, ni écriture de caractéristique, ni réseau ni stockage. Déconnexion de la session ouverte par le test, arrêt sur accès refusé, coupure ou délai.
+- Ce test n'est pas une preuve de débit, de présence de pente, de transmission de données, ni une preuve que les services non visibles au navigateur n'existent pas. Résultat négatif peut être dû à l'autorisation, au choix, à l'état BLE, au service propriétaire ou à la compatibilité. Ne pas substituer cette étape à un test de valeurs réelles.
+- 8 cas de tests sur périphériques fictifs (consentement, absence API, sélection/connexion existante, métadonnées, absence non concluante, échec, délai et connexion tardive, annulation). Aucune validation physique. Le GPS et les coachs restent indépendants et non activés par le test.
+
+## Point d'arrêt réel du volet DURA
+Pour progresser jusqu'à une réception démontrée : réponse fabricant (UUID/services/champs/unités/cadence et conditions), ou inventaire à l'arrêt lors d'une future intervention expressément autorisée. Sans ces éléments, un développement de décodeur est prématuré, ne pas multiplier les bancs fictifs. Lors de la validation, vérifier toutes les données du périmètre R34K, pas seulement la pente. Conserver les capteurs directs et les sources de profils existantes ; aucune acquisition massive de MNT exclusivement pour la pente instantanée.
