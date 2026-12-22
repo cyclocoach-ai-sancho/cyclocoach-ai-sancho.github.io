@@ -12,12 +12,12 @@ try{
   try{const u=new URL(req.url,origin),p=u.pathname.slice(1),absolute=resolve(root,p);if(relative(root,absolute).startsWith('..'))throw Error();const bytes=await readFile(absolute);res.writeHead(200,{'Content-Type':p.endsWith('.html')?'text/html':'text/javascript','Cache-Control':'no-store'});res.end(bytes)}catch{res.writeHead(404);res.end('not found')}
  });
  await new Promise(r=>server.listen(0,'127.0.0.1',r));const port=server.address().port;
- browser=await chromium.launch({headless:true,args:['--no-sandbox','--no-proxy-server','--host-resolver-rules=MAP '+host+' 127.0.0.1:'+port]});
+ browser=await chromium.launch({headless:true,args:['--no-sandbox','--ignore-certificate-errors','--no-proxy-server','--host-resolver-rules=MAP '+host+' 127.0.0.1:'+port]});
  context=await browser.newContext({ignoreHTTPSErrors:true,viewport:{width:360,height:740},serviceWorkers:'allow',geolocation:{latitude:49.01,longitude:.02,accuracy:3},permissions:['geolocation']});
  await context.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():r.abort());
  context.on('request',r=>{if(!r.url().startsWith(origin+'/')&&!r.url().startsWith('blob:'+origin+'/'))outside.push(r.url())});
- const wait=async(p,s)=>{await p.getByText('R32AJ · '+s+' · NON-ACTIVE',{exact:true}).waitFor({timeout:60000});console.log('canonical '+s)},go=(p,n)=>p.getByRole('button',{name:n,exact:true}).click();
- const p=await context.newPage();await p.goto(path+'?unexpected=1');await wait(p,'BANC-VERROUILLE');assert.equal(await p.locator('#go').isDisabled(),true);checks.push('query-denied');
+ const wait=async(p,s)=>{try{await p.getByText('R32AJ · '+s+' · NON-ACTIVE',{exact:true}).waitFor({timeout:25000});console.log('canonical '+s)}catch(e){console.log('canonical state',await p.locator('#result').textContent(),await p.locator('#info').textContent(), 'served',served);throw e}},go=(p,n)=>p.getByRole('button',{name:n,exact:true}).click();
+ const p=await context.newPage();p.on('pageerror',e=>console.log('fixture error',e.message));p.on('requestfailed',r=>console.log('fixture request failed',r.url(),r.failure()?.errorText));await p.goto(path+'?unexpected=1');await wait(p,'BANC-VERROUILLE');assert.equal(await p.locator('#go').isDisabled(),true);checks.push('query-denied');
  await p.goto(path);await wait(p,'CACHE-A-PREPARER');assert.ok(served>0);assert.equal(await p.evaluate(async()=>{try{(await import('/native-activity/r32u/device-store-bank.mjs')).createNativeActivityDeviceBank({explicit:true});return false}catch(e){return String(e.message).includes('LOCAL')}}),true);await go(p,'Préparer les ressources');await wait(p,'CONSENTEMENT');assert.equal(await p.locator('#go').isDisabled(),true);
  const denied=await p.evaluate(async()=>{
   const attempt=fn=>{try{fn();return false}catch{return true}};
