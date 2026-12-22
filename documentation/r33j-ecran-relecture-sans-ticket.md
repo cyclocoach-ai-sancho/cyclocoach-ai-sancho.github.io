@@ -1,0 +1,10 @@
+# R33J — Écran de secours : relecture sans ticket sur futur téléphone
+22 décembre 2026 · NON-ACTIVE · D75.
+
+- Banc indépendant, portée et cache public exact distinct des R33F/G et bancs terrain. Sur nouveau téléphone de remplacement seulement, si une copie isolée existe et que le ticket R33G n'est plus disponible. Aucun nouveau profil ou essai demandé au cycliste aujourd'hui.
+- Consentement explicite à l'arrêt, sauvegarde préservée; redémarrage déclaré facultativement. Avant réception, inventaire strictement staging V6 v1 seul et aucune clé locale. Cible vide ou peuplée refusée, ne jamais effacer. Réception immédiate chiffrée des volumes locaux, reçu de migration R33F JSON ≤4 Kio et phrase de sauvegarde. Le ticket de copie n'est pas demandé, aucun nouveau document à télécharger.
+- Seul le cœur R33I de récupération est exposé : identifiant de l'unique candidat repéré en lecture seule et relecture R33E intégrale avec même jeu authentifié. En cas de candidat ambigu, défaut de reçu, volume ou ligne, aucun écrasement ou création ; conserver copie et originaux. Secret retiré du champ avant traitement, nettoyage de la réception avant preuve positive, annulation et refus ; fermeture brutale et stockage Android restent réservés. Aucun accès opérationnel à l'historique, GPS/BLE, remise en service ou suppression.
+- R33G reste intact et peut être utilisé avec son ticket sur futur téléphone. R33J est un chemin de repli sans ticket et sans nouveau téléchargement. Le reçu R33F original reste indispensable. Ne pas présenter ces outils comme preuve de migration physique.
+- Tests ciblés exactitude du cache, garde canonique et vérification de l'absence de chemin d'écriture. Chromium fictif sur profils distincts : cible source peuplée et cible vide refusées avant intake, copie isolée préexistante créée par R33E en fixture, redémarrage simulé, mauvais reçu refusé, relecture complète hors ligne, même candidat seul, nettoyage, source recapturée identique. Aucun Android réel.
+
+**Manipulation téléphone maintenant : NON ; sortie spécifique à R33J : NON ; sortie intégrée R32 : OUI.** D68/D69/D75/D76 maintenus. A27-08/A27-09 ouvertes au changement futur.
