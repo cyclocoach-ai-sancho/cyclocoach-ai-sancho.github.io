@@ -1,0 +1,23 @@
+# R36C — couverture descriptive d’un itinéraire public réel (NON-ACTIVE)
+
+23 décembre 2026. Étude indépendante : D77 direct Dura prioritaire, FIT original post-sortie indépendant ; aucune nouvelle réponse écrite rapportée, aucune commande/BLE, aucune utilisation du GPS du cycliste ou activation. Aucun trajet privé envoyé ou utilisé. Aucun choix de source automatique.
+
+## Méthode et limites
+- Itinéraire public [La Seine à Vélo, Paris / Chatou](https://www.laseineavelo.fr/itineraire/paris-chatou), tracé GPX publié par le site (`https://www.laseineavelo.fr/etape/gpx/746`), 33 791 octets, SHA256 `6672cae17a78029bffa10eac6f9a3f37a45f245e1270ff68f7e35f610c549877`, 1 trace, 1 segment, 399 points, 399 altitudes déclarées non utilisées pour ce contrôle MNT. Vérification XML locale Python standard, pas preuve du parseur Chrome. Choix de ce trajet pour sa géographie recouvrant la livraison R36A, sans rapport avec le cycliste ; aucune publication des coordonnées GPX dans le dépôt. Distance projetée Lambert-93 30 407,49 m : totalité, ni sélection d'une portion favorable ni suppression des lacunes. Cela n'est pas une validation du routage, de la sécurité des voies ou de la précision chaussée.
+- `multilot-profile-study.mjs` : candidat indépendant, une seule trace/segment dans ce banc, lot source préparé via lecteur R32Z vérifié, lots chargés séquentiellement, même identité déclarée de source/datum/révision/méthode dans une exécution, empreintes uniques, pas mélange du GPX avec MNT. Limite six dalles par lot intacte ; 64 lots et budgets de calcul explicites pour ce banc uniquement (pas une limite kilométrique produit). Toute arête originale >250 m reste inconnue, même si deux extrémités ont une altitude. Pour chaque arête ≤250 m, un seul lot doit couvrir toute la géométrie (lecture toutes cellules traversées et au plus 5 m entre sondes). Ne pas assembler des demi-arêtes de lots différents. Conflit de valeurs entre arêtes complètes, ou même sommet commun de lots différents, déclasse ; NoData rencontré conservé, refus budget/arrêt. Longueur entière de l'arête dans dénominateur ; aucun doublon. Le résultat ne qualifie ni la source physique ni la pente réelle. Des blocs de 20 m de classe descriptive utilisent le même seuil signé et la règle conservatrice des limites R34B, max pente estimée 30 %, reste min 10 m ; pas extrapolation à travers un manque. Ce banc ne valide pas tous les modes ni le pipeline intégré R35K. Un tracé à plusieurs segments ne sera pas aplati silencieusement : refus explicite dans ce pilote, travail d'extension ultérieur.
+- Même partition de 12 dalles R36A/B en deux lots identiques de six, même trace, même axe, même règles, candidats TIFF originaux avant et après ajout des cellules adjacentes. Relecture des TIFF déjà convertis ; aucune nécessité de recharger les 12 grilles ASCII ensemble. RSS de processus Node observée après chargement d'un lot (pas pic) env. 125/147 Mo selon cas, non comparable directement à la préparation simultanée R36B (255/386 Mo). Pas preuve RAM/Chrome/Android, pas de révision de budget.
+
+## Résultat effectif — aucune amélioration de couverture sur ce tracé
+
+| Mesure | Avant halo | Après halo |
+|---|---:|---:|
+| Distance totale | 30 407,49 m | 30 407,49 m |
+| Altitude MNT candidate sur arêtes entières | 6 394,71 m (21,03 %) | 6 394,71 m (21,03 %) |
+| Classe descriptive stable (blocs 20 m) | 1 300 m (4,28 %) | 1 300 m (4,28 %) |
+| Arêtes originales >250 m | 7 142,32 m | 7 142,32 m |
+| Pas de couverture complète par un lot pour les autres arêtes | 16 870,47 m | 16 870,47 m |
+| NoData/Conflit détecté sur les arêtes revues | 0 m | 0 m |
+
+Le reste de l'axe est inconnu ; la partition ne couvre pas toute l'Ile-de-France. Ne pas attribuer automatiquement ces lacunes aux joints seuls. Les 49/49 joints isolés corrigés R36B ne se traduisent par **aucun gain** sur ce GPX avec ces critères. Ne pas assouplir les protections pour obtenir un meilleur score, ne pas promouvoir la cible réelle ; le MNT du sol et le GPX déclaratif ne constituent pas une référence barométrique/chaussée indépendante. Aucun résultat de pente instantanée, aucune amélioration de couverture des trajets personnels. Quatre nouveaux tests locaux réussis : dénominateur et arêtes longues, refus de demi-arête et vrai halo, doublons/conflits, identité/consentement/arrêt/séparations. Reçu chiffré et empreintes des lots : `r36c-public-route-evidence.json`.
+
+Suite : R36D revue et consolidation ; en attente de COROS, priorité aux sources qualifiées, préparation de plus petites livraisons/étendue pertinente, compatibilité mémoire Android et contrôle physique R31F distinct, pas d'essai terrain imposé. Maintenir les quatre modes et le rôle du coach. D63/68/69/74/75/76/77 inchangées.

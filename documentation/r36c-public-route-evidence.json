@@ -1,0 +1,318 @@
+{
+  "originalSha256": "6672cae17a78029bffa10eac6f9a3f37a45f245e1270ff68f7e35f610c549877",
+  "originalPoints": 399,
+  "originalSegments": 1,
+  "source": "https://www.laseineavelo.fr/etape/gpx/746",
+  "results": {
+    "plain": {
+      "status": "SEQUENTIAL-SAME-SOURCE-DESCRIPTIVE",
+      "distanceM": 30407.492547430287,
+      "knownAltitudeM": 6394.705771350396,
+      "knownAltitudeFraction": 0.2103003317809185,
+      "unknownAltitudeM": 24012.78677607989,
+      "overlongM": 7142.31935363017,
+      "conflictM": 0,
+      "missingSingleLotM": 16870.467422449732,
+      "noDataM": 0,
+      "unusableGradeM": 47.29721887492995,
+      "knownBandM": 1300,
+      "knownBandFraction": 0.042752620853963245,
+      "unknownBandM": 29107.492547430287,
+      "metresByBand": [
+        160,
+        980,
+        120,
+        40,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unknownRanges": [
+        {
+          "startM": 605.6323466636422,
+          "endM": 2972.3286013661527,
+          "reason": "ORIGINAL-EDGE-TOO-LONG"
+        },
+        {
+          "startM": 4325.996453332198,
+          "endM": 4386.2692214066765,
+          "reason": "NO-SINGLE-LOT-COVERAGE"
+        },
+        {
+          "startM": 4516.758291849323,
+          "endM": 9676.808143313125,
+          "reason": "ORIGINAL-EDGE-TOO-LONG"
+        },
+        {
+          "startM": 10983.91903538366,
+          "endM": 12898.392260761213,
+          "reason": "NO-SINGLE-LOT-COVERAGE"
+        },
+        {
+          "startM": 12898.392260761213,
+          "endM": 13258.387935333956,
+          "reason": "ORIGINAL-EDGE-TOO-LONG"
+        },
+        {
+          "startM": 13258.387935333956,
+          "endM": 14654.918758120888,
+          "reason": "NO-SINGLE-LOT-COVERAGE"
+        },
+        {
+          "startM": 14654.918758120888,
+          "endM": 15030.601399557929,
+          "reason": "ORIGINAL-EDGE-TOO-LONG"
+        },
+        {
+          "startM": 15030.601399557929,
+          "endM": 15390.197223326482,
+          "reason": "NO-SINGLE-LOT-COVERAGE"
+        },
+        {
+          "startM": 15390.197223326482,
+          "endM": 15758.16602016429,
+          "reason": "ORIGINAL-EDGE-TOO-LONG"
+        },
+        {
+          "startM": 15758.16602016429,
+          "endM": 17644.62561052078,
+          "reason": "NO-SINGLE-LOT-COVERAGE"
+        },
+        {
+          "startM": 17644.62561052078,
+          "endM": 18227.9971667337,
+          "reason": "ORIGINAL-EDGE-TOO-LONG"
+        },
+        {
+          "startM": 18227.9971667337,
+          "endM": 18719.926443691733,
+          "reason": "NO-SINGLE-LOT-COVERAGE"
+        },
+        {
+          "startM": 18719.926443691733,
+          "endM": 18990.23232867759,
+          "reason": "ORIGINAL-EDGE-TOO-LONG"
+        },
+        {
+          "startM": 18990.23232867759,
+          "endM": 19122.987696096567,
+          "reason": "NO-SINGLE-LOT-COVERAGE"
+        },
+        {
+          "startM": 19122.987696096567,
+          "endM": 19467.6708721796,
+          "reason": "ORIGINAL-EDGE-TOO-LONG"
+        },
+        {
+          "startM": 19467.6708721796,
+          "endM": 23699.972720311853,
+          "reason": "NO-SINGLE-LOT-COVERAGE"
+        },
+        {
+          "startM": 23699.972720311853,
+          "endM": 24011.343847853837,
+          "reason": "ORIGINAL-EDGE-TOO-LONG"
+        },
+        {
+          "startM": 24011.343847853837,
+          "endM": 30407.492547430287,
+          "reason": "NO-SINGLE-LOT-COVERAGE"
+        }
+      ],
+      "lotReceipts": [
+        {
+          "index": 0,
+          "manifestSha": "3234d753fd802b168841c7abf28796cb9ea1e13e24e4cc336c5a8eb28c804aa4",
+          "binaryBytes": 24001800,
+          "tiles": 6,
+          "checks": 1916,
+          "samples": 622,
+          "newWholeEdges": 56
+        },
+        {
+          "index": 1,
+          "manifestSha": "c9b30f034dc9e22def70cdc7e7ff8d93876c157974b1bbf39b01236187296e62",
+          "binaryBytes": 24001800,
+          "tiles": 6,
+          "checks": 2422,
+          "samples": 829,
+          "newWholeEdges": 59
+        }
+      ],
+      "sourceIdentity": [
+        "IGN-RGE-ALTI-2.0-ASC-DERIVED",
+        "2021-10-01",
+        "EPSG:2154",
+        "IGN69"
+      ],
+      "gradeQualified": false,
+      "roadElevationProven": false,
+      "referenceIndependentProven": false,
+      "currentGradeQualified": false,
+      "sourceAuthenticityProven": false,
+      "verticalDatumVerified": false,
+      "activationAuthorized": false,
+      "navigationAuthorized": false,
+      "voiceAllowed": false,
+      "cadenceTarget": null,
+      "routeChanged": false,
+      "rssObservedAfterLoadBytes": 125456384
+    },
+    "halo": {
+      "status": "SEQUENTIAL-SAME-SOURCE-DESCRIPTIVE",
+      "distanceM": 30407.492547430287,
+      "knownAltitudeM": 6394.705771350396,
+      "knownAltitudeFraction": 0.2103003317809185,
+      "unknownAltitudeM": 24012.78677607989,
+      "overlongM": 7142.31935363017,
+      "conflictM": 0,
+      "missingSingleLotM": 16870.467422449732,
+      "noDataM": 0,
+      "unusableGradeM": 47.29721887492995,
+      "knownBandM": 1300,
+      "knownBandFraction": 0.042752620853963245,
+      "unknownBandM": 29107.492547430287,
+      "metresByBand": [
+        160,
+        980,
+        120,
+        40,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unknownRanges": [
+        {
+          "startM": 605.6323466636422,
+          "endM": 2972.3286013661527,
+          "reason": "ORIGINAL-EDGE-TOO-LONG"
+        },
+        {
+          "startM": 4325.996453332198,
+          "endM": 4386.2692214066765,
+          "reason": "NO-SINGLE-LOT-COVERAGE"
+        },
+        {
+          "startM": 4516.758291849323,
+          "endM": 9676.808143313125,
+          "reason": "ORIGINAL-EDGE-TOO-LONG"
+        },
+        {
+          "startM": 10983.91903538366,
+          "endM": 12898.392260761213,
+          "reason": "NO-SINGLE-LOT-COVERAGE"
+        },
+        {
+          "startM": 12898.392260761213,
+          "endM": 13258.387935333956,
+          "reason": "ORIGINAL-EDGE-TOO-LONG"
+        },
+        {
+          "startM": 13258.387935333956,
+          "endM": 14654.918758120888,
+          "reason": "NO-SINGLE-LOT-COVERAGE"
+        },
+        {
+          "startM": 14654.918758120888,
+          "endM": 15030.601399557929,
+          "reason": "ORIGINAL-EDGE-TOO-LONG"
+        },
+        {
+          "startM": 15030.601399557929,
+          "endM": 15390.197223326482,
+          "reason": "NO-SINGLE-LOT-COVERAGE"
+        },
+        {
+          "startM": 15390.197223326482,
+          "endM": 15758.16602016429,
+          "reason": "ORIGINAL-EDGE-TOO-LONG"
+        },
+        {
+          "startM": 15758.16602016429,
+          "endM": 17644.62561052078,
+          "reason": "NO-SINGLE-LOT-COVERAGE"
+        },
+        {
+          "startM": 17644.62561052078,
+          "endM": 18227.9971667337,
+          "reason": "ORIGINAL-EDGE-TOO-LONG"
+        },
+        {
+          "startM": 18227.9971667337,
+          "endM": 18719.926443691733,
+          "reason": "NO-SINGLE-LOT-COVERAGE"
+        },
+        {
+          "startM": 18719.926443691733,
+          "endM": 18990.23232867759,
+          "reason": "ORIGINAL-EDGE-TOO-LONG"
+        },
+        {
+          "startM": 18990.23232867759,
+          "endM": 19122.987696096567,
+          "reason": "NO-SINGLE-LOT-COVERAGE"
+        },
+        {
+          "startM": 19122.987696096567,
+          "endM": 19467.6708721796,
+          "reason": "ORIGINAL-EDGE-TOO-LONG"
+        },
+        {
+          "startM": 19467.6708721796,
+          "endM": 23699.972720311853,
+          "reason": "NO-SINGLE-LOT-COVERAGE"
+        },
+        {
+          "startM": 23699.972720311853,
+          "endM": 24011.343847853837,
+          "reason": "ORIGINAL-EDGE-TOO-LONG"
+        },
+        {
+          "startM": 24011.343847853837,
+          "endM": 30407.492547430287,
+          "reason": "NO-SINGLE-LOT-COVERAGE"
+        }
+      ],
+      "lotReceipts": [
+        {
+          "index": 0,
+          "manifestSha": "b78d53e6ce9b873b471bb4979f5150fdc77581558a380daaca1e929719df3b27",
+          "binaryBytes": 24021804,
+          "tiles": 6,
+          "checks": 1916,
+          "samples": 622,
+          "newWholeEdges": 56
+        },
+        {
+          "index": 1,
+          "manifestSha": "28e674005a6e4c075ed5de275e05fb88c510f36235e03f885d5af06528244881",
+          "binaryBytes": 24017804,
+          "tiles": 6,
+          "checks": 2422,
+          "samples": 829,
+          "newWholeEdges": 59
+        }
+      ],
+      "sourceIdentity": [
+        "IGN-RGE-ALTI-2.0-ASC-HALO-STUDY",
+        "2021-10-01",
+        "EPSG:2154",
+        "IGN69"
+      ],
+      "gradeQualified": false,
+      "roadElevationProven": false,
+      "referenceIndependentProven": false,
+      "currentGradeQualified": false,
+      "sourceAuthenticityProven": false,
+      "verticalDatumVerified": false,
+      "activationAuthorized": false,
+      "navigationAuthorized": false,
+      "voiceAllowed": false,
+      "cadenceTarget": null,
+      "routeChanged": false,
+      "rssObservedAfterLoadBytes": 147386368
+    }
+  }
+}
