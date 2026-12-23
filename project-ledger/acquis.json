@@ -240,7 +240,7 @@
       "android": "Cache hors connexion rapporté; guidage non prouvé",
       "terrain": "NON VALIDÉ — guidage intégré hors ligne",
       "integration": "PARTIEL — R38O Chromium runner réel : 151 ressources, service worker réel, rechargement hors réseau et zéro appel réseau externe; pas de réception Android ni trace privée dans ce contrôle.",
-      "next": "Réception Android du banc exact et scénario parcours, sans conclure au guidage terrain. R38U : réception HTTPS dédiée conditionnée par CI et preuve Android à l’arrêt; D76 inchangée.",
+      "next": "Réception Android du banc exact et scénario parcours, sans conclure au guidage terrain. R38U : réception HTTPS dédiée conditionnée par CI et preuve Android à l’arrêt; D76 inchangée. Publication Git main isolée vérifiée; disponibilité effective Pages et réception Android à vérifier.",
       "updates": [
         {
           "reason": "R38H : source V4 exacte et ancien moteur C45 liés, 6/6 contrôles synthétiques; terrain non validé.",
@@ -264,6 +264,10 @@
         },
         {
           "reason": "R38U : adresse de test dédiée distincte, fermeture et 15 contrôles Node; réception physique non validée.",
+          "reference": "documentation/r38u-ouverture-test-dedie.md"
+        },
+        {
+          "reason": "R38U : CI HTTPS mappée au TLS local réussie, main 26 additions vérifiées; service Pages et réception physique non attestés.",
           "reference": "documentation/r38u-ouverture-test-dedie.md"
         }
       ]
@@ -664,7 +668,7 @@
       "android": "PARTIEL — anciennes difficultés bouton/écran déclarées",
       "terrain": "PARTIEL — lisibilité et présence capteurs à revoir",
       "integration": "PARTIEL — R38O Chromium réel mobile simulé : une action principale, valeurs absentes tirets, bandeau visible gras avec chiffres synthétiques FC/cadence conservés.",
-      "next": "Réception Android et retours de lecture du cycliste; maintien des valeurs physiques à éprouver. R38U : réception HTTPS dédiée conditionnée par CI et preuve Android à l’arrêt; D76 inchangée.",
+      "next": "Réception Android et retours de lecture du cycliste; maintien des valeurs physiques à éprouver. R38U : réception HTTPS dédiée conditionnée par CI et preuve Android à l’arrêt; D76 inchangée. Publication Git main isolée vérifiée; disponibilité effective Pages et réception Android à vérifier.",
       "updates": [
         {
           "reason": "R38I : liaison DOM R38E testée localement; aucune réception sur Android ni télémétrie sportive qualifiée.",
@@ -692,6 +696,10 @@
         },
         {
           "reason": "R38U : adresse de test dédiée distincte, fermeture et 15 contrôles Node; réception physique non validée.",
+          "reference": "documentation/r38u-ouverture-test-dedie.md"
+        },
+        {
+          "reason": "R38U : CI HTTPS mappée au TLS local réussie, main 26 additions vérifiées; service Pages et réception physique non attestés.",
           "reference": "documentation/r38u-ouverture-test-dedie.md"
         }
       ]
@@ -785,7 +793,7 @@
       "android": "PARTIEL — contrôles sur téléphone; journal réel à revoir",
       "terrain": "NON VALIDÉ — reprise intégrée sur incident naturel",
       "integration": "À INTÉGRER — STOP, journal, aucun double writer",
-      "next": "Acquis du journal d’essai, namespace et opérations FIT préservés par copie exacte; réception du candidat à vérifier sans restauration courante. R38U : réception HTTPS dédiée conditionnée par CI et preuve Android à l’arrêt; D76 inchangée.",
+      "next": "Acquis du journal d’essai, namespace et opérations FIT préservés par copie exacte; réception du candidat à vérifier sans restauration courante. R38U : réception HTTPS dédiée conditionnée par CI et preuve Android à l’arrêt; D76 inchangée. Publication Git main isolée vérifiée; disponibilité effective Pages et réception Android à vérifier.",
       "updates": [
         {
           "reason": "R38K : hôte distinct local uniquement, 150 ressources vérifiées statiquement; 26 contrôles ciblés réussis; aucune ouverture sur appareil ni fonction active.",
@@ -793,6 +801,10 @@
         },
         {
           "reason": "R38U : adresse de test dédiée distincte, fermeture et 15 contrôles Node; réception physique non validée.",
+          "reference": "documentation/r38u-ouverture-test-dedie.md"
+        },
+        {
+          "reason": "R38U : CI HTTPS mappée au TLS local réussie, main 26 additions vérifiées; service Pages et réception physique non attestés.",
           "reference": "documentation/r38u-ouverture-test-dedie.md"
         }
       ]
@@ -826,10 +838,14 @@
       "android": "PARTIEL — PWA et origine de test, pas migration définitive",
       "terrain": "Sans objet",
       "integration": "NON ACTIF — D75/D76",
-      "next": "Aucun remplacement avant accord et validation; sauvegarde réversible. R38U : réception HTTPS dédiée conditionnée par CI et preuve Android à l’arrêt; D76 inchangée.",
+      "next": "Aucun remplacement avant accord et validation; sauvegarde réversible. R38U : réception HTTPS dédiée conditionnée par CI et preuve Android à l’arrêt; D76 inchangée. Publication Git main isolée vérifiée; disponibilité effective Pages et réception Android à vérifier.",
       "updates": [
         {
           "reason": "R38U : adresse de test dédiée distincte, fermeture et 15 contrôles Node; réception physique non validée.",
+          "reference": "documentation/r38u-ouverture-test-dedie.md"
+        },
+        {
+          "reason": "R38U : CI HTTPS mappée au TLS local réussie, main 26 additions vérifiées; service Pages et réception physique non attestés.",
           "reference": "documentation/r38u-ouverture-test-dedie.md"
         }
       ]
@@ -1510,6 +1526,32 @@
         ".github/workflows/r38u-browser-reception.yml"
       ],
       "next": "Attendre résultat avant toute publication isolée. Réception Android et guidage réel non validés."
+    },
+    {
+      "event": "J-0050",
+      "decision": "ACCES-BANC-01",
+      "date": "2026-12-23",
+      "stage": "VALIDE",
+      "origin": "R38U",
+      "summary": "CI run 51347298843/job 158633557671 success : 15 tests, 8 contrôles Chromium HTTPS simulé, 160 ressources et zéro requête externe, stockage et cache témoins préservés. Ni Android physique ni direction réelle.",
+      "references": [
+        "documentation/r38u-ouverture-test-dedie.md",
+        "supplement/r38u-public-browser.mjs"
+      ],
+      "next": "Publier uniquement fermeture nouvelle sans collision."
+    },
+    {
+      "event": "J-0051",
+      "decision": "ACCES-BANC-01",
+      "date": "2026-12-23",
+      "stage": "IMPLEMENTE",
+      "origin": "R38U",
+      "summary": "Main 23d8e1d1208303401b10b02f395f007768193c18 : 26 additions, 0 modification/suppression, manifeste identique relu; aucun fichier privé. GitHub Pages effectif non attesté.",
+      "references": [
+        "documentation/r38u-ouverture-test-dedie.md",
+        "supplement/r38u-public-browser.mjs"
+      ],
+      "next": "Vérifier service Pages, réception Android à l’arrêt au moment opportun, aucune livraison intermédiaire ni activation."
     }
   ]
 }
