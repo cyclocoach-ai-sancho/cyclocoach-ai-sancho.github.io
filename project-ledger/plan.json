@@ -14,7 +14,7 @@
         "NAV-08"
       ],
       "decision": "INTEGRATE",
-      "delta": "R38L : 2 boucles candidates réelles courtes, 8/8 manœuvres géométriquement corroborées; 3 ambiguïtés gardées silencieuses; boucle union 20 km interdite de manœuvres. Raccorder GPS/écran/voix exacts et vérifier une trace adaptée au départ déclaré."
+      "delta": "R38L : 2 boucles candidates réelles courtes, 8/8 manœuvres géométriquement corroborées; 3 ambiguïtés gardées silencieuses; boucle union 20 km interdite de manœuvres. Raccorder GPS/écran/voix exacts et vérifier une trace adaptée au départ déclaré. R38M : 8/8 approches, 8/8 imminentes et 100 présentations sur 1059 fixes synthétiques le long de deux traces réelles. Liaison audio réelle, cache Chrome et réception encore requis."
     },
     {
       "ids": [
@@ -33,7 +33,7 @@
         "VOC-01"
       ],
       "decision": "INTEGRATE",
-      "delta": "Candidat local R38K monté sur un seul recorder/source et le port audio R38D/J; 150 ressources, 26 contrôles ciblés. Garde publique fermée. Rendu réel, cache réel et réception Android restent requis; bilan lisibilité/audition après STOP."
+      "delta": "Candidat local R38K monté sur un seul recorder/source et le port audio R38D/J; 150 ressources, 26 contrôles ciblés. Garde publique fermée. Rendu réel, cache réel et réception Android restent requis; bilan lisibilité/audition après STOP. R38M : textes catalogue et arbitrage C45 vérifiés en rejeu, clips réels non vérifiés."
     },
     {
       "ids": [
@@ -69,6 +69,7 @@
     "documentation/r38i-prevol-interface.md",
     "documentation/r38j-raccord-prevol-audio.md",
     "documentation/r38k-banc-candidat-local.md",
-    "documentation/r38l-source-v4-reelle.md"
+    "documentation/r38l-source-v4-reelle.md",
+    "documentation/r38m-rejeu-guidage-reel.md"
   ]
 }
