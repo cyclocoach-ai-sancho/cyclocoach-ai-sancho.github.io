@@ -64,7 +64,7 @@
     }
   ],
   "ready": false,
-  "gate": "Banc intégré sur parcours exact; contrôles de guidage et cache; réception Android à l'arrêt; critères, version et preuve du delta. Aucun écart/coupure volontaire en circulation. Si échec, observation enrichie et noter le motif. R38U : origine HTTPS dédiée de test, CI synthétique et réception Android physique distinctes. R38V candidat vitesse GPS et inertie opt-in; 35 tests Node, Chromium en attente, R38U repli; pas de statut prêt.",
+  "gate": "Banc intégré sur parcours exact; contrôles de guidage et cache; réception Android à l'arrêt; critères, version et preuve du delta. Aucun écart/coupure volontaire en circulation. Si échec, observation enrichie et noter le motif. R38U : origine HTTPS dédiée de test, CI synthétique et réception Android physique distinctes. R38V candidat vitesse GPS et inertie opt-in; 35 tests Node, Chromium en attente, R38U repli; pas de statut prêt. Résultat R38V : CI et service Pages/cache distant passés; réception Android/stationnaire, preuves matérielles et guidage toujours non validés.",
   "evidence": [
     "documentation/r38i-prevol-interface.md",
     "documentation/r38j-raccord-prevol-audio.md",

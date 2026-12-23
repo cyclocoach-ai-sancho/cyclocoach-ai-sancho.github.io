@@ -64,7 +64,7 @@
       "android": "Réception de banc; acquisition physique distincte",
       "terrain": "PARTIEL — observation; pas de guidage validé",
       "integration": "PARTIEL — R38T revue GPS raccordée au rapport STOP; fichier privé unique et contrôle explicite à l’arrêt. 15/15 tests logiciels ciblés. Réception Chromium R38T : cache hors réseau et revue STOP lecture seule vérifiés, 5 contrôles; aucune preuve physique.",
-      "next": "Préparer accès terrain non opérationnel et réception Android à l’arrêt; garder verrou R38H et conditions D63/D77. R38V : intégrer au protocole vendredi uniquement si réception exacte vérifiée; sinon R38U et non observé.",
+      "next": "Préparer accès terrain non opérationnel et réception Android à l’arrêt; garder verrou R38H et conditions D63/D77. R38V : intégrer au protocole vendredi uniquement si réception exacte vérifiée; sinon R38U et non observé. R38V : candidat publié et cache Chrome distant vérifié; preuve matérielle distincte, R38U maintenu.",
       "updates": [
         {
           "reason": "R38M : rejeu déterministe sur les deux fenêtres réelles R38L, pas d’activation ni de qualification terrain; anciennes preuves conservées.",
@@ -88,6 +88,10 @@
         },
         {
           "reason": "R38V : protocole de sortie unique et ajout candidat vitesse GPS/mouvement opt-in; tests logiciel ciblés, réception physique à venir.",
+          "reference": "documentation/r38v-protocole-vendredi-observation.md"
+        },
+        {
+          "reason": "R38V : 35/35 Node, 10 Chromium (GPS/mouvement synthétiques), service Pages et 162 cache vérifiés; aucun matériel réel.",
           "reference": "documentation/r38v-protocole-vendredi-observation.md"
         }
       ]
@@ -562,10 +566,14 @@
       "android": "Non validé en direct sur téléphone pour tous les champs",
       "terrain": "NON VALIDÉ — comparaison téléphone/FIT pendant sortie",
       "integration": "À INTÉGRER — données fiables et horodatages",
-      "next": "Comparer au FIT après STOP; pas de valeur périmée. R38V : intégrer au protocole vendredi uniquement si réception exacte vérifiée; sinon R38U et non observé.",
+      "next": "Comparer au FIT après STOP; pas de valeur périmée. R38V : intégrer au protocole vendredi uniquement si réception exacte vérifiée; sinon R38U et non observé. R38V : candidat publié et cache Chrome distant vérifié; preuve matérielle distincte, R38U maintenu.",
       "updates": [
         {
           "reason": "R38V : protocole de sortie unique et ajout candidat vitesse GPS/mouvement opt-in; tests logiciel ciblés, réception physique à venir.",
+          "reference": "documentation/r38v-protocole-vendredi-observation.md"
+        },
+        {
+          "reason": "R38V : 35/35 Node, 10 Chromium (GPS/mouvement synthétiques), service Pages et 162 cache vérifiés; aucun matériel réel.",
           "reference": "documentation/r38v-protocole-vendredi-observation.md"
         }
       ]
@@ -600,10 +608,14 @@
       "android": "Non qualifié — aucune mesure de référence complète",
       "terrain": "NON VALIDÉ — 24 sites/144 lectures et dynamique",
       "integration": "NON QUALIFIÉ — D63",
-      "next": "Pas de nouvelle sortie imposée, qualification physique avant consigne. R38V : intégrer au protocole vendredi uniquement si réception exacte vérifiée; sinon R38U et non observé.",
+      "next": "Pas de nouvelle sortie imposée, qualification physique avant consigne. R38V : intégrer au protocole vendredi uniquement si réception exacte vérifiée; sinon R38U et non observé. R38V : candidat publié et cache Chrome distant vérifié; preuve matérielle distincte, R38U maintenu.",
       "updates": [
         {
           "reason": "R38V : protocole de sortie unique et ajout candidat vitesse GPS/mouvement opt-in; tests logiciel ciblés, réception physique à venir.",
+          "reference": "documentation/r38v-protocole-vendredi-observation.md"
+        },
+        {
+          "reason": "R38V : 35/35 Node, 10 Chromium (GPS/mouvement synthétiques), service Pages et 162 cache vérifiés; aucun matériel réel.",
           "reference": "documentation/r38v-protocole-vendredi-observation.md"
         }
       ]
@@ -643,7 +655,7 @@
       "android": "Écoutes en intérieur; réception précise sur version actuelle à faire",
       "terrain": "PARTIEL — bips rapportés; voix intégrée non validée",
       "integration": "PARTIEL — R38O Chromium Web Audio réel avec Hydratation synthétique, bandeau visible et valeurs synthétiques conservées; vrai fichier original vérifié séparément en rejeu factice.",
-      "next": "Réception locale du vrai fichier sur téléphone et audition à l’arrêt. R38V : intégrer au protocole vendredi uniquement si réception exacte vérifiée; sinon R38U et non observé.",
+      "next": "Réception locale du vrai fichier sur téléphone et audition à l’arrêt. R38V : intégrer au protocole vendredi uniquement si réception exacte vérifiée; sinon R38U et non observé. R38V : candidat publié et cache Chrome distant vérifié; preuve matérielle distincte, R38U maintenu.",
       "updates": [
         {
           "reason": "R38J : composition prévol, verrou d’écoute jusqu’à terminaison effective, affichage direct et bandeau; 8/8 tests simulés; Chromium local absent, réception physique non validée.",
@@ -672,6 +684,10 @@
         {
           "reason": "R38V : protocole de sortie unique et ajout candidat vitesse GPS/mouvement opt-in; tests logiciel ciblés, réception physique à venir.",
           "reference": "documentation/r38v-protocole-vendredi-observation.md"
+        },
+        {
+          "reason": "R38V : 35/35 Node, 10 Chromium (GPS/mouvement synthétiques), service Pages et 162 cache vérifiés; aucun matériel réel.",
+          "reference": "documentation/r38v-protocole-vendredi-observation.md"
         }
       ]
     },
@@ -697,7 +713,7 @@
       "android": "PARTIEL — anciennes difficultés bouton/écran déclarées",
       "terrain": "PARTIEL — lisibilité et présence capteurs à revoir",
       "integration": "PARTIEL — R38O Chromium réel mobile simulé : une action principale, valeurs absentes tirets, bandeau visible gras avec chiffres synthétiques FC/cadence conservés.",
-      "next": "Réception Android et retours de lecture du cycliste; maintien des valeurs physiques à éprouver. R38U : réception HTTPS dédiée conditionnée par CI et preuve Android à l’arrêt; D76 inchangée. Publication Git main isolée vérifiée; disponibilité effective Pages et réception Android à vérifier. R38U Chrome distant : service Pages et cache confirmés, réception Android à l’arrêt à faire. R38V : intégrer au protocole vendredi uniquement si réception exacte vérifiée; sinon R38U et non observé.",
+      "next": "Réception Android et retours de lecture du cycliste; maintien des valeurs physiques à éprouver. R38U : réception HTTPS dédiée conditionnée par CI et preuve Android à l’arrêt; D76 inchangée. Publication Git main isolée vérifiée; disponibilité effective Pages et réception Android à vérifier. R38U Chrome distant : service Pages et cache confirmés, réception Android à l’arrêt à faire. R38V : intégrer au protocole vendredi uniquement si réception exacte vérifiée; sinon R38U et non observé. R38V : candidat publié et cache Chrome distant vérifié; preuve matérielle distincte, R38U maintenu.",
       "updates": [
         {
           "reason": "R38I : liaison DOM R38E testée localement; aucune réception sur Android ni télémétrie sportive qualifiée.",
@@ -738,6 +754,10 @@
         {
           "reason": "R38V : protocole de sortie unique et ajout candidat vitesse GPS/mouvement opt-in; tests logiciel ciblés, réception physique à venir.",
           "reference": "documentation/r38v-protocole-vendredi-observation.md"
+        },
+        {
+          "reason": "R38V : 35/35 Node, 10 Chromium (GPS/mouvement synthétiques), service Pages et 162 cache vérifiés; aucun matériel réel.",
+          "reference": "documentation/r38v-protocole-vendredi-observation.md"
         }
       ]
     },
@@ -755,10 +775,14 @@
       "android": "Maintien écran à confirmer sur version intégrée",
       "terrain": "PARTIEL — relevés batterie; endurance non validée",
       "integration": "À INTÉGRER — énergie et stabilité",
-      "next": "Écran allumé prioritaire, aucune durée ou coupure forcée. R38V : intégrer au protocole vendredi uniquement si réception exacte vérifiée; sinon R38U et non observé.",
+      "next": "Écran allumé prioritaire, aucune durée ou coupure forcée. R38V : intégrer au protocole vendredi uniquement si réception exacte vérifiée; sinon R38U et non observé. R38V : candidat publié et cache Chrome distant vérifié; preuve matérielle distincte, R38U maintenu.",
       "updates": [
         {
           "reason": "R38V : protocole de sortie unique et ajout candidat vitesse GPS/mouvement opt-in; tests logiciel ciblés, réception physique à venir.",
+          "reference": "documentation/r38v-protocole-vendredi-observation.md"
+        },
+        {
+          "reason": "R38V : 35/35 Node, 10 Chromium (GPS/mouvement synthétiques), service Pages et 162 cache vérifiés; aucun matériel réel.",
           "reference": "documentation/r38v-protocole-vendredi-observation.md"
         }
       ]
@@ -1664,6 +1688,45 @@
         ".github/workflows/r38v-browser-reception.yml"
       ],
       "next": "Vérifier CI et seulement si réussite la réception Pages; conserver R38U sinon. Aucun geste utilisateur maintenant."
+    },
+    {
+      "event": "J-0056",
+      "decision": "SORTIE-DELTA-01",
+      "date": "2026-12-23",
+      "stage": "VALIDE",
+      "origin": "R38V",
+      "summary": "CI 51350509475/job 158644621642 success : 35 Node, 10 Chromium incluant vitesse fraîche/périmée et mouvement opt-in sur START/STOP réel avec événements GPS/mouvement synthétiques, export local, 162 ressources, 0 externe.",
+      "references": [
+        "documentation/r38v-protocole-vendredi-observation.md",
+        "supplement/r38v-public-browser.mjs"
+      ],
+      "next": "Publier fichiers nouveaux seulement après fermeture exacte."
+    },
+    {
+      "event": "J-0057",
+      "decision": "SORTIE-DELTA-01",
+      "date": "2026-12-23",
+      "stage": "IMPLEMENTE",
+      "origin": "R38V",
+      "summary": "Main 77ec47cc7e31a7aad93d6a270032d03ced71c3b6 : 15 additions exactes, 148 communes identiques, aucun retrait ni modification; manifeste relu. R38U conservé.",
+      "references": [
+        "documentation/r38v-protocole-vendredi-observation.md",
+        "supplement/r38v-public-browser.mjs"
+      ],
+      "next": "Réception Pages et cache sans solliciter Android."
+    },
+    {
+      "event": "J-0058",
+      "decision": "SORTIE-DELTA-01",
+      "date": "2026-12-23",
+      "stage": "VALIDE",
+      "origin": "R38V",
+      "summary": "Chrome distant : R38V HTTPS publique ouverte, 162 ressources vérifiées, CONSENTEMENT avant accès au journal ; cases non cochées, entrée désactivée. Ni matériel Android ni guidage réel.",
+      "references": [
+        "documentation/r38v-protocole-vendredi-observation.md",
+        "supplement/r38v-public-browser.mjs"
+      ],
+      "next": "Retenir R38V candidat pour réception Android à l’arrêt vendredi, R38U en repli; préparer les ressources privées et limites avant toute demande utilisateur."
     }
   ]
 }
