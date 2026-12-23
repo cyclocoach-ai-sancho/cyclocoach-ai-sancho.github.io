@@ -1,6 +1,6 @@
 # CycloCoach AI — registre permanent des acquis
 
-Dernière mise à jour : 2026-12-23 · R38G · NON-ACTIVE
+Dernière mise à jour : 2026-12-23 · R38H · NON-ACTIVE
 
 Première cartographie fonctionnelle. Les preuves individuelles non relues ne sont pas déclarées validées. Toutes les réserves A27 restent ouvertes.
 Index mécanique du dépôt de travail courant; références historiques ciblées R38F, catalogue historique complet à rapprocher par lots.
@@ -13,6 +13,9 @@ Références : [règles de reprise](../AGENTS.md) · [plan en cours](plan.json) 
 - 2026-12-23 — J-0001 · DECIDE — Le registre est actualisé à chaque échange significatif, pas uniquement en fin de module. Décision, implémentation et validation sont enregistrées séparément. Suite : Appliquer au prochain échange et à toute évolution du projet. ([AGENTS.md](../AGENTS.md))
 - 2026-12-23 — J-0002 · IMPLEMENTE — Règle de mise à jour par échange et journal append-only ajoutés au registre; contrôle des références et de la continuité. Suite : Tracer les décisions significatives au fil du travail. ([AGENTS.md](../AGENTS.md) ; [project-ledger/verify.mjs](../project-ledger/verify.mjs))
 - 2026-12-23 — J-0003 · VALIDE — 9/9 contrôles locaux réussis, dont refus de suppression du journal et de validation sans décision préalable. Validation structurelle du registre seulement. Suite : Maintenir la règle dans chaque tour; les contrôles ne prouvent pas la capture automatique de tout échange. ([project-ledger/verify.test.mjs](../project-ledger/verify.test.mjs))
+- 2026-12-23 — J-0004 · DECIDE — Réutiliser le moteur de manœuvres C45 avec le chaînage exact V4 R32Q plutôt que refaire le guidage ou inventer des directions sur la carte filtrée R29A5. Suite : Adapter la lecture des données et séparer les deux chaînages. ([documentation/r38f-reprise-acquis-guidage.md](../documentation/r38f-reprise-acquis-guidage.md) ; [documentation/r38h-reprise-manoeuvres-v4.md](../documentation/r38h-reprise-manoeuvres-v4.md))
+- 2026-12-23 — J-0005 · IMPLEMENTE — Adaptateur d’étude C45/V4 relié au contrôle de route R32Q; aucun ordre de navigation ni voix active. Suite : Vérification réelle de la source préparée, puis intégration écran/audio. ([coach-route-forecast/session/r38/directional-candidates.mjs](../coach-route-forecast/session/r38/directional-candidates.mjs) ; [documentation/r38h-reprise-manoeuvres-v4.md](../documentation/r38h-reprise-manoeuvres-v4.md))
+- 2026-12-23 — J-0006 · VALIDE — 6/6 contrôles synthétiques ciblés réussis. Pas de validation du parcours réel ni de préparation terrain. Suite : Ne pas rejouer le même banc sauf régression ou changement. ([coach-route-forecast/session/r38/directional-candidates.test.mjs](../coach-route-forecast/session/r38/directional-candidates.test.mjs) ; [documentation/r38h-reprise-manoeuvres-v4.md](../documentation/r38h-reprise-manoeuvres-v4.md))
 
 Historique intégral conservé dans acquis.json. Les décisions, implémentations et validations ont des statuts distincts.
 
@@ -41,27 +44,27 @@ Sources historiques et résultats négatifs conservés. Une preuve simulée n’
 - Logiciel : BANC-OK — moteurs historiques; 163 contrôles ciblés regroupés R38F
 - Android à l’arrêt : Écoute sur contextes fictifs; intégration physique à vérifier
 - Terrain : NON VALIDÉ — R29A5 sans guidage
-- Intégration : À INTÉGRER — Antoine, bip, pivot de manœuvre vérifiée
+- Intégration : PARTIEL — adaptateur C45/V4 R38H testé sur fixtures; raccord écran, GPS et preuve du parcours réel restent à faire
 - Suite : Pas de réécriture; contrôler le delta et tester audibilité.
-- Preuves : [h5d810/h6g3g6c26-tests.mjs](https://github.com/sancho-svg/cyclocoach-test/blob/c0c46fa4a9dd3cc8498b24d885c6a62827173ea0/h5d810/h6g3g6c26-tests.mjs) ; [h5d810/h6g3g6c453-tests.mjs](https://github.com/sancho-svg/cyclocoach-test/blob/c0c46fa4a9dd3cc8498b24d885c6a62827173ea0/h5d810/h6g3g6c453-tests.mjs) ; [documentation/r38f-reprise-acquis-guidage.md](../documentation/r38f-reprise-acquis-guidage.md) ; [documentation/r32m-hydratation-locale.md](../documentation/r32m-hydratation-locale.md)
+- Preuves : [h5d810/h6g3g6c26-tests.mjs](https://github.com/sancho-svg/cyclocoach-test/blob/c0c46fa4a9dd3cc8498b24d885c6a62827173ea0/h5d810/h6g3g6c26-tests.mjs) ; [h5d810/h6g3g6c453-tests.mjs](https://github.com/sancho-svg/cyclocoach-test/blob/c0c46fa4a9dd3cc8498b24d885c6a62827173ea0/h5d810/h6g3g6c453-tests.mjs) ; [documentation/r38f-reprise-acquis-guidage.md](../documentation/r38f-reprise-acquis-guidage.md) ; [documentation/r32m-hydratation-locale.md](../documentation/r32m-hydratation-locale.md) ; [documentation/r38h-reprise-manoeuvres-v4.md](../documentation/r38h-reprise-manoeuvres-v4.md)
 
 ## NAV-04 — Flèche, anticipation, distance, zoom et rond-points (A27-07)
 
 - Logiciel : BANC-OK — intersection, précision et affichage logique
 - Android à l’arrêt : Non documenté pour l'assemblage actuel
 - Terrain : NON VALIDÉ — instruction réelle non qualifiée
-- Intégration : À INTÉGRER — données routières exactes et écran
-- Suite : Vérifier transitions et visibilité, ne jamais inventer un côté ou une sortie.
-- Preuves : [h5d810/h6g3g6c28-tests.mjs](https://github.com/sancho-svg/cyclocoach-test/blob/c0c46fa4a9dd3cc8498b24d885c6a62827173ea0/h5d810/h6g3g6c28-tests.mjs) ; [h5d810/h6g3g6c453-tests.mjs](https://github.com/sancho-svg/cyclocoach-test/blob/c0c46fa4a9dd3cc8498b24d885c6a62827173ea0/h5d810/h6g3g6c453-tests.mjs) ; [documentation/r38f-reprise-acquis-guidage.md](../documentation/r38f-reprise-acquis-guidage.md) ; [documentation/r32n-navigation-observation.md](../documentation/r32n-navigation-observation.md)
+- Intégration : PARTIEL — adaptateur C45/V4 R38H testé sur fixtures; raccord écran, GPS et preuve du parcours réel restent à faire
+- Suite : Vérifier sur source réelle liée, référence indépendante, puis progression et visibilité. Aucun ordre en cas incertain.
+- Preuves : [h5d810/h6g3g6c28-tests.mjs](https://github.com/sancho-svg/cyclocoach-test/blob/c0c46fa4a9dd3cc8498b24d885c6a62827173ea0/h5d810/h6g3g6c28-tests.mjs) ; [h5d810/h6g3g6c453-tests.mjs](https://github.com/sancho-svg/cyclocoach-test/blob/c0c46fa4a9dd3cc8498b24d885c6a62827173ea0/h5d810/h6g3g6c453-tests.mjs) ; [documentation/r38f-reprise-acquis-guidage.md](../documentation/r38f-reprise-acquis-guidage.md) ; [documentation/r32n-navigation-observation.md](../documentation/r32n-navigation-observation.md) ; [documentation/r38h-reprise-manoeuvres-v4.md](../documentation/r38h-reprise-manoeuvres-v4.md)
 
 ## NAV-05 — Guidage sans Internet (A27-07)
 
 - Logiciel : BANC-OK — cache et moteur hors ligne
 - Android à l’arrêt : Cache hors connexion rapporté; guidage non prouvé
 - Terrain : NON VALIDÉ — guidage intégré hors ligne
-- Intégration : À INTÉGRER — cache complet du trajet exact
+- Intégration : PARTIEL — adaptateur C45/V4 R38H testé sur fixtures; raccord écran, GPS et preuve du parcours réel restent à faire
 - Suite : Réception à l'arrêt puis essai extérieur prêt si critères satisfaits.
-- Preuves : [documentation/r32k-registre-essais-terrain.md](../documentation/r32k-registre-essais-terrain.md) ; [documentation/r38f-reprise-acquis-guidage.md](../documentation/r38f-reprise-acquis-guidage.md) ; [h5d810/h6g3g6c32-tests.mjs](https://github.com/sancho-svg/cyclocoach-test/blob/c0c46fa4a9dd3cc8498b24d885c6a62827173ea0/h5d810/h6g3g6c32-tests.mjs)
+- Preuves : [documentation/r32k-registre-essais-terrain.md](../documentation/r32k-registre-essais-terrain.md) ; [documentation/r38f-reprise-acquis-guidage.md](../documentation/r38f-reprise-acquis-guidage.md) ; [h5d810/h6g3g6c32-tests.mjs](https://github.com/sancho-svg/cyclocoach-test/blob/c0c46fa4a9dd3cc8498b24d885c6a62827173ea0/h5d810/h6g3g6c32-tests.mjs) ; [documentation/r38h-reprise-manoeuvres-v4.md](../documentation/r38h-reprise-manoeuvres-v4.md)
 
 ## NAV-06 — Écart, raccordement en ligne et retour à la trace (A27-07)
 
@@ -95,9 +98,9 @@ Sources historiques et résultats négatifs conservés. Une preuve simulée n’
 - Logiciel : BANC-OK — candidats et contraintes; couverture non certifiée
 - Android à l’arrêt : Non documenté
 - Terrain : NON VALIDÉ — couverture réelle et manœuvres
-- Intégration : À INTÉGRER — zone et données exactes
+- Intégration : PARTIEL — adaptateur C45/V4 R38H testé sur fixtures; raccord écran, GPS et preuve du parcours réel restent à faire
 - Suite : Évaluer couverture, exclusions, restrictions sans présumer réseau national complet.
-- Preuves : [documentation/r29m-profil-routier-v4.md](../documentation/r29m-profil-routier-v4.md) ; [documentation/r29g-restrictions-transitions-source.md](../documentation/r29g-restrictions-transitions-source.md) ; [documentation/r32q-raccordement-v4.md](../documentation/r32q-raccordement-v4.md)
+- Preuves : [documentation/r29m-profil-routier-v4.md](../documentation/r29m-profil-routier-v4.md) ; [documentation/r29g-restrictions-transitions-source.md](../documentation/r29g-restrictions-transitions-source.md) ; [documentation/r32q-raccordement-v4.md](../documentation/r32q-raccordement-v4.md) ; [documentation/r38h-reprise-manoeuvres-v4.md](../documentation/r38h-reprise-manoeuvres-v4.md)
 
 ## MAP-02 — Génération de boucles et carte préparée (A27-02)
 

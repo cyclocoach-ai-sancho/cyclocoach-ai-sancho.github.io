@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "updated": "2026-12-23",
-  "module": "R38G",
+  "module": "R38H",
   "current_source": {
     "repo": "cyclocoach-ai-sancho/cyclocoach-ai-sancho.github.io",
     "reviewed": "ccf02fec03bfb15e3ed7f64528a2a6f9c966aff6",
@@ -52,13 +52,20 @@
         "old:h5d810/h6g3g6c26-tests.mjs",
         "old:h5d810/h6g3g6c453-tests.mjs",
         "documentation/r38f-reprise-acquis-guidage.md",
-        "documentation/r32m-hydratation-locale.md"
+        "documentation/r32m-hydratation-locale.md",
+        "documentation/r38h-reprise-manoeuvres-v4.md"
       ],
       "software": "BANC-OK — moteurs historiques; 163 contrôles ciblés regroupés R38F",
       "android": "Écoute sur contextes fictifs; intégration physique à vérifier",
       "terrain": "NON VALIDÉ — R29A5 sans guidage",
-      "integration": "À INTÉGRER — Antoine, bip, pivot de manœuvre vérifiée",
-      "next": "Pas de réécriture; contrôler le delta et tester audibilité."
+      "integration": "PARTIEL — adaptateur C45/V4 R38H testé sur fixtures; raccord écran, GPS et preuve du parcours réel restent à faire",
+      "next": "Pas de réécriture; contrôler le delta et tester audibilité.",
+      "updates": [
+        {
+          "reason": "R38H : source V4 exacte et ancien moteur C45 liés, 6/6 contrôles synthétiques; terrain non validé.",
+          "reference": "documentation/r38h-reprise-manoeuvres-v4.md"
+        }
+      ]
     },
     {
       "id": "NAV-04",
@@ -68,13 +75,20 @@
         "old:h5d810/h6g3g6c28-tests.mjs",
         "old:h5d810/h6g3g6c453-tests.mjs",
         "documentation/r38f-reprise-acquis-guidage.md",
-        "documentation/r32n-navigation-observation.md"
+        "documentation/r32n-navigation-observation.md",
+        "documentation/r38h-reprise-manoeuvres-v4.md"
       ],
       "software": "BANC-OK — intersection, précision et affichage logique",
       "android": "Non documenté pour l'assemblage actuel",
       "terrain": "NON VALIDÉ — instruction réelle non qualifiée",
-      "integration": "À INTÉGRER — données routières exactes et écran",
-      "next": "Vérifier transitions et visibilité, ne jamais inventer un côté ou une sortie."
+      "integration": "PARTIEL — adaptateur C45/V4 R38H testé sur fixtures; raccord écran, GPS et preuve du parcours réel restent à faire",
+      "next": "Vérifier sur source réelle liée, référence indépendante, puis progression et visibilité. Aucun ordre en cas incertain.",
+      "updates": [
+        {
+          "reason": "R38H : source V4 exacte et ancien moteur C45 liés, 6/6 contrôles synthétiques; terrain non validé.",
+          "reference": "documentation/r38h-reprise-manoeuvres-v4.md"
+        }
+      ]
     },
     {
       "id": "NAV-05",
@@ -83,13 +97,20 @@
       "references": [
         "documentation/r32k-registre-essais-terrain.md",
         "documentation/r38f-reprise-acquis-guidage.md",
-        "old:h5d810/h6g3g6c32-tests.mjs"
+        "old:h5d810/h6g3g6c32-tests.mjs",
+        "documentation/r38h-reprise-manoeuvres-v4.md"
       ],
       "software": "BANC-OK — cache et moteur hors ligne",
       "android": "Cache hors connexion rapporté; guidage non prouvé",
       "terrain": "NON VALIDÉ — guidage intégré hors ligne",
-      "integration": "À INTÉGRER — cache complet du trajet exact",
-      "next": "Réception à l'arrêt puis essai extérieur prêt si critères satisfaits."
+      "integration": "PARTIEL — adaptateur C45/V4 R38H testé sur fixtures; raccord écran, GPS et preuve du parcours réel restent à faire",
+      "next": "Réception à l'arrêt puis essai extérieur prêt si critères satisfaits.",
+      "updates": [
+        {
+          "reason": "R38H : source V4 exacte et ancien moteur C45 liés, 6/6 contrôles synthétiques; terrain non validé.",
+          "reference": "documentation/r38h-reprise-manoeuvres-v4.md"
+        }
+      ]
     },
     {
       "id": "NAV-06",
@@ -143,13 +164,20 @@
       "references": [
         "documentation/r29m-profil-routier-v4.md",
         "documentation/r29g-restrictions-transitions-source.md",
-        "documentation/r32q-raccordement-v4.md"
+        "documentation/r32q-raccordement-v4.md",
+        "documentation/r38h-reprise-manoeuvres-v4.md"
       ],
       "software": "BANC-OK — candidats et contraintes; couverture non certifiée",
       "android": "Non documenté",
       "terrain": "NON VALIDÉ — couverture réelle et manœuvres",
-      "integration": "À INTÉGRER — zone et données exactes",
-      "next": "Évaluer couverture, exclusions, restrictions sans présumer réseau national complet."
+      "integration": "PARTIEL — adaptateur C45/V4 R38H testé sur fixtures; raccord écran, GPS et preuve du parcours réel restent à faire",
+      "next": "Évaluer couverture, exclusions, restrictions sans présumer réseau national complet.",
+      "updates": [
+        {
+          "reason": "R38H : source V4 exacte et ancien moteur C45 liés, 6/6 contrôles synthétiques; terrain non validé.",
+          "reference": "documentation/r38h-reprise-manoeuvres-v4.md"
+        }
+      ]
     },
     {
       "id": "MAP-02",
@@ -489,6 +517,45 @@
         "project-ledger/verify.test.mjs"
       ],
       "next": "Maintenir la règle dans chaque tour; les contrôles ne prouvent pas la capture automatique de tout échange."
+    },
+    {
+      "event": "J-0004",
+      "decision": "GUIDAGE-V4-01",
+      "date": "2026-12-23",
+      "stage": "DECIDE",
+      "origin": "plan R38F/R38G",
+      "summary": "Réutiliser le moteur de manœuvres C45 avec le chaînage exact V4 R32Q plutôt que refaire le guidage ou inventer des directions sur la carte filtrée R29A5.",
+      "references": [
+        "documentation/r38f-reprise-acquis-guidage.md",
+        "documentation/r38h-reprise-manoeuvres-v4.md"
+      ],
+      "next": "Adapter la lecture des données et séparer les deux chaînages."
+    },
+    {
+      "event": "J-0005",
+      "decision": "GUIDAGE-V4-01",
+      "date": "2026-12-23",
+      "stage": "IMPLEMENTE",
+      "origin": "registre",
+      "summary": "Adaptateur d’étude C45/V4 relié au contrôle de route R32Q; aucun ordre de navigation ni voix active.",
+      "references": [
+        "coach-route-forecast/session/r38/directional-candidates.mjs",
+        "documentation/r38h-reprise-manoeuvres-v4.md"
+      ],
+      "next": "Vérification réelle de la source préparée, puis intégration écran/audio."
+    },
+    {
+      "event": "J-0006",
+      "decision": "GUIDAGE-V4-01",
+      "date": "2026-12-23",
+      "stage": "VALIDE",
+      "origin": "banc local",
+      "summary": "6/6 contrôles synthétiques ciblés réussis. Pas de validation du parcours réel ni de préparation terrain.",
+      "references": [
+        "coach-route-forecast/session/r38/directional-candidates.test.mjs",
+        "documentation/r38h-reprise-manoeuvres-v4.md"
+      ],
+      "next": "Ne pas rejouer le même banc sauf régression ou changement."
     }
   ]
 }

@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - 'coach-altitude-evidence/r38/**'
+      - 'coach-route-forecast/session/r38/**'
       - 'native-activity/r38/**'
       - 'documentation/r38-*'
       - '.github/workflows/r38-field-observation.yml'
@@ -17,4 +18,4 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - run: node --test coach-altitude-evidence/r38/*.test.mjs native-activity/r38/*.test.mjs
+      - run: node --test coach-altitude-evidence/r38/*.test.mjs native-activity/r38/*.test.mjs coach-route-forecast/session/r38/*.test.mjs
