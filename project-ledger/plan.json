@@ -78,10 +78,17 @@
       ],
       "decision": "INTEGRATE",
       "delta": "D78 P1 : origine dédiée avant production, application Chrome installable; aucun changement aujourd’hui, D75/D76."
+    },
+    {
+      "ids": [
+        "CAD-01"
+      ],
+      "decision": "BLOCKED",
+      "delta": "D79 en attente de confirmation écrite; aucun changement R38V ni nouvelle collecte avant le 25. P2 ensuite : cadence réelle + plage générale personnelle validée, plafond de cadence avec paramètres étalonnés; cible par pente sous D63 toujours reportée, pas de voix/correction."
     }
   ],
   "ready": false,
-  "gate": "Banc intégré sur parcours exact; contrôles de guidage et cache; réception Android à l'arrêt; critères, version et preuve du delta. Aucun écart/coupure volontaire en circulation. Si échec, observation enrichie et noter le motif. R38U : origine HTTPS dédiée de test, CI synthétique et réception Android physique distinctes. R38V candidat vitesse GPS et inertie opt-in; 35 tests Node, Chromium en attente, R38U repli; pas de statut prêt. Résultat R38V : CI et service Pages/cache distant passés; réception Android/stationnaire, preuves matérielles et guidage toujours non validés. R38W : préparation bureau gelée, R38V lien vérifié et ressources privées disponibles; réception Android non acquise, guidage non prêt. Aucun test redondant. D78 : R38V inchangé, diagnostic Dura à ignorer, inertie non requise, cardiaque/cadence directs. Aucune relance de recherche abandonnée ni nouveau banc avant vendredi; clôture documentaire complète après retour. V3.39 cahier D78 sauvegardé par exception demandée, maître/audit et clôture R38 restent à venir.",
+  "gate": "Banc intégré sur parcours exact; contrôles de guidage et cache; réception Android à l'arrêt; critères, version et preuve du delta. Aucun écart/coupure volontaire en circulation. Si échec, observation enrichie et noter le motif. R38U : origine HTTPS dédiée de test, CI synthétique et réception Android physique distinctes. R38V candidat vitesse GPS et inertie opt-in; 35 tests Node, Chromium en attente, R38U repli; pas de statut prêt. Résultat R38V : CI et service Pages/cache distant passés; réception Android/stationnaire, preuves matérielles et guidage toujours non validés. R38W : préparation bureau gelée, R38V lien vérifié et ressources privées disponibles; réception Android non acquise, guidage non prêt. Aucun test redondant. D78 : R38V inchangé, diagnostic Dura à ignorer, inertie non requise, cardiaque/cadence directs. Aucune relance de recherche abandonnée ni nouveau banc avant vendredi; clôture documentaire complète après retour. V3.39 cahier D78 sauvegardé par exception demandée, maître/audit et clôture R38 restent à venir. D79 : confirmation écrite et retour du 25 avant travail, aucune nouvelle version ni modification du protocole gelé.",
   "evidence": [
     "documentation/r38i-prevol-interface.md",
     "documentation/r38j-raccord-prevol-audio.md",
@@ -100,6 +107,7 @@
     "documentation/r38v-protocole-vendredi-observation.md",
     "documentation/r38w-gel-protocole-vendredi.md",
     "documentation/r38x-perimetre-realisable.md",
-    "documentation/r38y-edition-cahier-d78.md"
+    "documentation/r38y-edition-cahier-d78.md",
+    "documentation/r38z-demande-repere-cadence-d79.md"
   ]
 }

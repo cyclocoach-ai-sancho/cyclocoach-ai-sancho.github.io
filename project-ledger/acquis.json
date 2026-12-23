@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "updated": "2026-12-23",
-  "module": "R38Y",
+  "module": "R38Z",
   "current_source": {
     "repo": "cyclocoach-ai-sancho/cyclocoach-ai-sancho.github.io",
     "reviewed": "ccf02fec03bfb15e3ed7f64528a2a6f9c966aff6",
@@ -11,7 +11,7 @@
   "scope": {
     "inventory": "Index mécanique du dépôt de travail courant; références historiques ciblées R38F, catalogue historique complet à rapprocher par lots.",
     "qualification": "R38X/D78 : périmètre réalisable adopté explicitement par le cycliste; obligations improbables abandonnées, preuves historiques intactes. Les fonctions conservées restent soumises aux preuves et toutes les réserves A27 restent ouvertes. Aucun statut actif.",
-    "remaining": "Priorité D78 : intégration FIT/sauvegarde, GPS/capteurs/voix/ergonomie, navigation préparée puis coach personnalisé; reprendre seulement les fonctions conditionnelles sur preuves crédibles. Pas de recherches actives Dura live ou pente universelle. Lire D78 avant les sources historiques. Cahier V3.39 réédité exceptionnellement et sauvegardé à demande explicite ; lire D78 et la partie courante V3.39. Maître/audit à clôture R38."
+    "remaining": "Priorité D78 : intégration FIT/sauvegarde, GPS/capteurs/voix/ergonomie, navigation préparée puis coach personnalisé; reprendre seulement les fonctions conditionnelles sur preuves crédibles. Pas de recherches actives Dura live ou pente universelle. Lire D78 avant les sources historiques. Cahier V3.39 réédité exceptionnellement et sauvegardé à demande explicite ; lire D78 et la partie courante V3.39. Maître/audit à clôture R38. D79 demande de repère cadence informatif reçue, confirmation écrite requise avant tout développement P2 après sortie ; D78 inchangée."
   },
   "entries": [
     {
@@ -1032,6 +1032,27 @@
           "reference": "documentation/r38w-gel-protocole-vendredi.md"
         }
       ]
+    },
+    {
+      "id": "CAD-01",
+      "domain": "A27-01",
+      "feature": "Repère de cadence personnelle indépendant du relief, affichage seul et plafond mécanique",
+      "references": [
+        "documentation/r38z-demande-repere-cadence-d79.md",
+        "documentation/r38x-perimetre-realisable.md",
+        "documentation/r38w-gel-protocole-vendredi.md"
+      ],
+      "software": "DEMANDE — aucune implémentation D79 engagée",
+      "android": "NON OBSERVÉ — future interface non livrée",
+      "terrain": "NON OBSERVÉ — repère absent du banc gelé vendredi",
+      "integration": "BLOQUÉ — confirmation écrite préalable, puis P2 après sortie et validation de la bande personnelle",
+      "next": "Solliciter confirmation écrite du cycliste. Préserver D63 et SLP-03 reporté. Rejouer FIT après confirmation/sortie, proposer plage générale à valider; test du plafond selon braquet et circonférence étalonnés. Aucune nouvelle version ni annonce de cadence.",
+      "updates": [
+        {
+          "reason": "Demande explicite du cycliste, distincte de D78; aucune preuve d’implémentation, développement non autorisé avant confirmation écrite.",
+          "reference": "documentation/r38z-demande-repere-cadence-d79.md"
+        }
+      ]
     }
   ],
   "decision_journal": [
@@ -1899,6 +1920,20 @@
         "documentation/r38x-perimetre-realisable.md"
       ],
       "next": "Test vendredi R38V gelé selon D78, puis réédition complète des trois documents à clôture effective de R38."
+    },
+    {
+      "event": "J-0064",
+      "decision": "D79-REPERE-CADENCE-A-CONFIRMER",
+      "date": "2026-12-23",
+      "stage": "DECIDE",
+      "origin": "Cycliste / R38Z",
+      "summary": "Demande explicite enregistrée, en attente de confirmation écrite préalable au développement : affichage seul d’une plage générale personnelle indépendante du relief, cible par pente uniquement qualifiée D63 et reportée D78, plafond cinématique et abstention selon mesure. Cadence mesurée visible. Aucune consigne ou correction de cadence, aucune livraison/variation R38V vendredi.",
+      "references": [
+        "documentation/r38z-demande-repere-cadence-d79.md",
+        "documentation/r38x-perimetre-realisable.md",
+        "documentation/r38w-gel-protocole-vendredi.md"
+      ],
+      "next": "Demander confirmation écrite de D79. Aucun changement avant le 25 décembre. P2 après sortie et confirmation; valeurs de plage proposées par rejeu puis validées par cycliste. Inscription dans les trois documents à clôture selon statut."
     }
   ]
 }
