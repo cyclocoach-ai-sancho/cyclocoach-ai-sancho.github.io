@@ -1,0 +1,28 @@
+name: CycloCoach AI — R38O reception locale navigateur (NON-ACTIVE)
+on:
+  push:
+    branches:
+      - study-r38-field-observation
+    paths:
+      - 'native-activity/banc-r38o/**'
+      - 'native-activity/r38o/**'
+      - 'native-activity/r38o-guard/**'
+      - 'native-activity/r38n/**'
+      - 'supplement/r38o-browser-smoke.mjs'
+      - '.github/workflows/r38o-browser-reception.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node --test native-activity/banc-r38o/*.test.mjs native-activity/r38n/*.test.mjs
+      - run: |
+          npm install --prefix "$RUNNER_TEMP/cyclocoach-ci" --no-audit --no-fund --save-exact playwright@1.56.1
+          "$RUNNER_TEMP/cyclocoach-ci/node_modules/.bin/playwright" install chromium
+      - run: CYCLOCOACH_PLAYWRIGHT="$RUNNER_TEMP/cyclocoach-ci" node supplement/r38o-browser-smoke.mjs

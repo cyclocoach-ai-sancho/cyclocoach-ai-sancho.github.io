@@ -152,6 +152,7 @@
     "documentation/r38l-source-v4-reelle.md",
     "documentation/r38m-rejeu-guidage-reel.md",
     "documentation/r38n-voix-originale-rejeu.md",
+    "documentation/r38o-banc-son-affichage.md",
     "documentation/reception-R26.json",
     "documentation/reception-R27.json",
     "documentation/reception-R28W.json",
@@ -363,6 +364,8 @@
     "native-activity/banc-r33j/manifest.test.mjs",
     "native-activity/banc-r38k/host-assembly.test.mjs",
     "native-activity/banc-r38k/manifest.test.mjs",
+    "native-activity/banc-r38o/host-assembly.test.mjs",
+    "native-activity/banc-r38o/manifest.test.mjs",
     "native-activity/frozen-r32-field.test.mjs",
     "native-activity/prevol-r33c.test.mjs",
     "native-activity/r32ab/context.test.mjs",
@@ -542,6 +545,7 @@
     ".github/workflows/r36-terrain-study.yml",
     ".github/workflows/r37-replay-inertial.yml",
     ".github/workflows/r38-field-observation.yml",
+    ".github/workflows/r38o-browser-reception.yml",
     ".github/workflows/supplement.yml",
     ".github/workflows/validate.yml"
   ]
