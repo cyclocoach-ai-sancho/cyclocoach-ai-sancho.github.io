@@ -33,7 +33,7 @@
         "VOC-01"
       ],
       "decision": "INTEGRATE",
-      "delta": "R38I prévol DOM testé (5/5); lier aux adaptateurs BLE existants, mesures permanentes et présentation du bip puis voix R38D; vérifier uniquement delta intégré à l’arrêt."
+      "delta": "R38J composition prévol/port audio/mesures 8/8 contrôles simulés, source unique fournie par hôte; rattacher à l’instance exacte du recorder et aux contrôles cache/stockage/visibilité. Chrome non démarré (binaire absent), réception encore requise."
     },
     {
       "ids": [
@@ -66,6 +66,7 @@
   "ready": false,
   "gate": "Banc intégré sur parcours exact; contrôles de guidage et cache; réception Android à l'arrêt; critères, version et preuve du delta. Aucun écart/coupure volontaire en circulation. Si échec, observation enrichie et noter le motif.",
   "evidence": [
-    "documentation/r38i-prevol-interface.md"
+    "documentation/r38i-prevol-interface.md",
+    "documentation/r38j-raccord-prevol-audio.md"
   ]
 }

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "updated": "2026-12-23",
-  "module": "R38I",
+  "module": "R38J",
   "current_source": {
     "repo": "cyclocoach-ai-sancho/cyclocoach-ai-sancho.github.io",
     "reviewed": "ccf02fec03bfb15e3ed7f64528a2a6f9c966aff6",
@@ -211,13 +211,20 @@
       "references": [
         "documentation/r32k-registre-essais-terrain.md",
         "documentation/r32c-qualite-essais-terrain.md",
-        "documentation/r38e-preparation-dura-repli-guide.md"
+        "documentation/r38e-preparation-dura-repli-guide.md",
+        "documentation/r38j-raccord-prevol-audio.md"
       ],
       "software": "BANC-OK — chaîne lecteur/affichage avec trames fictives",
       "android": "OBSERVÉ — reconnaissance physique déclarée, versions historiques",
       "terrain": "OBSERVÉ — capteur reçu sur anciens essais; R29A5 chiffres absents",
       "integration": "À INTÉGRER — écran et source directe unique",
-      "next": "Garder chiffres réels permanents, vérifier fraîcheur et reconnexion."
+      "next": "Préserver le lecteur direct connu, une source et son verrou. R38J raccord simule le prepare du recorder existant; acquisition Android du banc exact à vérifier.",
+      "updates": [
+        {
+          "reason": "R38J : composition prévol, verrou d’écoute jusqu’à terminaison effective, affichage direct et bandeau; 8/8 tests simulés; Chromium local absent, réception physique non validée.",
+          "reference": "documentation/r38j-raccord-prevol-audio.md"
+        }
+      ]
     },
     {
       "id": "BLE-02",
@@ -226,13 +233,20 @@
       "references": [
         "documentation/r32k-registre-essais-terrain.md",
         "documentation/r32c-qualite-essais-terrain.md",
-        "documentation/r38e-preparation-dura-repli-guide.md"
+        "documentation/r38e-preparation-dura-repli-guide.md",
+        "documentation/r38j-raccord-prevol-audio.md"
       ],
       "software": "BANC-OK — chaîne lecteur/affichage avec trames fictives",
       "android": "OBSERVÉ — reconnaissance physique déclarée; attente de tours",
       "terrain": "OBSERVÉ — capteur reçu sur anciens essais; R29A5 chiffres absents",
       "integration": "À INTÉGRER — pas de faux zéro, écrans simultanés",
-      "next": "Conserver ordre app/capteurs puis Dura, contrôler délai."
+      "next": "Préserver le lecteur direct connu, une source et son verrou. R38J raccord simule le prepare du recorder existant; acquisition Android du banc exact à vérifier.",
+      "updates": [
+        {
+          "reason": "R38J : composition prévol, verrou d’écoute jusqu’à terminaison effective, affichage direct et bandeau; 8/8 tests simulés; Chromium local absent, réception physique non validée.",
+          "reference": "documentation/r38j-raccord-prevol-audio.md"
+        }
+      ]
     },
     {
       "id": "DUR-01",
@@ -242,17 +256,22 @@
         "documentation/r34-dura-physical-test.md",
         "documentation/r34-dura-passive-listener.md",
         "documentation/r38e-preparation-dura-repli-guide.md",
-        "documentation/r38i-prevol-interface.md"
+        "documentation/r38i-prevol-interface.md",
+        "documentation/r38j-raccord-prevol-audio.md"
       ],
       "software": "BANC-OK — diagnostic passif",
       "android": "OBSERVÉ — GATT, trois abonnements, 2 notifications /45 s",
       "terrain": "NON OBSERVÉ — pas de lien expérimental en circulation",
       "integration": "NON QUALIFIÉ — métadonnées seulement",
-      "next": "Raccorder le composant de prévol réel aux adaptateurs matériels; réception à l’arrêt et intégration au banc exact. Pas de nouvelle écoute identique.",
+      "next": "Éventuelle écoute différenciée R38E/R38J à l’arrêt, avec attente native et verrou. Aucune télémétrie qualifiée; réponse COROS toujours attendue.",
       "updates": [
         {
           "reason": "R38I : liaison DOM R38E testée localement; aucune réception sur Android ni télémétrie sportive qualifiée.",
           "reference": "documentation/r38i-prevol-interface.md"
+        },
+        {
+          "reason": "R38J : composition prévol, verrou d’écoute jusqu’à terminaison effective, affichage direct et bandeau; 8/8 tests simulés; Chromium local absent, réception physique non validée.",
+          "reference": "documentation/r38j-raccord-prevol-audio.md"
         }
       ]
     },
@@ -353,13 +372,20 @@
       "references": [
         "documentation/r32m-hydratation-locale.md",
         "documentation/r38b-voix-terrain.md",
-        "documentation/r38d-bip-visibilite-non-regression.md"
+        "documentation/r38d-bip-visibilite-non-regression.md",
+        "documentation/r38j-raccord-prevol-audio.md"
       ],
       "software": "BANC-OK — scènes fictives, temporisation et bip",
       "android": "Écoutes en intérieur; réception précise sur version actuelle à faire",
       "terrain": "PARTIEL — bips rapportés; voix intégrée non validée",
-      "integration": "À INTÉGRER — audio unique navigation/hydratation",
-      "next": "Tester volume, audibilité et absence de conflit sans geste en circulation."
+      "integration": "PARTIEL — port R38D injecté dans l’expérience R32AN, bandeau R38J testé en DOM simulé; hôte terrain/réception à valider.",
+      "next": "Relier au cycle d’écran unique, contrôle à l’arrêt puis audibilité/visibilité terrain. Aucun conflit de priorité inventé.",
+      "updates": [
+        {
+          "reason": "R38J : composition prévol, verrou d’écoute jusqu’à terminaison effective, affichage direct et bandeau; 8/8 tests simulés; Chromium local absent, réception physique non validée.",
+          "reference": "documentation/r38j-raccord-prevol-audio.md"
+        }
+      ]
     },
     {
       "id": "UX-01",
@@ -370,17 +396,22 @@
         "documentation/r32c-qualite-essais-terrain.md",
         "documentation/r38d-bip-visibilite-non-regression.md",
         "documentation/r38e-preparation-dura-repli-guide.md",
-        "documentation/r38i-prevol-interface.md"
+        "documentation/r38i-prevol-interface.md",
+        "documentation/r38j-raccord-prevol-audio.md"
       ],
       "software": "BANC-OK — scénarios et machine d'états",
       "android": "PARTIEL — anciennes difficultés bouton/écran déclarées",
       "terrain": "PARTIEL — lisibilité et présence capteurs à revoir",
-      "integration": "PARTIEL — composant DOM prévol R38I, 5/5 contrôles simulés; assemblage matériel et écran roulant restent à faire.",
-      "next": "Raccorder le composant de prévol réel aux adaptateurs matériels; réception à l’arrêt et intégration au banc exact. Pas de nouvelle écoute identique.",
+      "integration": "PARTIEL — prévol, affichage permanent et bandeau assemblés R38J (simulations); hôte terrain et rendu Chrome Android non validés.",
+      "next": "Brancher à l’instance exacte, vérifier rendu/enchaînement réel, rapport cycliste en extérieur.",
       "updates": [
         {
           "reason": "R38I : liaison DOM R38E testée localement; aucune réception sur Android ni télémétrie sportive qualifiée.",
           "reference": "documentation/r38i-prevol-interface.md"
+        },
+        {
+          "reason": "R38J : composition prévol, verrou d’écoute jusqu’à terminaison effective, affichage direct et bandeau; 8/8 tests simulés; Chromium local absent, réception physique non validée.",
+          "reference": "documentation/r38j-raccord-prevol-audio.md"
         }
       ]
     },
@@ -630,6 +661,44 @@
         "documentation/r38i-prevol-interface.md"
       ],
       "next": "Ne pas répéter sans delta; intégration matérielle à vérifier."
+    },
+    {
+      "event": "J-0011",
+      "decision": "ASSEMBLAGE-R38-01",
+      "date": "2026-12-23",
+      "stage": "DECIDE",
+      "origin": "R38J",
+      "summary": "Raccorder R38E/I, R34P et R38D à une seule source du recorder existant; renforcer la terminaison native et préserver les écrans gelés.",
+      "references": [
+        "documentation/r38j-raccord-prevol-audio.md"
+      ],
+      "next": "Assembler sans nouvelle acquisition ni autorisation de départ."
+    },
+    {
+      "event": "J-0012",
+      "decision": "ASSEMBLAGE-R38-01",
+      "date": "2026-12-23",
+      "stage": "IMPLEMENTE",
+      "origin": "R38J",
+      "summary": "Composition R38J, dérivé R34P attendant les promesses natives, adaptateurs d’étude, mesures permanentes et bandeau réellement rendu par DOM.",
+      "references": [
+        "native-activity/r38/field-assembly.mjs",
+        "documentation/r38j-raccord-prevol-audio.md"
+      ],
+      "next": "Relier les dépendances à l’hôte terrain exact."
+    },
+    {
+      "event": "J-0013",
+      "decision": "ASSEMBLAGE-R38-01",
+      "date": "2026-12-23",
+      "stage": "VALIDE",
+      "origin": "R38J",
+      "summary": "8/8 contrôles simulés ciblés réussis. Harnais Chrome impossible à démarrer localement : exécutable manquant, rendu Chrome et Android non qualifiés.",
+      "references": [
+        "native-activity/r38/field-assembly.test.mjs",
+        "documentation/r38j-raccord-prevol-audio.md"
+      ],
+      "next": "Ne pas rejouer le delta isolé sans changement; exécuter harnais réel puis réception sur le banc exact."
     }
   ]
 }

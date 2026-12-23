@@ -1,6 +1,6 @@
 # CycloCoach AI — registre permanent des acquis
 
-Dernière mise à jour : 2026-12-23 · R38I · NON-ACTIVE
+Dernière mise à jour : 2026-12-23 · R38J · NON-ACTIVE
 
 Première cartographie fonctionnelle. Les preuves individuelles non relues ne sont pas déclarées validées. Toutes les réserves A27 restent ouvertes.
 Index mécanique du dépôt de travail courant; références historiques ciblées R38F, catalogue historique complet à rapprocher par lots.
@@ -10,9 +10,6 @@ Références : [règles de reprise](../AGENTS.md) · [plan en cours](plan.json) 
 
 ## Journal des décisions récentes
 
-- 2026-12-23 — J-0001 · DECIDE — Le registre est actualisé à chaque échange significatif, pas uniquement en fin de module. Décision, implémentation et validation sont enregistrées séparément. Suite : Appliquer au prochain échange et à toute évolution du projet. ([AGENTS.md](../AGENTS.md))
-- 2026-12-23 — J-0002 · IMPLEMENTE — Règle de mise à jour par échange et journal append-only ajoutés au registre; contrôle des références et de la continuité. Suite : Tracer les décisions significatives au fil du travail. ([AGENTS.md](../AGENTS.md) ; [project-ledger/verify.mjs](../project-ledger/verify.mjs))
-- 2026-12-23 — J-0003 · VALIDE — 9/9 contrôles locaux réussis, dont refus de suppression du journal et de validation sans décision préalable. Validation structurelle du registre seulement. Suite : Maintenir la règle dans chaque tour; les contrôles ne prouvent pas la capture automatique de tout échange. ([project-ledger/verify.test.mjs](../project-ledger/verify.test.mjs))
 - 2026-12-23 — J-0004 · DECIDE — Réutiliser le moteur de manœuvres C45 avec le chaînage exact V4 R32Q plutôt que refaire le guidage ou inventer des directions sur la carte filtrée R29A5. Suite : Adapter la lecture des données et séparer les deux chaînages. ([documentation/r38f-reprise-acquis-guidage.md](../documentation/r38f-reprise-acquis-guidage.md) ; [documentation/r38h-reprise-manoeuvres-v4.md](../documentation/r38h-reprise-manoeuvres-v4.md))
 - 2026-12-23 — J-0005 · IMPLEMENTE — Adaptateur d’étude C45/V4 relié au contrôle de route R32Q; aucun ordre de navigation ni voix active. Suite : Vérification réelle de la source préparée, puis intégration écran/audio. ([coach-route-forecast/session/r38/directional-candidates.mjs](../coach-route-forecast/session/r38/directional-candidates.mjs) ; [documentation/r38h-reprise-manoeuvres-v4.md](../documentation/r38h-reprise-manoeuvres-v4.md))
 - 2026-12-23 — J-0006 · VALIDE — 6/6 contrôles synthétiques ciblés réussis. Pas de validation du parcours réel ni de préparation terrain. Suite : Ne pas rejouer le même banc sauf régression ou changement. ([coach-route-forecast/session/r38/directional-candidates.test.mjs](../coach-route-forecast/session/r38/directional-candidates.test.mjs) ; [documentation/r38h-reprise-manoeuvres-v4.md](../documentation/r38h-reprise-manoeuvres-v4.md))
@@ -20,6 +17,9 @@ Références : [règles de reprise](../AGENTS.md) · [plan en cours](plan.json) 
 - 2026-12-23 — J-0008 · DECIDE — Réutiliser R38E dans un écran à une action principale et confirmations à l’arrêt, interruption séparée; aucun accès matériel automatique. Suite : Raccorder la vue à la machine existante. ([documentation/r38i-prevol-interface.md](../documentation/r38i-prevol-interface.md))
 - 2026-12-23 — J-0009 · IMPLEMENTE — Composant DOM prévol facultatif Dura/repli capteurs créé; attente de terminaison attestée, mesures absentes explicitement indisponibles. Suite : Raccorder aux adaptateurs matériels et à l’écran roulant. ([native-activity/r38/preflight-view.mjs](../native-activity/r38/preflight-view.mjs) ; [documentation/r38i-prevol-interface.md](../documentation/r38i-prevol-interface.md))
 - 2026-12-23 — J-0010 · VALIDE — 5/5 tests ciblés du composant réussis avec harnais DOM simulé; aucun test Android, aucune connexion matérielle ni autorisation de sortie. Suite : Ne pas répéter sans delta; intégration matérielle à vérifier. ([native-activity/r38/preflight-view.test.mjs](../native-activity/r38/preflight-view.test.mjs) ; [documentation/r38i-prevol-interface.md](../documentation/r38i-prevol-interface.md))
+- 2026-12-23 — J-0011 · DECIDE — Raccorder R38E/I, R34P et R38D à une seule source du recorder existant; renforcer la terminaison native et préserver les écrans gelés. Suite : Assembler sans nouvelle acquisition ni autorisation de départ. ([documentation/r38j-raccord-prevol-audio.md](../documentation/r38j-raccord-prevol-audio.md))
+- 2026-12-23 — J-0012 · IMPLEMENTE — Composition R38J, dérivé R34P attendant les promesses natives, adaptateurs d’étude, mesures permanentes et bandeau réellement rendu par DOM. Suite : Relier les dépendances à l’hôte terrain exact. ([native-activity/r38/field-assembly.mjs](../native-activity/r38/field-assembly.mjs) ; [documentation/r38j-raccord-prevol-audio.md](../documentation/r38j-raccord-prevol-audio.md))
+- 2026-12-23 — J-0013 · VALIDE — 8/8 contrôles simulés ciblés réussis. Harnais Chrome impossible à démarrer localement : exécutable manquant, rendu Chrome et Android non qualifiés. Suite : Ne pas rejouer le delta isolé sans changement; exécuter harnais réel puis réception sur le banc exact. ([native-activity/r38/field-assembly.test.mjs](../native-activity/r38/field-assembly.test.mjs) ; [documentation/r38j-raccord-prevol-audio.md](../documentation/r38j-raccord-prevol-audio.md))
 
 Historique intégral conservé dans acquis.json. Les décisions, implémentations et validations ont des statuts distincts.
 
@@ -121,8 +121,8 @@ Sources historiques et résultats négatifs conservés. Une preuve simulée n’
 - Android à l’arrêt : OBSERVÉ — reconnaissance physique déclarée, versions historiques
 - Terrain : OBSERVÉ — capteur reçu sur anciens essais; R29A5 chiffres absents
 - Intégration : À INTÉGRER — écran et source directe unique
-- Suite : Garder chiffres réels permanents, vérifier fraîcheur et reconnexion.
-- Preuves : [documentation/r32k-registre-essais-terrain.md](../documentation/r32k-registre-essais-terrain.md) ; [documentation/r32c-qualite-essais-terrain.md](../documentation/r32c-qualite-essais-terrain.md) ; [documentation/r38e-preparation-dura-repli-guide.md](../documentation/r38e-preparation-dura-repli-guide.md)
+- Suite : Préserver le lecteur direct connu, une source et son verrou. R38J raccord simule le prepare du recorder existant; acquisition Android du banc exact à vérifier.
+- Preuves : [documentation/r32k-registre-essais-terrain.md](../documentation/r32k-registre-essais-terrain.md) ; [documentation/r32c-qualite-essais-terrain.md](../documentation/r32c-qualite-essais-terrain.md) ; [documentation/r38e-preparation-dura-repli-guide.md](../documentation/r38e-preparation-dura-repli-guide.md) ; [documentation/r38j-raccord-prevol-audio.md](../documentation/r38j-raccord-prevol-audio.md)
 
 ## BLE-02 — Cadence directe Wahoo, mesure fraîche et affichage (A27-07)
 
@@ -130,8 +130,8 @@ Sources historiques et résultats négatifs conservés. Une preuve simulée n’
 - Android à l’arrêt : OBSERVÉ — reconnaissance physique déclarée; attente de tours
 - Terrain : OBSERVÉ — capteur reçu sur anciens essais; R29A5 chiffres absents
 - Intégration : À INTÉGRER — pas de faux zéro, écrans simultanés
-- Suite : Conserver ordre app/capteurs puis Dura, contrôler délai.
-- Preuves : [documentation/r32k-registre-essais-terrain.md](../documentation/r32k-registre-essais-terrain.md) ; [documentation/r32c-qualite-essais-terrain.md](../documentation/r32c-qualite-essais-terrain.md) ; [documentation/r38e-preparation-dura-repli-guide.md](../documentation/r38e-preparation-dura-repli-guide.md)
+- Suite : Préserver le lecteur direct connu, une source et son verrou. R38J raccord simule le prepare du recorder existant; acquisition Android du banc exact à vérifier.
+- Preuves : [documentation/r32k-registre-essais-terrain.md](../documentation/r32k-registre-essais-terrain.md) ; [documentation/r32c-qualite-essais-terrain.md](../documentation/r32c-qualite-essais-terrain.md) ; [documentation/r38e-preparation-dura-repli-guide.md](../documentation/r38e-preparation-dura-repli-guide.md) ; [documentation/r38j-raccord-prevol-audio.md](../documentation/r38j-raccord-prevol-audio.md)
 
 ## DUR-01 — Connexion Dura et transport BLE (D77)
 
@@ -139,8 +139,8 @@ Sources historiques et résultats négatifs conservés. Une preuve simulée n’
 - Android à l’arrêt : OBSERVÉ — GATT, trois abonnements, 2 notifications /45 s
 - Terrain : NON OBSERVÉ — pas de lien expérimental en circulation
 - Intégration : NON QUALIFIÉ — métadonnées seulement
-- Suite : Raccorder le composant de prévol réel aux adaptateurs matériels; réception à l’arrêt et intégration au banc exact. Pas de nouvelle écoute identique.
-- Preuves : [documentation/r34-dura-physical-test.md](../documentation/r34-dura-physical-test.md) ; [documentation/r34-dura-passive-listener.md](../documentation/r34-dura-passive-listener.md) ; [documentation/r38e-preparation-dura-repli-guide.md](../documentation/r38e-preparation-dura-repli-guide.md) ; [documentation/r38i-prevol-interface.md](../documentation/r38i-prevol-interface.md)
+- Suite : Éventuelle écoute différenciée R38E/R38J à l’arrêt, avec attente native et verrou. Aucune télémétrie qualifiée; réponse COROS toujours attendue.
+- Preuves : [documentation/r34-dura-physical-test.md](../documentation/r34-dura-physical-test.md) ; [documentation/r34-dura-passive-listener.md](../documentation/r34-dura-passive-listener.md) ; [documentation/r38e-preparation-dura-repli-guide.md](../documentation/r38e-preparation-dura-repli-guide.md) ; [documentation/r38i-prevol-interface.md](../documentation/r38i-prevol-interface.md) ; [documentation/r38j-raccord-prevol-audio.md](../documentation/r38j-raccord-prevol-audio.md)
 
 ## DUR-02 — Télémétrie de tous champs écran Dura, live (D77)
 
@@ -201,18 +201,18 @@ Sources historiques et résultats négatifs conservés. Une preuve simulée n’
 - Logiciel : BANC-OK — scènes fictives, temporisation et bip
 - Android à l’arrêt : Écoutes en intérieur; réception précise sur version actuelle à faire
 - Terrain : PARTIEL — bips rapportés; voix intégrée non validée
-- Intégration : À INTÉGRER — audio unique navigation/hydratation
-- Suite : Tester volume, audibilité et absence de conflit sans geste en circulation.
-- Preuves : [documentation/r32m-hydratation-locale.md](../documentation/r32m-hydratation-locale.md) ; [documentation/r38b-voix-terrain.md](../documentation/r38b-voix-terrain.md) ; [documentation/r38d-bip-visibilite-non-regression.md](../documentation/r38d-bip-visibilite-non-regression.md)
+- Intégration : PARTIEL — port R38D injecté dans l’expérience R32AN, bandeau R38J testé en DOM simulé; hôte terrain/réception à valider.
+- Suite : Relier au cycle d’écran unique, contrôle à l’arrêt puis audibilité/visibilité terrain. Aucun conflit de priorité inventé.
+- Preuves : [documentation/r32m-hydratation-locale.md](../documentation/r32m-hydratation-locale.md) ; [documentation/r38b-voix-terrain.md](../documentation/r38b-voix-terrain.md) ; [documentation/r38d-bip-visibilite-non-regression.md](../documentation/r38d-bip-visibilite-non-regression.md) ; [documentation/r38j-raccord-prevol-audio.md](../documentation/r38j-raccord-prevol-audio.md)
 
 ## UX-01 — Écran allumé, chiffres, contraste, bouton suivant, arrêt (A27-10)
 
 - Logiciel : BANC-OK — scénarios et machine d'états
 - Android à l’arrêt : PARTIEL — anciennes difficultés bouton/écran déclarées
 - Terrain : PARTIEL — lisibilité et présence capteurs à revoir
-- Intégration : PARTIEL — composant DOM prévol R38I, 5/5 contrôles simulés; assemblage matériel et écran roulant restent à faire.
-- Suite : Raccorder le composant de prévol réel aux adaptateurs matériels; réception à l’arrêt et intégration au banc exact. Pas de nouvelle écoute identique.
-- Preuves : [documentation/r32l-cartographie-integree.md](../documentation/r32l-cartographie-integree.md) ; [documentation/r32c-qualite-essais-terrain.md](../documentation/r32c-qualite-essais-terrain.md) ; [documentation/r38d-bip-visibilite-non-regression.md](../documentation/r38d-bip-visibilite-non-regression.md) ; [documentation/r38e-preparation-dura-repli-guide.md](../documentation/r38e-preparation-dura-repli-guide.md) ; [documentation/r38i-prevol-interface.md](../documentation/r38i-prevol-interface.md)
+- Intégration : PARTIEL — prévol, affichage permanent et bandeau assemblés R38J (simulations); hôte terrain et rendu Chrome Android non validés.
+- Suite : Brancher à l’instance exacte, vérifier rendu/enchaînement réel, rapport cycliste en extérieur.
+- Preuves : [documentation/r32l-cartographie-integree.md](../documentation/r32l-cartographie-integree.md) ; [documentation/r32c-qualite-essais-terrain.md](../documentation/r32c-qualite-essais-terrain.md) ; [documentation/r38d-bip-visibilite-non-regression.md](../documentation/r38d-bip-visibilite-non-regression.md) ; [documentation/r38e-preparation-dura-repli-guide.md](../documentation/r38e-preparation-dura-repli-guide.md) ; [documentation/r38i-prevol-interface.md](../documentation/r38i-prevol-interface.md) ; [documentation/r38j-raccord-prevol-audio.md](../documentation/r38j-raccord-prevol-audio.md)
 
 ## UX-02 — Autonomie, longues sorties, maintien écran (A27-10)
 
