@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "updated": "2026-12-23",
-  "module": "R38T",
+  "module": "R38U",
   "current_source": {
     "repo": "cyclocoach-ai-sancho/cyclocoach-ai-sancho.github.io",
     "reviewed": "ccf02fec03bfb15e3ed7f64528a2a6f9c966aff6",
@@ -233,13 +233,14 @@
         "documentation/r38l-source-v4-reelle.md",
         "documentation/r38m-rejeu-guidage-reel.md",
         "documentation/r38o-banc-son-affichage.md",
-        "documentation/r38o-reception-chromium.md"
+        "documentation/r38o-reception-chromium.md",
+        "documentation/r38u-ouverture-test-dedie.md"
       ],
       "software": "BANC-OK — cache et moteur hors ligne",
       "android": "Cache hors connexion rapporté; guidage non prouvé",
       "terrain": "NON VALIDÉ — guidage intégré hors ligne",
       "integration": "PARTIEL — R38O Chromium runner réel : 151 ressources, service worker réel, rechargement hors réseau et zéro appel réseau externe; pas de réception Android ni trace privée dans ce contrôle.",
-      "next": "Réception Android du banc exact et scénario parcours, sans conclure au guidage terrain.",
+      "next": "Réception Android du banc exact et scénario parcours, sans conclure au guidage terrain. R38U : réception HTTPS dédiée conditionnée par CI et preuve Android à l’arrêt; D76 inchangée.",
       "updates": [
         {
           "reason": "R38H : source V4 exacte et ancien moteur C45 liés, 6/6 contrôles synthétiques; terrain non validé.",
@@ -260,6 +261,10 @@
         {
           "reason": "R38O : résultat runner exact 51335008444/158591559588 relu dans logs; 16 tests et 5 contrôles Chromium réels réussis. Son synthétique, aucune preuve Android/terrain.",
           "reference": "documentation/r38o-reception-chromium.md"
+        },
+        {
+          "reason": "R38U : adresse de test dédiée distincte, fermeture et 15 contrôles Node; réception physique non validée.",
+          "reference": "documentation/r38u-ouverture-test-dedie.md"
         }
       ]
     },
@@ -652,13 +657,14 @@
         "documentation/r38k-banc-candidat-local.md",
         "documentation/r38n-voix-originale-rejeu.md",
         "documentation/r38o-banc-son-affichage.md",
-        "documentation/r38o-reception-chromium.md"
+        "documentation/r38o-reception-chromium.md",
+        "documentation/r38u-ouverture-test-dedie.md"
       ],
       "software": "BANC-OK — scénarios et machine d'états",
       "android": "PARTIEL — anciennes difficultés bouton/écran déclarées",
       "terrain": "PARTIEL — lisibilité et présence capteurs à revoir",
       "integration": "PARTIEL — R38O Chromium réel mobile simulé : une action principale, valeurs absentes tirets, bandeau visible gras avec chiffres synthétiques FC/cadence conservés.",
-      "next": "Réception Android et retours de lecture du cycliste; maintien des valeurs physiques à éprouver.",
+      "next": "Réception Android et retours de lecture du cycliste; maintien des valeurs physiques à éprouver. R38U : réception HTTPS dédiée conditionnée par CI et preuve Android à l’arrêt; D76 inchangée.",
       "updates": [
         {
           "reason": "R38I : liaison DOM R38E testée localement; aucune réception sur Android ni télémétrie sportive qualifiée.",
@@ -683,6 +689,10 @@
         {
           "reason": "R38O : résultat runner exact 51335008444/158591559588 relu dans logs; 16 tests et 5 contrôles Chromium réels réussis. Son synthétique, aucune preuve Android/terrain.",
           "reference": "documentation/r38o-reception-chromium.md"
+        },
+        {
+          "reason": "R38U : adresse de test dédiée distincte, fermeture et 15 contrôles Node; réception physique non validée.",
+          "reference": "documentation/r38u-ouverture-test-dedie.md"
         }
       ]
     },
@@ -768,17 +778,22 @@
         "documentation/r30d-arret-brutal-reprise.md",
         "documentation/r32an-cap-natif-protocole-terrain.md",
         "documentation/r32aq-ecran-revue-terrain.md",
-        "documentation/r38k-banc-candidat-local.md"
+        "documentation/r38k-banc-candidat-local.md",
+        "documentation/r38u-ouverture-test-dedie.md"
       ],
       "software": "BANC-OK — reprise et relecture simulées",
       "android": "PARTIEL — contrôles sur téléphone; journal réel à revoir",
       "terrain": "NON VALIDÉ — reprise intégrée sur incident naturel",
       "integration": "À INTÉGRER — STOP, journal, aucun double writer",
-      "next": "Acquis du journal d’essai, namespace et opérations FIT préservés par copie exacte; réception du candidat à vérifier sans restauration courante.",
+      "next": "Acquis du journal d’essai, namespace et opérations FIT préservés par copie exacte; réception du candidat à vérifier sans restauration courante. R38U : réception HTTPS dédiée conditionnée par CI et preuve Android à l’arrêt; D76 inchangée.",
       "updates": [
         {
           "reason": "R38K : hôte distinct local uniquement, 150 ressources vérifiées statiquement; 26 contrôles ciblés réussis; aucune ouverture sur appareil ni fonction active.",
           "reference": "documentation/r38k-banc-candidat-local.md"
+        },
+        {
+          "reason": "R38U : adresse de test dédiée distincte, fermeture et 15 contrôles Node; réception physique non validée.",
+          "reference": "documentation/r38u-ouverture-test-dedie.md"
         }
       ]
     },
@@ -804,13 +819,20 @@
       "references": [
         "documentation/r33e-migration-telephone-unique.md",
         "documentation/r33h-installation-pwa.md",
-        "README.md"
+        "README.md",
+        "documentation/r38u-ouverture-test-dedie.md"
       ],
       "software": "BANC-OK — études isolées, origine contrôlée",
       "android": "PARTIEL — PWA et origine de test, pas migration définitive",
       "terrain": "Sans objet",
       "integration": "NON ACTIF — D75/D76",
-      "next": "Aucun remplacement avant accord et validation; sauvegarde réversible."
+      "next": "Aucun remplacement avant accord et validation; sauvegarde réversible. R38U : réception HTTPS dédiée conditionnée par CI et preuve Android à l’arrêt; D76 inchangée.",
+      "updates": [
+        {
+          "reason": "R38U : adresse de test dédiée distincte, fermeture et 15 contrôles Node; réception physique non validée.",
+          "reference": "documentation/r38u-ouverture-test-dedie.md"
+        }
+      ]
     }
   ],
   "decision_journal": [
@@ -1443,6 +1465,51 @@
         "supplement/r38t-browser-reception.mjs"
       ],
       "next": "Préparer ouverture dédiée au test et réception Android à l’arrêt sans activer le guidage ou livrer prématurément."
+    },
+    {
+      "event": "J-0047",
+      "decision": "ACCES-BANC-01",
+      "date": "2026-12-23",
+      "stage": "DECIDE",
+      "origin": "R38U",
+      "summary": "Réutiliser l’origine dédiée historique des tests avec un nouveau chemin exact, sans choisir l’origine finale; aucune publication privée ou activation.",
+      "references": [
+        "documentation/r38u-ouverture-test-dedie.md",
+        "native-activity/banc-r38u/host-assembly.test.mjs",
+        "supplement/r38u-public-browser.mjs",
+        ".github/workflows/r38u-browser-reception.yml"
+      ],
+      "next": "Vérifier fermeture exacte, consentement, séparation données et cache."
+    },
+    {
+      "event": "J-0048",
+      "decision": "ACCES-BANC-01",
+      "date": "2026-12-23",
+      "stage": "IMPLEMENTE",
+      "origin": "R38U",
+      "summary": "Banc R38U dérivé R38T, garde HTTPS canonique et loopback, namespace réservé inchangé, cache 160 ressources. Sur main R34P : 135 fichiers identiques, 26 nouveaux incluant manifeste, aucun remplacement.",
+      "references": [
+        "documentation/r38u-ouverture-test-dedie.md",
+        "native-activity/banc-r38u/host-assembly.test.mjs",
+        "supplement/r38u-public-browser.mjs",
+        ".github/workflows/r38u-browser-reception.yml"
+      ],
+      "next": "Exécuter essais différentiel et Chromium HTTPS mappé localement."
+    },
+    {
+      "event": "J-0049",
+      "decision": "ACCES-BANC-01",
+      "date": "2026-12-23",
+      "stage": "VALIDE",
+      "origin": "R38U",
+      "summary": "15/15 contrôles Node ciblés passés. Workflow Chromium exact préparé, résultat non encore connu.",
+      "references": [
+        "documentation/r38u-ouverture-test-dedie.md",
+        "native-activity/banc-r38u/host-assembly.test.mjs",
+        "supplement/r38u-public-browser.mjs",
+        ".github/workflows/r38u-browser-reception.yml"
+      ],
+      "next": "Attendre résultat avant toute publication isolée. Réception Android et guidage réel non validés."
     }
   ]
 }

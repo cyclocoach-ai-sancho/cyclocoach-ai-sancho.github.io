@@ -159,6 +159,7 @@
     "documentation/r38r-manoeuvres-quarantine-study.md",
     "documentation/r38s-relecture-gps-apres-stop.md",
     "documentation/r38t-integration-relecture-terrain.md",
+    "documentation/r38u-ouverture-test-dedie.md",
     "documentation/reception-R26.json",
     "documentation/reception-R27.json",
     "documentation/reception-R28W.json",
@@ -375,6 +376,9 @@
     "native-activity/banc-r38t/host-assembly.test.mjs",
     "native-activity/banc-r38t/manifest.test.mjs",
     "native-activity/banc-r38t/study-integration.test.mjs",
+    "native-activity/banc-r38u/host-assembly.test.mjs",
+    "native-activity/banc-r38u/manifest.test.mjs",
+    "native-activity/banc-r38u/study-integration.test.mjs",
     "native-activity/frozen-r32-field.test.mjs",
     "native-activity/prevol-r33c.test.mjs",
     "native-activity/r32ab/context.test.mjs",
@@ -557,6 +561,7 @@
     ".github/workflows/r38-field-observation.yml",
     ".github/workflows/r38o-browser-reception.yml",
     ".github/workflows/r38t-browser-reception.yml",
+    ".github/workflows/r38u-browser-reception.yml",
     ".github/workflows/supplement.yml",
     ".github/workflows/validate.yml"
   ]
