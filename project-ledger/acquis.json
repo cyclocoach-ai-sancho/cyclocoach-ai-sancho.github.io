@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "updated": "2026-12-23",
-  "module": "R38U",
+  "module": "R38V",
   "current_source": {
     "repo": "cyclocoach-ai-sancho/cyclocoach-ai-sancho.github.io",
     "reviewed": "ccf02fec03bfb15e3ed7f64528a2a6f9c966aff6",
@@ -57,13 +57,14 @@
         "documentation/r38m-rejeu-guidage-reel.md",
         "documentation/r38p-departure-declared.md",
         "documentation/r38s-relecture-gps-apres-stop.md",
-        "documentation/r38t-integration-relecture-terrain.md"
+        "documentation/r38t-integration-relecture-terrain.md",
+        "documentation/r38v-protocole-vendredi-observation.md"
       ],
       "software": "BANC-OK — cap natif simulé et projection",
       "android": "Réception de banc; acquisition physique distincte",
       "terrain": "PARTIEL — observation; pas de guidage validé",
       "integration": "PARTIEL — R38T revue GPS raccordée au rapport STOP; fichier privé unique et contrôle explicite à l’arrêt. 15/15 tests logiciels ciblés. Réception Chromium R38T : cache hors réseau et revue STOP lecture seule vérifiés, 5 contrôles; aucune preuve physique.",
-      "next": "Préparer accès terrain non opérationnel et réception Android à l’arrêt; garder verrou R38H et conditions D63/D77.",
+      "next": "Préparer accès terrain non opérationnel et réception Android à l’arrêt; garder verrou R38H et conditions D63/D77. R38V : intégrer au protocole vendredi uniquement si réception exacte vérifiée; sinon R38U et non observé.",
       "updates": [
         {
           "reason": "R38M : rejeu déterministe sur les deux fenêtres réelles R38L, pas d’activation ni de qualification terrain; anciennes preuves conservées.",
@@ -84,6 +85,10 @@
         {
           "reason": "R38T CI run 51345723262/job 158628124300 : 15/15 tests, 5 contrôles Chromium, cache 160 ressources, 0 requête externe, snapshot inchangé après revue et rejet. Fixture seulement.",
           "reference": "documentation/r38t-integration-relecture-terrain.md"
+        },
+        {
+          "reason": "R38V : protocole de sortie unique et ajout candidat vitesse GPS/mouvement opt-in; tests logiciel ciblés, réception physique à venir.",
+          "reference": "documentation/r38v-protocole-vendredi-observation.md"
         }
       ]
     },
@@ -550,13 +555,20 @@
       "feature": "Recalcul vitesse, distance, temps, FC, cadence, D+",
       "references": [
         "documentation/r37-live-fallback-research.md",
-        "documentation/r35-field-review-study.md"
+        "documentation/r35-field-review-study.md",
+        "documentation/r38v-protocole-vendredi-observation.md"
       ],
       "software": "REJEU RÉEL — R37A ; D+ encore insuffisant",
       "android": "Non validé en direct sur téléphone pour tous les champs",
       "terrain": "NON VALIDÉ — comparaison téléphone/FIT pendant sortie",
       "integration": "À INTÉGRER — données fiables et horodatages",
-      "next": "Comparer au FIT après STOP; pas de valeur périmée."
+      "next": "Comparer au FIT après STOP; pas de valeur périmée. R38V : intégrer au protocole vendredi uniquement si réception exacte vérifiée; sinon R38U et non observé.",
+      "updates": [
+        {
+          "reason": "R38V : protocole de sortie unique et ajout candidat vitesse GPS/mouvement opt-in; tests logiciel ciblés, réception physique à venir.",
+          "reference": "documentation/r38v-protocole-vendredi-observation.md"
+        }
+      ]
     },
     {
       "id": "SLP-01",
@@ -581,13 +593,20 @@
         "documentation/r31f-protocoles-terrain.md",
         "documentation/r33k-sensibilite-latence-pente.md",
         "documentation/r37-static-capture-and-reference-study.md",
-        "documentation/r38a-preparation-terrain.md"
+        "documentation/r38a-preparation-terrain.md",
+        "documentation/r38v-protocole-vendredi-observation.md"
       ],
       "software": "PARTIEL — filtres et protocoles fictifs; latence/couverture insuffisantes",
       "android": "Non qualifié — aucune mesure de référence complète",
       "terrain": "NON VALIDÉ — 24 sites/144 lectures et dynamique",
       "integration": "NON QUALIFIÉ — D63",
-      "next": "Pas de nouvelle sortie imposée, qualification physique avant consigne."
+      "next": "Pas de nouvelle sortie imposée, qualification physique avant consigne. R38V : intégrer au protocole vendredi uniquement si réception exacte vérifiée; sinon R38U et non observé.",
+      "updates": [
+        {
+          "reason": "R38V : protocole de sortie unique et ajout candidat vitesse GPS/mouvement opt-in; tests logiciel ciblés, réception physique à venir.",
+          "reference": "documentation/r38v-protocole-vendredi-observation.md"
+        }
+      ]
     },
     {
       "id": "SLP-03",
@@ -617,13 +636,14 @@
         "documentation/r38m-rejeu-guidage-reel.md",
         "documentation/r38n-voix-originale-rejeu.md",
         "documentation/r38o-banc-son-affichage.md",
-        "documentation/r38o-reception-chromium.md"
+        "documentation/r38o-reception-chromium.md",
+        "documentation/r38v-protocole-vendredi-observation.md"
       ],
       "software": "BANC-OK — scènes fictives, temporisation et bip",
       "android": "Écoutes en intérieur; réception précise sur version actuelle à faire",
       "terrain": "PARTIEL — bips rapportés; voix intégrée non validée",
       "integration": "PARTIEL — R38O Chromium Web Audio réel avec Hydratation synthétique, bandeau visible et valeurs synthétiques conservées; vrai fichier original vérifié séparément en rejeu factice.",
-      "next": "Réception locale du vrai fichier sur téléphone et audition à l’arrêt.",
+      "next": "Réception locale du vrai fichier sur téléphone et audition à l’arrêt. R38V : intégrer au protocole vendredi uniquement si réception exacte vérifiée; sinon R38U et non observé.",
       "updates": [
         {
           "reason": "R38J : composition prévol, verrou d’écoute jusqu’à terminaison effective, affichage direct et bandeau; 8/8 tests simulés; Chromium local absent, réception physique non validée.",
@@ -648,6 +668,10 @@
         {
           "reason": "R38O : résultat runner exact 51335008444/158591559588 relu dans logs; 16 tests et 5 contrôles Chromium réels réussis. Son synthétique, aucune preuve Android/terrain.",
           "reference": "documentation/r38o-reception-chromium.md"
+        },
+        {
+          "reason": "R38V : protocole de sortie unique et ajout candidat vitesse GPS/mouvement opt-in; tests logiciel ciblés, réception physique à venir.",
+          "reference": "documentation/r38v-protocole-vendredi-observation.md"
         }
       ]
     },
@@ -666,13 +690,14 @@
         "documentation/r38n-voix-originale-rejeu.md",
         "documentation/r38o-banc-son-affichage.md",
         "documentation/r38o-reception-chromium.md",
-        "documentation/r38u-ouverture-test-dedie.md"
+        "documentation/r38u-ouverture-test-dedie.md",
+        "documentation/r38v-protocole-vendredi-observation.md"
       ],
       "software": "BANC-OK — scénarios et machine d'états",
       "android": "PARTIEL — anciennes difficultés bouton/écran déclarées",
       "terrain": "PARTIEL — lisibilité et présence capteurs à revoir",
       "integration": "PARTIEL — R38O Chromium réel mobile simulé : une action principale, valeurs absentes tirets, bandeau visible gras avec chiffres synthétiques FC/cadence conservés.",
-      "next": "Réception Android et retours de lecture du cycliste; maintien des valeurs physiques à éprouver. R38U : réception HTTPS dédiée conditionnée par CI et preuve Android à l’arrêt; D76 inchangée. Publication Git main isolée vérifiée; disponibilité effective Pages et réception Android à vérifier. R38U Chrome distant : service Pages et cache confirmés, réception Android à l’arrêt à faire.",
+      "next": "Réception Android et retours de lecture du cycliste; maintien des valeurs physiques à éprouver. R38U : réception HTTPS dédiée conditionnée par CI et preuve Android à l’arrêt; D76 inchangée. Publication Git main isolée vérifiée; disponibilité effective Pages et réception Android à vérifier. R38U Chrome distant : service Pages et cache confirmés, réception Android à l’arrêt à faire. R38V : intégrer au protocole vendredi uniquement si réception exacte vérifiée; sinon R38U et non observé.",
       "updates": [
         {
           "reason": "R38I : liaison DOM R38E testée localement; aucune réception sur Android ni télémétrie sportive qualifiée.",
@@ -709,6 +734,10 @@
         {
           "reason": "R38U : service Pages effectif vérifié en Chrome distant et cache 160 ressources, arrêt avant consentement. Réception Android distincte.",
           "reference": "documentation/r38u-ouverture-test-dedie.md"
+        },
+        {
+          "reason": "R38V : protocole de sortie unique et ajout candidat vitesse GPS/mouvement opt-in; tests logiciel ciblés, réception physique à venir.",
+          "reference": "documentation/r38v-protocole-vendredi-observation.md"
         }
       ]
     },
@@ -719,13 +748,20 @@
       "references": [
         "documentation/r29a5-test-multi-controles.md",
         "documentation/vigilance-apres-R28W.md",
-        "documentation/r32j-protocole-terrain-integre.md"
+        "documentation/r32j-protocole-terrain-integre.md",
+        "documentation/r38v-protocole-vendredi-observation.md"
       ],
       "software": "BANC-OK — scénario long simulé; pas une autonomie mesurée",
       "android": "Maintien écran à confirmer sur version intégrée",
       "terrain": "PARTIEL — relevés batterie; endurance non validée",
       "integration": "À INTÉGRER — énergie et stabilité",
-      "next": "Écran allumé prioritaire, aucune durée ou coupure forcée."
+      "next": "Écran allumé prioritaire, aucune durée ou coupure forcée. R38V : intégrer au protocole vendredi uniquement si réception exacte vérifiée; sinon R38U et non observé.",
+      "updates": [
+        {
+          "reason": "R38V : protocole de sortie unique et ajout candidat vitesse GPS/mouvement opt-in; tests logiciel ciblés, réception physique à venir.",
+          "reference": "documentation/r38v-protocole-vendredi-observation.md"
+        }
+      ]
     },
     {
       "id": "COA-01",
@@ -1580,6 +1616,54 @@
         "documentation/r38u-ouverture-test-dedie.md"
       ],
       "next": "Préparer le protocole de réception et le choix des scénarios pour vendredi; aucune manipulation utilisateur maintenant, guidage réel non autorisé."
+    },
+    {
+      "event": "J-0053",
+      "decision": "SORTIE-DELTA-01",
+      "date": "2026-12-23",
+      "stage": "DECIDE",
+      "origin": "R38V",
+      "summary": "Optimiser la sortie unique vendredi sans réutiliser les essais physiques déjà prouvés : vitesse GPS fraîche et observation inertielle facultative en plus si version exacte reçue; R38U préservé en repli.",
+      "references": [
+        "documentation/r38v-protocole-vendredi-observation.md",
+        "native-activity/r38v/field-observation.test.mjs",
+        "native-activity/banc-r38v/motion-integration.test.mjs",
+        "supplement/r38v-public-browser.mjs",
+        ".github/workflows/r38v-browser-reception.yml"
+      ],
+      "next": "Raccorder R38A au seul START durable, sans second GPS/BLE ni pente."
+    },
+    {
+      "event": "J-0054",
+      "decision": "SORTIE-DELTA-01",
+      "date": "2026-12-23",
+      "stage": "IMPLEMENTE",
+      "origin": "R38V",
+      "summary": "R38V distinct : affichage GPS à 2 s, sidecar DeviceMotion opt-in, un seul START, arrêt indépendant à pause/interruption/masquage et option fichier privé après STOP, garde et journal inchangés, cache 162 ressources. Protocole avant/pendant/après et critères par domaine.",
+      "references": [
+        "documentation/r38v-protocole-vendredi-observation.md",
+        "native-activity/r38v/field-observation.test.mjs",
+        "native-activity/banc-r38v/motion-integration.test.mjs",
+        "supplement/r38v-public-browser.mjs",
+        ".github/workflows/r38v-browser-reception.yml"
+      ],
+      "next": "Exécuter contrôle ciblé et workflow Chromium synthétique."
+    },
+    {
+      "event": "J-0055",
+      "decision": "SORTIE-DELTA-01",
+      "date": "2026-12-23",
+      "stage": "VALIDE",
+      "origin": "R38V",
+      "summary": "35/35 contrôles Node ciblés passés, dont 12 historiques du collecteur et 8 nouveaux. CI exacte préparée mais résultat non connu; aucun capteur physique observé ni guidage autorisé.",
+      "references": [
+        "documentation/r38v-protocole-vendredi-observation.md",
+        "native-activity/r38v/field-observation.test.mjs",
+        "native-activity/banc-r38v/motion-integration.test.mjs",
+        "supplement/r38v-public-browser.mjs",
+        ".github/workflows/r38v-browser-reception.yml"
+      ],
+      "next": "Vérifier CI et seulement si réussite la réception Pages; conserver R38U sinon. Aucun geste utilisateur maintenant."
     }
   ]
 }
