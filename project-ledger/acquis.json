@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "updated": "2026-12-23",
-  "module": "R38S",
+  "module": "R38T",
   "current_source": {
     "repo": "cyclocoach-ai-sancho/cyclocoach-ai-sancho.github.io",
     "reviewed": "ccf02fec03bfb15e3ed7f64528a2a6f9c966aff6",
@@ -56,13 +56,14 @@
         "documentation/r32c-qualite-essais-terrain.md",
         "documentation/r38m-rejeu-guidage-reel.md",
         "documentation/r38p-departure-declared.md",
-        "documentation/r38s-relecture-gps-apres-stop.md"
+        "documentation/r38s-relecture-gps-apres-stop.md",
+        "documentation/r38t-integration-relecture-terrain.md"
       ],
       "software": "BANC-OK — cap natif simulé et projection",
       "android": "Réception de banc; acquisition physique distincte",
       "terrain": "PARTIEL — observation; pas de guidage validé",
-      "integration": "PARTIEL — R38S rejeu STOP sur trace exacte privée, 1532 fixes synthétiques 1 Hz et 766 à 2 s; corroboration de mouvement sur baseline <=4 s, refus mauvaise origine/qualité, sans GPS physique.",
-      "next": "Raccorder revue lecture seule au banc terrain et vérifier réception Android.",
+      "integration": "PARTIEL — R38T revue GPS raccordée au rapport STOP; fichier privé unique et contrôle explicite à l’arrêt. 15/15 tests logiciels ciblés.",
+      "next": "Réception Chromium de la nouvelle version puis Android à l’arrêt; garder données physiques distinctes.",
       "updates": [
         {
           "reason": "R38M : rejeu déterministe sur les deux fenêtres réelles R38L, pas d’activation ni de qualification terrain; anciennes preuves conservées.",
@@ -75,6 +76,10 @@
         {
           "reason": "R38S : 9 scénarios synthétiques et 6 refus, bail simulé; tentative Chromium locale impossible (binaire absent), aucune preuve Android.",
           "reference": "documentation/r38s-relecture-gps-apres-stop.md"
+        },
+        {
+          "reason": "R38T : intégration relecture au banc local distinct, 160 ressources, 15/15 tests; navigateur en attente.",
+          "reference": "documentation/r38t-integration-relecture-terrain.md"
         }
       ]
     },
@@ -95,13 +100,14 @@
         "documentation/r38p-departure-declared.md",
         "documentation/r38q-restriction-quarantine.md",
         "documentation/r38r-manoeuvres-quarantine-study.md",
-        "documentation/r38s-relecture-gps-apres-stop.md"
+        "documentation/r38s-relecture-gps-apres-stop.md",
+        "documentation/r38t-integration-relecture-terrain.md"
       ],
       "software": "BANC-OK — moteurs historiques; 163 contrôles ciblés regroupés R38F",
       "android": "Écoute sur contextes fictifs; intégration physique à vérifier",
       "terrain": "NON VALIDÉ — R29A5 sans guidage",
-      "integration": "PARTIEL — R38S 5 approches, 5 imminentes, 5 passages projetés dans chacun des 4 scénarios valides; 5 cas adverses sans intention. Vrai navigateur non obtenu, R38H strict toujours refusé.",
-      "next": "Intégrer revue après STOP au banc, jamais de consigne de direction en circulation avant qualification.",
+      "integration": "PARTIEL — R38T étude après STOP réellement raccordée à l’interface; fichier privé exact relu en simulation 5+5 intentions et 5 passages projetés. Verrou R38H inchangé.",
+      "next": "Obtenir réception navigateur intégrée; aucune instruction routière réelle tant que verrou non levé.",
       "updates": [
         {
           "reason": "R38H : source V4 exacte et ancien moteur C45 liés, 6/6 contrôles synthétiques; terrain non validé.",
@@ -138,6 +144,10 @@
         {
           "reason": "R38S : 9 scénarios synthétiques et 6 refus, bail simulé; tentative Chromium locale impossible (binaire absent), aucune preuve Android.",
           "reference": "documentation/r38s-relecture-gps-apres-stop.md"
+        },
+        {
+          "reason": "R38T : intégration relecture au banc local distinct, 160 ressources, 15/15 tests; navigateur en attente.",
+          "reference": "documentation/r38t-integration-relecture-terrain.md"
         }
       ]
     },
@@ -156,13 +166,14 @@
         "documentation/r38m-rejeu-guidage-reel.md",
         "documentation/r38o-banc-son-affichage.md",
         "documentation/r38r-manoeuvres-quarantine-study.md",
-        "documentation/r38s-relecture-gps-apres-stop.md"
+        "documentation/r38s-relecture-gps-apres-stop.md",
+        "documentation/r38t-integration-relecture-terrain.md"
       ],
       "software": "BANC-OK — R38H + R38L : 8/8 manœuvres intersection corroborées par GDAL/PROJ et transitions sur 2 boucles réelles, 3 ambiguïtés écartées.",
       "android": "Non documenté pour l'assemblage actuel",
       "terrain": "NON VALIDÉ — instruction réelle non qualifiée",
-      "integration": "PARTIEL — R38S distances et temps relatifs au passage projeté, contrôle zones quarantainées point/segment avec incertitude. Aucun écran ni son de ce module.",
-      "next": "Réception navigateur/Android de la revue intégrée; conserver prévol R38O.",
+      "integration": "PARTIEL — R38T réutilise écran/prévol et port audio R38O sans second source/recorder; rapport agrégé de comparaison sans son.",
+      "next": "Réception Chrome et Android, bilan lisibilité/audition après STOP.",
       "updates": [
         {
           "reason": "R38H : source V4 exacte et ancien moteur C45 liés, 6/6 contrôles synthétiques; terrain non validé.",
@@ -191,6 +202,10 @@
         {
           "reason": "R38S : 9 scénarios synthétiques et 6 refus, bail simulé; tentative Chromium locale impossible (binaire absent), aucune preuve Android.",
           "reference": "documentation/r38s-relecture-gps-apres-stop.md"
+        },
+        {
+          "reason": "R38T : intégration relecture au banc local distinct, 160 ressources, 15/15 tests; navigateur en attente.",
+          "reference": "documentation/r38t-integration-relecture-terrain.md"
         }
       ]
     },
@@ -275,13 +290,14 @@
         "documentation/r32o2-quatre-configurations.md",
         "documentation/r32aa-ecran-preparation-quatre-configurations.md",
         "documentation/r38k-banc-candidat-local.md",
-        "documentation/r38s-relecture-gps-apres-stop.md"
+        "documentation/r38s-relecture-gps-apres-stop.md",
+        "documentation/r38t-integration-relecture-terrain.md"
       ],
       "software": "BANC-OK — quatre modes simulés",
       "android": "Réception R32AE à l'arrêt avec fixtures, pas GPS/BLE physiques",
       "terrain": "NON VALIDÉ — quatre modes réels",
-      "integration": "PARTIEL — R38S adaptateur lecture seule avec bail et double relecture durable STOP, aucun remplacement de rapport ni liaison automatique au parcours enregistré.",
-      "next": "Raccorder à interface à l’arrêt et valider sur navigateur; distinguer analyse FIT et rejeu journal.",
+      "integration": "PARTIEL — R38T option facultative au rapport STOP, lecture mémoire et bail, pas de remplacement de rapport ni liaison automatique au parcours.",
+      "next": "Vérifier navigateur du nouveau banc et relevé après sortie.",
       "updates": [
         {
           "reason": "R38K : hôte distinct local uniquement, 150 ressources vérifiées statiquement; 26 contrôles ciblés réussis; aucune ouverture sur appareil ni fonction active.",
@@ -290,6 +306,10 @@
         {
           "reason": "R38S : 9 scénarios synthétiques et 6 refus, bail simulé; tentative Chromium locale impossible (binaire absent), aucune preuve Android.",
           "reference": "documentation/r38s-relecture-gps-apres-stop.md"
+        },
+        {
+          "reason": "R38T : intégration relecture au banc local distinct, 160 ressources, 15/15 tests; navigateur en attente.",
+          "reference": "documentation/r38t-integration-relecture-terrain.md"
         }
       ]
     },
@@ -1346,6 +1366,54 @@
         "supplement/r38s-browser-private.mjs"
       ],
       "next": "Raccorder au nouveau banc; preuve navigateur exacte et réception Android requises, pas de journal en clair ni guidage actif."
+    },
+    {
+      "event": "J-0043",
+      "decision": "REJEU-BANC-01",
+      "date": "2026-12-23",
+      "stage": "DECIDE",
+      "origin": "R38T",
+      "summary": "Raccorder R38S au rapport STOP dans un banc local distinct R38O préservé; un fichier privé facultatif, un contrôle principal, aucun guidage roulage.",
+      "references": [
+        "documentation/r38t-integration-relecture-terrain.md",
+        "native-activity/banc-r38t/ui.mjs",
+        "native-activity/r38s/study-bundle.mjs",
+        "native-activity/banc-r38t/study-integration.test.mjs",
+        "supplement/r38t-browser-reception.mjs"
+      ],
+      "next": "Préserver source/recorder, audio, cache, FIT et sauvegarde."
+    },
+    {
+      "event": "J-0044",
+      "decision": "REJEU-BANC-01",
+      "date": "2026-12-23",
+      "stage": "IMPLEMENTE",
+      "origin": "R38T",
+      "summary": "Banc R38T local seul, import mémoire du fichier privé scellé au STOP, comparaison sous bail et retour au rapport, cache exact de 160 ressources.",
+      "references": [
+        "documentation/r38t-integration-relecture-terrain.md",
+        "native-activity/banc-r38t/ui.mjs",
+        "native-activity/r38s/study-bundle.mjs",
+        "native-activity/banc-r38t/study-integration.test.mjs",
+        "supplement/r38t-browser-reception.mjs"
+      ],
+      "next": "Contrôler fermeture, interface, refus, et recette privée sur fixture."
+    },
+    {
+      "event": "J-0045",
+      "decision": "REJEU-BANC-01",
+      "date": "2026-12-23",
+      "stage": "VALIDE",
+      "origin": "R38T",
+      "summary": "15/15 tests ciblés; fichier privé exact 692712 octets relu et journal synthétique 5+5 intentions, 5 passages. R38H refus inchangé. Workflow Chromium préparé, réception encore inconnue.",
+      "references": [
+        "documentation/r38t-integration-relecture-terrain.md",
+        "native-activity/banc-r38t/ui.mjs",
+        "native-activity/r38s/study-bundle.mjs",
+        "native-activity/banc-r38t/study-integration.test.mjs",
+        "supplement/r38t-browser-reception.mjs"
+      ],
+      "next": "Vérifier résultat CI puis réception physique et disponibilité du test extérieur."
     }
   ]
 }
