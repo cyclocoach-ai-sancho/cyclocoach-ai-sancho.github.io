@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "updated": "2026-12-23",
-  "module": "R38Z",
+  "module": "R38AA",
   "current_source": {
     "repo": "cyclocoach-ai-sancho/cyclocoach-ai-sancho.github.io",
     "reviewed": "ccf02fec03bfb15e3ed7f64528a2a6f9c966aff6",
@@ -11,7 +11,7 @@
   "scope": {
     "inventory": "Index mécanique du dépôt de travail courant; références historiques ciblées R38F, catalogue historique complet à rapprocher par lots.",
     "qualification": "R38X/D78 : périmètre réalisable adopté explicitement par le cycliste; obligations improbables abandonnées, preuves historiques intactes. Les fonctions conservées restent soumises aux preuves et toutes les réserves A27 restent ouvertes. Aucun statut actif.",
-    "remaining": "Priorité D78 : intégration FIT/sauvegarde, GPS/capteurs/voix/ergonomie, navigation préparée puis coach personnalisé; reprendre seulement les fonctions conditionnelles sur preuves crédibles. Pas de recherches actives Dura live ou pente universelle. Lire D78 avant les sources historiques. Cahier V3.39 réédité exceptionnellement et sauvegardé à demande explicite ; lire D78 et la partie courante V3.39. Maître/audit à clôture R38. D79 demande de repère cadence informatif reçue, confirmation écrite requise avant tout développement P2 après sortie ; D78 inchangée."
+    "remaining": "Priorité D78 : intégration FIT/sauvegarde, GPS/capteurs/voix/ergonomie, navigation préparée puis coach personnalisé; reprendre seulement les fonctions conditionnelles sur preuves crédibles. Pas de recherches actives Dura live ou pente universelle. Lire D78 avant les sources historiques. Cahier V3.39 réédité exceptionnellement et sauvegardé à demande explicite ; lire D78 et la partie courante V3.39. Maître/audit à clôture R38. D79 confirmée par écrit, repère cadence informatif à intégrer en P2 après sortie et validation séparée de la plage; D78 inchangée. Cahier V3.40 remplace V3.39, exception documentaire demandée, maître/audit à clôture R38."
   },
   "entries": [
     {
@@ -1040,17 +1040,22 @@
       "references": [
         "documentation/r38z-demande-repere-cadence-d79.md",
         "documentation/r38x-perimetre-realisable.md",
-        "documentation/r38w-gel-protocole-vendredi.md"
+        "documentation/r38w-gel-protocole-vendredi.md",
+        "documentation/r38aa-d79-confirmee-cahier-v340.md"
       ],
-      "software": "DEMANDE — aucune implémentation D79 engagée",
+      "software": "DECIDE — D79 confirmée, aucune implémentation engagée",
       "android": "NON OBSERVÉ — future interface non livrée",
       "terrain": "NON OBSERVÉ — repère absent du banc gelé vendredi",
-      "integration": "BLOQUÉ — confirmation écrite préalable, puis P2 après sortie et validation de la bande personnelle",
-      "next": "Solliciter confirmation écrite du cycliste. Préserver D63 et SLP-03 reporté. Rejouer FIT après confirmation/sortie, proposer plage générale à valider; test du plafond selon braquet et circonférence étalonnés. Aucune nouvelle version ni annonce de cadence.",
+      "integration": "À INTÉGRER P2 après le 25 décembre — confirmation reçue, plage à valider séparément avant activation; absent du banc R38V",
+      "next": "Après sortie : rejouer FIT, proposer plage générale à valider par le cycliste, tester affichage seul et plafond avec braquet et circonférence étalonnés. D63 et SLP-03 reporté ; aucune correction/voix de cadence. Aucune nouvelle version ou manipulation avant vendredi.",
       "updates": [
         {
           "reason": "Demande explicite du cycliste, distincte de D78; aucune preuve d’implémentation, développement non autorisé avant confirmation écrite.",
           "reference": "documentation/r38z-demande-repere-cadence-d79.md"
+        },
+        {
+          "reason": "Confirmation écrite explicite de D79 et demande de V3.40. Aucune valeur personnelle ni preuve physique validée; travail P2 après sortie.",
+          "reference": "documentation/r38aa-d79-confirmee-cahier-v340.md"
         }
       ]
     }
@@ -1934,6 +1939,32 @@
         "documentation/r38w-gel-protocole-vendredi.md"
       ],
       "next": "Demander confirmation écrite de D79. Aucun changement avant le 25 décembre. P2 après sortie et confirmation; valeurs de plage proposées par rejeu puis validées par cycliste. Inscription dans les trois documents à clôture selon statut."
+    },
+    {
+      "event": "J-0065",
+      "decision": "D79-REPERE-CADENCE-CONFIRMEE",
+      "date": "2026-12-23",
+      "stage": "DECIDE",
+      "origin": "Cycliste / R38AA",
+      "summary": "Confirmation écrite (« Oui ») de D79 J-0064 : repère cadence informatif adopté, D78 inchangé. Plage personnelle à valider séparément, plafond mécanique si étalonné, pas de correction/voix cadence ni cible pente non qualifiée. Demande simultanée de cahier des charges définitif mis à jour. Exception D69 ponctuelle.",
+      "references": [
+        "documentation/r38aa-d79-confirmee-cahier-v340.md",
+        "documentation/r38z-demande-repere-cadence-d79.md"
+      ],
+      "next": "V3.40 complète, vérifier sauvegarde, aucun code ni banc neuf avant sortie; P2 ensuite."
+    },
+    {
+      "event": "J-0066",
+      "decision": "D79-REPERE-CADENCE-CONFIRMEE",
+      "date": "2026-12-23",
+      "stage": "IMPLEMENTE",
+      "origin": "R38AA (document uniquement)",
+      "summary": "V3.40 complète privée sauvegardée et vérifiée : 79 décisions, 164 références, 10 A27 ouvertes, annexe V3.39 intacte, changement de règle explicite. Implémentation DOCUMENTAIRE uniquement ; CAD-01 non développé, non reçu.",
+      "references": [
+        "documentation/r38aa-d79-confirmee-cahier-v340.md",
+        "documentation/r38z-demande-repere-cadence-d79.md"
+      ],
+      "next": "Vendredi banc R38V inchangé; mesurer les fonctions réellement disponibles. Après sortie P2 D79, valeurs à valider; réédition complète des trois documents à clôture R38."
     }
   ]
 }
