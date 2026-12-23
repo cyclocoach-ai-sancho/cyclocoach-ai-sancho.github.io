@@ -4,6 +4,44 @@
 ## Contrat
 Objectif : rendre disponibles les mesures numériques pertinentes du DURA dans le coach, sans miroir de pixels, et GPS/navigation uniquement téléphone. Dura enregistreur de référence non perturbé. Priorité P0 pente signée, altitude, vitesse instantanée, temps actif/temps total (distincts), FC et cadence ; P1 distance, vitesse moyenne et max, gains/pertes d'altitude ; P2 autres champs effectivement accessibles dans le mode, unités et provenance. Ne jamais présenter comme issu de Dura un calcul de l'application. Mesure manquante/périmée/ambiguë = tiret et silence de la fonction dépendante. D63 demeure : même une pente fraîche ne qualifie pas la chaussée, les classes ou une cible. D72 huit classes inchangées. Aucun autre retrait.
 
+## Précision impérative du cycliste — 23/12/2026 : deux fonctions indépendantes
+
+1. **Pendant la sortie : lecture du Dura en temps réel.** Objectif intégral :
+   rendre accessibles dans CycloCoach AI toutes les informations numériques que
+   le Dura affiche dans le mode vélo utilisé (pente, altitude, cadence, FC,
+   vitesse instantanée/moyenne/maximale, distance, temps de roulage, etc.),
+   selon leur disponibilité réellement démontrée. Priorités P0/P1/P2 = ordre
+   de qualification, jamais réduction de l'objectif. Le coach exploite les
+   valeurs fraîches et qualifiées pour adapter ses conseils/avertissements
+   déjà autorisés, pas de recopie graphique, pas de commande au compteur.
+   Cette fonction ne nécessite ni fin d'activité, ni export, ni import FIT,
+   ni synchronisation cloud. Une liaison interrompue déclasse les valeurs ;
+   aucun ancien FIT ou calcul de substitution présenté comme mesure Dura.
+   Navigation GPS exclusivement CycloCoach AI/téléphone. Dura garde son
+   enregistrement de référence et ses connexions habituelles.
+
+2. **Après la sortie : import FIT volontaire et analyse complète.**
+   Le cycliste termine l'enregistrement sur le Dura, télécharge/exporte
+   son FIT original et l'importe dans CycloCoach AI comme prévu (D67).
+   C'est la source de référence de l'analyse de la sortie, des comparaisons,
+   de la progression, de la récupération et des futurs entraînements,
+   complétée par les autres sources déjà prévues, sans supprimer une
+   fonction. Ni la disponibilité, ni une coupure, ni l'absence du flux
+   Dura temps réel ne conditionnent l'import FIT ou l'analyse. Le flux
+   live ne remplace pas le fichier FIT, ne crée pas un faux FIT Dura,
+   ne remplace pas les enregistrements historiques et ne déclenche pas
+   un second import de la même sortie. Un journal local éventuel de contrôle
+   est distinct de la sortie analysée ; rapprocher mesures live et FIT
+   après STOP sert à vérifier la qualité technique, et non à fusionner
+   les deux missions ni à reconstituer du temps réel après coup.
+
+La préparation d'un profil MNT/GPX avant départ (R35K/L) est un complément
+distinct pour l'anticipation ou une source de secours clairement identifiée,
+pas le flux Dura et pas l'analyse FIT. La réponse COROS sur l'interface
+temps réel reste prioritaire et non reçue à ce stade. Aucune nouvelle
+manipulation, aucune activation et aucun retrait ; transcrire cette
+précision dans les trois documents consolidés à la clôture du module.
+
 ### Critères avant essais
 - P0 : délai mesure→réception→consommateur strictement inférieur à 2000 ms par échantillon exploité et âge inférieur à 2000 ms, dans les trois sorties distinctes au minimum ; mesurer également p50/p95/max, incertitude d'horloge, périodes non couvertes, longueur des trous. Timestamp appareil synchronisable/documenté ou comparaison par référence indépendante : sinon latence inconnue. Timestamp de réception seul n'est pas la date de mesure. Pour pente, séparer délai transport et retard de l'estimation de pente sur transitions physiques ; erreur en points de pourcentage et couverture stable, provenance, D63/R31F. Aucune présomption à partir du débit de notifications.
 - Pour chaque champ, comparer uniquement aux périodes d'observation éligibles (source et cadence d'échantillonnage connues, mouvement/pauses selon sémantique). Propositions de seuils à valider avant terrain : ≥95 % couverture fraîche du calendrier attendu et <5 % pertes par sortie ; ne jamais imputer les intervalles non observés ou inventer fréquence nominale. Intervalle de mesure du capteur et délai de transport distincts ; comparer même unité, définition, fenêtre temporelle, pauses. Écarts et tolérances pilotés avant essais (non homologués), maximums sans bruit aberrant ; nouveau test ne valide pas sorties anciennes.
