@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "updated": "2026-12-23",
-  "module": "R38R",
+  "module": "R38S",
   "current_source": {
     "repo": "cyclocoach-ai-sancho/cyclocoach-ai-sancho.github.io",
     "reviewed": "ccf02fec03bfb15e3ed7f64528a2a6f9c966aff6",
@@ -55,13 +55,14 @@
         "documentation/r32an-cap-natif-protocole-terrain.md",
         "documentation/r32c-qualite-essais-terrain.md",
         "documentation/r38m-rejeu-guidage-reel.md",
-        "documentation/r38p-departure-declared.md"
+        "documentation/r38p-departure-declared.md",
+        "documentation/r38s-relecture-gps-apres-stop.md"
       ],
       "software": "BANC-OK — cap natif simulé et projection",
       "android": "Réception de banc; acquisition physique distincte",
       "terrain": "PARTIEL — observation; pas de guidage validé",
-      "integration": "PARTIEL — R38P identité trace/graphe et départ-retour au même sommet candidat; pas de localisation physique ni appariement du départ réel.",
-      "next": "Corroborer le point de départ réel par GPS du téléphone, sans numéro présumé; observation durable puis comparaison.",
+      "integration": "PARTIEL — R38S rejeu STOP sur trace exacte privée, 1532 fixes synthétiques 1 Hz et 766 à 2 s; corroboration de mouvement sur baseline <=4 s, refus mauvaise origine/qualité, sans GPS physique.",
+      "next": "Raccorder revue lecture seule au banc terrain et vérifier réception Android.",
       "updates": [
         {
           "reason": "R38M : rejeu déterministe sur les deux fenêtres réelles R38L, pas d’activation ni de qualification terrain; anciennes preuves conservées.",
@@ -70,6 +71,10 @@
         {
           "reason": "R38P : départ de rue déclaré par cycliste (détail non publié), 6 boucles V4; trace 8,501 km liée mais restrictions locales non résolues, aucune activation.",
           "reference": "documentation/r38p-departure-declared.md"
+        },
+        {
+          "reason": "R38S : 9 scénarios synthétiques et 6 refus, bail simulé; tentative Chromium locale impossible (binaire absent), aucune preuve Android.",
+          "reference": "documentation/r38s-relecture-gps-apres-stop.md"
         }
       ]
     },
@@ -89,13 +94,14 @@
         "documentation/r38o-banc-son-affichage.md",
         "documentation/r38p-departure-declared.md",
         "documentation/r38q-restriction-quarantine.md",
-        "documentation/r38r-manoeuvres-quarantine-study.md"
+        "documentation/r38r-manoeuvres-quarantine-study.md",
+        "documentation/r38s-relecture-gps-apres-stop.md"
       ],
       "software": "BANC-OK — moteurs historiques; 163 contrôles ciblés regroupés R38F",
       "android": "Écoute sur contextes fictifs; intégration physique à vérifier",
       "terrain": "NON VALIDÉ — R29A5 sans guidage",
-      "integration": "PARTIEL — R38R trace R38P : 5 manœuvres étudiées à distance des géométries mises en quarantaine; 10 intentions sur chaînage idéal, zéro candidat strict R38H. Aucune voix réelle.",
-      "next": "Préparer évaluation après STOP des fixes GPS réels et réception Android; aucune consigne directionnelle roulante tant que verrou non levé.",
+      "integration": "PARTIEL — R38S 5 approches, 5 imminentes, 5 passages projetés dans chacun des 4 scénarios valides; 5 cas adverses sans intention. Vrai navigateur non obtenu, R38H strict toujours refusé.",
+      "next": "Intégrer revue après STOP au banc, jamais de consigne de direction en circulation avant qualification.",
       "updates": [
         {
           "reason": "R38H : source V4 exacte et ancien moteur C45 liés, 6/6 contrôles synthétiques; terrain non validé.",
@@ -128,6 +134,10 @@
         {
           "reason": "R38R : contrôle indépendant sur trace exacte; aucun guidage autorisé; 12/12 tests dont 6 anciens non modifiés.",
           "reference": "documentation/r38r-manoeuvres-quarantine-study.md"
+        },
+        {
+          "reason": "R38S : 9 scénarios synthétiques et 6 refus, bail simulé; tentative Chromium locale impossible (binaire absent), aucune preuve Android.",
+          "reference": "documentation/r38s-relecture-gps-apres-stop.md"
         }
       ]
     },
@@ -145,13 +155,14 @@
         "documentation/r38l-source-v4-reelle.md",
         "documentation/r38m-rejeu-guidage-reel.md",
         "documentation/r38o-banc-son-affichage.md",
-        "documentation/r38r-manoeuvres-quarantine-study.md"
+        "documentation/r38r-manoeuvres-quarantine-study.md",
+        "documentation/r38s-relecture-gps-apres-stop.md"
       ],
       "software": "BANC-OK — R38H + R38L : 8/8 manœuvres intersection corroborées par GDAL/PROJ et transitions sur 2 boucles réelles, 3 ambiguïtés écartées.",
       "android": "Non documenté pour l'assemblage actuel",
       "terrain": "NON VALIDÉ — instruction réelle non qualifiée",
-      "integration": "PARTIEL — R38R 5 intersections/bifurcations corroborées pour étude par GDAL, transition et branche V4; fenêtre 150 m avant/30 m après hors zone 50 m. 1 type écarté et 7 ambiguïtés.",
-      "next": "Rapprocher données GPS réelles et événements en rejeu après STOP; conserver réception visuelle et sonore à l’arrêt.",
+      "integration": "PARTIEL — R38S distances et temps relatifs au passage projeté, contrôle zones quarantainées point/segment avec incertitude. Aucun écran ni son de ce module.",
+      "next": "Réception navigateur/Android de la revue intégrée; conserver prévol R38O.",
       "updates": [
         {
           "reason": "R38H : source V4 exacte et ancien moteur C45 liés, 6/6 contrôles synthétiques; terrain non validé.",
@@ -176,6 +187,10 @@
         {
           "reason": "R38R : contrôle indépendant sur trace exacte; aucun guidage autorisé; 12/12 tests dont 6 anciens non modifiés.",
           "reference": "documentation/r38r-manoeuvres-quarantine-study.md"
+        },
+        {
+          "reason": "R38S : 9 scénarios synthétiques et 6 refus, bail simulé; tentative Chromium locale impossible (binaire absent), aucune preuve Android.",
+          "reference": "documentation/r38s-relecture-gps-apres-stop.md"
         }
       ]
     },
@@ -259,17 +274,22 @@
       "references": [
         "documentation/r32o2-quatre-configurations.md",
         "documentation/r32aa-ecran-preparation-quatre-configurations.md",
-        "documentation/r38k-banc-candidat-local.md"
+        "documentation/r38k-banc-candidat-local.md",
+        "documentation/r38s-relecture-gps-apres-stop.md"
       ],
       "software": "BANC-OK — quatre modes simulés",
       "android": "Réception R32AE à l'arrêt avec fixtures, pas GPS/BLE physiques",
       "terrain": "NON VALIDÉ — quatre modes réels",
-      "integration": "À INTÉGRER — identité exacte du mode et trajet",
-      "next": "Quatre modes et GPS téléphone préservés dans le candidat; Dura enregistreur seul, guidage actif à raccorder sur parcours exact.",
+      "integration": "PARTIEL — R38S adaptateur lecture seule avec bail et double relecture durable STOP, aucun remplacement de rapport ni liaison automatique au parcours enregistré.",
+      "next": "Raccorder à interface à l’arrêt et valider sur navigateur; distinguer analyse FIT et rejeu journal.",
       "updates": [
         {
           "reason": "R38K : hôte distinct local uniquement, 150 ressources vérifiées statiquement; 26 contrôles ciblés réussis; aucune ouverture sur appareil ni fonction active.",
           "reference": "documentation/r38k-banc-candidat-local.md"
+        },
+        {
+          "reason": "R38S : 9 scénarios synthétiques et 6 refus, bail simulé; tentative Chromium locale impossible (binaire absent), aucune preuve Android.",
+          "reference": "documentation/r38s-relecture-gps-apres-stop.md"
         }
       ]
     },
@@ -1278,6 +1298,54 @@
         "supplement/r38r-quarantine-study.test.mjs"
       ],
       "next": "Préparer évaluation des GPS de sortie après STOP et réception Android du banc exact. Aucune activation ni livraison intermédiaire."
+    },
+    {
+      "event": "J-0040",
+      "decision": "REJEU-STOP-01",
+      "date": "2026-12-23",
+      "stage": "DECIDE",
+      "origin": "R38S",
+      "summary": "Réutiliser le journal natif STOP et l’étude exacte privée; éviter second GPS, doublons et instructions non qualifiées.",
+      "references": [
+        "documentation/r38s-relecture-gps-apres-stop.md",
+        "native-activity/r38s/stopped-study.mjs",
+        "native-activity/r38s/read-only-study.mjs",
+        "supplement/r38s-stopped-study-private.mjs",
+        "supplement/r38s-browser-private.mjs"
+      ],
+      "next": "Préparer comparaison explicite en lecture seule et seuils GPS."
+    },
+    {
+      "event": "J-0041",
+      "decision": "REJEU-STOP-01",
+      "date": "2026-12-23",
+      "stage": "IMPLEMENTE",
+      "origin": "R38S",
+      "summary": "Recette scellée, vérification journal et liaison R32Q/R38H, observation par baseline jusqu’à 4 s, refus proches des voies quarantainées, double relecture sous bail.",
+      "references": [
+        "documentation/r38s-relecture-gps-apres-stop.md",
+        "native-activity/r38s/stopped-study.mjs",
+        "native-activity/r38s/read-only-study.mjs",
+        "supplement/r38s-stopped-study-private.mjs",
+        "supplement/r38s-browser-private.mjs"
+      ],
+      "next": "Tester scénarios sur la trace privée et réception navigateur."
+    },
+    {
+      "event": "J-0042",
+      "decision": "REJEU-STOP-01",
+      "date": "2026-12-23",
+      "stage": "VALIDE",
+      "origin": "R38S",
+      "summary": "9 scénarios synthétiques format durable : 4 valides avec 5 approches/5 imminentes/5 passages chacun, 5 adverses sans intention; 6 refus supplémentaires et bail simulé. Tentative Chromium R38S non exécutée faute de binaire local.",
+      "references": [
+        "documentation/r38s-relecture-gps-apres-stop.md",
+        "native-activity/r38s/stopped-study.mjs",
+        "native-activity/r38s/read-only-study.mjs",
+        "supplement/r38s-stopped-study-private.mjs",
+        "supplement/r38s-browser-private.mjs"
+      ],
+      "next": "Raccorder au nouveau banc; preuve navigateur exacte et réception Android requises, pas de journal en clair ni guidage actif."
     }
   ]
 }

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
-import {rebuildV4FromPacks} from '../coach-route-choice/policy-v4/pack-v4.mjs';
+import {rebuildV4FromPacks,canonicalV4,digestText} from '../coach-route-choice/policy-v4/pack-v4.mjs';
 import {bindSelectedRouteWithSearchV4} from '../coach-route-forecast/session/r32q/source-binding.mjs';
 import {prepareDirectionalCandidatesV4} from '../coach-route-forecast/session/r38/directional-candidates.mjs';
 import {analyzeJunctions,priority} from '../coach-route-forecast/session/r38/legacy/h6g3g6c45-manoeuvres.mjs';
@@ -33,4 +33,7 @@ const kept=classified.filter(c=>c.status==='STUDY-CORROBORATED'),catalog=new Map
 for(let progressM=0;progressM<cum.at(-1);progressM+=20/3.6*2){const next=plan.events.find(e=>e.km*1000>=progressM),distance=next?next.km*1000-progressM:Infinity;const p=priority(plan,{etat:'roule',km:progressM/1000},seen,{enabled:distance>=8&&distance<=150,busy:false});if(p.road){assert.ok(catalog.has(p.road.text));assert.ok(!seen.has(p.road.id));seen.add(p.road.id);intents.push({id:p.road.id,clip:catalog.get(p.road.text),distanceM:Math.round(distance)});}}
 const counts=Object.fromEntries([...new Set(classified.map(x=>x.status))].map(s=>[s,classified.filter(x=>x.status===s).length]));
 const result={schema:'R38R-private-study-v1',strictStatus:strict.status,strictCandidates:0,unresolved:certificate.unresolved,allQuarantined:certificate.allQuarantined,exactTransitions:bound.transitionCount,projectionDeltaM,geometricCandidates:classified.length,classifications:counts,ambiguous:old.ambiguous,roundaboutsRejected:old.roundaboutsRejected,studyIntents:intents.length,approaches:intents.filter(x=>x.id.endsWith('-approche')).length,imminent:intents.filter(x=>x.id.endsWith('-imminente')).length,marginM:50,windowBeforeM:150,windowAfterM:30,simulationOnly:true,navigationAuthorized:false,voiceAllowed:false,cadenceTarget:null,sourceClosureProven:false,terrainValidated:false};
+// Private recipe plus separately retained expected seal for R38S. Never publish.
+const recipe={schema:'R38S-study-recipe-v1',expectedTraceSha:d.expectedTraceSha,expectedManifestSha:d.expectedManifestSha,expectedRevision:d.expectedRevision,bindingId:bound.bindingId,candidates:kept.map(({id,type,side,startM,endM,qualified,status})=>({id,type,side,startM,endM,qualified,status})),risk:certificate.risk,unresolved:certificate.unresolved,navigationAuthorized:false};
+await writeFile(join(out,'recipe-private.json'),JSON.stringify(recipe,null,2));await writeFile(join(out,'recipe-pin-private.txt'),await digestText(canonicalV4(recipe)));
 await writeFile(join(out,'private-study.json'),JSON.stringify({classified,intents,...result},null,2));await writeFile(join(out,'receipt.json'),JSON.stringify(result,null,2));console.log(JSON.stringify(result,null,2));

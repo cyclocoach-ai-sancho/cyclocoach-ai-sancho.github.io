@@ -14,7 +14,7 @@
         "NAV-08"
       ],
       "decision": "INTEGRATE",
-      "delta": "R38L : 2 boucles candidates réelles courtes, 8/8 manœuvres géométriquement corroborées; 3 ambiguïtés gardées silencieuses; boucle union 20 km interdite de manœuvres. Raccorder GPS/écran/voix exacts et vérifier une trace adaptée au départ déclaré. R38M : 8/8 approches, 8/8 imminentes et 100 présentations sur 1059 fixes synthétiques le long de deux traces réelles. Liaison audio réelle, cache Chrome et réception encore requis. R38N : bibliothèque Antoine originale contrôlée, liaison de 16 clips au port audio unique simulé; intégrer le banc exact; navigateur physique non disponible. R38O : prévol direction simulé sur port unique intégré, aucun guidage roulage. Cache exact, réception navigateur en attente, lier scénario réel. Réception Chromium R38O obtenue : 151 ressources/cache hors ligne sur runner. Actifs privés, parcours et réception Android restent distincts. R38P : point de départ de rue déclaré, exact en privé; trace d’étude 8,501 km liée, 6 restrictions non résolues dans enveloppe. Directions refusées. R38Q : six restrictions diagnostiquées, alternative liée 8,118 km à trois restrictions non résolues. Refus maintenu. R38R : sur trace exacte R38P, 5 manœuvres corroborées en étude, 10 intentions sur progression idéale, zéro candidat strict. Préparer rejeu des fixes réels après STOP, sans navigation roulante."
+      "delta": "R38L : 2 boucles candidates réelles courtes, 8/8 manœuvres géométriquement corroborées; 3 ambiguïtés gardées silencieuses; boucle union 20 km interdite de manœuvres. Raccorder GPS/écran/voix exacts et vérifier une trace adaptée au départ déclaré. R38M : 8/8 approches, 8/8 imminentes et 100 présentations sur 1059 fixes synthétiques le long de deux traces réelles. Liaison audio réelle, cache Chrome et réception encore requis. R38N : bibliothèque Antoine originale contrôlée, liaison de 16 clips au port audio unique simulé; intégrer le banc exact; navigateur physique non disponible. R38O : prévol direction simulé sur port unique intégré, aucun guidage roulage. Cache exact, réception navigateur en attente, lier scénario réel. Réception Chromium R38O obtenue : 151 ressources/cache hors ligne sur runner. Actifs privés, parcours et réception Android restent distincts. R38P : point de départ de rue déclaré, exact en privé; trace d’étude 8,501 km liée, 6 restrictions non résolues dans enveloppe. Directions refusées. R38Q : six restrictions diagnostiquées, alternative liée 8,118 km à trois restrictions non résolues. Refus maintenu. R38R : sur trace exacte R38P, 5 manœuvres corroborées en étude, 10 intentions sur progression idéale, zéro candidat strict. Préparer rejeu des fixes réels après STOP, sans navigation roulante. R38S : adaptateur relecture STOP, 9 scénarios et 6 refus sur journal format exact; 4 scénarios avec 5+5 intentions, 5 sans aucune. Tentative Chromium échouée faute de binaire. Interface à raccorder, réception physique distincte."
     },
     {
       "ids": [
@@ -76,6 +76,7 @@
     "documentation/r38o-reception-chromium.md",
     "documentation/r38p-departure-declared.md",
     "documentation/r38q-restriction-quarantine.md",
-    "documentation/r38r-manoeuvres-quarantine-study.md"
+    "documentation/r38r-manoeuvres-quarantine-study.md",
+    "documentation/r38s-relecture-gps-apres-stop.md"
   ]
 }
