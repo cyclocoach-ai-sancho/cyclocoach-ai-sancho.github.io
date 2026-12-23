@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "updated": "2026-12-23",
-  "module": "R38V",
+  "module": "R38W",
   "current_source": {
     "repo": "cyclocoach-ai-sancho/cyclocoach-ai-sancho.github.io",
     "reviewed": "ccf02fec03bfb15e3ed7f64528a2a6f9c966aff6",
@@ -24,13 +24,14 @@
         "old:h5d810/h6g3g6c453-tests.mjs",
         "documentation/r38k-banc-candidat-local.md",
         "documentation/r38l-source-v4-reelle.md",
-        "documentation/r38p-departure-declared.md"
+        "documentation/r38p-departure-declared.md",
+        "documentation/r38w-gel-protocole-vendredi.md"
       ],
       "software": "BANC-OK — GPX, cache et scénario fictif",
       "android": "Réception du cache déclarée; parcours exact à vérifier",
       "terrain": "PARTIEL — R29A5 observation, trajet non suivi",
       "integration": "PARTIEL — R38P rue de départ explicitement déclarée, 3 carrefours candidate, trace d’étude enracinée 8,501 km et liaison exacte 415 arêtes. Position précise inconnue.",
-      "next": "Préparer scénario depuis la rue déclarée en privé, confirmer GPS réel à l’arrêt; garder restrictions non résolues et absence de guidage.",
+      "next": "Préparer scénario depuis la rue déclarée en privé, confirmer GPS réel à l’arrêt; garder restrictions non résolues et absence de guidage. R38W : lien unique R38V retenu, fichiers privés facultatifs, réception réelle à l’arrêt avant START.",
       "updates": [
         {
           "reason": "R38K : hôte distinct local uniquement, 150 ressources vérifiées statiquement; 26 contrôles ciblés réussis; aucune ouverture sur appareil ni fonction active.",
@@ -43,6 +44,10 @@
         {
           "reason": "R38P : départ de rue déclaré par cycliste (détail non publié), 6 boucles V4; trace 8,501 km liée mais restrictions locales non résolues, aucune activation.",
           "reference": "documentation/r38p-departure-declared.md"
+        },
+        {
+          "reason": "R38W : version du banc et ressources privées gelées; preuve Android à l’arrêt encore requise.",
+          "reference": "documentation/r38w-gel-protocole-vendredi.md"
         }
       ]
     },
@@ -58,13 +63,14 @@
         "documentation/r38p-departure-declared.md",
         "documentation/r38s-relecture-gps-apres-stop.md",
         "documentation/r38t-integration-relecture-terrain.md",
-        "documentation/r38v-protocole-vendredi-observation.md"
+        "documentation/r38v-protocole-vendredi-observation.md",
+        "documentation/r38w-gel-protocole-vendredi.md"
       ],
       "software": "BANC-OK — cap natif simulé et projection",
       "android": "Réception de banc; acquisition physique distincte",
       "terrain": "PARTIEL — observation; pas de guidage validé",
       "integration": "PARTIEL — R38T revue GPS raccordée au rapport STOP; fichier privé unique et contrôle explicite à l’arrêt. 15/15 tests logiciels ciblés. Réception Chromium R38T : cache hors réseau et revue STOP lecture seule vérifiés, 5 contrôles; aucune preuve physique.",
-      "next": "Préparer accès terrain non opérationnel et réception Android à l’arrêt; garder verrou R38H et conditions D63/D77. R38V : intégrer au protocole vendredi uniquement si réception exacte vérifiée; sinon R38U et non observé. R38V : candidat publié et cache Chrome distant vérifié; preuve matérielle distincte, R38U maintenu.",
+      "next": "Préparer accès terrain non opérationnel et réception Android à l’arrêt; garder verrou R38H et conditions D63/D77. R38V : intégrer au protocole vendredi uniquement si réception exacte vérifiée; sinon R38U et non observé. R38V : candidat publié et cache Chrome distant vérifié; preuve matérielle distincte, R38U maintenu. R38W : lien unique R38V retenu, fichiers privés facultatifs, réception réelle à l’arrêt avant START.",
       "updates": [
         {
           "reason": "R38M : rejeu déterministe sur les deux fenêtres réelles R38L, pas d’activation ni de qualification terrain; anciennes preuves conservées.",
@@ -93,6 +99,10 @@
         {
           "reason": "R38V : 35/35 Node, 10 Chromium (GPS/mouvement synthétiques), service Pages et 162 cache vérifiés; aucun matériel réel.",
           "reference": "documentation/r38v-protocole-vendredi-observation.md"
+        },
+        {
+          "reason": "R38W : version du banc et ressources privées gelées; preuve Android à l’arrêt encore requise.",
+          "reference": "documentation/r38w-gel-protocole-vendredi.md"
         }
       ]
     },
@@ -114,13 +124,14 @@
         "documentation/r38q-restriction-quarantine.md",
         "documentation/r38r-manoeuvres-quarantine-study.md",
         "documentation/r38s-relecture-gps-apres-stop.md",
-        "documentation/r38t-integration-relecture-terrain.md"
+        "documentation/r38t-integration-relecture-terrain.md",
+        "documentation/r38w-gel-protocole-vendredi.md"
       ],
       "software": "BANC-OK — moteurs historiques; 163 contrôles ciblés regroupés R38F",
       "android": "Écoute sur contextes fictifs; intégration physique à vérifier",
       "terrain": "NON VALIDÉ — R29A5 sans guidage",
       "integration": "PARTIEL — R38T étude après STOP réellement raccordée à l’interface; fichier privé exact relu en simulation 5+5 intentions et 5 passages projetés. Verrou R38H inchangé. Réception Chromium R38T : cache hors réseau et revue STOP lecture seule vérifiés, 5 contrôles; aucune preuve physique.",
-      "next": "Préparer accès terrain non opérationnel et réception Android à l’arrêt; garder verrou R38H et conditions D63/D77.",
+      "next": "Préparer accès terrain non opérationnel et réception Android à l’arrêt; garder verrou R38H et conditions D63/D77. R38W : lien unique R38V retenu, fichiers privés facultatifs, réception réelle à l’arrêt avant START.",
       "updates": [
         {
           "reason": "R38H : source V4 exacte et ancien moteur C45 liés, 6/6 contrôles synthétiques; terrain non validé.",
@@ -165,6 +176,10 @@
         {
           "reason": "R38T CI run 51345723262/job 158628124300 : 15/15 tests, 5 contrôles Chromium, cache 160 ressources, 0 requête externe, snapshot inchangé après revue et rejet. Fixture seulement.",
           "reference": "documentation/r38t-integration-relecture-terrain.md"
+        },
+        {
+          "reason": "R38W : version du banc et ressources privées gelées; preuve Android à l’arrêt encore requise.",
+          "reference": "documentation/r38w-gel-protocole-vendredi.md"
         }
       ]
     },
@@ -243,13 +258,14 @@
         "documentation/r38m-rejeu-guidage-reel.md",
         "documentation/r38o-banc-son-affichage.md",
         "documentation/r38o-reception-chromium.md",
-        "documentation/r38u-ouverture-test-dedie.md"
+        "documentation/r38u-ouverture-test-dedie.md",
+        "documentation/r38w-gel-protocole-vendredi.md"
       ],
       "software": "BANC-OK — cache et moteur hors ligne",
       "android": "Cache hors connexion rapporté; guidage non prouvé",
       "terrain": "NON VALIDÉ — guidage intégré hors ligne",
       "integration": "PARTIEL — R38O Chromium runner réel : 151 ressources, service worker réel, rechargement hors réseau et zéro appel réseau externe; pas de réception Android ni trace privée dans ce contrôle.",
-      "next": "Réception Android du banc exact et scénario parcours, sans conclure au guidage terrain. R38U : réception HTTPS dédiée conditionnée par CI et preuve Android à l’arrêt; D76 inchangée. Publication Git main isolée vérifiée; disponibilité effective Pages et réception Android à vérifier. R38U Chrome distant : service Pages et cache confirmés, réception Android à l’arrêt à faire.",
+      "next": "Réception Android du banc exact et scénario parcours, sans conclure au guidage terrain. R38U : réception HTTPS dédiée conditionnée par CI et preuve Android à l’arrêt; D76 inchangée. Publication Git main isolée vérifiée; disponibilité effective Pages et réception Android à vérifier. R38U Chrome distant : service Pages et cache confirmés, réception Android à l’arrêt à faire. R38W : lien unique R38V retenu, fichiers privés facultatifs, réception réelle à l’arrêt avant START.",
       "updates": [
         {
           "reason": "R38H : source V4 exacte et ancien moteur C45 liés, 6/6 contrôles synthétiques; terrain non validé.",
@@ -282,6 +298,10 @@
         {
           "reason": "R38U : service Pages effectif vérifié en Chrome distant et cache 160 ressources, arrêt avant consentement. Réception Android distincte.",
           "reference": "documentation/r38u-ouverture-test-dedie.md"
+        },
+        {
+          "reason": "R38W : version du banc et ressources privées gelées; preuve Android à l’arrêt encore requise.",
+          "reference": "documentation/r38w-gel-protocole-vendredi.md"
         }
       ]
     },
@@ -602,13 +622,14 @@
         "documentation/r33k-sensibilite-latence-pente.md",
         "documentation/r37-static-capture-and-reference-study.md",
         "documentation/r38a-preparation-terrain.md",
-        "documentation/r38v-protocole-vendredi-observation.md"
+        "documentation/r38v-protocole-vendredi-observation.md",
+        "documentation/r38w-gel-protocole-vendredi.md"
       ],
       "software": "PARTIEL — filtres et protocoles fictifs; latence/couverture insuffisantes",
       "android": "Non qualifié — aucune mesure de référence complète",
       "terrain": "NON VALIDÉ — 24 sites/144 lectures et dynamique",
       "integration": "NON QUALIFIÉ — D63",
-      "next": "Pas de nouvelle sortie imposée, qualification physique avant consigne. R38V : intégrer au protocole vendredi uniquement si réception exacte vérifiée; sinon R38U et non observé. R38V : candidat publié et cache Chrome distant vérifié; preuve matérielle distincte, R38U maintenu.",
+      "next": "Pas de nouvelle sortie imposée, qualification physique avant consigne. R38V : intégrer au protocole vendredi uniquement si réception exacte vérifiée; sinon R38U et non observé. R38V : candidat publié et cache Chrome distant vérifié; preuve matérielle distincte, R38U maintenu. R38W : lien unique R38V retenu, fichiers privés facultatifs, réception réelle à l’arrêt avant START.",
       "updates": [
         {
           "reason": "R38V : protocole de sortie unique et ajout candidat vitesse GPS/mouvement opt-in; tests logiciel ciblés, réception physique à venir.",
@@ -617,6 +638,10 @@
         {
           "reason": "R38V : 35/35 Node, 10 Chromium (GPS/mouvement synthétiques), service Pages et 162 cache vérifiés; aucun matériel réel.",
           "reference": "documentation/r38v-protocole-vendredi-observation.md"
+        },
+        {
+          "reason": "R38W : version du banc et ressources privées gelées; preuve Android à l’arrêt encore requise.",
+          "reference": "documentation/r38w-gel-protocole-vendredi.md"
         }
       ]
     },
@@ -649,13 +674,14 @@
         "documentation/r38n-voix-originale-rejeu.md",
         "documentation/r38o-banc-son-affichage.md",
         "documentation/r38o-reception-chromium.md",
-        "documentation/r38v-protocole-vendredi-observation.md"
+        "documentation/r38v-protocole-vendredi-observation.md",
+        "documentation/r38w-gel-protocole-vendredi.md"
       ],
       "software": "BANC-OK — scènes fictives, temporisation et bip",
       "android": "Écoutes en intérieur; réception précise sur version actuelle à faire",
       "terrain": "PARTIEL — bips rapportés; voix intégrée non validée",
       "integration": "PARTIEL — R38O Chromium Web Audio réel avec Hydratation synthétique, bandeau visible et valeurs synthétiques conservées; vrai fichier original vérifié séparément en rejeu factice.",
-      "next": "Réception locale du vrai fichier sur téléphone et audition à l’arrêt. R38V : intégrer au protocole vendredi uniquement si réception exacte vérifiée; sinon R38U et non observé. R38V : candidat publié et cache Chrome distant vérifié; preuve matérielle distincte, R38U maintenu.",
+      "next": "Réception locale du vrai fichier sur téléphone et audition à l’arrêt. R38V : intégrer au protocole vendredi uniquement si réception exacte vérifiée; sinon R38U et non observé. R38V : candidat publié et cache Chrome distant vérifié; preuve matérielle distincte, R38U maintenu. R38W : lien unique R38V retenu, fichiers privés facultatifs, réception réelle à l’arrêt avant START.",
       "updates": [
         {
           "reason": "R38J : composition prévol, verrou d’écoute jusqu’à terminaison effective, affichage direct et bandeau; 8/8 tests simulés; Chromium local absent, réception physique non validée.",
@@ -688,6 +714,10 @@
         {
           "reason": "R38V : 35/35 Node, 10 Chromium (GPS/mouvement synthétiques), service Pages et 162 cache vérifiés; aucun matériel réel.",
           "reference": "documentation/r38v-protocole-vendredi-observation.md"
+        },
+        {
+          "reason": "R38W : version du banc et ressources privées gelées; preuve Android à l’arrêt encore requise.",
+          "reference": "documentation/r38w-gel-protocole-vendredi.md"
         }
       ]
     },
@@ -707,13 +737,14 @@
         "documentation/r38o-banc-son-affichage.md",
         "documentation/r38o-reception-chromium.md",
         "documentation/r38u-ouverture-test-dedie.md",
-        "documentation/r38v-protocole-vendredi-observation.md"
+        "documentation/r38v-protocole-vendredi-observation.md",
+        "documentation/r38w-gel-protocole-vendredi.md"
       ],
       "software": "BANC-OK — scénarios et machine d'états",
       "android": "PARTIEL — anciennes difficultés bouton/écran déclarées",
       "terrain": "PARTIEL — lisibilité et présence capteurs à revoir",
       "integration": "PARTIEL — R38O Chromium réel mobile simulé : une action principale, valeurs absentes tirets, bandeau visible gras avec chiffres synthétiques FC/cadence conservés.",
-      "next": "Réception Android et retours de lecture du cycliste; maintien des valeurs physiques à éprouver. R38U : réception HTTPS dédiée conditionnée par CI et preuve Android à l’arrêt; D76 inchangée. Publication Git main isolée vérifiée; disponibilité effective Pages et réception Android à vérifier. R38U Chrome distant : service Pages et cache confirmés, réception Android à l’arrêt à faire. R38V : intégrer au protocole vendredi uniquement si réception exacte vérifiée; sinon R38U et non observé. R38V : candidat publié et cache Chrome distant vérifié; preuve matérielle distincte, R38U maintenu.",
+      "next": "Réception Android et retours de lecture du cycliste; maintien des valeurs physiques à éprouver. R38U : réception HTTPS dédiée conditionnée par CI et preuve Android à l’arrêt; D76 inchangée. Publication Git main isolée vérifiée; disponibilité effective Pages et réception Android à vérifier. R38U Chrome distant : service Pages et cache confirmés, réception Android à l’arrêt à faire. R38V : intégrer au protocole vendredi uniquement si réception exacte vérifiée; sinon R38U et non observé. R38V : candidat publié et cache Chrome distant vérifié; preuve matérielle distincte, R38U maintenu. R38W : lien unique R38V retenu, fichiers privés facultatifs, réception réelle à l’arrêt avant START.",
       "updates": [
         {
           "reason": "R38I : liaison DOM R38E testée localement; aucune réception sur Android ni télémétrie sportive qualifiée.",
@@ -758,6 +789,10 @@
         {
           "reason": "R38V : 35/35 Node, 10 Chromium (GPS/mouvement synthétiques), service Pages et 162 cache vérifiés; aucun matériel réel.",
           "reference": "documentation/r38v-protocole-vendredi-observation.md"
+        },
+        {
+          "reason": "R38W : version du banc et ressources privées gelées; preuve Android à l’arrêt encore requise.",
+          "reference": "documentation/r38w-gel-protocole-vendredi.md"
         }
       ]
     },
@@ -904,13 +939,14 @@
         "documentation/r33e-migration-telephone-unique.md",
         "documentation/r33h-installation-pwa.md",
         "README.md",
-        "documentation/r38u-ouverture-test-dedie.md"
+        "documentation/r38u-ouverture-test-dedie.md",
+        "documentation/r38w-gel-protocole-vendredi.md"
       ],
       "software": "BANC-OK — études isolées, origine contrôlée",
       "android": "PARTIEL — PWA et origine de test, pas migration définitive",
       "terrain": "Sans objet",
       "integration": "NON ACTIF — D75/D76",
-      "next": "Aucun remplacement avant accord et validation; sauvegarde réversible. R38U : réception HTTPS dédiée conditionnée par CI et preuve Android à l’arrêt; D76 inchangée. Publication Git main isolée vérifiée; disponibilité effective Pages et réception Android à vérifier. R38U Chrome distant : service Pages et cache confirmés, réception Android à l’arrêt à faire.",
+      "next": "Aucun remplacement avant accord et validation; sauvegarde réversible. R38U : réception HTTPS dédiée conditionnée par CI et preuve Android à l’arrêt; D76 inchangée. Publication Git main isolée vérifiée; disponibilité effective Pages et réception Android à vérifier. R38U Chrome distant : service Pages et cache confirmés, réception Android à l’arrêt à faire. R38W : lien unique R38V retenu, fichiers privés facultatifs, réception réelle à l’arrêt avant START.",
       "updates": [
         {
           "reason": "R38U : adresse de test dédiée distincte, fermeture et 15 contrôles Node; réception physique non validée.",
@@ -923,6 +959,10 @@
         {
           "reason": "R38U : service Pages effectif vérifié en Chrome distant et cache 160 ressources, arrêt avant consentement. Réception Android distincte.",
           "reference": "documentation/r38u-ouverture-test-dedie.md"
+        },
+        {
+          "reason": "R38W : version du banc et ressources privées gelées; preuve Android à l’arrêt encore requise.",
+          "reference": "documentation/r38w-gel-protocole-vendredi.md"
         }
       ]
     }
@@ -1727,6 +1767,32 @@
         "supplement/r38v-public-browser.mjs"
       ],
       "next": "Retenir R38V candidat pour réception Android à l’arrêt vendredi, R38U en repli; préparer les ressources privées et limites avant toute demande utilisateur."
+    },
+    {
+      "event": "J-0059",
+      "decision": "GEL-VENDREDI-01",
+      "date": "2026-12-23",
+      "stage": "DECIDE",
+      "origin": "R38W",
+      "summary": "Demande explicite du cycliste : regrouper les deux dernières opérations avant le lien, économiser le quota, aucun essai redondant. Geler R38V plutôt que produire une autre version.",
+      "references": [
+        "documentation/r38w-gel-protocole-vendredi.md",
+        "documentation/r38v-protocole-vendredi-observation.md"
+      ],
+      "next": "Vérifier pin, ressources privées et protocole regroupé."
+    },
+    {
+      "event": "J-0060",
+      "decision": "GEL-VENDREDI-01",
+      "date": "2026-12-23",
+      "stage": "VALIDE",
+      "origin": "R38W",
+      "summary": "Manifest R38V relu main identique au local; original Antoine version 2 retrouvée et empreinte locale identique R38N; GPX et étude STOP 416 points concordants, recette relue, copies privées Library sauvegardées. CI et réception Chrome R38V réutilisées, aucun nouveau test physique.",
+      "references": [
+        "documentation/r38w-gel-protocole-vendredi.md",
+        "documentation/r38v-protocole-vendredi-observation.md"
+      ],
+      "next": "Transmettre lien test R38V et ressources facultatives; réception Android à l’arrêt lors de la disponibilité. Aucun guidage réel, ni cadence cible autorisés."
     }
   ]
 }
