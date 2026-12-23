@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "updated": "2026-12-23",
-  "module": "R38X",
+  "module": "R38Y",
   "current_source": {
     "repo": "cyclocoach-ai-sancho/cyclocoach-ai-sancho.github.io",
     "reviewed": "ccf02fec03bfb15e3ed7f64528a2a6f9c966aff6",
@@ -11,7 +11,7 @@
   "scope": {
     "inventory": "Index mécanique du dépôt de travail courant; références historiques ciblées R38F, catalogue historique complet à rapprocher par lots.",
     "qualification": "R38X/D78 : périmètre réalisable adopté explicitement par le cycliste; obligations improbables abandonnées, preuves historiques intactes. Les fonctions conservées restent soumises aux preuves et toutes les réserves A27 restent ouvertes. Aucun statut actif.",
-    "remaining": "Priorité D78 : intégration FIT/sauvegarde, GPS/capteurs/voix/ergonomie, navigation préparée puis coach personnalisé; reprendre seulement les fonctions conditionnelles sur preuves crédibles. Pas de recherches actives Dura live ou pente universelle. Lire D78 avant les sources historiques."
+    "remaining": "Priorité D78 : intégration FIT/sauvegarde, GPS/capteurs/voix/ergonomie, navigation préparée puis coach personnalisé; reprendre seulement les fonctions conditionnelles sur preuves crédibles. Pas de recherches actives Dura live ou pente universelle. Lire D78 avant les sources historiques. Cahier V3.39 réédité exceptionnellement et sauvegardé à demande explicite ; lire D78 et la partie courante V3.39. Maître/audit à clôture R38."
   },
   "entries": [
     {
@@ -1873,6 +1873,32 @@
         "documentation/r38w-gel-protocole-vendredi.md"
       ],
       "next": "Ne plus investir dans les recherches abandonnées. Vendredi R38V gelé : passer directement capteurs habituels, inertie non requise, aucun guidage actif. Puis intégration par priorités D78, réédition complète des trois documents à clôture R38."
+    },
+    {
+      "event": "J-0062",
+      "decision": "D78-CAHIER-V339",
+      "date": "2026-12-23",
+      "stage": "DECIDE",
+      "origin": "Cycliste / R38Y",
+      "summary": "Demande explicite de rééditer maintenant le cahier des charges définitif selon D78. Exception ponctuelle D69 ; ne pas clôturer R38 ni modifier maître/audit avant clôture.",
+      "references": [
+        "documentation/r38y-edition-cahier-d78.md",
+        "documentation/r38x-perimetre-realisable.md"
+      ],
+      "next": "Rééditer cahier complet, préserver preuves et historique et vérifier la concordance du périmètre."
+    },
+    {
+      "event": "J-0063",
+      "decision": "D78-CAHIER-V339",
+      "date": "2026-12-23",
+      "stage": "IMPLEMENTE",
+      "origin": "R38Y",
+      "summary": "V3.39 privée créée et sauvegardée avec reçu : 78 décisions, 164 références, 10 A27 ouvertes, ancienne V3.38 conservée intégralement en annexe. D78 répercuté dans règles, table et programme ; document non actif, aucune qualification matérielle.",
+      "references": [
+        "documentation/r38y-edition-cahier-d78.md",
+        "documentation/r38x-perimetre-realisable.md"
+      ],
+      "next": "Test vendredi R38V gelé selon D78, puis réédition complète des trois documents à clôture effective de R38."
     }
   ]
 }
