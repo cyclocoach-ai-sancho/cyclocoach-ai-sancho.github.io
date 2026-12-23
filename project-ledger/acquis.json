@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "updated": "2026-12-23",
-  "module": "R38W",
+  "module": "R38X",
   "current_source": {
     "repo": "cyclocoach-ai-sancho/cyclocoach-ai-sancho.github.io",
     "reviewed": "ccf02fec03bfb15e3ed7f64528a2a6f9c966aff6",
@@ -10,8 +10,8 @@
   },
   "scope": {
     "inventory": "Index mécanique du dépôt de travail courant; références historiques ciblées R38F, catalogue historique complet à rapprocher par lots.",
-    "qualification": "Première cartographie fonctionnelle. Les preuves individuelles non relues ne sont pas déclarées validées. Toutes les réserves A27 restent ouvertes.",
-    "remaining": "Cartographier par sous-fonction les anciens modules et preuves terrain non reliés, sans rejouer les essais déjà probants. Vérifier tout résultat avant attribution."
+    "qualification": "R38X/D78 : périmètre réalisable adopté explicitement par le cycliste; obligations improbables abandonnées, preuves historiques intactes. Les fonctions conservées restent soumises aux preuves et toutes les réserves A27 restent ouvertes. Aucun statut actif.",
+    "remaining": "Priorité D78 : intégration FIT/sauvegarde, GPS/capteurs/voix/ergonomie, navigation préparée puis coach personnalisé; reprendre seulement les fonctions conditionnelles sur preuves crédibles. Pas de recherches actives Dura live ou pente universelle. Lire D78 avant les sources historiques."
   },
   "entries": [
     {
@@ -312,13 +312,20 @@
       "references": [
         "old:h5d810/h6g3g6c31-tests.mjs",
         "old:h5d810/h6g3g6c453-tests.mjs",
-        "documentation/r32q-raccordement-v4.md"
+        "documentation/r32q-raccordement-v4.md",
+        "documentation/r38x-perimetre-realisable.md"
       ],
       "software": "BANC-OK — réponses réseau simulées, graphes fictifs",
       "android": "Non documenté pour l'assemblage actuel",
       "terrain": "NON VALIDÉ — aucune réception réelle du recalcul actif",
       "integration": "À INTÉGRER — restrictions et refus ambiguïtés",
-      "next": "Observer écart naturel si survenu; ne jamais en provoquer."
+      "next": "D78 : raccordement sur corridor admissible et uniquement après qualification; sinon signaler écart établi sans détour inventé.",
+      "updates": [
+        {
+          "reason": "D78/R38X : décision de périmètre, pas une validation physique. D78 : raccordement sur corridor admissible et uniquement après qualification; sinon signaler écart établi sans détour inventé.",
+          "reference": "documentation/r38x-perimetre-realisable.md"
+        }
+      ]
     },
     {
       "id": "NAV-07",
@@ -328,13 +335,20 @@
         "old:h5d810/h6g3g6c32-tests.mjs",
         "old:h5d810/h6g3g6c453-tests.mjs",
         "documentation/r32q-raccordement-v4.md",
-        "documentation/r38f-reprise-acquis-guidage.md"
+        "documentation/r38f-reprise-acquis-guidage.md",
+        "documentation/r38x-perimetre-realisable.md"
       ],
       "software": "BANC-OK — 26/26 C32; reprise et restrictions simulées",
       "android": "Non documenté pour l'assemblage actuel",
       "terrain": "NON VALIDÉ — raccordement réel",
       "integration": "À INTÉGRER — graphe local et transitions admissibles",
-      "next": "Réutiliser les moteurs; si aucun écart naturel, NON OBSERVÉ."
+      "next": "D78 : recalcul hors connexion seulement dans zones préparées, reporté jusqu’à qualification; aucune garantie partout.",
+      "updates": [
+        {
+          "reason": "D78/R38X : décision de périmètre, pas une validation physique. D78 : recalcul hors connexion seulement dans zones préparées, reporté jusqu’à qualification; aucune garantie partout.",
+          "reference": "documentation/r38x-perimetre-realisable.md"
+        }
+      ]
     },
     {
       "id": "NAV-08",
@@ -384,13 +398,14 @@
         "documentation/r38l-source-v4-reelle.md",
         "documentation/r38p-departure-declared.md",
         "documentation/r38q-restriction-quarantine.md",
-        "documentation/r38r-manoeuvres-quarantine-study.md"
+        "documentation/r38r-manoeuvres-quarantine-study.md",
+        "documentation/r38x-perimetre-realisable.md"
       ],
       "software": "BANC-OK — reconstitution V4 réelle R38L : 7 fenêtres, 17 746 arcs, 20 restrictions compilées, 22 non résolues; source départementale incomplète.",
       "android": "Non documenté",
       "terrain": "NON VALIDÉ — couverture réelle et manœuvres",
       "integration": "PARTIEL — R38R certificat descriptif : toutes géométries de voies membres des six relations conservées, aucune arête membre dans graphe/trace. Aucune résolution réglementaire, R38H toujours refusé.",
-      "next": "Conserver restrictions et source; utiliser preuves pour évaluer portée du verrou, jamais pour relabelliser comme résolu.",
+      "next": "D78 : respecter restrictions et surfaces, extension progressive par zones préparées. Pas de couverture nationale présumée.",
       "updates": [
         {
           "reason": "R38H : source V4 exacte et ancien moteur C45 liés, 6/6 contrôles synthétiques; terrain non validé.",
@@ -415,6 +430,10 @@
         {
           "reason": "R38R : contrôle indépendant sur trace exacte; aucun guidage autorisé; 12/12 tests dont 6 anciens non modifiés.",
           "reference": "documentation/r38r-manoeuvres-quarantine-study.md"
+        },
+        {
+          "reason": "D78/R38X : décision de périmètre, pas une validation physique. D78 : respecter restrictions et surfaces, extension progressive par zones préparées. Pas de couverture nationale présumée.",
+          "reference": "documentation/r38x-perimetre-realisable.md"
         }
       ]
     },
@@ -428,13 +447,14 @@
         "documentation/r29a5-test-multi-controles.md",
         "documentation/r38l-source-v4-reelle.md",
         "documentation/r38p-departure-declared.md",
-        "documentation/r38q-restriction-quarantine.md"
+        "documentation/r38q-restriction-quarantine.md",
+        "documentation/r38x-perimetre-realisable.md"
       ],
       "software": "BANC-OK — générateur V4 réutilisé sur source réelle : une boucle de 20,623 km et deux boucles courtes de 5,965/5,775 km candidates.",
       "android": "Préparation de boucle déclarée, cache vérifié",
       "terrain": "PARTIEL — R29A5 trajet choisi non suivi",
       "integration": "PARTIEL — R38Q six nouvelles boucles de départ sur graphe réduit; seule une enveloppe entièrement couverte (8,118 km, 3 restrictions non résolues). Aucun guidage autorisé.",
-      "next": "Vérifier une solution admissible et réception GPS à l’arrêt; observation enrichie si refus maintenu.",
+      "next": "D78 : conserver production de parcours et comparaison dans les zones préparées; refuser les parcours non fiables.",
       "updates": [
         {
           "reason": "R38L : source PBF sauvegardée retrouvée, 7 paquets nouveaux scellés et 3 traces réelles liées; 8/8 contrôles de candidats de 2 boucles courtes, 22 restrictions union non résolues. Anciennes preuves et réserves maintenues.",
@@ -447,6 +467,10 @@
         {
           "reason": "R38Q : audit exact et détour conservateur; aucune règle levée, aucun résultat terrain.",
           "reference": "documentation/r38q-restriction-quarantine.md"
+        },
+        {
+          "reason": "D78/R38X : décision de périmètre, pas une validation physique. D78 : conserver production de parcours et comparaison dans les zones préparées; refuser les parcours non fiables.",
+          "reference": "documentation/r38x-perimetre-realisable.md"
         }
       ]
     },
@@ -514,13 +538,14 @@
         "documentation/r38e-preparation-dura-repli-guide.md",
         "documentation/r38i-prevol-interface.md",
         "documentation/r38j-raccord-prevol-audio.md",
-        "documentation/r38k-banc-candidat-local.md"
+        "documentation/r38k-banc-candidat-local.md",
+        "documentation/r38x-perimetre-realisable.md"
       ],
       "software": "BANC-OK — diagnostic passif",
       "android": "OBSERVÉ — GATT, trois abonnements, 2 notifications /45 s",
       "terrain": "NON OBSERVÉ — pas de lien expérimental en circulation",
-      "integration": "NON QUALIFIÉ — métadonnées seulement",
-      "next": "Banc candidat R38K assemblé avec une source et un verrou; réception Android à l’arrêt à vérifier. Aucun flux sportif Dura validé.",
+      "integration": "ABANDONNE — exploration Bluetooth Dura live hors périmètre actif D78; transport historique seulement.",
+      "next": "Vendredi ignorer le diagnostic Dura. Dura indépendant; aucune nouvelle écoute ou relance.",
       "updates": [
         {
           "reason": "R38I : liaison DOM R38E testée localement; aucune réception sur Android ni télémétrie sportive qualifiée.",
@@ -533,6 +558,10 @@
         {
           "reason": "R38K : hôte distinct local uniquement, 150 ressources vérifiées statiquement; 26 contrôles ciblés réussis; aucune ouverture sur appareil ni fonction active.",
           "reference": "documentation/r38k-banc-candidat-local.md"
+        },
+        {
+          "reason": "D78/R38X : décision de périmètre, pas une validation physique. Vendredi ignorer le diagnostic Dura. Dura indépendant; aucune nouvelle écoute ou relance.",
+          "reference": "documentation/r38x-perimetre-realisable.md"
         }
       ]
     },
@@ -543,13 +572,20 @@
       "references": [
         "documentation/r34-dura-protocol-request.md",
         "documentation/r35-live-data-plan.md",
-        "documentation/r35-common-consumer-study.md"
+        "documentation/r35-common-consumer-study.md",
+        "documentation/r38x-perimetre-realisable.md"
       ],
       "software": "BANC-OK — fournisseurs fictifs; données Dura réelles absentes",
       "android": "ÉCHEC PARTIEL — aucun champ sportif décodé ou qualifié",
       "terrain": "NON VALIDÉ",
-      "integration": "NON QUALIFIÉ",
-      "next": "Interface documentée et consentement nécessaires; préserver repli direct."
+      "integration": "ABANDONNE — obligation de retransmission live intégrale retirée par accord explicite D68/D78.",
+      "next": "Capteurs directs et GPS téléphone; aucune intégration Dura live sans nouvelle décision explicite sur interface autorisée. FIT original après sortie reste D77.",
+      "updates": [
+        {
+          "reason": "D78/R38X : décision de périmètre, pas une validation physique. Capteurs directs et GPS téléphone; aucune intégration Dura live sans nouvelle décision explicite sur interface autorisée. FIT original après sortie reste D77.",
+          "reference": "documentation/r38x-perimetre-realisable.md"
+        }
+      ]
     },
     {
       "id": "FIT-01",
@@ -605,13 +641,20 @@
       "references": [
         "documentation/r36c-sequential-profile-study.md",
         "documentation/r37-recorded-profile-and-static-study.md",
-        "documentation/r35-route-profile-readiness.md"
+        "documentation/r35-route-profile-readiness.md",
+        "documentation/r38x-perimetre-realisable.md"
       ],
       "software": "PARTIEL — couverture et accord encore insuffisants",
       "android": "Non documenté pour une qualification physique",
       "terrain": "NON QUALIFIÉ — aucune pente de référence vérifiée",
       "integration": "NON QUALIFIÉ — D63",
-      "next": "Réutiliser profils; ne pas autoriser cadence sur pente incertaine."
+      "next": "D78 : conserver profils/analyses descriptifs et portions qualifiées; pas de recherche de couverture instantanée universelle.",
+      "updates": [
+        {
+          "reason": "D78/R38X : décision de périmètre, pas une validation physique. D78 : conserver profils/analyses descriptifs et portions qualifiées; pas de recherche de couverture instantanée universelle.",
+          "reference": "documentation/r38x-perimetre-realisable.md"
+        }
+      ]
     },
     {
       "id": "SLP-02",
@@ -623,13 +666,14 @@
         "documentation/r37-static-capture-and-reference-study.md",
         "documentation/r38a-preparation-terrain.md",
         "documentation/r38v-protocole-vendredi-observation.md",
-        "documentation/r38w-gel-protocole-vendredi.md"
+        "documentation/r38w-gel-protocole-vendredi.md",
+        "documentation/r38x-perimetre-realisable.md"
       ],
       "software": "PARTIEL — filtres et protocoles fictifs; latence/couverture insuffisantes",
       "android": "Non qualifié — aucune mesure de référence complète",
       "terrain": "NON VALIDÉ — 24 sites/144 lectures et dynamique",
-      "integration": "NON QUALIFIÉ — D63",
-      "next": "Pas de nouvelle sortie imposée, qualification physique avant consigne. R38V : intégrer au protocole vendredi uniquement si réception exacte vérifiée; sinon R38U et non observé. R38V : candidat publié et cache Chrome distant vérifié; preuve matérielle distincte, R38U maintenu. R38W : lien unique R38V retenu, fichiers privés facultatifs, réception réelle à l’arrêt avant START.",
+      "integration": "ABANDONNE — obligation universelle; inertie physique non qualifiée, chantier actif suspendu D78.",
+      "next": "Aucune mesure physique imposée; option inertielle R38V non nécessaire, désactivée par défaut. Réouverture sur preuve et accord spécifique uniquement.",
       "updates": [
         {
           "reason": "R38V : protocole de sortie unique et ajout candidat vitesse GPS/mouvement opt-in; tests logiciel ciblés, réception physique à venir.",
@@ -642,6 +686,10 @@
         {
           "reason": "R38W : version du banc et ressources privées gelées; preuve Android à l’arrêt encore requise.",
           "reference": "documentation/r38w-gel-protocole-vendredi.md"
+        },
+        {
+          "reason": "D78/R38X : décision de périmètre, pas une validation physique. Aucune mesure physique imposée; option inertielle R38V non nécessaire, désactivée par défaut. Réouverture sur preuve et accord spécifique uniquement.",
+          "reference": "documentation/r38x-perimetre-realisable.md"
         }
       ]
     },
@@ -652,13 +700,20 @@
       "references": [
         "documentation/r32o-profil-ascension.md",
         "documentation/r32o1-seuils-analyse-pentes.md",
-        "documentation/r33a-stabilite-pente-gel-terrain.md"
+        "documentation/r33a-stabilite-pente-gel-terrain.md",
+        "documentation/r38x-perimetre-realisable.md"
       ],
       "software": "BANC-OK pour règles descriptives; sources non qualifiées",
       "android": "Non documenté pour l'assemblage actuel",
       "terrain": "NON VALIDÉ — cible réelle",
-      "integration": "NON QUALIFIÉ — D63",
-      "next": "Retenir huit classes, objectif/phase, plafond mécanique et silence si incertain."
+      "integration": "REPORTE — cible selon pente et Ascension uniquement avec source qualifiée D63; huit classes d’analyse conservées.",
+      "next": "Pas de cible en roue libre, sans fraîcheur ou pente inconnue. Ne pas bloquer navigation/coach après sortie.",
+      "updates": [
+        {
+          "reason": "D78/R38X : décision de périmètre, pas une validation physique. Pas de cible en roue libre, sans fraîcheur ou pente inconnue. Ne pas bloquer navigation/coach après sortie.",
+          "reference": "documentation/r38x-perimetre-realisable.md"
+        }
+      ]
     },
     {
       "id": "VOC-01",
@@ -804,13 +859,14 @@
         "documentation/r29a5-test-multi-controles.md",
         "documentation/vigilance-apres-R28W.md",
         "documentation/r32j-protocole-terrain-integre.md",
-        "documentation/r38v-protocole-vendredi-observation.md"
+        "documentation/r38v-protocole-vendredi-observation.md",
+        "documentation/r38x-perimetre-realisable.md"
       ],
       "software": "BANC-OK — scénario long simulé; pas une autonomie mesurée",
       "android": "Maintien écran à confirmer sur version intégrée",
       "terrain": "PARTIEL — relevés batterie; endurance non validée",
       "integration": "À INTÉGRER — énergie et stabilité",
-      "next": "Écran allumé prioritaire, aucune durée ou coupure forcée. R38V : intégrer au protocole vendredi uniquement si réception exacte vérifiée; sinon R38U et non observé. R38V : candidat publié et cache Chrome distant vérifié; preuve matérielle distincte, R38U maintenu.",
+      "next": "D78 : priorité écran allumé premier plan, mesures autonomie lors des sorties prévues, pas de garantie continue en arrière-plan ni achat/changement natif décidé.",
       "updates": [
         {
           "reason": "R38V : protocole de sortie unique et ajout candidat vitesse GPS/mouvement opt-in; tests logiciel ciblés, réception physique à venir.",
@@ -819,6 +875,10 @@
         {
           "reason": "R38V : 35/35 Node, 10 Chromium (GPS/mouvement synthétiques), service Pages et 162 cache vérifiés; aucun matériel réel.",
           "reference": "documentation/r38v-protocole-vendredi-observation.md"
+        },
+        {
+          "reason": "D78/R38X : décision de périmètre, pas une validation physique. D78 : priorité écran allumé premier plan, mesures autonomie lors des sorties prévues, pas de garantie continue en arrière-plan ni achat/changement natif décidé.",
+          "reference": "documentation/r38x-perimetre-realisable.md"
         }
       ]
     },
@@ -829,13 +889,20 @@
       "references": [
         "history-progress/view.test.mjs",
         "coach-planning-context/view.test.mjs",
-        "coach-training-terrain/view.test.mjs"
+        "coach-training-terrain/view.test.mjs",
+        "documentation/r38x-perimetre-realisable.md"
       ],
       "software": "BANC — tests identifiés, portée à consolider",
       "android": "Non documenté pour ce registre initial",
       "terrain": "NON VALIDÉ — prescription réelle",
       "integration": "À RE-CARTOGRAPHIER — pas de prescription automatique",
-      "next": "Reprendre preuves historiques et geler critères."
+      "next": "D78 : coach personnalisé algorithmique, charge/forme/fatigue/récupération indicatives calibrées, prescription fine D38/D39 reportée jusqu’à validation, jamais puissance route inventée.",
+      "updates": [
+        {
+          "reason": "D78/R38X : décision de périmètre, pas une validation physique. D78 : coach personnalisé algorithmique, charge/forme/fatigue/récupération indicatives calibrées, prescription fine D38/D39 reportée jusqu’à validation, jamais puissance route inventée.",
+          "reference": "documentation/r38x-perimetre-realisable.md"
+        }
+      ]
     },
     {
       "id": "COA-02",
@@ -1793,6 +1860,19 @@
         "documentation/r38v-protocole-vendredi-observation.md"
       ],
       "next": "Transmettre lien test R38V et ressources facultatives; réception Android à l’arrêt lors de la disponibilité. Aucun guidage réel, ni cadence cible autorisés."
+    },
+    {
+      "event": "J-0061",
+      "decision": "D78-PERIMETRE-REALISABLE",
+      "date": "2026-12-23",
+      "stage": "DECIDE",
+      "origin": "Cycliste / R38X",
+      "summary": "Accord explicite D68 : adopter le scénario réalisable détaillé; abandonner les garanties/ambitions improbables Dura live intégral, pente instantanée universelle et consignes sans qualification, recalcul partout non préparé, mesure physique absente, continuité absolue PWA. Conserver la fonction coach, FIT, quatre modes, capteurs, GPS, navigation préparée, voix, sauvegarde; fonctions difficiles conditionnelles reportées. D78 prime sur les formulations antérieures incompatibles D77 première mission, pente universelle et autres garanties; aucune suppression des preuves ni autre fonction.",
+      "references": [
+        "documentation/r38x-perimetre-realisable.md",
+        "documentation/r38w-gel-protocole-vendredi.md"
+      ],
+      "next": "Ne plus investir dans les recherches abandonnées. Vendredi R38V gelé : passer directement capteurs habituels, inertie non requise, aucun guidage actif. Puis intégration par priorités D78, réédition complète des trois documents à clôture R38."
     }
   ]
 }

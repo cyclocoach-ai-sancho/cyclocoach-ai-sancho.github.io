@@ -1,16 +1,15 @@
 # CycloCoach AI — registre permanent des acquis
 
-Dernière mise à jour : 2026-12-23 · R38W · NON-ACTIVE
+Dernière mise à jour : 2026-12-23 · R38X · NON-ACTIVE
 
-Première cartographie fonctionnelle. Les preuves individuelles non relues ne sont pas déclarées validées. Toutes les réserves A27 restent ouvertes.
+R38X/D78 : périmètre réalisable adopté explicitement par le cycliste; obligations improbables abandonnées, preuves historiques intactes. Les fonctions conservées restent soumises aux preuves et toutes les réserves A27 restent ouvertes. Aucun statut actif.
 Index mécanique du dépôt de travail courant; références historiques ciblées R38F, catalogue historique complet à rapprocher par lots.
-Cartographier par sous-fonction les anciens modules et preuves terrain non reliés, sans rejouer les essais déjà probants. Vérifier tout résultat avant attribution.
+Priorité D78 : intégration FIT/sauvegarde, GPS/capteurs/voix/ergonomie, navigation préparée puis coach personnalisé; reprendre seulement les fonctions conditionnelles sur preuves crédibles. Pas de recherches actives Dura live ou pente universelle. Lire D78 avant les sources historiques.
 
 Références : [règles de reprise](../AGENTS.md) · [plan en cours](plan.json) · [index des preuves](INDEX.json) · [source canonique](acquis.json).
 
 ## Journal des décisions récentes
 
-- 2026-12-23 — J-0051 · IMPLEMENTE — Main 23d8e1d1208303401b10b02f395f007768193c18 : 26 additions, 0 modification/suppression, manifeste identique relu; aucun fichier privé. GitHub Pages effectif non attesté. Suite : Vérifier service Pages, réception Android à l’arrêt au moment opportun, aucune livraison intermédiaire ni activation. ([documentation/r38u-ouverture-test-dedie.md](../documentation/r38u-ouverture-test-dedie.md) ; [supplement/r38u-public-browser.mjs](../supplement/r38u-public-browser.mjs))
 - 2026-12-23 — J-0052 · VALIDE — Chrome distant : URL HTTPS canonique R38U ouverte, préparation effective et 160 ressources vérifiées, CONSENTEMENT affiché, deux cases non cochées et entrée désactivée. Arrêt avant journal, aucun Android physique ni capteur. Suite : Préparer le protocole de réception et le choix des scénarios pour vendredi; aucune manipulation utilisateur maintenant, guidage réel non autorisé. ([documentation/r38u-ouverture-test-dedie.md](../documentation/r38u-ouverture-test-dedie.md))
 - 2026-12-23 — J-0053 · DECIDE — Optimiser la sortie unique vendredi sans réutiliser les essais physiques déjà prouvés : vitesse GPS fraîche et observation inertielle facultative en plus si version exacte reçue; R38U préservé en repli. Suite : Raccorder R38A au seul START durable, sans second GPS/BLE ni pente. ([documentation/r38v-protocole-vendredi-observation.md](../documentation/r38v-protocole-vendredi-observation.md) ; [native-activity/r38v/field-observation.test.mjs](../native-activity/r38v/field-observation.test.mjs) ; [native-activity/banc-r38v/motion-integration.test.mjs](../native-activity/banc-r38v/motion-integration.test.mjs) ; [supplement/r38v-public-browser.mjs](../supplement/r38v-public-browser.mjs) ; [.github/workflows/r38v-browser-reception.yml](../.github/workflows/r38v-browser-reception.yml))
 - 2026-12-23 — J-0054 · IMPLEMENTE — R38V distinct : affichage GPS à 2 s, sidecar DeviceMotion opt-in, un seul START, arrêt indépendant à pause/interruption/masquage et option fichier privé après STOP, garde et journal inchangés, cache 162 ressources. Protocole avant/pendant/après et critères par domaine. Suite : Exécuter contrôle ciblé et workflow Chromium synthétique. ([documentation/r38v-protocole-vendredi-observation.md](../documentation/r38v-protocole-vendredi-observation.md) ; [native-activity/r38v/field-observation.test.mjs](../native-activity/r38v/field-observation.test.mjs) ; [native-activity/banc-r38v/motion-integration.test.mjs](../native-activity/banc-r38v/motion-integration.test.mjs) ; [supplement/r38v-public-browser.mjs](../supplement/r38v-public-browser.mjs) ; [.github/workflows/r38v-browser-reception.yml](../.github/workflows/r38v-browser-reception.yml))
@@ -20,6 +19,7 @@ Références : [règles de reprise](../AGENTS.md) · [plan en cours](plan.json) 
 - 2026-12-23 — J-0058 · VALIDE — Chrome distant : R38V HTTPS publique ouverte, 162 ressources vérifiées, CONSENTEMENT avant accès au journal ; cases non cochées, entrée désactivée. Ni matériel Android ni guidage réel. Suite : Retenir R38V candidat pour réception Android à l’arrêt vendredi, R38U en repli; préparer les ressources privées et limites avant toute demande utilisateur. ([documentation/r38v-protocole-vendredi-observation.md](../documentation/r38v-protocole-vendredi-observation.md) ; [supplement/r38v-public-browser.mjs](../supplement/r38v-public-browser.mjs))
 - 2026-12-23 — J-0059 · DECIDE — Demande explicite du cycliste : regrouper les deux dernières opérations avant le lien, économiser le quota, aucun essai redondant. Geler R38V plutôt que produire une autre version. Suite : Vérifier pin, ressources privées et protocole regroupé. ([documentation/r38w-gel-protocole-vendredi.md](../documentation/r38w-gel-protocole-vendredi.md) ; [documentation/r38v-protocole-vendredi-observation.md](../documentation/r38v-protocole-vendredi-observation.md))
 - 2026-12-23 — J-0060 · VALIDE — Manifest R38V relu main identique au local; original Antoine version 2 retrouvée et empreinte locale identique R38N; GPX et étude STOP 416 points concordants, recette relue, copies privées Library sauvegardées. CI et réception Chrome R38V réutilisées, aucun nouveau test physique. Suite : Transmettre lien test R38V et ressources facultatives; réception Android à l’arrêt lors de la disponibilité. Aucun guidage réel, ni cadence cible autorisés. ([documentation/r38w-gel-protocole-vendredi.md](../documentation/r38w-gel-protocole-vendredi.md) ; [documentation/r38v-protocole-vendredi-observation.md](../documentation/r38v-protocole-vendredi-observation.md))
+- 2026-12-23 — J-0061 · DECIDE — Accord explicite D68 : adopter le scénario réalisable détaillé; abandonner les garanties/ambitions improbables Dura live intégral, pente instantanée universelle et consignes sans qualification, recalcul partout non préparé, mesure physique absente, continuité absolue PWA. Conserver la fonction coach, FIT, quatre modes, capteurs, GPS, navigation préparée, voix, sauvegarde; fonctions difficiles conditionnelles reportées. D78 prime sur les formulations antérieures incompatibles D77 première mission, pente universelle et autres garanties; aucune suppression des preuves ni autre fonction. Suite : Ne plus investir dans les recherches abandonnées. Vendredi R38V gelé : passer directement capteurs habituels, inertie non requise, aucun guidage actif. Puis intégration par priorités D78, réédition complète des trois documents à clôture R38. ([documentation/r38x-perimetre-realisable.md](../documentation/r38x-perimetre-realisable.md) ; [documentation/r38w-gel-protocole-vendredi.md](../documentation/r38w-gel-protocole-vendredi.md))
 
 Historique intégral conservé dans acquis.json. Les décisions, implémentations et validations ont des statuts distincts.
 
@@ -76,8 +76,8 @@ Sources historiques et résultats négatifs conservés. Une preuve simulée n’
 - Android à l’arrêt : Non documenté pour l'assemblage actuel
 - Terrain : NON VALIDÉ — aucune réception réelle du recalcul actif
 - Intégration : À INTÉGRER — restrictions et refus ambiguïtés
-- Suite : Observer écart naturel si survenu; ne jamais en provoquer.
-- Preuves : [h5d810/h6g3g6c31-tests.mjs](https://github.com/sancho-svg/cyclocoach-test/blob/c0c46fa4a9dd3cc8498b24d885c6a62827173ea0/h5d810/h6g3g6c31-tests.mjs) ; [h5d810/h6g3g6c453-tests.mjs](https://github.com/sancho-svg/cyclocoach-test/blob/c0c46fa4a9dd3cc8498b24d885c6a62827173ea0/h5d810/h6g3g6c453-tests.mjs) ; [documentation/r32q-raccordement-v4.md](../documentation/r32q-raccordement-v4.md)
+- Suite : D78 : raccordement sur corridor admissible et uniquement après qualification; sinon signaler écart établi sans détour inventé.
+- Preuves : [h5d810/h6g3g6c31-tests.mjs](https://github.com/sancho-svg/cyclocoach-test/blob/c0c46fa4a9dd3cc8498b24d885c6a62827173ea0/h5d810/h6g3g6c31-tests.mjs) ; [h5d810/h6g3g6c453-tests.mjs](https://github.com/sancho-svg/cyclocoach-test/blob/c0c46fa4a9dd3cc8498b24d885c6a62827173ea0/h5d810/h6g3g6c453-tests.mjs) ; [documentation/r32q-raccordement-v4.md](../documentation/r32q-raccordement-v4.md) ; [documentation/r38x-perimetre-realisable.md](../documentation/r38x-perimetre-realisable.md)
 
 ## NAV-07 — Recalcul hors ligne et retour à la trace (A27-07)
 
@@ -85,8 +85,8 @@ Sources historiques et résultats négatifs conservés. Une preuve simulée n’
 - Android à l’arrêt : Non documenté pour l'assemblage actuel
 - Terrain : NON VALIDÉ — raccordement réel
 - Intégration : À INTÉGRER — graphe local et transitions admissibles
-- Suite : Réutiliser les moteurs; si aucun écart naturel, NON OBSERVÉ.
-- Preuves : [h5d810/h6g3g6c32-tests.mjs](https://github.com/sancho-svg/cyclocoach-test/blob/c0c46fa4a9dd3cc8498b24d885c6a62827173ea0/h5d810/h6g3g6c32-tests.mjs) ; [h5d810/h6g3g6c453-tests.mjs](https://github.com/sancho-svg/cyclocoach-test/blob/c0c46fa4a9dd3cc8498b24d885c6a62827173ea0/h5d810/h6g3g6c453-tests.mjs) ; [documentation/r32q-raccordement-v4.md](../documentation/r32q-raccordement-v4.md) ; [documentation/r38f-reprise-acquis-guidage.md](../documentation/r38f-reprise-acquis-guidage.md)
+- Suite : D78 : recalcul hors connexion seulement dans zones préparées, reporté jusqu’à qualification; aucune garantie partout.
+- Preuves : [h5d810/h6g3g6c32-tests.mjs](https://github.com/sancho-svg/cyclocoach-test/blob/c0c46fa4a9dd3cc8498b24d885c6a62827173ea0/h5d810/h6g3g6c32-tests.mjs) ; [h5d810/h6g3g6c453-tests.mjs](https://github.com/sancho-svg/cyclocoach-test/blob/c0c46fa4a9dd3cc8498b24d885c6a62827173ea0/h5d810/h6g3g6c453-tests.mjs) ; [documentation/r32q-raccordement-v4.md](../documentation/r32q-raccordement-v4.md) ; [documentation/r38f-reprise-acquis-guidage.md](../documentation/r38f-reprise-acquis-guidage.md) ; [documentation/r38x-perimetre-realisable.md](../documentation/r38x-perimetre-realisable.md)
 
 ## NAV-08 — Quatre configurations et parcours généré / importé (A27-06)
 
@@ -103,8 +103,8 @@ Sources historiques et résultats négatifs conservés. Une preuve simulée n’
 - Android à l’arrêt : Non documenté
 - Terrain : NON VALIDÉ — couverture réelle et manœuvres
 - Intégration : PARTIEL — R38R certificat descriptif : toutes géométries de voies membres des six relations conservées, aucune arête membre dans graphe/trace. Aucune résolution réglementaire, R38H toujours refusé.
-- Suite : Conserver restrictions et source; utiliser preuves pour évaluer portée du verrou, jamais pour relabelliser comme résolu.
-- Preuves : [documentation/r29m-profil-routier-v4.md](../documentation/r29m-profil-routier-v4.md) ; [documentation/r29g-restrictions-transitions-source.md](../documentation/r29g-restrictions-transitions-source.md) ; [documentation/r32q-raccordement-v4.md](../documentation/r32q-raccordement-v4.md) ; [documentation/r38h-reprise-manoeuvres-v4.md](../documentation/r38h-reprise-manoeuvres-v4.md) ; [documentation/r38i-prevol-interface.md](../documentation/r38i-prevol-interface.md) ; [documentation/r38l-source-v4-reelle.md](../documentation/r38l-source-v4-reelle.md) ; [documentation/r38p-departure-declared.md](../documentation/r38p-departure-declared.md) ; [documentation/r38q-restriction-quarantine.md](../documentation/r38q-restriction-quarantine.md) ; [documentation/r38r-manoeuvres-quarantine-study.md](../documentation/r38r-manoeuvres-quarantine-study.md)
+- Suite : D78 : respecter restrictions et surfaces, extension progressive par zones préparées. Pas de couverture nationale présumée.
+- Preuves : [documentation/r29m-profil-routier-v4.md](../documentation/r29m-profil-routier-v4.md) ; [documentation/r29g-restrictions-transitions-source.md](../documentation/r29g-restrictions-transitions-source.md) ; [documentation/r32q-raccordement-v4.md](../documentation/r32q-raccordement-v4.md) ; [documentation/r38h-reprise-manoeuvres-v4.md](../documentation/r38h-reprise-manoeuvres-v4.md) ; [documentation/r38i-prevol-interface.md](../documentation/r38i-prevol-interface.md) ; [documentation/r38l-source-v4-reelle.md](../documentation/r38l-source-v4-reelle.md) ; [documentation/r38p-departure-declared.md](../documentation/r38p-departure-declared.md) ; [documentation/r38q-restriction-quarantine.md](../documentation/r38q-restriction-quarantine.md) ; [documentation/r38r-manoeuvres-quarantine-study.md](../documentation/r38r-manoeuvres-quarantine-study.md) ; [documentation/r38x-perimetre-realisable.md](../documentation/r38x-perimetre-realisable.md)
 
 ## MAP-02 — Génération de boucles et carte préparée (A27-02)
 
@@ -112,8 +112,8 @@ Sources historiques et résultats négatifs conservés. Une preuve simulée n’
 - Android à l’arrêt : Préparation de boucle déclarée, cache vérifié
 - Terrain : PARTIEL — R29A5 trajet choisi non suivi
 - Intégration : PARTIEL — R38Q six nouvelles boucles de départ sur graphe réduit; seule une enveloppe entièrement couverte (8,118 km, 3 restrictions non résolues). Aucun guidage autorisé.
-- Suite : Vérifier une solution admissible et réception GPS à l’arrêt; observation enrichie si refus maintenu.
-- Preuves : [documentation/r29o-boucles-v4.md](../documentation/r29o-boucles-v4.md) ; [documentation/r29r-recherche-boucles-depart-v4.md](../documentation/r29r-recherche-boucles-depart-v4.md) ; [documentation/r29a5-test-multi-controles.md](../documentation/r29a5-test-multi-controles.md) ; [documentation/r38l-source-v4-reelle.md](../documentation/r38l-source-v4-reelle.md) ; [documentation/r38p-departure-declared.md](../documentation/r38p-departure-declared.md) ; [documentation/r38q-restriction-quarantine.md](../documentation/r38q-restriction-quarantine.md)
+- Suite : D78 : conserver production de parcours et comparaison dans les zones préparées; refuser les parcours non fiables.
+- Preuves : [documentation/r29o-boucles-v4.md](../documentation/r29o-boucles-v4.md) ; [documentation/r29r-recherche-boucles-depart-v4.md](../documentation/r29r-recherche-boucles-depart-v4.md) ; [documentation/r29a5-test-multi-controles.md](../documentation/r29a5-test-multi-controles.md) ; [documentation/r38l-source-v4-reelle.md](../documentation/r38l-source-v4-reelle.md) ; [documentation/r38p-departure-declared.md](../documentation/r38p-departure-declared.md) ; [documentation/r38q-restriction-quarantine.md](../documentation/r38q-restriction-quarantine.md) ; [documentation/r38x-perimetre-realisable.md](../documentation/r38x-perimetre-realisable.md)
 
 ## BLE-01 — FC directe Polar, mesure fraîche et affichage (A27-07)
 
@@ -138,18 +138,18 @@ Sources historiques et résultats négatifs conservés. Une preuve simulée n’
 - Logiciel : BANC-OK — diagnostic passif
 - Android à l’arrêt : OBSERVÉ — GATT, trois abonnements, 2 notifications /45 s
 - Terrain : NON OBSERVÉ — pas de lien expérimental en circulation
-- Intégration : NON QUALIFIÉ — métadonnées seulement
-- Suite : Banc candidat R38K assemblé avec une source et un verrou; réception Android à l’arrêt à vérifier. Aucun flux sportif Dura validé.
-- Preuves : [documentation/r34-dura-physical-test.md](../documentation/r34-dura-physical-test.md) ; [documentation/r34-dura-passive-listener.md](../documentation/r34-dura-passive-listener.md) ; [documentation/r38e-preparation-dura-repli-guide.md](../documentation/r38e-preparation-dura-repli-guide.md) ; [documentation/r38i-prevol-interface.md](../documentation/r38i-prevol-interface.md) ; [documentation/r38j-raccord-prevol-audio.md](../documentation/r38j-raccord-prevol-audio.md) ; [documentation/r38k-banc-candidat-local.md](../documentation/r38k-banc-candidat-local.md)
+- Intégration : ABANDONNE — exploration Bluetooth Dura live hors périmètre actif D78; transport historique seulement.
+- Suite : Vendredi ignorer le diagnostic Dura. Dura indépendant; aucune nouvelle écoute ou relance.
+- Preuves : [documentation/r34-dura-physical-test.md](../documentation/r34-dura-physical-test.md) ; [documentation/r34-dura-passive-listener.md](../documentation/r34-dura-passive-listener.md) ; [documentation/r38e-preparation-dura-repli-guide.md](../documentation/r38e-preparation-dura-repli-guide.md) ; [documentation/r38i-prevol-interface.md](../documentation/r38i-prevol-interface.md) ; [documentation/r38j-raccord-prevol-audio.md](../documentation/r38j-raccord-prevol-audio.md) ; [documentation/r38k-banc-candidat-local.md](../documentation/r38k-banc-candidat-local.md) ; [documentation/r38x-perimetre-realisable.md](../documentation/r38x-perimetre-realisable.md)
 
 ## DUR-02 — Télémétrie de tous champs écran Dura, live (D77)
 
 - Logiciel : BANC-OK — fournisseurs fictifs; données Dura réelles absentes
 - Android à l’arrêt : ÉCHEC PARTIEL — aucun champ sportif décodé ou qualifié
 - Terrain : NON VALIDÉ
-- Intégration : NON QUALIFIÉ
-- Suite : Interface documentée et consentement nécessaires; préserver repli direct.
-- Preuves : [documentation/r34-dura-protocol-request.md](../documentation/r34-dura-protocol-request.md) ; [documentation/r35-live-data-plan.md](../documentation/r35-live-data-plan.md) ; [documentation/r35-common-consumer-study.md](../documentation/r35-common-consumer-study.md)
+- Intégration : ABANDONNE — obligation de retransmission live intégrale retirée par accord explicite D68/D78.
+- Suite : Capteurs directs et GPS téléphone; aucune intégration Dura live sans nouvelle décision explicite sur interface autorisée. FIT original après sortie reste D77.
+- Preuves : [documentation/r34-dura-protocol-request.md](../documentation/r34-dura-protocol-request.md) ; [documentation/r35-live-data-plan.md](../documentation/r35-live-data-plan.md) ; [documentation/r35-common-consumer-study.md](../documentation/r35-common-consumer-study.md) ; [documentation/r38x-perimetre-realisable.md](../documentation/r38x-perimetre-realisable.md)
 
 ## FIT-01 — Analyse FIT originale après sortie, 12 rubriques (A27-04)
 
@@ -175,26 +175,26 @@ Sources historiques et résultats négatifs conservés. Une preuve simulée n’
 - Android à l’arrêt : Non documenté pour une qualification physique
 - Terrain : NON QUALIFIÉ — aucune pente de référence vérifiée
 - Intégration : NON QUALIFIÉ — D63
-- Suite : Réutiliser profils; ne pas autoriser cadence sur pente incertaine.
-- Preuves : [documentation/r36c-sequential-profile-study.md](../documentation/r36c-sequential-profile-study.md) ; [documentation/r37-recorded-profile-and-static-study.md](../documentation/r37-recorded-profile-and-static-study.md) ; [documentation/r35-route-profile-readiness.md](../documentation/r35-route-profile-readiness.md)
+- Suite : D78 : conserver profils/analyses descriptifs et portions qualifiées; pas de recherche de couverture instantanée universelle.
+- Preuves : [documentation/r36c-sequential-profile-study.md](../documentation/r36c-sequential-profile-study.md) ; [documentation/r37-recorded-profile-and-static-study.md](../documentation/r37-recorded-profile-and-static-study.md) ; [documentation/r35-route-profile-readiness.md](../documentation/r35-route-profile-readiness.md) ; [documentation/r38x-perimetre-realisable.md](../documentation/r38x-perimetre-realisable.md)
 
 ## SLP-02 — Pente instantanée / inertielle et étalonnage statique (A27-01)
 
 - Logiciel : PARTIEL — filtres et protocoles fictifs; latence/couverture insuffisantes
 - Android à l’arrêt : Non qualifié — aucune mesure de référence complète
 - Terrain : NON VALIDÉ — 24 sites/144 lectures et dynamique
-- Intégration : NON QUALIFIÉ — D63
-- Suite : Pas de nouvelle sortie imposée, qualification physique avant consigne. R38V : intégrer au protocole vendredi uniquement si réception exacte vérifiée; sinon R38U et non observé. R38V : candidat publié et cache Chrome distant vérifié; preuve matérielle distincte, R38U maintenu. R38W : lien unique R38V retenu, fichiers privés facultatifs, réception réelle à l’arrêt avant START.
-- Preuves : [documentation/r31f-protocoles-terrain.md](../documentation/r31f-protocoles-terrain.md) ; [documentation/r33k-sensibilite-latence-pente.md](../documentation/r33k-sensibilite-latence-pente.md) ; [documentation/r37-static-capture-and-reference-study.md](../documentation/r37-static-capture-and-reference-study.md) ; [documentation/r38a-preparation-terrain.md](../documentation/r38a-preparation-terrain.md) ; [documentation/r38v-protocole-vendredi-observation.md](../documentation/r38v-protocole-vendredi-observation.md) ; [documentation/r38w-gel-protocole-vendredi.md](../documentation/r38w-gel-protocole-vendredi.md)
+- Intégration : ABANDONNE — obligation universelle; inertie physique non qualifiée, chantier actif suspendu D78.
+- Suite : Aucune mesure physique imposée; option inertielle R38V non nécessaire, désactivée par défaut. Réouverture sur preuve et accord spécifique uniquement.
+- Preuves : [documentation/r31f-protocoles-terrain.md](../documentation/r31f-protocoles-terrain.md) ; [documentation/r33k-sensibilite-latence-pente.md](../documentation/r33k-sensibilite-latence-pente.md) ; [documentation/r37-static-capture-and-reference-study.md](../documentation/r37-static-capture-and-reference-study.md) ; [documentation/r38a-preparation-terrain.md](../documentation/r38a-preparation-terrain.md) ; [documentation/r38v-protocole-vendredi-observation.md](../documentation/r38v-protocole-vendredi-observation.md) ; [documentation/r38w-gel-protocole-vendredi.md](../documentation/r38w-gel-protocole-vendredi.md) ; [documentation/r38x-perimetre-realisable.md](../documentation/r38x-perimetre-realisable.md)
 
 ## SLP-03 — Huit classes, mode ascension et cadence conditionnée (A27-01)
 
 - Logiciel : BANC-OK pour règles descriptives; sources non qualifiées
 - Android à l’arrêt : Non documenté pour l'assemblage actuel
 - Terrain : NON VALIDÉ — cible réelle
-- Intégration : NON QUALIFIÉ — D63
-- Suite : Retenir huit classes, objectif/phase, plafond mécanique et silence si incertain.
-- Preuves : [documentation/r32o-profil-ascension.md](../documentation/r32o-profil-ascension.md) ; [documentation/r32o1-seuils-analyse-pentes.md](../documentation/r32o1-seuils-analyse-pentes.md) ; [documentation/r33a-stabilite-pente-gel-terrain.md](../documentation/r33a-stabilite-pente-gel-terrain.md)
+- Intégration : REPORTE — cible selon pente et Ascension uniquement avec source qualifiée D63; huit classes d’analyse conservées.
+- Suite : Pas de cible en roue libre, sans fraîcheur ou pente inconnue. Ne pas bloquer navigation/coach après sortie.
+- Preuves : [documentation/r32o-profil-ascension.md](../documentation/r32o-profil-ascension.md) ; [documentation/r32o1-seuils-analyse-pentes.md](../documentation/r32o1-seuils-analyse-pentes.md) ; [documentation/r33a-stabilite-pente-gel-terrain.md](../documentation/r33a-stabilite-pente-gel-terrain.md) ; [documentation/r38x-perimetre-realisable.md](../documentation/r38x-perimetre-realisable.md)
 
 ## VOC-01 — Rappel hydratation, voix locale, priorité, bip (A27-07)
 
@@ -220,8 +220,8 @@ Sources historiques et résultats négatifs conservés. Une preuve simulée n’
 - Android à l’arrêt : Maintien écran à confirmer sur version intégrée
 - Terrain : PARTIEL — relevés batterie; endurance non validée
 - Intégration : À INTÉGRER — énergie et stabilité
-- Suite : Écran allumé prioritaire, aucune durée ou coupure forcée. R38V : intégrer au protocole vendredi uniquement si réception exacte vérifiée; sinon R38U et non observé. R38V : candidat publié et cache Chrome distant vérifié; preuve matérielle distincte, R38U maintenu.
-- Preuves : [documentation/r29a5-test-multi-controles.md](../documentation/r29a5-test-multi-controles.md) ; [documentation/vigilance-apres-R28W.md](../documentation/vigilance-apres-R28W.md) ; [documentation/r32j-protocole-terrain-integre.md](../documentation/r32j-protocole-terrain-integre.md) ; [documentation/r38v-protocole-vendredi-observation.md](../documentation/r38v-protocole-vendredi-observation.md)
+- Suite : D78 : priorité écran allumé premier plan, mesures autonomie lors des sorties prévues, pas de garantie continue en arrière-plan ni achat/changement natif décidé.
+- Preuves : [documentation/r29a5-test-multi-controles.md](../documentation/r29a5-test-multi-controles.md) ; [documentation/vigilance-apres-R28W.md](../documentation/vigilance-apres-R28W.md) ; [documentation/r32j-protocole-terrain-integre.md](../documentation/r32j-protocole-terrain-integre.md) ; [documentation/r38v-protocole-vendredi-observation.md](../documentation/r38v-protocole-vendredi-observation.md) ; [documentation/r38x-perimetre-realisable.md](../documentation/r38x-perimetre-realisable.md)
 
 ## COA-01 — Personnalisation, charge, forme, fatigue, récupération (A27-04)
 
@@ -229,8 +229,8 @@ Sources historiques et résultats négatifs conservés. Une preuve simulée n’
 - Android à l’arrêt : Non documenté pour ce registre initial
 - Terrain : NON VALIDÉ — prescription réelle
 - Intégration : À RE-CARTOGRAPHIER — pas de prescription automatique
-- Suite : Reprendre preuves historiques et geler critères.
-- Preuves : [history-progress/view.test.mjs](../history-progress/view.test.mjs) ; [coach-planning-context/view.test.mjs](../coach-planning-context/view.test.mjs) ; [coach-training-terrain/view.test.mjs](../coach-training-terrain/view.test.mjs)
+- Suite : D78 : coach personnalisé algorithmique, charge/forme/fatigue/récupération indicatives calibrées, prescription fine D38/D39 reportée jusqu’à validation, jamais puissance route inventée.
+- Preuves : [history-progress/view.test.mjs](../history-progress/view.test.mjs) ; [coach-planning-context/view.test.mjs](../coach-planning-context/view.test.mjs) ; [coach-training-terrain/view.test.mjs](../coach-training-terrain/view.test.mjs) ; [documentation/r38x-perimetre-realisable.md](../documentation/r38x-perimetre-realisable.md)
 
 ## COA-02 — Mémoire et diversité des propositions (A27-03)
 
