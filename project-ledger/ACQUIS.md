@@ -1,6 +1,6 @@
 # CycloCoach AI — registre permanent des acquis
 
-Dernière mise à jour : 2026-12-23 · R38H · NON-ACTIVE
+Dernière mise à jour : 2026-12-23 · R38I · NON-ACTIVE
 
 Première cartographie fonctionnelle. Les preuves individuelles non relues ne sont pas déclarées validées. Toutes les réserves A27 restent ouvertes.
 Index mécanique du dépôt de travail courant; références historiques ciblées R38F, catalogue historique complet à rapprocher par lots.
@@ -16,6 +16,10 @@ Références : [règles de reprise](../AGENTS.md) · [plan en cours](plan.json) 
 - 2026-12-23 — J-0004 · DECIDE — Réutiliser le moteur de manœuvres C45 avec le chaînage exact V4 R32Q plutôt que refaire le guidage ou inventer des directions sur la carte filtrée R29A5. Suite : Adapter la lecture des données et séparer les deux chaînages. ([documentation/r38f-reprise-acquis-guidage.md](../documentation/r38f-reprise-acquis-guidage.md) ; [documentation/r38h-reprise-manoeuvres-v4.md](../documentation/r38h-reprise-manoeuvres-v4.md))
 - 2026-12-23 — J-0005 · IMPLEMENTE — Adaptateur d’étude C45/V4 relié au contrôle de route R32Q; aucun ordre de navigation ni voix active. Suite : Vérification réelle de la source préparée, puis intégration écran/audio. ([coach-route-forecast/session/r38/directional-candidates.mjs](../coach-route-forecast/session/r38/directional-candidates.mjs) ; [documentation/r38h-reprise-manoeuvres-v4.md](../documentation/r38h-reprise-manoeuvres-v4.md))
 - 2026-12-23 — J-0006 · VALIDE — 6/6 contrôles synthétiques ciblés réussis. Pas de validation du parcours réel ni de préparation terrain. Suite : Ne pas rejouer le même banc sauf régression ou changement. ([coach-route-forecast/session/r38/directional-candidates.test.mjs](../coach-route-forecast/session/r38/directional-candidates.test.mjs) ; [documentation/r38h-reprise-manoeuvres-v4.md](../documentation/r38h-reprise-manoeuvres-v4.md))
+- 2026-12-23 — J-0007 · DECIDE — Réutiliser les paquets V4 attestés; octets non retrouvés dans les copies ouvertes. Ne pas substituer une carte filtrée ni conclure à l’absence des acquis. Pas de nouveau téléchargement. Suite : Récupérer la source complète ou reconstruire avec preuve distincte; ne pas autoriser de manœuvre sans liaison exacte. ([documentation/r38i-prevol-interface.md](../documentation/r38i-prevol-interface.md))
+- 2026-12-23 — J-0008 · DECIDE — Réutiliser R38E dans un écran à une action principale et confirmations à l’arrêt, interruption séparée; aucun accès matériel automatique. Suite : Raccorder la vue à la machine existante. ([documentation/r38i-prevol-interface.md](../documentation/r38i-prevol-interface.md))
+- 2026-12-23 — J-0009 · IMPLEMENTE — Composant DOM prévol facultatif Dura/repli capteurs créé; attente de terminaison attestée, mesures absentes explicitement indisponibles. Suite : Raccorder aux adaptateurs matériels et à l’écran roulant. ([native-activity/r38/preflight-view.mjs](../native-activity/r38/preflight-view.mjs) ; [documentation/r38i-prevol-interface.md](../documentation/r38i-prevol-interface.md))
+- 2026-12-23 — J-0010 · VALIDE — 5/5 tests ciblés du composant réussis avec harnais DOM simulé; aucun test Android, aucune connexion matérielle ni autorisation de sortie. Suite : Ne pas répéter sans delta; intégration matérielle à vérifier. ([native-activity/r38/preflight-view.test.mjs](../native-activity/r38/preflight-view.test.mjs) ; [documentation/r38i-prevol-interface.md](../documentation/r38i-prevol-interface.md))
 
 Historique intégral conservé dans acquis.json. Les décisions, implémentations et validations ont des statuts distincts.
 
@@ -54,8 +58,8 @@ Sources historiques et résultats négatifs conservés. Une preuve simulée n’
 - Android à l’arrêt : Non documenté pour l'assemblage actuel
 - Terrain : NON VALIDÉ — instruction réelle non qualifiée
 - Intégration : PARTIEL — adaptateur C45/V4 R38H testé sur fixtures; raccord écran, GPS et preuve du parcours réel restent à faire
-- Suite : Vérifier sur source réelle liée, référence indépendante, puis progression et visibilité. Aucun ordre en cas incertain.
-- Preuves : [h5d810/h6g3g6c28-tests.mjs](https://github.com/sancho-svg/cyclocoach-test/blob/c0c46fa4a9dd3cc8498b24d885c6a62827173ea0/h5d810/h6g3g6c28-tests.mjs) ; [h5d810/h6g3g6c453-tests.mjs](https://github.com/sancho-svg/cyclocoach-test/blob/c0c46fa4a9dd3cc8498b24d885c6a62827173ea0/h5d810/h6g3g6c453-tests.mjs) ; [documentation/r38f-reprise-acquis-guidage.md](../documentation/r38f-reprise-acquis-guidage.md) ; [documentation/r32n-navigation-observation.md](../documentation/r32n-navigation-observation.md) ; [documentation/r38h-reprise-manoeuvres-v4.md](../documentation/r38h-reprise-manoeuvres-v4.md)
+- Suite : Récupérer ou reconstruire avec preuve les paquets V4 et lier le parcours exact; octets non retrouvés dans les copies ouvertes R38I, sans invalider R29/R38H.
+- Preuves : [h5d810/h6g3g6c28-tests.mjs](https://github.com/sancho-svg/cyclocoach-test/blob/c0c46fa4a9dd3cc8498b24d885c6a62827173ea0/h5d810/h6g3g6c28-tests.mjs) ; [h5d810/h6g3g6c453-tests.mjs](https://github.com/sancho-svg/cyclocoach-test/blob/c0c46fa4a9dd3cc8498b24d885c6a62827173ea0/h5d810/h6g3g6c453-tests.mjs) ; [documentation/r38f-reprise-acquis-guidage.md](../documentation/r38f-reprise-acquis-guidage.md) ; [documentation/r32n-navigation-observation.md](../documentation/r32n-navigation-observation.md) ; [documentation/r38h-reprise-manoeuvres-v4.md](../documentation/r38h-reprise-manoeuvres-v4.md) ; [documentation/r38i-prevol-interface.md](../documentation/r38i-prevol-interface.md)
 
 ## NAV-05 — Guidage sans Internet (A27-07)
 
@@ -99,8 +103,8 @@ Sources historiques et résultats négatifs conservés. Une preuve simulée n’
 - Android à l’arrêt : Non documenté
 - Terrain : NON VALIDÉ — couverture réelle et manœuvres
 - Intégration : PARTIEL — adaptateur C45/V4 R38H testé sur fixtures; raccord écran, GPS et preuve du parcours réel restent à faire
-- Suite : Évaluer couverture, exclusions, restrictions sans présumer réseau national complet.
-- Preuves : [documentation/r29m-profil-routier-v4.md](../documentation/r29m-profil-routier-v4.md) ; [documentation/r29g-restrictions-transitions-source.md](../documentation/r29g-restrictions-transitions-source.md) ; [documentation/r32q-raccordement-v4.md](../documentation/r32q-raccordement-v4.md) ; [documentation/r38h-reprise-manoeuvres-v4.md](../documentation/r38h-reprise-manoeuvres-v4.md)
+- Suite : Récupérer ou reconstruire avec preuve les paquets V4 et lier le parcours exact; octets non retrouvés dans les copies ouvertes R38I, sans invalider R29/R38H.
+- Preuves : [documentation/r29m-profil-routier-v4.md](../documentation/r29m-profil-routier-v4.md) ; [documentation/r29g-restrictions-transitions-source.md](../documentation/r29g-restrictions-transitions-source.md) ; [documentation/r32q-raccordement-v4.md](../documentation/r32q-raccordement-v4.md) ; [documentation/r38h-reprise-manoeuvres-v4.md](../documentation/r38h-reprise-manoeuvres-v4.md) ; [documentation/r38i-prevol-interface.md](../documentation/r38i-prevol-interface.md)
 
 ## MAP-02 — Génération de boucles et carte préparée (A27-02)
 
@@ -135,8 +139,8 @@ Sources historiques et résultats négatifs conservés. Une preuve simulée n’
 - Android à l’arrêt : OBSERVÉ — GATT, trois abonnements, 2 notifications /45 s
 - Terrain : NON OBSERVÉ — pas de lien expérimental en circulation
 - Intégration : NON QUALIFIÉ — métadonnées seulement
-- Suite : Ne pas répéter écoute identique; réponse officielle attendue.
-- Preuves : [documentation/r34-dura-physical-test.md](../documentation/r34-dura-physical-test.md) ; [documentation/r34-dura-passive-listener.md](../documentation/r34-dura-passive-listener.md) ; [documentation/r38e-preparation-dura-repli-guide.md](../documentation/r38e-preparation-dura-repli-guide.md)
+- Suite : Raccorder le composant de prévol réel aux adaptateurs matériels; réception à l’arrêt et intégration au banc exact. Pas de nouvelle écoute identique.
+- Preuves : [documentation/r34-dura-physical-test.md](../documentation/r34-dura-physical-test.md) ; [documentation/r34-dura-passive-listener.md](../documentation/r34-dura-passive-listener.md) ; [documentation/r38e-preparation-dura-repli-guide.md](../documentation/r38e-preparation-dura-repli-guide.md) ; [documentation/r38i-prevol-interface.md](../documentation/r38i-prevol-interface.md)
 
 ## DUR-02 — Télémétrie de tous champs écran Dura, live (D77)
 
@@ -206,9 +210,9 @@ Sources historiques et résultats négatifs conservés. Une preuve simulée n’
 - Logiciel : BANC-OK — scénarios et machine d'états
 - Android à l’arrêt : PARTIEL — anciennes difficultés bouton/écran déclarées
 - Terrain : PARTIEL — lisibilité et présence capteurs à revoir
-- Intégration : À INTÉGRER — ergonomie du banc unique
-- Suite : Un bouton principal, stop séparé, fort contraste, aucun geste roulant.
-- Preuves : [documentation/r32l-cartographie-integree.md](../documentation/r32l-cartographie-integree.md) ; [documentation/r32c-qualite-essais-terrain.md](../documentation/r32c-qualite-essais-terrain.md) ; [documentation/r38d-bip-visibilite-non-regression.md](../documentation/r38d-bip-visibilite-non-regression.md) ; [documentation/r38e-preparation-dura-repli-guide.md](../documentation/r38e-preparation-dura-repli-guide.md)
+- Intégration : PARTIEL — composant DOM prévol R38I, 5/5 contrôles simulés; assemblage matériel et écran roulant restent à faire.
+- Suite : Raccorder le composant de prévol réel aux adaptateurs matériels; réception à l’arrêt et intégration au banc exact. Pas de nouvelle écoute identique.
+- Preuves : [documentation/r32l-cartographie-integree.md](../documentation/r32l-cartographie-integree.md) ; [documentation/r32c-qualite-essais-terrain.md](../documentation/r32c-qualite-essais-terrain.md) ; [documentation/r38d-bip-visibilite-non-regression.md](../documentation/r38d-bip-visibilite-non-regression.md) ; [documentation/r38e-preparation-dura-repli-guide.md](../documentation/r38e-preparation-dura-repli-guide.md) ; [documentation/r38i-prevol-interface.md](../documentation/r38i-prevol-interface.md)
 
 ## UX-02 — Autonomie, longues sorties, maintien écran (A27-10)
 

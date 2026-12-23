@@ -2,14 +2,70 @@
   "scope": "R38 — préparation du prochain essai extérieur, sans activation",
   "status": "NON-ACTIVE",
   "items": [
-    {"ids":["NAV-01","NAV-02","NAV-03","NAV-04","NAV-05","NAV-06","NAV-07","NAV-08"],"decision":"INTEGRATE","delta":"Lier anciens moteurs historiques et nouveau banc au parcours réel préparé, cache exact, vérification des manœuvres, écran et priorité audio. Un seul mode réel choisi."},
-    {"ids":["MAP-01","MAP-02"],"decision":"INTEGRATE","delta":"Vérifier couverture et restrictions du trajet exact, pas de nouveau moteur de boucle."},
-    {"ids":["BLE-01","BLE-02","UX-01","UX-02","VOC-01"],"decision":"INTEGRATE","delta":"Un écran, une acquisition, bip puis voix, affichage permanent et prévol; vérifier le delta introduit à l'arrêt avant sortie."},
-    {"ids":["DUR-01"],"decision":"REUSE","delta":"Seulement écoute facultative R38E si situation nouvelle clairement attestée; aucun nouvel inventaire identique, aucune écoute roulante."},
-    {"ids":["DUR-02","SLP-01","SLP-02","SLP-03"],"decision":"BLOCKED","delta":"Télémétrie Dura sportive inconnue et pente non qualifiée; D63/D77. Observation non prescriptive uniquement, aucune dépendance du guidage à ce verrou."},
-    {"ids":["FIT-01","FIT-02","STO-01","STO-02"],"decision":"REUSE","delta":"Préserver le rapport et FIT après STOP; comparaison réelle; pas de réinstallation/restauration courante."}
+    {
+      "ids": [
+        "NAV-01",
+        "NAV-02",
+        "NAV-03",
+        "NAV-04",
+        "NAV-05",
+        "NAV-06",
+        "NAV-07",
+        "NAV-08"
+      ],
+      "decision": "INTEGRATE",
+      "delta": "Lier anciens moteurs historiques et nouveau banc au parcours réel préparé, cache exact, vérification des manœuvres, écran et priorité audio. Un seul mode réel choisi."
+    },
+    {
+      "ids": [
+        "MAP-01",
+        "MAP-02"
+      ],
+      "decision": "INTEGRATE",
+      "delta": "Acquis V4 R29N–T conservés; paquets bruts non obtenus R38I. Récupérer ou reconstruire avec preuve avant de lier le trajet exact; pas de nouveau moteur de boucle."
+    },
+    {
+      "ids": [
+        "BLE-01",
+        "BLE-02",
+        "UX-01",
+        "UX-02",
+        "VOC-01"
+      ],
+      "decision": "INTEGRATE",
+      "delta": "R38I prévol DOM testé (5/5); lier aux adaptateurs BLE existants, mesures permanentes et présentation du bip puis voix R38D; vérifier uniquement delta intégré à l’arrêt."
+    },
+    {
+      "ids": [
+        "DUR-01"
+      ],
+      "decision": "REUSE",
+      "delta": "Seulement écoute facultative R38E si situation nouvelle clairement attestée; aucun nouvel inventaire identique, aucune écoute roulante."
+    },
+    {
+      "ids": [
+        "DUR-02",
+        "SLP-01",
+        "SLP-02",
+        "SLP-03"
+      ],
+      "decision": "BLOCKED",
+      "delta": "Télémétrie Dura sportive inconnue et pente non qualifiée; D63/D77. Observation non prescriptive uniquement, aucune dépendance du guidage à ce verrou."
+    },
+    {
+      "ids": [
+        "FIT-01",
+        "FIT-02",
+        "STO-01",
+        "STO-02"
+      ],
+      "decision": "REUSE",
+      "delta": "Préserver le rapport et FIT après STOP; comparaison réelle; pas de réinstallation/restauration courante."
+    }
   ],
   "ready": false,
   "gate": "Banc intégré sur parcours exact; contrôles de guidage et cache; réception Android à l'arrêt; critères, version et preuve du delta. Aucun écart/coupure volontaire en circulation. Si échec, observation enrichie et noter le motif.",
-  "evidence": []
+  "evidence": [
+    "documentation/r38i-prevol-interface.md"
+  ]
 }

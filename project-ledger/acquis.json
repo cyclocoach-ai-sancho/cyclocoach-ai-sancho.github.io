@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "updated": "2026-12-23",
-  "module": "R38H",
+  "module": "R38I",
   "current_source": {
     "repo": "cyclocoach-ai-sancho/cyclocoach-ai-sancho.github.io",
     "reviewed": "ccf02fec03bfb15e3ed7f64528a2a6f9c966aff6",
@@ -76,17 +76,22 @@
         "old:h5d810/h6g3g6c453-tests.mjs",
         "documentation/r38f-reprise-acquis-guidage.md",
         "documentation/r32n-navigation-observation.md",
-        "documentation/r38h-reprise-manoeuvres-v4.md"
+        "documentation/r38h-reprise-manoeuvres-v4.md",
+        "documentation/r38i-prevol-interface.md"
       ],
       "software": "BANC-OK — intersection, précision et affichage logique",
       "android": "Non documenté pour l'assemblage actuel",
       "terrain": "NON VALIDÉ — instruction réelle non qualifiée",
       "integration": "PARTIEL — adaptateur C45/V4 R38H testé sur fixtures; raccord écran, GPS et preuve du parcours réel restent à faire",
-      "next": "Vérifier sur source réelle liée, référence indépendante, puis progression et visibilité. Aucun ordre en cas incertain.",
+      "next": "Récupérer ou reconstruire avec preuve les paquets V4 et lier le parcours exact; octets non retrouvés dans les copies ouvertes R38I, sans invalider R29/R38H.",
       "updates": [
         {
           "reason": "R38H : source V4 exacte et ancien moteur C45 liés, 6/6 contrôles synthétiques; terrain non validé.",
           "reference": "documentation/r38h-reprise-manoeuvres-v4.md"
+        },
+        {
+          "reason": "R38I : manifeste et résultats antérieurs préservés; source brute non obtenue dans les copies ouvertes. Aucun nouveau contrôle identique.",
+          "reference": "documentation/r38i-prevol-interface.md"
         }
       ]
     },
@@ -165,17 +170,22 @@
         "documentation/r29m-profil-routier-v4.md",
         "documentation/r29g-restrictions-transitions-source.md",
         "documentation/r32q-raccordement-v4.md",
-        "documentation/r38h-reprise-manoeuvres-v4.md"
+        "documentation/r38h-reprise-manoeuvres-v4.md",
+        "documentation/r38i-prevol-interface.md"
       ],
       "software": "BANC-OK — candidats et contraintes; couverture non certifiée",
       "android": "Non documenté",
       "terrain": "NON VALIDÉ — couverture réelle et manœuvres",
       "integration": "PARTIEL — adaptateur C45/V4 R38H testé sur fixtures; raccord écran, GPS et preuve du parcours réel restent à faire",
-      "next": "Évaluer couverture, exclusions, restrictions sans présumer réseau national complet.",
+      "next": "Récupérer ou reconstruire avec preuve les paquets V4 et lier le parcours exact; octets non retrouvés dans les copies ouvertes R38I, sans invalider R29/R38H.",
       "updates": [
         {
           "reason": "R38H : source V4 exacte et ancien moteur C45 liés, 6/6 contrôles synthétiques; terrain non validé.",
           "reference": "documentation/r38h-reprise-manoeuvres-v4.md"
+        },
+        {
+          "reason": "R38I : manifeste et résultats antérieurs préservés; source brute non obtenue dans les copies ouvertes. Aucun nouveau contrôle identique.",
+          "reference": "documentation/r38i-prevol-interface.md"
         }
       ]
     },
@@ -231,13 +241,20 @@
       "references": [
         "documentation/r34-dura-physical-test.md",
         "documentation/r34-dura-passive-listener.md",
-        "documentation/r38e-preparation-dura-repli-guide.md"
+        "documentation/r38e-preparation-dura-repli-guide.md",
+        "documentation/r38i-prevol-interface.md"
       ],
       "software": "BANC-OK — diagnostic passif",
       "android": "OBSERVÉ — GATT, trois abonnements, 2 notifications /45 s",
       "terrain": "NON OBSERVÉ — pas de lien expérimental en circulation",
       "integration": "NON QUALIFIÉ — métadonnées seulement",
-      "next": "Ne pas répéter écoute identique; réponse officielle attendue."
+      "next": "Raccorder le composant de prévol réel aux adaptateurs matériels; réception à l’arrêt et intégration au banc exact. Pas de nouvelle écoute identique.",
+      "updates": [
+        {
+          "reason": "R38I : liaison DOM R38E testée localement; aucune réception sur Android ni télémétrie sportive qualifiée.",
+          "reference": "documentation/r38i-prevol-interface.md"
+        }
+      ]
     },
     {
       "id": "DUR-02",
@@ -352,13 +369,20 @@
         "documentation/r32l-cartographie-integree.md",
         "documentation/r32c-qualite-essais-terrain.md",
         "documentation/r38d-bip-visibilite-non-regression.md",
-        "documentation/r38e-preparation-dura-repli-guide.md"
+        "documentation/r38e-preparation-dura-repli-guide.md",
+        "documentation/r38i-prevol-interface.md"
       ],
       "software": "BANC-OK — scénarios et machine d'états",
       "android": "PARTIEL — anciennes difficultés bouton/écran déclarées",
       "terrain": "PARTIEL — lisibilité et présence capteurs à revoir",
-      "integration": "À INTÉGRER — ergonomie du banc unique",
-      "next": "Un bouton principal, stop séparé, fort contraste, aucun geste roulant."
+      "integration": "PARTIEL — composant DOM prévol R38I, 5/5 contrôles simulés; assemblage matériel et écran roulant restent à faire.",
+      "next": "Raccorder le composant de prévol réel aux adaptateurs matériels; réception à l’arrêt et intégration au banc exact. Pas de nouvelle écoute identique.",
+      "updates": [
+        {
+          "reason": "R38I : liaison DOM R38E testée localement; aucune réception sur Android ni télémétrie sportive qualifiée.",
+          "reference": "documentation/r38i-prevol-interface.md"
+        }
+      ]
     },
     {
       "id": "UX-02",
@@ -556,6 +580,56 @@
         "documentation/r38h-reprise-manoeuvres-v4.md"
       ],
       "next": "Ne pas rejouer le même banc sauf régression ou changement."
+    },
+    {
+      "event": "J-0007",
+      "decision": "GUIDAGE-V4-SOURCE",
+      "date": "2026-12-23",
+      "stage": "DECIDE",
+      "origin": "R38I",
+      "summary": "Réutiliser les paquets V4 attestés; octets non retrouvés dans les copies ouvertes. Ne pas substituer une carte filtrée ni conclure à l’absence des acquis. Pas de nouveau téléchargement.",
+      "references": [
+        "documentation/r38i-prevol-interface.md"
+      ],
+      "next": "Récupérer la source complète ou reconstruire avec preuve distincte; ne pas autoriser de manœuvre sans liaison exacte."
+    },
+    {
+      "event": "J-0008",
+      "decision": "PREVOL-DOM-01",
+      "date": "2026-12-23",
+      "stage": "DECIDE",
+      "origin": "R38I",
+      "summary": "Réutiliser R38E dans un écran à une action principale et confirmations à l’arrêt, interruption séparée; aucun accès matériel automatique.",
+      "references": [
+        "documentation/r38i-prevol-interface.md"
+      ],
+      "next": "Raccorder la vue à la machine existante."
+    },
+    {
+      "event": "J-0009",
+      "decision": "PREVOL-DOM-01",
+      "date": "2026-12-23",
+      "stage": "IMPLEMENTE",
+      "origin": "R38I",
+      "summary": "Composant DOM prévol facultatif Dura/repli capteurs créé; attente de terminaison attestée, mesures absentes explicitement indisponibles.",
+      "references": [
+        "native-activity/r38/preflight-view.mjs",
+        "documentation/r38i-prevol-interface.md"
+      ],
+      "next": "Raccorder aux adaptateurs matériels et à l’écran roulant."
+    },
+    {
+      "event": "J-0010",
+      "decision": "PREVOL-DOM-01",
+      "date": "2026-12-23",
+      "stage": "VALIDE",
+      "origin": "R38I",
+      "summary": "5/5 tests ciblés du composant réussis avec harnais DOM simulé; aucun test Android, aucune connexion matérielle ni autorisation de sortie.",
+      "references": [
+        "native-activity/r38/preflight-view.test.mjs",
+        "documentation/r38i-prevol-interface.md"
+      ],
+      "next": "Ne pas répéter sans delta; intégration matérielle à vérifier."
     }
   ]
 }
