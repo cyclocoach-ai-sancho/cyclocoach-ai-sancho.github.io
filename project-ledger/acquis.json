@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "updated": "2026-12-23",
-  "module": "R38M",
+  "module": "R38N",
   "current_source": {
     "repo": "cyclocoach-ai-sancho/cyclocoach-ai-sancho.github.io",
     "reviewed": "ccf02fec03bfb15e3ed7f64528a2a6f9c966aff6",
@@ -74,13 +74,14 @@
         "documentation/r32m-hydratation-locale.md",
         "documentation/r38h-reprise-manoeuvres-v4.md",
         "documentation/r38l-source-v4-reelle.md",
-        "documentation/r38m-rejeu-guidage-reel.md"
+        "documentation/r38m-rejeu-guidage-reel.md",
+        "documentation/r38n-voix-originale-rejeu.md"
       ],
       "software": "BANC-OK — moteurs historiques; 163 contrôles ciblés regroupés R38F",
       "android": "Écoute sur contextes fictifs; intégration physique à vérifier",
       "terrain": "NON VALIDÉ — R29A5 sans guidage",
-      "integration": "PARTIEL — R38M 16 intentions de direction (8 approche / 8 imminente) avec texte du catalogue Antoine; collision hydratation arbitrée C45. Aucun son réel ni clip vérifié.",
-      "next": "Raccorder au port unique après contrôle des clips de direction exacts et de leur annulation.",
+      "integration": "PARTIEL — R38N bibliothèque réelle Antoine intègre, 16/16 demandes direction avec clips originaux sur port unique simulé; 2 collisions Hydratation arbitrées; pas de lecture audio physique.",
+      "next": "Raccorder port exact au banc et confirmer le chargement depuis la bibliothèque locale, voix et priorité en situation contrôlée.",
       "updates": [
         {
           "reason": "R38H : source V4 exacte et ancien moteur C45 liés, 6/6 contrôles synthétiques; terrain non validé.",
@@ -93,6 +94,10 @@
         {
           "reason": "R38M : rejeu déterministe sur les deux fenêtres réelles R38L, pas d’activation ni de qualification terrain; anciennes preuves conservées.",
           "reference": "documentation/r38m-rejeu-guidage-reel.md"
+        },
+        {
+          "reason": "R38N : fichier Antoine original retrouvé, hash approuvé, 152 entrées intégrales; rejeu ciblé port audio avec vrais WAV et AudioContext factice. Les anciennes preuves matérielles restent distinctes.",
+          "reference": "documentation/r38n-voix-originale-rejeu.md"
         }
       ]
     },
@@ -465,13 +470,14 @@
         "documentation/r38d-bip-visibilite-non-regression.md",
         "documentation/r38j-raccord-prevol-audio.md",
         "documentation/r38k-banc-candidat-local.md",
-        "documentation/r38m-rejeu-guidage-reel.md"
+        "documentation/r38m-rejeu-guidage-reel.md",
+        "documentation/r38n-voix-originale-rejeu.md"
       ],
       "software": "BANC-OK — scènes fictives, temporisation et bip",
       "android": "Écoutes en intérieur; réception précise sur version actuelle à faire",
       "terrain": "PARTIEL — bips rapportés; voix intégrée non validée",
-      "integration": "PARTIEL — R38M intentions de direction utilisent délais R38D (140 ms / +300 ms), priorité historique C45 démontrée en collision simulée; pas de deuxième moteur sonore.",
-      "next": "Qualifier la disponibilité des clips et le port unique réel, volume et réception à l’arrêt.",
+      "integration": "PARTIEL — R38N 152/152 annonces intègres, 57 WAV utilisables dans le rejeu (56 directions + Hydratation); bip avant voix, durée et annulation vérifiées sur horloge simulée.",
+      "next": "Contrôle du contexte Web Audio réel, cache et audition à l’arrêt; garder rappel hydratation sans recouvrement.",
       "updates": [
         {
           "reason": "R38J : composition prévol, verrou d’écoute jusqu’à terminaison effective, affichage direct et bandeau; 8/8 tests simulés; Chromium local absent, réception physique non validée.",
@@ -484,6 +490,10 @@
         {
           "reason": "R38M : rejeu déterministe sur les deux fenêtres réelles R38L, pas d’activation ni de qualification terrain; anciennes preuves conservées.",
           "reference": "documentation/r38m-rejeu-guidage-reel.md"
+        },
+        {
+          "reason": "R38N : fichier Antoine original retrouvé, hash approuvé, 152 entrées intégrales; rejeu ciblé port audio avec vrais WAV et AudioContext factice. Les anciennes preuves matérielles restent distinctes.",
+          "reference": "documentation/r38n-voix-originale-rejeu.md"
         }
       ]
     },
@@ -498,13 +508,14 @@
         "documentation/r38e-preparation-dura-repli-guide.md",
         "documentation/r38i-prevol-interface.md",
         "documentation/r38j-raccord-prevol-audio.md",
-        "documentation/r38k-banc-candidat-local.md"
+        "documentation/r38k-banc-candidat-local.md",
+        "documentation/r38n-voix-originale-rejeu.md"
       ],
       "software": "BANC-OK — scénarios et machine d'états",
       "android": "PARTIEL — anciennes difficultés bouton/écran déclarées",
       "terrain": "PARTIEL — lisibilité et présence capteurs à revoir",
-      "integration": "PARTIEL — hôte candidat R38K avec prévol, chiffres permanents et bandeau; manifeste exact 150 ressources, contrôle structurel; Chrome/Android/terrain non validés.",
-      "next": "Vérifier l’écran et les actions réelles dans Chrome; retours cycliste lecture et audition après STOP.",
+      "integration": "PARTIEL — R38N texte de direction de simulation lié à l’annonce et effacé à l’interruption; port d’étude testé sans rendu Chrome.",
+      "next": "Monter sur le bandeau grand contraste du banc et vérifier visuellement sur Android, chiffres cardio/cadence toujours présents.",
       "updates": [
         {
           "reason": "R38I : liaison DOM R38E testée localement; aucune réception sur Android ni télémétrie sportive qualifiée.",
@@ -517,6 +528,10 @@
         {
           "reason": "R38K : hôte distinct local uniquement, 150 ressources vérifiées statiquement; 26 contrôles ciblés réussis; aucune ouverture sur appareil ni fonction active.",
           "reference": "documentation/r38k-banc-candidat-local.md"
+        },
+        {
+          "reason": "R38N : fichier Antoine original retrouvé, hash approuvé, 152 entrées intégrales; rejeu ciblé port audio avec vrais WAV et AudioContext factice. Les anciennes preuves matérielles restent distinctes.",
+          "reference": "documentation/r38n-voix-originale-rejeu.md"
         }
       ]
     },
@@ -942,6 +957,51 @@
         "supplement/r38m-real-guidance-replay.mjs"
       ],
       "next": "Raccorder clips vérifiés et écran réel au banc isolé, sans ouvrir la porte terrain prématurément."
+    },
+    {
+      "event": "J-0024",
+      "decision": "GUIDAGE-VOIX-01",
+      "date": "2026-12-23",
+      "stage": "DECIDE",
+      "origin": "R38N",
+      "summary": "Réutiliser exclusivement les clips Antoine de la bibliothèque originale approuvée, sans les republier ni créer un nouveau moteur audio.",
+      "references": [
+        "documentation/r38n-voix-originale-rejeu.md",
+        "native-activity/r38n/directional-voice.mjs",
+        "native-activity/r38n/study-audio-guide.mjs",
+        "supplement/r38n-approved-voice-replay.mjs"
+      ],
+      "next": "Récupérer et vérifier l’empreinte de la bibliothèque."
+    },
+    {
+      "event": "J-0025",
+      "decision": "GUIDAGE-VOIX-01",
+      "date": "2026-12-23",
+      "stage": "IMPLEMENTE",
+      "origin": "R38N",
+      "summary": "Ticket de vérification opaque et extension isolée R38D pour rejeu sur port unique, aucune écriture dans les bases privées.",
+      "references": [
+        "documentation/r38n-voix-originale-rejeu.md",
+        "native-activity/r38n/directional-voice.mjs",
+        "native-activity/r38n/study-audio-guide.mjs",
+        "supplement/r38n-approved-voice-replay.mjs"
+      ],
+      "next": "Exercer les clips réels et préserver annulations/priorité."
+    },
+    {
+      "event": "J-0026",
+      "decision": "GUIDAGE-VOIX-01",
+      "date": "2026-12-23",
+      "stage": "VALIDE",
+      "origin": "R38N",
+      "summary": "152/152 clips conformes à l’empreinte approuvée, 57 WAV avec signal; 16/16 intentions terminées en horloge simulée, 2 collisions hydratation arbitrées; 14 tests ciblés. Aucune diffusion matérielle; exécutable navigateur absent.",
+      "references": [
+        "documentation/r38n-voix-originale-rejeu.md",
+        "native-activity/r38n/directional-voice.mjs",
+        "native-activity/r38n/study-audio-guide.mjs",
+        "supplement/r38n-approved-voice-replay.mjs"
+      ],
+      "next": "Banc exact, rendu/cache Chrome et réception Android restant à faire."
     }
   ]
 }
