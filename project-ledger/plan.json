@@ -33,7 +33,7 @@
         "VOC-01"
       ],
       "decision": "INTEGRATE",
-      "delta": "R38J composition prévol/port audio/mesures 8/8 contrôles simulés, source unique fournie par hôte; rattacher à l’instance exacte du recorder et aux contrôles cache/stockage/visibilité. Chrome non démarré (binaire absent), réception encore requise."
+      "delta": "Candidat local R38K monté sur un seul recorder/source et le port audio R38D/J; 150 ressources, 26 contrôles ciblés. Garde publique fermée. Rendu réel, cache réel et réception Android restent requis; bilan lisibilité/audition après STOP."
     },
     {
       "ids": [
@@ -67,6 +67,7 @@
   "gate": "Banc intégré sur parcours exact; contrôles de guidage et cache; réception Android à l'arrêt; critères, version et preuve du delta. Aucun écart/coupure volontaire en circulation. Si échec, observation enrichie et noter le motif.",
   "evidence": [
     "documentation/r38i-prevol-interface.md",
-    "documentation/r38j-raccord-prevol-audio.md"
+    "documentation/r38j-raccord-prevol-audio.md",
+    "documentation/r38k-banc-candidat-local.md"
   ]
 }

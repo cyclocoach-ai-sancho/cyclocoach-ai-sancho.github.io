@@ -73,3 +73,8 @@ test('close does not declare settlement before the late listener returns',async(
  let done=false;const p=f.a.close().then(r=>{done=true;return r});await turn();assert.equal(done,false);assert.equal(f.counts().releases,0);
  finish({cleanupConfirmed:true,status:'USER-STOP'});assert.deepEqual(await p,{settled:true});assert.equal(f.counts().releases,1);
 });
+test('host can await the same assembly close after visibility loss or repeated cancel',async()=>{
+ const f=fixture(),el=dom(),root=el(),heart=el(),cadence=el(),banner=el();
+ const a=mountFieldAssembly({root,heart,cadence,banner,...f.opts,source:f.source,recorder:f.recorder,adapterOptions:f.opts});
+ const one=a.close(),two=a.close();assert.equal(one,two);assert.deepEqual(await one,{settled:true});assert.deepEqual(await a.close(),{settled:true});
+});

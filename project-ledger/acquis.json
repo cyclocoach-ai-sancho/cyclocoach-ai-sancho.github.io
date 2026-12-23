@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "updated": "2026-12-23",
-  "module": "R38J",
+  "module": "R38K",
   "current_source": {
     "repo": "cyclocoach-ai-sancho/cyclocoach-ai-sancho.github.io",
     "reviewed": "ccf02fec03bfb15e3ed7f64528a2a6f9c966aff6",
@@ -21,13 +21,20 @@
       "references": [
         "documentation/r32k-registre-essais-terrain.md",
         "documentation/r32j-protocole-terrain-integre.md",
-        "old:h5d810/h6g3g6c453-tests.mjs"
+        "old:h5d810/h6g3g6c453-tests.mjs",
+        "documentation/r38k-banc-candidat-local.md"
       ],
       "software": "BANC-OK — GPX, cache et scénario fictif",
       "android": "Réception du cache déclarée; parcours exact à vérifier",
       "terrain": "PARTIEL — R29A5 observation, trajet non suivi",
       "integration": "À INTÉGRER — GPX sélectionné, carte et sens",
-      "next": "Réutiliser moteur et vérifier paquet exact hors ligne."
+      "next": "Quatre modes et GPS téléphone préservés dans le candidat; Dura enregistreur seul, guidage actif à raccorder sur parcours exact.",
+      "updates": [
+        {
+          "reason": "R38K : hôte distinct local uniquement, 150 ressources vérifiées statiquement; 26 contrôles ciblés réussis; aucune ouverture sur appareil ni fonction active.",
+          "reference": "documentation/r38k-banc-candidat-local.md"
+        }
+      ]
     },
     {
       "id": "NAV-02",
@@ -154,13 +161,20 @@
       "feature": "Quatre configurations et parcours généré / importé",
       "references": [
         "documentation/r32o2-quatre-configurations.md",
-        "documentation/r32aa-ecran-preparation-quatre-configurations.md"
+        "documentation/r32aa-ecran-preparation-quatre-configurations.md",
+        "documentation/r38k-banc-candidat-local.md"
       ],
       "software": "BANC-OK — quatre modes simulés",
       "android": "Réception R32AE à l'arrêt avec fixtures, pas GPS/BLE physiques",
       "terrain": "NON VALIDÉ — quatre modes réels",
       "integration": "À INTÉGRER — identité exacte du mode et trajet",
-      "next": "Tester le seul mode choisi; conserver les quatre."
+      "next": "Quatre modes et GPS téléphone préservés dans le candidat; Dura enregistreur seul, guidage actif à raccorder sur parcours exact.",
+      "updates": [
+        {
+          "reason": "R38K : hôte distinct local uniquement, 150 ressources vérifiées statiquement; 26 contrôles ciblés réussis; aucune ouverture sur appareil ni fonction active.",
+          "reference": "documentation/r38k-banc-candidat-local.md"
+        }
+      ]
     },
     {
       "id": "MAP-01",
@@ -212,17 +226,22 @@
         "documentation/r32k-registre-essais-terrain.md",
         "documentation/r32c-qualite-essais-terrain.md",
         "documentation/r38e-preparation-dura-repli-guide.md",
-        "documentation/r38j-raccord-prevol-audio.md"
+        "documentation/r38j-raccord-prevol-audio.md",
+        "documentation/r38k-banc-candidat-local.md"
       ],
       "software": "BANC-OK — chaîne lecteur/affichage avec trames fictives",
       "android": "OBSERVÉ — reconnaissance physique déclarée, versions historiques",
       "terrain": "OBSERVÉ — capteur reçu sur anciens essais; R29A5 chiffres absents",
       "integration": "À INTÉGRER — écran et source directe unique",
-      "next": "Préserver le lecteur direct connu, une source et son verrou. R38J raccord simule le prepare du recorder existant; acquisition Android du banc exact à vérifier.",
+      "next": "Banc candidat R38K assemblé avec une source et un verrou; réception Android à l’arrêt à vérifier. Aucun flux sportif Dura validé.",
       "updates": [
         {
           "reason": "R38J : composition prévol, verrou d’écoute jusqu’à terminaison effective, affichage direct et bandeau; 8/8 tests simulés; Chromium local absent, réception physique non validée.",
           "reference": "documentation/r38j-raccord-prevol-audio.md"
+        },
+        {
+          "reason": "R38K : hôte distinct local uniquement, 150 ressources vérifiées statiquement; 26 contrôles ciblés réussis; aucune ouverture sur appareil ni fonction active.",
+          "reference": "documentation/r38k-banc-candidat-local.md"
         }
       ]
     },
@@ -234,17 +253,22 @@
         "documentation/r32k-registre-essais-terrain.md",
         "documentation/r32c-qualite-essais-terrain.md",
         "documentation/r38e-preparation-dura-repli-guide.md",
-        "documentation/r38j-raccord-prevol-audio.md"
+        "documentation/r38j-raccord-prevol-audio.md",
+        "documentation/r38k-banc-candidat-local.md"
       ],
       "software": "BANC-OK — chaîne lecteur/affichage avec trames fictives",
       "android": "OBSERVÉ — reconnaissance physique déclarée; attente de tours",
       "terrain": "OBSERVÉ — capteur reçu sur anciens essais; R29A5 chiffres absents",
       "integration": "À INTÉGRER — pas de faux zéro, écrans simultanés",
-      "next": "Préserver le lecteur direct connu, une source et son verrou. R38J raccord simule le prepare du recorder existant; acquisition Android du banc exact à vérifier.",
+      "next": "Banc candidat R38K assemblé avec une source et un verrou; réception Android à l’arrêt à vérifier. Aucun flux sportif Dura validé.",
       "updates": [
         {
           "reason": "R38J : composition prévol, verrou d’écoute jusqu’à terminaison effective, affichage direct et bandeau; 8/8 tests simulés; Chromium local absent, réception physique non validée.",
           "reference": "documentation/r38j-raccord-prevol-audio.md"
+        },
+        {
+          "reason": "R38K : hôte distinct local uniquement, 150 ressources vérifiées statiquement; 26 contrôles ciblés réussis; aucune ouverture sur appareil ni fonction active.",
+          "reference": "documentation/r38k-banc-candidat-local.md"
         }
       ]
     },
@@ -257,13 +281,14 @@
         "documentation/r34-dura-passive-listener.md",
         "documentation/r38e-preparation-dura-repli-guide.md",
         "documentation/r38i-prevol-interface.md",
-        "documentation/r38j-raccord-prevol-audio.md"
+        "documentation/r38j-raccord-prevol-audio.md",
+        "documentation/r38k-banc-candidat-local.md"
       ],
       "software": "BANC-OK — diagnostic passif",
       "android": "OBSERVÉ — GATT, trois abonnements, 2 notifications /45 s",
       "terrain": "NON OBSERVÉ — pas de lien expérimental en circulation",
       "integration": "NON QUALIFIÉ — métadonnées seulement",
-      "next": "Éventuelle écoute différenciée R38E/R38J à l’arrêt, avec attente native et verrou. Aucune télémétrie qualifiée; réponse COROS toujours attendue.",
+      "next": "Banc candidat R38K assemblé avec une source et un verrou; réception Android à l’arrêt à vérifier. Aucun flux sportif Dura validé.",
       "updates": [
         {
           "reason": "R38I : liaison DOM R38E testée localement; aucune réception sur Android ni télémétrie sportive qualifiée.",
@@ -272,6 +297,10 @@
         {
           "reason": "R38J : composition prévol, verrou d’écoute jusqu’à terminaison effective, affichage direct et bandeau; 8/8 tests simulés; Chromium local absent, réception physique non validée.",
           "reference": "documentation/r38j-raccord-prevol-audio.md"
+        },
+        {
+          "reason": "R38K : hôte distinct local uniquement, 150 ressources vérifiées statiquement; 26 contrôles ciblés réussis; aucune ouverture sur appareil ni fonction active.",
+          "reference": "documentation/r38k-banc-candidat-local.md"
         }
       ]
     },
@@ -297,13 +326,20 @@
       "references": [
         "documentation/r32w-analyse-coach-rapprochement-fit.md",
         "documentation/r35-post-ride-review.md",
-        "documentation/r37-live-fallback-research.md"
+        "documentation/r37-live-fallback-research.md",
+        "documentation/r38k-banc-candidat-local.md"
       ],
       "software": "BANC-OK — analyse et rejeu réel de FIT historiques",
       "android": "Import et analyse historiques; pas de live",
       "terrain": "Sans objet pour calcul après STOP ; fichiers réels historiques",
       "integration": "À INTÉGRER — rapprochement d'identité + rapport",
-      "next": "Préserver FIT original et dédoublonnage, D77 distinct du direct."
+      "next": "Acquis du journal d’essai, namespace et opérations FIT préservés par copie exacte; réception du candidat à vérifier sans restauration courante.",
+      "updates": [
+        {
+          "reason": "R38K : hôte distinct local uniquement, 150 ressources vérifiées statiquement; 26 contrôles ciblés réussis; aucune ouverture sur appareil ni fonction active.",
+          "reference": "documentation/r38k-banc-candidat-local.md"
+        }
+      ]
     },
     {
       "id": "FIT-02",
@@ -373,17 +409,22 @@
         "documentation/r32m-hydratation-locale.md",
         "documentation/r38b-voix-terrain.md",
         "documentation/r38d-bip-visibilite-non-regression.md",
-        "documentation/r38j-raccord-prevol-audio.md"
+        "documentation/r38j-raccord-prevol-audio.md",
+        "documentation/r38k-banc-candidat-local.md"
       ],
       "software": "BANC-OK — scènes fictives, temporisation et bip",
       "android": "Écoutes en intérieur; réception précise sur version actuelle à faire",
       "terrain": "PARTIEL — bips rapportés; voix intégrée non validée",
-      "integration": "PARTIEL — port R38D injecté dans l’expérience R32AN, bandeau R38J testé en DOM simulé; hôte terrain/réception à valider.",
-      "next": "Relier au cycle d’écran unique, contrôle à l’arrêt puis audibilité/visibilité terrain. Aucun conflit de priorité inventé.",
+      "integration": "PARTIEL — hôte candidat R38K avec prévol, chiffres permanents et bandeau; manifeste exact 150 ressources, contrôle structurel; Chrome/Android/terrain non validés.",
+      "next": "Vérifier l’écran et les actions réelles dans Chrome; retours cycliste lecture et audition après STOP.",
       "updates": [
         {
           "reason": "R38J : composition prévol, verrou d’écoute jusqu’à terminaison effective, affichage direct et bandeau; 8/8 tests simulés; Chromium local absent, réception physique non validée.",
           "reference": "documentation/r38j-raccord-prevol-audio.md"
+        },
+        {
+          "reason": "R38K : hôte distinct local uniquement, 150 ressources vérifiées statiquement; 26 contrôles ciblés réussis; aucune ouverture sur appareil ni fonction active.",
+          "reference": "documentation/r38k-banc-candidat-local.md"
         }
       ]
     },
@@ -397,13 +438,14 @@
         "documentation/r38d-bip-visibilite-non-regression.md",
         "documentation/r38e-preparation-dura-repli-guide.md",
         "documentation/r38i-prevol-interface.md",
-        "documentation/r38j-raccord-prevol-audio.md"
+        "documentation/r38j-raccord-prevol-audio.md",
+        "documentation/r38k-banc-candidat-local.md"
       ],
       "software": "BANC-OK — scénarios et machine d'états",
       "android": "PARTIEL — anciennes difficultés bouton/écran déclarées",
       "terrain": "PARTIEL — lisibilité et présence capteurs à revoir",
-      "integration": "PARTIEL — prévol, affichage permanent et bandeau assemblés R38J (simulations); hôte terrain et rendu Chrome Android non validés.",
-      "next": "Brancher à l’instance exacte, vérifier rendu/enchaînement réel, rapport cycliste en extérieur.",
+      "integration": "PARTIEL — hôte candidat R38K avec prévol, chiffres permanents et bandeau; manifeste exact 150 ressources, contrôle structurel; Chrome/Android/terrain non validés.",
+      "next": "Vérifier l’écran et les actions réelles dans Chrome; retours cycliste lecture et audition après STOP.",
       "updates": [
         {
           "reason": "R38I : liaison DOM R38E testée localement; aucune réception sur Android ni télémétrie sportive qualifiée.",
@@ -412,6 +454,10 @@
         {
           "reason": "R38J : composition prévol, verrou d’écoute jusqu’à terminaison effective, affichage direct et bandeau; 8/8 tests simulés; Chromium local absent, réception physique non validée.",
           "reference": "documentation/r38j-raccord-prevol-audio.md"
+        },
+        {
+          "reason": "R38K : hôte distinct local uniquement, 150 ressources vérifiées statiquement; 26 contrôles ciblés réussis; aucune ouverture sur appareil ni fonction active.",
+          "reference": "documentation/r38k-banc-candidat-local.md"
         }
       ]
     },
@@ -496,13 +542,20 @@
       "references": [
         "documentation/r30d-arret-brutal-reprise.md",
         "documentation/r32an-cap-natif-protocole-terrain.md",
-        "documentation/r32aq-ecran-revue-terrain.md"
+        "documentation/r32aq-ecran-revue-terrain.md",
+        "documentation/r38k-banc-candidat-local.md"
       ],
       "software": "BANC-OK — reprise et relecture simulées",
       "android": "PARTIEL — contrôles sur téléphone; journal réel à revoir",
       "terrain": "NON VALIDÉ — reprise intégrée sur incident naturel",
       "integration": "À INTÉGRER — STOP, journal, aucun double writer",
-      "next": "Rejouer les tests utiles sur adaptateur, pas provoquer de coupure."
+      "next": "Acquis du journal d’essai, namespace et opérations FIT préservés par copie exacte; réception du candidat à vérifier sans restauration courante.",
+      "updates": [
+        {
+          "reason": "R38K : hôte distinct local uniquement, 150 ressources vérifiées statiquement; 26 contrôles ciblés réussis; aucune ouverture sur appareil ni fonction active.",
+          "reference": "documentation/r38k-banc-candidat-local.md"
+        }
+      ]
     },
     {
       "id": "STO-02",
@@ -699,6 +752,57 @@
         "documentation/r38j-raccord-prevol-audio.md"
       ],
       "next": "Ne pas rejouer le delta isolé sans changement; exécuter harnais réel puis réception sur le banc exact."
+    },
+    {
+      "event": "J-0014",
+      "decision": "HOTE-R38-01",
+      "date": "2026-12-23",
+      "stage": "DECIDE",
+      "origin": "R38K",
+      "summary": "Assembler un candidat local distinct, réutiliser les banques gelées sans modifier leurs fichiers, retirer uniquement l’exigence de navigation sur le Dura dans ce test.",
+      "references": [
+        "documentation/r38k-banc-candidat-local.md"
+      ],
+      "next": "Lier la composition R38J au recorder et au cycle de l’ancien hôte."
+    },
+    {
+      "event": "J-0015",
+      "decision": "HOTE-R38-01",
+      "date": "2026-12-23",
+      "stage": "IMPLEMENTE",
+      "origin": "R38K",
+      "summary": "Banc R38K assemblé avec garde loopback, entrée publique refusée, verrou unique, son/prévol guidés, bilan de visibilité/audition et cache dédié.",
+      "references": [
+        "native-activity/banc-r38k/ui.mjs",
+        "documentation/r38k-banc-candidat-local.md"
+      ],
+      "next": "Contrôler le manifeste et conserver les anciens bancs inchangés."
+    },
+    {
+      "event": "J-0016",
+      "decision": "HOTE-R38-01",
+      "date": "2026-12-23",
+      "stage": "VALIDE",
+      "origin": "R38K",
+      "summary": "26 tests ciblés réussis; 11 contrôles hôte/manifeste repassés après ajustement final du bilan. Manifeste exact 150 ressources, ancien gel intact; ni réception Android, ni cache réel, ni guidage actif validés.",
+      "references": [
+        "native-activity/banc-r38k/host-assembly.test.mjs",
+        "documentation/r38k-banc-candidat-local.md"
+      ],
+      "next": "Rendu Chrome et données V4 réelles à vérifier; aucune livraison intermédiaire."
+    },
+    {
+      "event": "J-0017",
+      "decision": "CONTINUITE-01",
+      "date": "2026-12-23",
+      "stage": "VALIDE",
+      "origin": "R38K",
+      "summary": "Le scénario positif de test du registre remplaçait un historique désormais renseigné. Fixture corrigée pour ajouter une entrée; test négatif explicite ajouté. 10/10 contrôles réussis, validateur et règle inchangés.",
+      "references": [
+        "project-ledger/verify.test.mjs",
+        "documentation/r38k-banc-candidat-local.md"
+      ],
+      "next": "Conserver l'historique append-only dans tous les cas de test."
     }
   ]
 }

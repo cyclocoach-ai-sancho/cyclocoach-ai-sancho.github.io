@@ -3,7 +3,7 @@
 import {createFieldPreflight} from './preflight-choice.mjs';
 const UNKNOWN='— (indisponible)';
 const value=x=>x==='OBSERVED'?'Mesure reçue':UNKNOWN;
-export function mountFieldPreflight({root,listenDura,connectDirect,interruptAcquisition,onComplete=()=>{}}={}){
+export function mountFieldPreflight({root,listenDura,connectDirect,interruptAcquisition,onComplete=()=>{},onChange=()=>{}}={}){
  if(!root?.ownerDocument)throw new TypeError('Conteneur requis');
  const machine=createFieldPreflight(),doc=root.ownerDocument;
  const make=(tag,txt='')=>{const el=doc.createElement(tag);el.textContent=txt;return el};
@@ -44,6 +44,7 @@ export function mountFieldPreflight({root,listenDura,connectDirect,interruptAcqu
   notice.textContent=fault||((v.state==='DIRECT_READY'&&typeof connectDirect!=='function')?'Acquisition directe non raccordée.':'');
   primary.textContent=v.primary?.label||'En attente';primary.hidden=!v.primary;stop.hidden=!v.stopAvailable&&v.state!=='DURA_READY';stop.textContent=v.state==='DURA_READY'?'Passer aux capteurs habituels':'Interrompre';stop.disabled=interrupted&&v.stopAvailable;
   refreshButton();
+  try{onChange(v)}catch{}
   if(v.state==='COMPLETE'&&!completeSent){completeSent=true;onComplete(v);}
  }
  async function run(kind,token){
