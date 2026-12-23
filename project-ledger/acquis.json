@@ -1,0 +1,455 @@
+{
+  "schema": 1,
+  "updated": "2026-12-23",
+  "module": "R38G",
+  "current_source": {
+    "repo": "cyclocoach-ai-sancho/cyclocoach-ai-sancho.github.io",
+    "reviewed": "ccf02fec03bfb15e3ed7f64528a2a6f9c966aff6",
+    "historical_repo": "sancho-svg/cyclocoach-test",
+    "historical_ref": "c0c46fa4a9dd3cc8498b24d885c6a62827173ea0"
+  },
+  "scope": {
+    "inventory": "Index mécanique du dépôt de travail courant; références historiques ciblées R38F, catalogue historique complet à rapprocher par lots.",
+    "qualification": "Première cartographie fonctionnelle. Les preuves individuelles non relues ne sont pas déclarées validées. Toutes les réserves A27 restent ouvertes.",
+    "remaining": "Cartographier par sous-fonction les anciens modules et preuves terrain non reliés, sans rejouer les essais déjà probants. Vérifier tout résultat avant attribution."
+  },
+  "entries": [
+    {
+      "id": "NAV-01",
+      "domain": "A27-06",
+      "feature": "Préparation GPS et GPX original",
+      "references": [
+        "documentation/r32k-registre-essais-terrain.md",
+        "documentation/r32j-protocole-terrain-integre.md",
+        "old:h5d810/h6g3g6c453-tests.mjs"
+      ],
+      "software": "BANC-OK — GPX, cache et scénario fictif",
+      "android": "Réception du cache déclarée; parcours exact à vérifier",
+      "terrain": "PARTIEL — R29A5 observation, trajet non suivi",
+      "integration": "À INTÉGRER — GPX sélectionné, carte et sens",
+      "next": "Réutiliser moteur et vérifier paquet exact hors ligne."
+    },
+    {
+      "id": "NAV-02",
+      "domain": "A27-07",
+      "feature": "Position, cap, progression, distance restante",
+      "references": [
+        "documentation/r32l-cartographie-integree.md",
+        "documentation/r32an-cap-natif-protocole-terrain.md",
+        "documentation/r32c-qualite-essais-terrain.md"
+      ],
+      "software": "BANC-OK — cap natif simulé et projection",
+      "android": "Réception de banc; acquisition physique distincte",
+      "terrain": "PARTIEL — observation; pas de guidage validé",
+      "integration": "À INTÉGRER — source GPS téléphone unique",
+      "next": "Mesurer fraîcheur, stabilité, couverture et lisibilité sur trajet connu."
+    },
+    {
+      "id": "NAV-03",
+      "domain": "A27-07",
+      "feature": "Instructions vocales de direction et priorité",
+      "references": [
+        "old:h5d810/h6g3g6c26-tests.mjs",
+        "old:h5d810/h6g3g6c453-tests.mjs",
+        "documentation/r38f-reprise-acquis-guidage.md",
+        "documentation/r32m-hydratation-locale.md"
+      ],
+      "software": "BANC-OK — moteurs historiques; 163 contrôles ciblés regroupés R38F",
+      "android": "Écoute sur contextes fictifs; intégration physique à vérifier",
+      "terrain": "NON VALIDÉ — R29A5 sans guidage",
+      "integration": "À INTÉGRER — Antoine, bip, pivot de manœuvre vérifiée",
+      "next": "Pas de réécriture; contrôler le delta et tester audibilité."
+    },
+    {
+      "id": "NAV-04",
+      "domain": "A27-07",
+      "feature": "Flèche, anticipation, distance, zoom et rond-points",
+      "references": [
+        "old:h5d810/h6g3g6c28-tests.mjs",
+        "old:h5d810/h6g3g6c453-tests.mjs",
+        "documentation/r38f-reprise-acquis-guidage.md",
+        "documentation/r32n-navigation-observation.md"
+      ],
+      "software": "BANC-OK — intersection, précision et affichage logique",
+      "android": "Non documenté pour l'assemblage actuel",
+      "terrain": "NON VALIDÉ — instruction réelle non qualifiée",
+      "integration": "À INTÉGRER — données routières exactes et écran",
+      "next": "Vérifier transitions et visibilité, ne jamais inventer un côté ou une sortie."
+    },
+    {
+      "id": "NAV-05",
+      "domain": "A27-07",
+      "feature": "Guidage sans Internet",
+      "references": [
+        "documentation/r32k-registre-essais-terrain.md",
+        "documentation/r38f-reprise-acquis-guidage.md",
+        "old:h5d810/h6g3g6c32-tests.mjs"
+      ],
+      "software": "BANC-OK — cache et moteur hors ligne",
+      "android": "Cache hors connexion rapporté; guidage non prouvé",
+      "terrain": "NON VALIDÉ — guidage intégré hors ligne",
+      "integration": "À INTÉGRER — cache complet du trajet exact",
+      "next": "Réception à l'arrêt puis essai extérieur prêt si critères satisfaits."
+    },
+    {
+      "id": "NAV-06",
+      "domain": "A27-07",
+      "feature": "Écart, raccordement en ligne et retour à la trace",
+      "references": [
+        "old:h5d810/h6g3g6c31-tests.mjs",
+        "old:h5d810/h6g3g6c453-tests.mjs",
+        "documentation/r32q-raccordement-v4.md"
+      ],
+      "software": "BANC-OK — réponses réseau simulées, graphes fictifs",
+      "android": "Non documenté pour l'assemblage actuel",
+      "terrain": "NON VALIDÉ — aucune réception réelle du recalcul actif",
+      "integration": "À INTÉGRER — restrictions et refus ambiguïtés",
+      "next": "Observer écart naturel si survenu; ne jamais en provoquer."
+    },
+    {
+      "id": "NAV-07",
+      "domain": "A27-07",
+      "feature": "Recalcul hors ligne et retour à la trace",
+      "references": [
+        "old:h5d810/h6g3g6c32-tests.mjs",
+        "old:h5d810/h6g3g6c453-tests.mjs",
+        "documentation/r32q-raccordement-v4.md",
+        "documentation/r38f-reprise-acquis-guidage.md"
+      ],
+      "software": "BANC-OK — 26/26 C32; reprise et restrictions simulées",
+      "android": "Non documenté pour l'assemblage actuel",
+      "terrain": "NON VALIDÉ — raccordement réel",
+      "integration": "À INTÉGRER — graphe local et transitions admissibles",
+      "next": "Réutiliser les moteurs; si aucun écart naturel, NON OBSERVÉ."
+    },
+    {
+      "id": "NAV-08",
+      "domain": "A27-06",
+      "feature": "Quatre configurations et parcours généré / importé",
+      "references": [
+        "documentation/r32o2-quatre-configurations.md",
+        "documentation/r32aa-ecran-preparation-quatre-configurations.md"
+      ],
+      "software": "BANC-OK — quatre modes simulés",
+      "android": "Réception R32AE à l'arrêt avec fixtures, pas GPS/BLE physiques",
+      "terrain": "NON VALIDÉ — quatre modes réels",
+      "integration": "À INTÉGRER — identité exacte du mode et trajet",
+      "next": "Tester le seul mode choisi; conserver les quatre."
+    },
+    {
+      "id": "MAP-01",
+      "domain": "A27-02",
+      "feature": "Graphe V4, routes admissibles et restrictions orientées",
+      "references": [
+        "documentation/r29m-profil-routier-v4.md",
+        "documentation/r29g-restrictions-transitions-source.md",
+        "documentation/r32q-raccordement-v4.md"
+      ],
+      "software": "BANC-OK — candidats et contraintes; couverture non certifiée",
+      "android": "Non documenté",
+      "terrain": "NON VALIDÉ — couverture réelle et manœuvres",
+      "integration": "À INTÉGRER — zone et données exactes",
+      "next": "Évaluer couverture, exclusions, restrictions sans présumer réseau national complet."
+    },
+    {
+      "id": "MAP-02",
+      "domain": "A27-02",
+      "feature": "Génération de boucles et carte préparée",
+      "references": [
+        "documentation/r29o-boucles-v4.md",
+        "documentation/r29r-recherche-boucles-depart-v4.md",
+        "documentation/r29a5-test-multi-controles.md"
+      ],
+      "software": "BANC-OK — boucles candidates",
+      "android": "Préparation de boucle déclarée, cache vérifié",
+      "terrain": "PARTIEL — R29A5 trajet choisi non suivi",
+      "integration": "À INTÉGRER — préparation et navigation liées",
+      "next": "Utiliser parcours connu, ne pas refaire le générateur."
+    },
+    {
+      "id": "BLE-01",
+      "domain": "A27-07",
+      "feature": "FC directe Polar, mesure fraîche et affichage",
+      "references": [
+        "documentation/r32k-registre-essais-terrain.md",
+        "documentation/r32c-qualite-essais-terrain.md",
+        "documentation/r38e-preparation-dura-repli-guide.md"
+      ],
+      "software": "BANC-OK — chaîne lecteur/affichage avec trames fictives",
+      "android": "OBSERVÉ — reconnaissance physique déclarée, versions historiques",
+      "terrain": "OBSERVÉ — capteur reçu sur anciens essais; R29A5 chiffres absents",
+      "integration": "À INTÉGRER — écran et source directe unique",
+      "next": "Garder chiffres réels permanents, vérifier fraîcheur et reconnexion."
+    },
+    {
+      "id": "BLE-02",
+      "domain": "A27-07",
+      "feature": "Cadence directe Wahoo, mesure fraîche et affichage",
+      "references": [
+        "documentation/r32k-registre-essais-terrain.md",
+        "documentation/r32c-qualite-essais-terrain.md",
+        "documentation/r38e-preparation-dura-repli-guide.md"
+      ],
+      "software": "BANC-OK — chaîne lecteur/affichage avec trames fictives",
+      "android": "OBSERVÉ — reconnaissance physique déclarée; attente de tours",
+      "terrain": "OBSERVÉ — capteur reçu sur anciens essais; R29A5 chiffres absents",
+      "integration": "À INTÉGRER — pas de faux zéro, écrans simultanés",
+      "next": "Conserver ordre app/capteurs puis Dura, contrôler délai."
+    },
+    {
+      "id": "DUR-01",
+      "domain": "D77",
+      "feature": "Connexion Dura et transport BLE",
+      "references": [
+        "documentation/r34-dura-physical-test.md",
+        "documentation/r34-dura-passive-listener.md",
+        "documentation/r38e-preparation-dura-repli-guide.md"
+      ],
+      "software": "BANC-OK — diagnostic passif",
+      "android": "OBSERVÉ — GATT, trois abonnements, 2 notifications /45 s",
+      "terrain": "NON OBSERVÉ — pas de lien expérimental en circulation",
+      "integration": "NON QUALIFIÉ — métadonnées seulement",
+      "next": "Ne pas répéter écoute identique; réponse officielle attendue."
+    },
+    {
+      "id": "DUR-02",
+      "domain": "D77",
+      "feature": "Télémétrie de tous champs écran Dura, live",
+      "references": [
+        "documentation/r34-dura-protocol-request.md",
+        "documentation/r35-live-data-plan.md",
+        "documentation/r35-common-consumer-study.md"
+      ],
+      "software": "BANC-OK — fournisseurs fictifs; données Dura réelles absentes",
+      "android": "ÉCHEC PARTIEL — aucun champ sportif décodé ou qualifié",
+      "terrain": "NON VALIDÉ",
+      "integration": "NON QUALIFIÉ",
+      "next": "Interface documentée et consentement nécessaires; préserver repli direct."
+    },
+    {
+      "id": "FIT-01",
+      "domain": "A27-04",
+      "feature": "Analyse FIT originale après sortie, 12 rubriques",
+      "references": [
+        "documentation/r32w-analyse-coach-rapprochement-fit.md",
+        "documentation/r35-post-ride-review.md",
+        "documentation/r37-live-fallback-research.md"
+      ],
+      "software": "BANC-OK — analyse et rejeu réel de FIT historiques",
+      "android": "Import et analyse historiques; pas de live",
+      "terrain": "Sans objet pour calcul après STOP ; fichiers réels historiques",
+      "integration": "À INTÉGRER — rapprochement d'identité + rapport",
+      "next": "Préserver FIT original et dédoublonnage, D77 distinct du direct."
+    },
+    {
+      "id": "FIT-02",
+      "domain": "A27-04",
+      "feature": "Recalcul vitesse, distance, temps, FC, cadence, D+",
+      "references": [
+        "documentation/r37-live-fallback-research.md",
+        "documentation/r35-field-review-study.md"
+      ],
+      "software": "REJEU RÉEL — R37A ; D+ encore insuffisant",
+      "android": "Non validé en direct sur téléphone pour tous les champs",
+      "terrain": "NON VALIDÉ — comparaison téléphone/FIT pendant sortie",
+      "integration": "À INTÉGRER — données fiables et horodatages",
+      "next": "Comparer au FIT après STOP; pas de valeur périmée."
+    },
+    {
+      "id": "SLP-01",
+      "domain": "A27-01",
+      "feature": "Profil altitude, MNT, IGN et FIT historiques",
+      "references": [
+        "documentation/r36c-sequential-profile-study.md",
+        "documentation/r37-recorded-profile-and-static-study.md",
+        "documentation/r35-route-profile-readiness.md"
+      ],
+      "software": "PARTIEL — couverture et accord encore insuffisants",
+      "android": "Non documenté pour une qualification physique",
+      "terrain": "NON QUALIFIÉ — aucune pente de référence vérifiée",
+      "integration": "NON QUALIFIÉ — D63",
+      "next": "Réutiliser profils; ne pas autoriser cadence sur pente incertaine."
+    },
+    {
+      "id": "SLP-02",
+      "domain": "A27-01",
+      "feature": "Pente instantanée / inertielle et étalonnage statique",
+      "references": [
+        "documentation/r31f-protocoles-terrain.md",
+        "documentation/r33k-sensibilite-latence-pente.md",
+        "documentation/r37-static-capture-and-reference-study.md",
+        "documentation/r38a-preparation-terrain.md"
+      ],
+      "software": "PARTIEL — filtres et protocoles fictifs; latence/couverture insuffisantes",
+      "android": "Non qualifié — aucune mesure de référence complète",
+      "terrain": "NON VALIDÉ — 24 sites/144 lectures et dynamique",
+      "integration": "NON QUALIFIÉ — D63",
+      "next": "Pas de nouvelle sortie imposée, qualification physique avant consigne."
+    },
+    {
+      "id": "SLP-03",
+      "domain": "A27-01",
+      "feature": "Huit classes, mode ascension et cadence conditionnée",
+      "references": [
+        "documentation/r32o-profil-ascension.md",
+        "documentation/r32o1-seuils-analyse-pentes.md",
+        "documentation/r33a-stabilite-pente-gel-terrain.md"
+      ],
+      "software": "BANC-OK pour règles descriptives; sources non qualifiées",
+      "android": "Non documenté pour l'assemblage actuel",
+      "terrain": "NON VALIDÉ — cible réelle",
+      "integration": "NON QUALIFIÉ — D63",
+      "next": "Retenir huit classes, objectif/phase, plafond mécanique et silence si incertain."
+    },
+    {
+      "id": "VOC-01",
+      "domain": "A27-07",
+      "feature": "Rappel hydratation, voix locale, priorité, bip",
+      "references": [
+        "documentation/r32m-hydratation-locale.md",
+        "documentation/r38b-voix-terrain.md",
+        "documentation/r38d-bip-visibilite-non-regression.md"
+      ],
+      "software": "BANC-OK — scènes fictives, temporisation et bip",
+      "android": "Écoutes en intérieur; réception précise sur version actuelle à faire",
+      "terrain": "PARTIEL — bips rapportés; voix intégrée non validée",
+      "integration": "À INTÉGRER — audio unique navigation/hydratation",
+      "next": "Tester volume, audibilité et absence de conflit sans geste en circulation."
+    },
+    {
+      "id": "UX-01",
+      "domain": "A27-10",
+      "feature": "Écran allumé, chiffres, contraste, bouton suivant, arrêt",
+      "references": [
+        "documentation/r32l-cartographie-integree.md",
+        "documentation/r32c-qualite-essais-terrain.md",
+        "documentation/r38d-bip-visibilite-non-regression.md",
+        "documentation/r38e-preparation-dura-repli-guide.md"
+      ],
+      "software": "BANC-OK — scénarios et machine d'états",
+      "android": "PARTIEL — anciennes difficultés bouton/écran déclarées",
+      "terrain": "PARTIEL — lisibilité et présence capteurs à revoir",
+      "integration": "À INTÉGRER — ergonomie du banc unique",
+      "next": "Un bouton principal, stop séparé, fort contraste, aucun geste roulant."
+    },
+    {
+      "id": "UX-02",
+      "domain": "A27-10",
+      "feature": "Autonomie, longues sorties, maintien écran",
+      "references": [
+        "documentation/r29a5-test-multi-controles.md",
+        "documentation/vigilance-apres-R28W.md",
+        "documentation/r32j-protocole-terrain-integre.md"
+      ],
+      "software": "BANC-OK — scénario long simulé; pas une autonomie mesurée",
+      "android": "Maintien écran à confirmer sur version intégrée",
+      "terrain": "PARTIEL — relevés batterie; endurance non validée",
+      "integration": "À INTÉGRER — énergie et stabilité",
+      "next": "Écran allumé prioritaire, aucune durée ou coupure forcée."
+    },
+    {
+      "id": "COA-01",
+      "domain": "A27-04",
+      "feature": "Personnalisation, charge, forme, fatigue, récupération",
+      "references": [
+        "history-progress/view.test.mjs",
+        "coach-planning-context/view.test.mjs",
+        "coach-training-terrain/view.test.mjs"
+      ],
+      "software": "BANC — tests identifiés, portée à consolider",
+      "android": "Non documenté pour ce registre initial",
+      "terrain": "NON VALIDÉ — prescription réelle",
+      "integration": "À RE-CARTOGRAPHIER — pas de prescription automatique",
+      "next": "Reprendre preuves historiques et geler critères."
+    },
+    {
+      "id": "COA-02",
+      "domain": "A27-03",
+      "feature": "Mémoire et diversité des propositions",
+      "references": [
+        "documentation/r29u-memoire-propositions-v4.md",
+        "coach-route-memory/view.test.mjs"
+      ],
+      "software": "BANC — code/tests inventoriés, acceptation à consolider",
+      "android": "Non documenté",
+      "terrain": "NON VALIDÉ — diversité réelle",
+      "integration": "À RE-CARTOGRAPHIER",
+      "next": "Vérifier historique des proposés/retenus/roulés et comparaison."
+    },
+    {
+      "id": "COA-03",
+      "domain": "A27-04",
+      "feature": "Comparaisons parcours différents, historique, courbes",
+      "references": [
+        "history-comparisons-r23f2/view.test.mjs",
+        "history-progress/view.test.mjs",
+        "history-slopes/slopes-v2.test.mjs",
+        "climb-comparisons/view.test.mjs"
+      ],
+      "software": "BANC — tests identifiés; résultats physiques distincts",
+      "android": "Non documenté pour cette édition",
+      "terrain": "Sans objet pour analyse de fichiers après sortie",
+      "integration": "À RE-CARTOGRAPHIER",
+      "next": "Conserver comparaison selon caractéristiques pertinentes, pas trajet identique obligatoire."
+    },
+    {
+      "id": "MET-01",
+      "domain": "A27-05",
+      "feature": "Météo prévue, passage et vent relatif",
+      "references": [
+        "coach-route-forecast/view.test.mjs",
+        "documentation/r32k-registre-essais-terrain.md"
+      ],
+      "software": "BANC — source/test identifié; couverture à consolider",
+      "android": "Non documenté",
+      "terrain": "NON VALIDÉ — comparaison météo vécue",
+      "integration": "À RE-CARTOGRAPHIER",
+      "next": "Conserver consentement réseau, fraîcheur et repli."
+    },
+    {
+      "id": "STO-01",
+      "domain": "A27-08",
+      "feature": "Reprise, journal, arrêt brutal et persistance",
+      "references": [
+        "documentation/r30d-arret-brutal-reprise.md",
+        "documentation/r32an-cap-natif-protocole-terrain.md",
+        "documentation/r32aq-ecran-revue-terrain.md"
+      ],
+      "software": "BANC-OK — reprise et relecture simulées",
+      "android": "PARTIEL — contrôles sur téléphone; journal réel à revoir",
+      "terrain": "NON VALIDÉ — reprise intégrée sur incident naturel",
+      "integration": "À INTÉGRER — STOP, journal, aucun double writer",
+      "next": "Rejouer les tests utiles sur adaptateur, pas provoquer de coupure."
+    },
+    {
+      "id": "STO-02",
+      "domain": "A27-09",
+      "feature": "Export, sauvegarde, relecture isolée et fraîcheur",
+      "references": [
+        "documentation/r31g3-retour-android.md",
+        "documentation/r34-backup-freshness-bound.md",
+        "documentation/r32ah-sauvegardes-habituelles-terrain.md"
+      ],
+      "software": "BANC-OK — export et relecture isolée",
+      "android": "OBSERVÉ — R31G2 succès rapporté, 9 enregistrements/7 bases",
+      "terrain": "Sans objet pour restauration isolée",
+      "integration": "PARTIEL — jamais restauration réelle sur installation courante",
+      "next": "Préserver copie externe, fraîcheur et secret; D75."
+    },
+    {
+      "id": "STO-03",
+      "domain": "A27-08",
+      "feature": "Origine finale, installation PWA et migration",
+      "references": [
+        "documentation/r33e-migration-telephone-unique.md",
+        "documentation/r33h-installation-pwa.md",
+        "README.md"
+      ],
+      "software": "BANC-OK — études isolées, origine contrôlée",
+      "android": "PARTIEL — PWA et origine de test, pas migration définitive",
+      "terrain": "Sans objet",
+      "integration": "NON ACTIF — D75/D76",
+      "next": "Aucun remplacement avant accord et validation; sauvegarde réversible."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+name: CycloCoach AI — continuity gate
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check-ledger:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - run: |
+          if git show HEAD^:project-ledger/acquis.json > /tmp/ledger-before.json 2>/dev/null; then
+            node project-ledger/verify.mjs --baseline=/tmp/ledger-before.json
+          else
+            node project-ledger/verify.mjs
+          fi
+          node --test project-ledger/verify.test.mjs
