@@ -1,0 +1,22 @@
+# R34Q — recherche d'une interface COROS DURA officiellement supportée
+23/12/2026. Résultat R34O/R34P : Android natif et Chrome autorisé établissent une connexion GATT, trois services spécifiques et trois abonnements NOTIFY ; Chrome a reçu deux messages de quatre octets sur le deuxième canal, à 0,95 et 2,42 s depuis début connexion, pas de flux régulier observé durant le banc. Aucun décodage ni métrique sportive ni cible qualifiée.
+Recherche complémentaire ciblée par UUID et produit :
+- Les UUID de la deuxième famille de notre inventaire apparaissent dans une étude publique d'une montre COROS PACE 3, où ce service est notamment utilisé pour des échanges de configuration. Source : https://blog.syss.com/posts/bluetooth-analysis-coros-pace-3/ . Autre matériel et autre micrologiciel : aucune extrapolation de protocole, de sécurité, de commande ou de signification des messages DURA. Ne pas réutiliser les messages de cette étude, ne pas tester les écritures inconnues.
+- Source primaire COROS : https://support.coros.com/hc/fr/articles/27487786397460-Suivi-de-groupe-sur-DURA . Distance, vitesse et temps d'activité sont affichés dans l'application COROS en direct ; ce n'est pas une API tierce ni une preuve que chaque champ provient du DURA. Ne pas lancer le suivi de groupe ou partager une position pour ce test.
+- https://coros.com/dura/specs confirme Bluetooth pour le téléphone, BLE/ANT+ pour accessoires ; cela ne démontre pas la retransmission des données capteurs à un client tiers.
+- https://support.coros.com/hc/en-us/articles/53181766856724-Partner-API-Access et https://support.coros.com/hc/fr/articles/17085887816340-Soumettre-une-demande-d-acc%C3%A8s-%C3%A0-l-API : OAuth, synchronisation des activités et webhooks ~5 min ; pas de flux local live documenté dans ces résultats. Aucun compte d'entreprise à créer, ni autorisation cloud supplémentaire à demander, ni coût engagé. Recherche ciblée non exhaustive : absence de documentation publique retrouvée ne prouve pas l'absence de canal.
+- Support officiel https://support.coros.com/hc/fr/articles/360039803452-Contacter-l-assistance-COROS ; lien formulaire vérifié par ouverture depuis l'article https://support.coros.com/hc/fr/requests/new?ticket_form_id=360003082071 . Formulaire général préférable pour une question technique sans fournir les journaux d'activité. Pas d'envoi effectué.
+
+## Demande technique proposée à COROS (non envoyée)
+Objet : COROS DURA — accès Bluetooth aux données sportives en temps réel depuis une application tierce
+
+Bonjour,
+J'utilise un COROS DURA de première génération et développe une application personnelle de coaching cycliste sous Android/Chrome (PWA). Je souhaite conserver la navigation GPS sur le téléphone, tout en exploitant les mesures du compteur durant une activité enregistrée, sans navigation sur le DURA.
+Lors d'un essai à l'arrêt, l'application a établi une connexion Bluetooth GATT avec le DURA et s'est abonnée à trois caractéristiques de notification. Des messages ont été reçus mais leur signification et la disponibilité d'un flux sportif périodique ne sont pas établies.
+Existe-t-il une interface locale officiellement accessible aux applications tierces (service BLE/GATT, SDK, fonction de diffusion ou de miroir), utilisable hors Internet, permettant d'obtenir en direct la pente signée, l'altitude, la cadence, la fréquence cardiaque, la vitesse, la distance, le temps de roulage, le temps total et les dénivelés, ainsi que les autres mesures disponibles ?
+Si oui, pourriez-vous transmettre la documentation technique ou m'orienter vers l'équipe compétente : identifiants des services, procédure autorisée de démarrage, format et unités des données, fréquence et horodatage, statut de validité, coexistence avec l'application COROS, compatibilité Android/Chrome ?
+Je ne souhaite ni modifier le micrologiciel, ni dissocier le compteur, ni contourner les permissions de COROS.
+Merci de votre aide.
+
+## Décision de travail
+DURA : transport BLE observé, protocole et mesures non validés. Attente d'une spécification officielle pour cette piste, sans bloquer les autres fonctions ni remplacer les sources actuelles. Aucun nouvel essai répétitif à l'arrêt ou sortie vélo requis. Réponse fabricant à qualifier avant intégration ; distinguer refus/non disponible, documentation partielle, ou interface locale documentée. La branche reste non active. Module non clôturé ; triple réédition à sa clôture, aucune remise intermédiaire.
