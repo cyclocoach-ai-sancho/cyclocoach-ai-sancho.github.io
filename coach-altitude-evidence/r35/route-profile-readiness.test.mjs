@@ -55,10 +55,18 @@ test('R35K unknown intervals stop transitions, denominator includes all route me
  for(const t of r.transitions)assert.ok(r.unknownRanges.every(g=>!(g.startM<t.transitionM&&g.endM>=t.transitionM)));
 });
 test('R35K GPX and incomplete MNT compared separately, no automatic replacement or splice',async()=>{
- const raw=gpx([route(5.5)]),before=raw.slice(),t=await terrain(x=>x>=700060&&x<=700105?-9999:100+(x-700000)*.055);
+ // Subdivide the trace so the conservative overlay can reject the
+ // complete edges crossing NoData without rejecting the entire trace.
+ const item={type:'trace',segments:[[0,20,40,60,90,110,140,170,200].map(x=>point(700000+x,6600000,100+x*.055))]};
+ const raw=gpx([item]),before=raw.slice(),t=await terrain(x=>x>=700060&&x<=700105?-9999:100+(x-700000)*.055);
  const r=await alternatives({...opt,mode:'TRAINING-IMPORTED',gpxBytes:raw,terrain:t,explicitTerrain:true});
  assert.equal(r.candidates.length,2);assert.equal(r.candidates[0].source,'GPX-DECLARED');assert.equal(r.candidates[1].source,'MNT-CANDIDATE');
  assert.ok(r.candidates[0].knownFraction>r.candidates[1].knownFraction);assert.equal(r.selectedSource,null);assert.equal(r.automaticSourceSwitch,false);assert.deepEqual(raw,before);
+});
+test('R35K single edge crossing NoData: entire candidate rejected, GPX kept separate',async()=>{
+ const raw=gpx([route(5.5)]),t=await terrain(x=>x>=700060&&x<=700105?-9999:100+(x-700000)*.055);
+ const r=await alternatives({...opt,mode:'TRAINING-IMPORTED',gpxBytes:raw,terrain:t,explicitTerrain:true});
+ assert.equal(r.terrainStatus,'NO-MNT-OVERLAY');assert.equal(r.candidates.length,1);assert.equal(r.candidates[0].source,'GPX-DECLARED');assert.equal(r.selectedSource,null);
 });
 test('R35K generated alternative reports missing original and separate MNT candidate',async()=>{
  const r=await alternatives({...opt,generated:ramp(),terrain:await terrain(rampFn),explicitTerrain:true});

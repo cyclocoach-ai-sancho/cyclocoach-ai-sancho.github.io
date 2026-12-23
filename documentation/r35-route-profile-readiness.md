@@ -52,9 +52,37 @@ ne sont pas modifiés. Aucun accès au téléphone ni au Dura, aucune
 manipulation, aucune nouvelle livraison. R34A/B/I/J, R35J et D63/D68/D69/
 D74/D75/D76 préservés.
 
-12 nouveaux tests, dont sources distinctes et masque personnel exact,
+13 nouveaux tests, dont sources distinctes et masque personnel exact,
 rampe courte, trous, trace 150 km et refus FREE-GPS. Contrôle syntaxique
 local ; CI globale avec dépendances historiques exactes à contrôler.
 Le banc Node utilise un adaptateur DOM limité strictement aux fixtures GPX
 produites par le générateur existant ; il ne valide pas le parseur XML de
 Chrome. Le lecteur GPX historique reste inchangé.
+
+
+## Suite utile : données de relief ouvertes, avant départ uniquement
+
+Recherche documentaire du 23 décembre 2026 (aucune dalle téléchargée,
+aucun test réseau sur un tracé personnel) :
+
+- IGN, [RGE ALTI](https://www.data.gouv.fr/datasets/rge-alti-r) :
+  mailles 1 m et 5 m, altitude normale du sol, licence ouverte 2.0 ;
+  données d'origine hétérogène, NoData possible, mises à jour du
+  produit arrêtées en 2024 en attendant le nouveau référentiel LiDAR HD.
+  Priorité à un échantillon de dalles publiques locales, avec provenance,
+  datum, édition, empreinte et compatibilité effective documentés.
+- IGN, [API altimétrique](https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/calcul-altimetrique/)
+  et [Swagger](https://data.geopf.fr/altimetrie/api/index.html) :
+  points/profils, accès ouvert, 5 requêtes/seconde/IP ; aucune preuve
+  de compatibilité CORS sur le téléphone, ni de couverture réelle.
+  Option avant départ seulement, soumise au choix réseau et à la
+  confidentialité ; aucun envoi de GPX/FIT personnel par défaut.
+- Le lecteur historique exige EPSG:2154, datum déclaré, TIFF strict,
+  empreintes, maximum 6 dalles, 24 Mio/dalle, 96 Mio total et 24 millions
+  de cellules par lot. Une couverture de longue distance devra être
+  préparée en lots bornés sur les portions pertinentes, sans interpoler
+  les lacunes ou convertir silencieusement le datum. Ne pas assouplir
+  le lecteur ni supprimer ses contrôles. Un modèle du sol n'est pas
+  nécessairement la chaussée (ponts, ouvrages, etc.).
+- Premier échantillon réel et couverture à mesurer ; aucune amélioration
+  de couverture effective constatée ici, ni dérivation de cadence réelle.
