@@ -1,0 +1,26 @@
+# R38F — Reprise ciblée des acquis de guidage, NON-ACTIVE
+
+## Objet et statut
+Demande du cycliste : ne pas exclure par défaut le guidage du prochain essai extérieur, alors que les composants directionnels, visuels, sonores, hors ligne et de raccordement ont fait l'objet de nombreux bancs antérieurs. Réexamen des preuves, pas de qualification terrain ni d'activation. Complète R38C/D/E : l'option GPX avec guidage doit être étudiée en priorité, sous les conditions ci-dessous. D63/D68/D69/D74/D75/D76/D77 restent inchangées. Aucun retrait, manipulation aujourd'hui, changement d'installation, livraison intermédiaire ou donnée personnelle.
+
+## Preuves historiques retrouvées
+Source figée : sancho-svg/cyclocoach-test, c0c46fa4a9dd3cc8498b24d885c6a62827173ea0. Fichiers sous h5d810.
+- C24 : GPS automatique, préparation des ressources hors ligne (commit a42dfe25ce5a4dc3c47d02a99c8713344fcc9237).
+- C26 : h6g3g6c26-guide.mjs / -tests.mjs, indications visuelles, alertes et préparation de voix, courbes géométriques distinctes d'instructions routières. 20/20 relancés.
+- C28 : h6g3g6c28-junctions.mjs / -tests.mjs, intersections et nœuds candidats, anticipation et refus d'ambiguïté. 20/20 relancés.
+- C31 : h6g3g6c31-reroute.mjs / -tests.mjs, retour en ligne avec réponses simulées. 20/20 relancés.
+- C32 : h6g3g6c32-local.mjs / -tests.mjs, retour local sur graphe et restrictions. 26/26 relancés; pas de certification des restrictions réelles.
+- C45/C453 : h6g3g6c453-nav.mjs / -tests.mjs, préparation GPX, instructions, rond-points, distance, anticipation, écart, raccordement, retour sur trace, zoom, refus erreurs. runNavigationTests 35/35; runPrecisionTests 20/20; runDisplayTests 22/22. G6C6.2 (h6g3g6c62.html) réutilisait ce moteur. Distinguer preuves de moteur/affichage logique, UI physique et guidage terrain.
+- SIM2.3D3 : h6g3g6-bt-gps-sim23d3.html, 308 contrôles et 13 ressources; écoute sur contextes fictifs, GPS/BLE physiques non prouvés par ces contrôles.
+- R12K/N/R, R13B/K : reprise GPS sur trace GPX préparée, reprise hors ligne, données routières, affichage et verrou écran. Ne pas prendre le dernier protocole passif pour un remplacement de ces fonctions.
+- Catalogue Antoine historique et local, messages de direction et de raccordement déjà préparés; R38D bip/visibilité à intégrer, pas de deuxième moteur audio concurrent.
+- G5/G6 : essais terrain non concluants selon retours cycliste (boutons grisés). R29A5 : observation, pas de navigation active, capteurs non visibles lors du retour utilisateur. R32J/AN : observation excluant instructions directionnelles; R32AK relecture du journal après STOP; R32Q recherche de raccordement V4 candidate. Ces limites n'effacent pas les composants historiques.
+
+Rejeu ciblé en copie isolée : 17 modules historiques copiés du commit fixé, 7 suites indépendantes (sans rappeler les chaînes de tests anciennes), fetch global interdit, mesures sur scénarios fictifs : 163/163. Rejeu du socle R37 : coach-route-forecast/session/r32q/rejoin-search.test.mjs et native-activity/r32ak/navigation-replay.test.mjs, 15/15. Aucun GPS physique, BLE, audibilité réelle, routage réseau ou relevé terrain exercé par ces rejeux.
+
+## Décision de préparation avant la prochaine sortie
+Réutiliser les moteurs et acquis, non répéter les simulations déjà satisfaisantes. Effectuer un adaptateur de guidage sur une copie d'essai non active, un GPS du téléphone et une acquisition directe Polar/Wahoo, trace GPX connue préparée avec données routières locales exactes, sens/position/âge corroborés et manœuvres vérifiées. Vérifier transitions, cache hors ligne, route admissible et contraintes au raccordement; ne pas transformer un simple virage géométrique ou une sortie candidate en ordre de circulation. Ne pas promettre un recalcul opérationnel sans données et qualité suffisantes. Contrôler le delta (nouvelle liaison entre composants, ordre de priorité navigation > hydratation > cadence, bip puis voix Antoine, message fortement visible au moment utile, chiffres FC/cadence toujours présents, un seul bouton principal actif à l'arrêt, absence de cible sportive D63). GPS Dura inutilisé pour guider; enregistreur FIT indépendant. Prévol Dura facultatif R38E inchangé.
+
+Si tous les contrôles d'intégration et sécurité passent, proposer guidage expérimental sur trajet connu, hors ligne préparé, sans dépendance exclusive au banc ni interaction pendant circulation. Observer changements de direction naturels, timing, audibilité, facilité de lecture, écart naturel éventuel et retour; aucun écart, coupure ou manipulation provoqués. Si aucun écart n'arrive, noter « non observé », pas validé. Si la porte de réception échoue : conserver le parcours et l'acquisition fiables en observation enrichie (candidats de manœuvre horodatés relus après STOP, sans instruction trompeuse); prévoir bilan séparé plutôt que prétendre que le guidage fonctionne. Le guidage directionnel et la qualification de la pente sont deux chantiers distincts, D63 ne bloque pas à lui seul un essai de navigation. Un seul banc à préparer, aucune nouvelle sortie imposée, aucune installation définitive modifiée.
+
+Cette note est un registre de travail du module R38 ouvert. Réédition intégrale cahier des charges, dossier maître et audit à la clôture selon D69; aucun statut A27 clôturé par ce rejeu.
