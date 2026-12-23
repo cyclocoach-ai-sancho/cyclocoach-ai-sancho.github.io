@@ -156,6 +156,7 @@
     "documentation/r38o-reception-chromium.md",
     "documentation/r38p-departure-declared.md",
     "documentation/r38q-restriction-quarantine.md",
+    "documentation/r38r-manoeuvres-quarantine-study.md",
     "documentation/reception-R26.json",
     "documentation/reception-R27.json",
     "documentation/reception-R28W.json",
@@ -442,7 +443,8 @@
     "supplement/fixture-calendar-v1.test.mjs",
     "supplement/migration-relink-r33i.test.mjs",
     "supplement/migration-v6-r33e.test.mjs",
-    "supplement/r34-continuity-contracts.test.mjs"
+    "supplement/r34-continuity-contracts.test.mjs",
+    "supplement/r38r-quarantine-study.test.mjs"
   ],
   "workflows": [
     ".github/workflows/project-ledger.yml",

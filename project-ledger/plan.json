@@ -14,7 +14,7 @@
         "NAV-08"
       ],
       "decision": "INTEGRATE",
-      "delta": "R38L : 2 boucles candidates réelles courtes, 8/8 manœuvres géométriquement corroborées; 3 ambiguïtés gardées silencieuses; boucle union 20 km interdite de manœuvres. Raccorder GPS/écran/voix exacts et vérifier une trace adaptée au départ déclaré. R38M : 8/8 approches, 8/8 imminentes et 100 présentations sur 1059 fixes synthétiques le long de deux traces réelles. Liaison audio réelle, cache Chrome et réception encore requis. R38N : bibliothèque Antoine originale contrôlée, liaison de 16 clips au port audio unique simulé; intégrer le banc exact; navigateur physique non disponible. R38O : prévol direction simulé sur port unique intégré, aucun guidage roulage. Cache exact, réception navigateur en attente, lier scénario réel. Réception Chromium R38O obtenue : 151 ressources/cache hors ligne sur runner. Actifs privés, parcours et réception Android restent distincts. R38P : point de départ de rue déclaré, exact en privé; trace d’étude 8,501 km liée, 6 restrictions non résolues dans enveloppe. Directions refusées. R38Q : six restrictions diagnostiquées, alternative liée 8,118 km à trois restrictions non résolues. Refus maintenu."
+      "delta": "R38L : 2 boucles candidates réelles courtes, 8/8 manœuvres géométriquement corroborées; 3 ambiguïtés gardées silencieuses; boucle union 20 km interdite de manœuvres. Raccorder GPS/écran/voix exacts et vérifier une trace adaptée au départ déclaré. R38M : 8/8 approches, 8/8 imminentes et 100 présentations sur 1059 fixes synthétiques le long de deux traces réelles. Liaison audio réelle, cache Chrome et réception encore requis. R38N : bibliothèque Antoine originale contrôlée, liaison de 16 clips au port audio unique simulé; intégrer le banc exact; navigateur physique non disponible. R38O : prévol direction simulé sur port unique intégré, aucun guidage roulage. Cache exact, réception navigateur en attente, lier scénario réel. Réception Chromium R38O obtenue : 151 ressources/cache hors ligne sur runner. Actifs privés, parcours et réception Android restent distincts. R38P : point de départ de rue déclaré, exact en privé; trace d’étude 8,501 km liée, 6 restrictions non résolues dans enveloppe. Directions refusées. R38Q : six restrictions diagnostiquées, alternative liée 8,118 km à trois restrictions non résolues. Refus maintenu. R38R : sur trace exacte R38P, 5 manœuvres corroborées en étude, 10 intentions sur progression idéale, zéro candidat strict. Préparer rejeu des fixes réels après STOP, sans navigation roulante."
     },
     {
       "ids": [
@@ -22,7 +22,7 @@
         "MAP-02"
       ],
       "decision": "INTEGRATE",
-      "delta": "Source PBF restaurée depuis fichiers sauvés, 7 nouveaux paquets V4 (pas anciens 16), manifeste exact et 17 746 arcs, 22 restrictions union non résolues; 2 fenêtres candidates sans restriction non résolue. Données privées, régénération reproductible. R38P : 6 boucles enracinées, sélection privée, enveloppe couverte 17 restrictions/11 compilées. Départ réel GPS encore à corroborer. R38Q : six nouvelles boucles par retrait prudent de 246 arêtes (marge étude 50 m), cinq enveloppes non couvertes. Une alternative couverte entière, toujours refusée."
+      "delta": "Source PBF restaurée depuis fichiers sauvés, 7 nouveaux paquets V4 (pas anciens 16), manifeste exact et 17 746 arcs, 22 restrictions union non résolues; 2 fenêtres candidates sans restriction non résolue. Données privées, régénération reproductible. R38P : 6 boucles enracinées, sélection privée, enveloppe couverte 17 restrictions/11 compilées. Départ réel GPS encore à corroborer. R38Q : six nouvelles boucles par retrait prudent de 246 arêtes (marge étude 50 m), cinq enveloppes non couvertes. Une alternative couverte entière, toujours refusée. R38R : toutes géométries membres de 6 relations quarantainées conservées; contrôle fenêtre 150 m avant/30 m après avec marge étude 50 m, aucune résolution réglementaire."
     },
     {
       "ids": [
@@ -75,6 +75,7 @@
     "documentation/r38o-banc-son-affichage.md",
     "documentation/r38o-reception-chromium.md",
     "documentation/r38p-departure-declared.md",
-    "documentation/r38q-restriction-quarantine.md"
+    "documentation/r38q-restriction-quarantine.md",
+    "documentation/r38r-manoeuvres-quarantine-study.md"
   ]
 }

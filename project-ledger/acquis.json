@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "updated": "2026-12-23",
-  "module": "R38Q",
+  "module": "R38R",
   "current_source": {
     "repo": "cyclocoach-ai-sancho/cyclocoach-ai-sancho.github.io",
     "reviewed": "ccf02fec03bfb15e3ed7f64528a2a6f9c966aff6",
@@ -88,13 +88,14 @@
         "documentation/r38n-voix-originale-rejeu.md",
         "documentation/r38o-banc-son-affichage.md",
         "documentation/r38p-departure-declared.md",
-        "documentation/r38q-restriction-quarantine.md"
+        "documentation/r38q-restriction-quarantine.md",
+        "documentation/r38r-manoeuvres-quarantine-study.md"
       ],
       "software": "BANC-OK — moteurs historiques; 163 contrôles ciblés regroupés R38F",
       "android": "Écoute sur contextes fictifs; intégration physique à vérifier",
       "terrain": "NON VALIDÉ — R29A5 sans guidage",
-      "integration": "PARTIEL — R38Q : six restrictions diagnostiquées, toutes voies membres effectivement exclues. Une alternative liée de 8,118 km reste à trois restrictions non résolues; R38H inchangé et refus maintenu.",
-      "next": "Traiter explicitement les restrictions sans les renommer résolues; poursuivre observation enrichie et réception Android.",
+      "integration": "PARTIEL — R38R trace R38P : 5 manœuvres étudiées à distance des géométries mises en quarantaine; 10 intentions sur chaînage idéal, zéro candidat strict R38H. Aucune voix réelle.",
+      "next": "Préparer évaluation après STOP des fixes GPS réels et réception Android; aucune consigne directionnelle roulante tant que verrou non levé.",
       "updates": [
         {
           "reason": "R38H : source V4 exacte et ancien moteur C45 liés, 6/6 contrôles synthétiques; terrain non validé.",
@@ -123,6 +124,10 @@
         {
           "reason": "R38Q : audit exact et détour conservateur; aucune règle levée, aucun résultat terrain.",
           "reference": "documentation/r38q-restriction-quarantine.md"
+        },
+        {
+          "reason": "R38R : contrôle indépendant sur trace exacte; aucun guidage autorisé; 12/12 tests dont 6 anciens non modifiés.",
+          "reference": "documentation/r38r-manoeuvres-quarantine-study.md"
         }
       ]
     },
@@ -139,13 +144,14 @@
         "documentation/r38i-prevol-interface.md",
         "documentation/r38l-source-v4-reelle.md",
         "documentation/r38m-rejeu-guidage-reel.md",
-        "documentation/r38o-banc-son-affichage.md"
+        "documentation/r38o-banc-son-affichage.md",
+        "documentation/r38r-manoeuvres-quarantine-study.md"
       ],
       "software": "BANC-OK — R38H + R38L : 8/8 manœuvres intersection corroborées par GDAL/PROJ et transitions sur 2 boucles réelles, 3 ambiguïtés écartées.",
       "android": "Non documenté pour l'assemblage actuel",
       "terrain": "NON VALIDÉ — instruction réelle non qualifiée",
-      "integration": "PARTIEL — R38O bannière unique flèche/message de simulation, chiffres FC/cadence conservés en test DOM factice; R38M anticipation et imminence restent rejeu.",
-      "next": "Vérifier rendu navigateur et à l’arrêt sur téléphone, puis scénario route exact.",
+      "integration": "PARTIEL — R38R 5 intersections/bifurcations corroborées pour étude par GDAL, transition et branche V4; fenêtre 150 m avant/30 m après hors zone 50 m. 1 type écarté et 7 ambiguïtés.",
+      "next": "Rapprocher données GPS réelles et événements en rejeu après STOP; conserver réception visuelle et sonore à l’arrêt.",
       "updates": [
         {
           "reason": "R38H : source V4 exacte et ancien moteur C45 liés, 6/6 contrôles synthétiques; terrain non validé.",
@@ -166,6 +172,10 @@
         {
           "reason": "R38O : banc local distinct, prévol direction à l’arrêt, 151 ressources, 12 contrôles de fermeture/assemblage et test privé vrai fichier sur DOM/audio factices; aucun retrait et aucun résultat matériel présumé.",
           "reference": "documentation/r38o-banc-son-affichage.md"
+        },
+        {
+          "reason": "R38R : contrôle indépendant sur trace exacte; aucun guidage autorisé; 12/12 tests dont 6 anciens non modifiés.",
+          "reference": "documentation/r38r-manoeuvres-quarantine-study.md"
         }
       ]
     },
@@ -275,13 +285,14 @@
         "documentation/r38i-prevol-interface.md",
         "documentation/r38l-source-v4-reelle.md",
         "documentation/r38p-departure-declared.md",
-        "documentation/r38q-restriction-quarantine.md"
+        "documentation/r38q-restriction-quarantine.md",
+        "documentation/r38r-manoeuvres-quarantine-study.md"
       ],
       "software": "BANC-OK — reconstitution V4 réelle R38L : 7 fenêtres, 17 746 arcs, 20 restrictions compilées, 22 non résolues; source départementale incomplète.",
       "android": "Non documenté",
       "terrain": "NON VALIDÉ — couverture réelle et manœuvres",
-      "integration": "PARTIEL — R38Q toutes voies membres des six relations présentes et quarantainées, minimum géométrique ~6 m. Union : retrait supplémentaire 246 arêtes à moins de 50 m des via connus; cinq enveloppes alternatives non couvertes.",
-      "next": "Conserver les restrictions et couvrir entièrement toute nouvelle enveloppe; aucune preuve de fermeture source.",
+      "integration": "PARTIEL — R38R certificat descriptif : toutes géométries de voies membres des six relations conservées, aucune arête membre dans graphe/trace. Aucune résolution réglementaire, R38H toujours refusé.",
+      "next": "Conserver restrictions et source; utiliser preuves pour évaluer portée du verrou, jamais pour relabelliser comme résolu.",
       "updates": [
         {
           "reason": "R38H : source V4 exacte et ancien moteur C45 liés, 6/6 contrôles synthétiques; terrain non validé.",
@@ -302,6 +313,10 @@
         {
           "reason": "R38Q : audit exact et détour conservateur; aucune règle levée, aucun résultat terrain.",
           "reference": "documentation/r38q-restriction-quarantine.md"
+        },
+        {
+          "reason": "R38R : contrôle indépendant sur trace exacte; aucun guidage autorisé; 12/12 tests dont 6 anciens non modifiés.",
+          "reference": "documentation/r38r-manoeuvres-quarantine-study.md"
         }
       ]
     },
@@ -1218,6 +1233,51 @@
         "supplement/r38q-restriction-audit.mjs"
       ],
       "next": "Traiter les cas explicitement avec preuves, sans lever le verrou par renommage; préserver scénario d’observation et réception Android."
+    },
+    {
+      "event": "J-0037",
+      "decision": "QUARANTAINE-ETUDE-01",
+      "date": "2026-12-23",
+      "stage": "DECIDE",
+      "origin": "R38R",
+      "summary": "Étudier les manœuvres sur trace R38P sans modifier R38H et maintenir quarantaine; éviter les fenêtres d’annonce proches de toute géométrie membre.",
+      "references": [
+        "documentation/r38r-manoeuvres-quarantine-study.md",
+        "supplement/r38r-quarantine-study.mjs",
+        "supplement/r38r-quarantine-study-lib.mjs",
+        "supplement/r38r-quarantine-study.test.mjs"
+      ],
+      "next": "Contrôle indépendant GDAL et graphe V4, marge d’étude de 50 m sur fenêtre complète."
+    },
+    {
+      "event": "J-0038",
+      "decision": "QUARANTAINE-ETUDE-01",
+      "date": "2026-12-23",
+      "stage": "IMPLEMENTE",
+      "origin": "R38R",
+      "summary": "Outils hors application : preuve descriptive de quarantaine, contrôle de topologie et géométrie C45, refus des fenêtres et simulation d’intentions sur chaînage.",
+      "references": [
+        "documentation/r38r-manoeuvres-quarantine-study.md",
+        "supplement/r38r-quarantine-study.mjs",
+        "supplement/r38r-quarantine-study-lib.mjs",
+        "supplement/r38r-quarantine-study.test.mjs"
+      ],
+      "next": "Tester réintroduction, géométrie manquante, angle et fenêtre; rejouer source exacte."
+    },
+    {
+      "event": "J-0039",
+      "decision": "QUARANTAINE-ETUDE-01",
+      "date": "2026-12-23",
+      "stage": "VALIDE",
+      "origin": "R38R",
+      "summary": "414 transitions exactes; 6 relations restent non résolues, 0 candidat strict. 5 des 6 événements géométriques corroborés pour étude, un rond-point non couvert, 7 ambiguïtés; 10 intentions Antoine sur chaînage idéal. 12/12 tests dont 6 R38H.",
+      "references": [
+        "documentation/r38r-manoeuvres-quarantine-study.md",
+        "supplement/r38r-quarantine-study.mjs",
+        "supplement/r38r-quarantine-study-lib.mjs",
+        "supplement/r38r-quarantine-study.test.mjs"
+      ],
+      "next": "Préparer évaluation des GPS de sortie après STOP et réception Android du banc exact. Aucune activation ni livraison intermédiaire."
     }
   ]
 }
