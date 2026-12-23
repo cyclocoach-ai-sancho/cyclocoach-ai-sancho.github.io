@@ -63,8 +63,15 @@ test('R35H missing FIT metrics retain denominator, no invented zero',async()=>{
 test('R35H report emits neither raw coordinates nor raw measures, and has no notification denominator',async()=>{
  const r=await review(await makeJournal(),fitFixture(),opt),json=JSON.stringify(r);
  assert.equal(json.includes('"lat"'),false);assert.equal(json.includes('"lon"'),false);assert.equal(json.includes('"nativeId"'),false);
- assert.equal(r.packetLossReviewStatus,'UNAVAILABLE-NO-EXPECTED-NOTIFICATION-SCHEDULE');assert.equal(r.latencyReviewStatus,'UNAVAILABLE-NO-RECEIPT-OR-CONSUMER-TIMESTAMPS');assert.equal(r.counters.definitionsEquivalenceProven,false);
+ assert.equal(r.packetLossReviewStatus,'UNAVAILABLE-NO-EXPECTED-NOTIFICATION-SCHEDULE');assert.equal(r.latencyReviewStatus,'UNAVAILABLE-NO-SEPARATE-MEASUREMENT-RECEIPT-CONSUMER-TIMESTAMPS');assert.equal(r.counters.definitionsEquivalenceProven,false);
 });
 test('R35H aborted review does not emit a success report',async()=>{
  const j=await makeJournal(),c=new AbortController();c.abort();await assert.rejects(review(j,fitFixture(),{...opt,signal:c.signal}),/INTERRUPTED/);
+});
+
+test('R35H BLE notification origin is not sensor measurement time',async()=>{
+ const r=await review(await makeJournal(),fitFixture(),opt);
+ for(const f of ['heart','cadence']){assert.equal(r.fields[f].timestampBasis,'ORIGINAL-BLE-NOTIFICATION-OR-EVENT-NOT-PHYSICAL-MEASUREMENT');assert.equal(r.fields[f].physicalMeasurementTimestampVerified,false)}
+ for(const f of ['speed','altitude'])assert.equal(r.fields[f].timestampBasis,'GPS-FIX-TIMESTAMP');
+ assert.equal(r.endToEndLatencyVerified,false);
 });

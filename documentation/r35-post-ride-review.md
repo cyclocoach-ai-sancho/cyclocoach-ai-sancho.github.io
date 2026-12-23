@@ -20,7 +20,7 @@ Les tests utilisent exclusivement les fixtures existantes.
    altitude GPS indicative (précision verticale renseignée >0 et ≤20 m
    selon le pilote R35D). Les sources FC/cadence sont celles du journal ;
    l'identité Polar/Wahoo n'est pas certifiée par le contenu du SAMPLE.
-3. Par champ : mesure d'origine et position horodatées à ≤1 s d'intervalle,
+3. Par champ : horodatage original du journal et position à ≤1 s d'intervalle,
    âge journal strictement <2 s au SAMPLE ; apparier à un enregistrement
    FIT unique, temporellement et géographiquement proche (≤1 s/10 m),
    refus d'une égalité ambiguë, jamais de double paire. Valeur originale
@@ -43,9 +43,14 @@ Les tests utilisent exclusivement les fixtures existantes.
    de comparaison de distance partielle au total FIT ni de création
    d'une pente. L'altitude FIT ne prouve pas l'origine barométrique.
    R34G conserve son évaluation des fenêtres altimétriques.
-6. La date d'origine et la date de SAMPLE existent mais pas les horodatages
-   distincts de réception et de consommation, ni le calendrier attendu
-   des notifications. Latence de bout en bout, perte de paquets,
+6. Dans R32AN browser-observations, l'horodatage GPS est celui du fix,
+   mais pour le BLE il est projeté depuis reader.at ou reader.eventAt :
+   notification/événement original côté téléphone, pas nécessairement
+   instant physique de mesure dans le capteur. Le rapprochement temporel
+   BLE/FIT est donc approximatif. La date de SAMPLE existe, mais pas les
+   trois horodatages distincts (mesure physique, réception, consommation),
+   ni le calendrier attendu des notifications. Le rapport expose cette
+   base temporelle par champ, sans certifier la date physique. Latence de bout en bout, perte de paquets,
    reconnexion et non-perturbation du Dura restent non démontrées.
    R35B/G ne doivent pas être appelés avec des horodatages fabriqués.
    Le rapport reste descriptif, ne peut qualifier aucune pente ou
@@ -53,7 +58,7 @@ Les tests utilisent exclusivement les fixtures existantes.
    servent uniquement à relier la revue locale aux sources originales ;
    aucune donnée réelle ne doit être publiée sur le dépôt.
 
-Onze nouveaux tests utilisant les vrais vérificateurs de chaîne et
+Douze tests utilisant les vrais vérificateurs de chaîne et
 CRC, les fixtures correspondantes, les valeurs manquantes et l'accord
 ou désaccord des champs. Contrôle syntaxique local ; CI en dépôt à
 vérifier avec les dépendances historiques exactes. Aucune sortie ni

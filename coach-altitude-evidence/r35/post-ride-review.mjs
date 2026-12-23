@@ -13,11 +13,12 @@ export const POST_RIDE_RULES=Object.freeze({timeToleranceMs:1000,positionToleran
 const Q=POST_RIDE_RULES,ck=(b,m)=>{if(!b)throw Error(m)},finite=Number.isFinite,range=(x,a,b)=>finite(x)&&x>=a&&x<=b;
 const coord=x=>range(x?.lat,-90,90)&&range(x?.lon,-180,180)&&!(x.lat===0&&x.lon===0);
 const flags=()=>({sourceModified:false,automaticMerge:false,physicalQualified:false,gradeQualified:false,gradeReferenceIndependent:false,fitBarometricProvenanceVerified:false,duraDeviceIdentityVerified:false,endToEndLatencyVerified:false,packetLossMeasured:false,activationAuthorized:false,coachPrescriptionActive:false,navigationAuthorized:false,cadenceTarget:null,voiceAllowed:false});
+const BLE_TIMESTAMP='ORIGINAL-BLE-NOTIFICATION-OR-EVENT-NOT-PHYSICAL-MEASUREMENT',GPS_TIMESTAMP='GPS-FIX-TIMESTAMP';
 const specs=Object.freeze({
- heart:{unit:'bpm',source:'JOURNAL-HEART',candidate:e=>e.heart.status==='OBSERVED'?{at:e.heart.timestamp,value:e.heart.value}:null,reference:p=>range(p.hr,25,250)?p.hr:null},
- cadence:{unit:'rpm',source:'JOURNAL-CADENCE',candidate:e=>e.cadence.status==='OBSERVED'?{at:e.cadence.timestamp,value:e.cadence.value}:null,reference:p=>range(p.cadence,0,220)?p.cadence:null},
- speed:{unit:'m/s',source:'PHONE-GPS',candidate:e=>e.gps.status==='OBSERVED'&&range(e.gps.speedMps,Number.MIN_VALUE,25)?{at:e.gps.timestamp,value:e.gps.speedMps}:null,reference:p=>finite(p.speed)&&range(p.speed/3.6,0,25)?p.speed/3.6:null},
- altitude:{unit:'m',source:'PHONE-GPS-INDICATIVE',candidate:e=>e.gps.status==='OBSERVED'&&range(e.gps.altitudeM,-500,9000)&&range(e.gps.altitudeAccuracyM,Number.MIN_VALUE,DIRECT_PILOT_LIMITS.altitudeAccuracyM)?{at:e.gps.timestamp,value:e.gps.altitudeM}:null,reference:p=>range(p.alt,-500,9000)?p.alt:null}
+ heart:{unit:'bpm',source:'JOURNAL-HEART',timestampBasis:BLE_TIMESTAMP,candidate:e=>e.heart.status==='OBSERVED'?{at:e.heart.timestamp,value:e.heart.value}:null,reference:p=>range(p.hr,25,250)?p.hr:null},
+ cadence:{unit:'rpm',source:'JOURNAL-CADENCE',timestampBasis:BLE_TIMESTAMP,candidate:e=>e.cadence.status==='OBSERVED'?{at:e.cadence.timestamp,value:e.cadence.value}:null,reference:p=>range(p.cadence,0,220)?p.cadence:null},
+ speed:{unit:'m/s',source:'PHONE-GPS',timestampBasis:GPS_TIMESTAMP,candidate:e=>e.gps.status==='OBSERVED'&&range(e.gps.speedMps,Number.MIN_VALUE,25)?{at:e.gps.timestamp,value:e.gps.speedMps}:null,reference:p=>finite(p.speed)&&range(p.speed/3.6,0,25)?p.speed/3.6:null},
+ altitude:{unit:'m',source:'PHONE-GPS-INDICATIVE',timestampBasis:GPS_TIMESTAMP,candidate:e=>e.gps.status==='OBSERVED'&&range(e.gps.altitudeM,-500,9000)&&range(e.gps.altitudeAccuracyM,Number.MIN_VALUE,DIRECT_PILOT_LIMITS.altitudeAccuracyM)?{at:e.gps.timestamp,value:e.gps.altitudeM}:null,reference:p=>range(p.alt,-500,9000)?p.alt:null}
 });
 const quantile=(x,q)=>x[Math.ceil(x.length*q)-1]??null;
 const ratio=(a,b)=>b?a/b:null;
@@ -62,7 +63,7 @@ function reviewField(events,fit,field,signal){
   deltas.push(q.value-z);
  }
  ages.sort((a,b)=>a-b);
- return {field,unit:s.unit,source:s.source,eligibleRollingSampleEvents:events.length,missingOrUnusable:missing,recordedAgeTooOld:tooOld,timePositionMismatch,repeatedEligibleEvents:repeated,conflictingOriginals:conflicts,distinctEligibleOriginals:distinct.length,
+ return {field,unit:s.unit,source:s.source,timestampBasis:s.timestampBasis,physicalMeasurementTimestampVerified:false,eligibleRollingSampleEvents:events.length,missingOrUnusable:missing,recordedAgeTooOld:tooOld,timePositionMismatch,repeatedEligibleEvents:repeated,conflictingOriginals:conflicts,distinctEligibleOriginals:distinct.length,
   unpaired,ambiguous,missingOrInvalidFitValue:invalidFitValue,pairedEventFraction:ratio(deltas.length,events.length),pairedOriginalFraction:ratio(deltas.length,distinct.length),recordedAgeP95Ms:quantile(ages,.95),recordedAgeMaxMs:ages.at(-1)??null,
   status:deltas.length>=Q.minPairs?'DESCRIPTIVE-PAIRED-VALUES':'INSUFFICIENT-PAIRED-VALUES',...metrics(deltas,COMPARISON_PILOTS[field])};
 }
@@ -91,6 +92,6 @@ export async function reviewSavedDirectTelemetry(journal,fitBytes,{explicit=fals
   fields,counters:{
    native:{elapsedMs:a.elapsedMs,recordingMs:a.recordingMs,pausedMs:a.pausedMs,interruptedMs:a.interruptedMs,observedRollingMs:a.rollingMs,unknownMotionMs:a.unknownMotionMs,observedDistanceM:a.observedDistanceM},
    fitDeclared:{elapsedMs:f.elapsedMs,timerMs:f.timerMs,distanceM:f.declaredDistanceM,ascentM:f.declaredAscentM,descentM:f.declaredDescentM},
-   definitionsEquivalenceProven:false,fullDistanceCompared:false},grade:null,latencyReviewStatus:'UNAVAILABLE-NO-RECEIPT-OR-CONSUMER-TIMESTAMPS',packetLossReviewStatus:'UNAVAILABLE-NO-EXPECTED-NOTIFICATION-SCHEDULE',
+   definitionsEquivalenceProven:false,fullDistanceCompared:false},grade:null,latencyReviewStatus:'UNAVAILABLE-NO-SEPARATE-MEASUREMENT-RECEIPT-CONSUMER-TIMESTAMPS',packetLossReviewStatus:'UNAVAILABLE-NO-EXPECTED-NOTIFICATION-SCHEDULE',
   ...flags()};
 }
