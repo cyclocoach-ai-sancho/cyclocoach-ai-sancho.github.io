@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "updated": "2026-12-23",
-  "module": "R38K",
+  "module": "R38L",
   "current_source": {
     "repo": "cyclocoach-ai-sancho/cyclocoach-ai-sancho.github.io",
     "reviewed": "ccf02fec03bfb15e3ed7f64528a2a6f9c966aff6",
@@ -22,17 +22,22 @@
         "documentation/r32k-registre-essais-terrain.md",
         "documentation/r32j-protocole-terrain-integre.md",
         "old:h5d810/h6g3g6c453-tests.mjs",
-        "documentation/r38k-banc-candidat-local.md"
+        "documentation/r38k-banc-candidat-local.md",
+        "documentation/r38l-source-v4-reelle.md"
       ],
       "software": "BANC-OK — GPX, cache et scénario fictif",
       "android": "Réception du cache déclarée; parcours exact à vérifier",
       "terrain": "PARTIEL — R29A5 observation, trajet non suivi",
-      "integration": "À INTÉGRER — GPX sélectionné, carte et sens",
-      "next": "Quatre modes et GPS téléphone préservés dans le candidat; Dura enregistreur seul, guidage actif à raccorder sur parcours exact.",
+      "integration": "PARTIEL — R38L identité réelle trace/graphe et candidats de 2 boucles courtes; le guidage, son/cache/Chrome exacts restent à intégrer.",
+      "next": "Lier une trace réelle adaptée au lieu du départ déclaré et au banc exact. Union 20 km non autorisée pour les directions; deux courtes candidates vérifiées géométriquement.",
       "updates": [
         {
           "reason": "R38K : hôte distinct local uniquement, 150 ressources vérifiées statiquement; 26 contrôles ciblés réussis; aucune ouverture sur appareil ni fonction active.",
           "reference": "documentation/r38k-banc-candidat-local.md"
+        },
+        {
+          "reason": "R38L : source PBF sauvegardée retrouvée, 7 paquets nouveaux scellés et 3 traces réelles liées; 8/8 contrôles de candidats de 2 boucles courtes, 22 restrictions union non résolues. Anciennes preuves et réserves maintenues.",
+          "reference": "documentation/r38l-source-v4-reelle.md"
         }
       ]
     },
@@ -60,17 +65,22 @@
         "old:h5d810/h6g3g6c453-tests.mjs",
         "documentation/r38f-reprise-acquis-guidage.md",
         "documentation/r32m-hydratation-locale.md",
-        "documentation/r38h-reprise-manoeuvres-v4.md"
+        "documentation/r38h-reprise-manoeuvres-v4.md",
+        "documentation/r38l-source-v4-reelle.md"
       ],
       "software": "BANC-OK — moteurs historiques; 163 contrôles ciblés regroupés R38F",
       "android": "Écoute sur contextes fictifs; intégration physique à vérifier",
       "terrain": "NON VALIDÉ — R29A5 sans guidage",
-      "integration": "PARTIEL — adaptateur C45/V4 R38H testé sur fixtures; raccord écran, GPS et preuve du parcours réel restent à faire",
-      "next": "Pas de réécriture; contrôler le delta et tester audibilité.",
+      "integration": "PARTIEL — R38L identité réelle trace/graphe et candidats de 2 boucles courtes; le guidage, son/cache/Chrome exacts restent à intégrer.",
+      "next": "Lier une trace réelle adaptée au lieu du départ déclaré et au banc exact. Union 20 km non autorisée pour les directions; deux courtes candidates vérifiées géométriquement.",
       "updates": [
         {
           "reason": "R38H : source V4 exacte et ancien moteur C45 liés, 6/6 contrôles synthétiques; terrain non validé.",
           "reference": "documentation/r38h-reprise-manoeuvres-v4.md"
+        },
+        {
+          "reason": "R38L : source PBF sauvegardée retrouvée, 7 paquets nouveaux scellés et 3 traces réelles liées; 8/8 contrôles de candidats de 2 boucles courtes, 22 restrictions union non résolues. Anciennes preuves et réserves maintenues.",
+          "reference": "documentation/r38l-source-v4-reelle.md"
         }
       ]
     },
@@ -84,13 +94,14 @@
         "documentation/r38f-reprise-acquis-guidage.md",
         "documentation/r32n-navigation-observation.md",
         "documentation/r38h-reprise-manoeuvres-v4.md",
-        "documentation/r38i-prevol-interface.md"
+        "documentation/r38i-prevol-interface.md",
+        "documentation/r38l-source-v4-reelle.md"
       ],
-      "software": "BANC-OK — intersection, précision et affichage logique",
+      "software": "BANC-OK — R38H + R38L : 8/8 manœuvres intersection corroborées par GDAL/PROJ et transitions sur 2 boucles réelles, 3 ambiguïtés écartées.",
       "android": "Non documenté pour l'assemblage actuel",
       "terrain": "NON VALIDÉ — instruction réelle non qualifiée",
-      "integration": "PARTIEL — adaptateur C45/V4 R38H testé sur fixtures; raccord écran, GPS et preuve du parcours réel restent à faire",
-      "next": "Récupérer ou reconstruire avec preuve les paquets V4 et lier le parcours exact; octets non retrouvés dans les copies ouvertes R38I, sans invalider R29/R38H.",
+      "integration": "PARTIEL — preuves géométriques et topologiques réelles acquises sur deux traces courtes, pas de guidage actif ni réception terrain.",
+      "next": "Raccorder candidates vérifiées à GPS, anticipation, affichage, arbitre vocal et écran exact. Ne pas qualifier les ambiguïtés ni les rond-points non vérifiés.",
       "updates": [
         {
           "reason": "R38H : source V4 exacte et ancien moteur C45 liés, 6/6 contrôles synthétiques; terrain non validé.",
@@ -99,6 +110,10 @@
         {
           "reason": "R38I : manifeste et résultats antérieurs préservés; source brute non obtenue dans les copies ouvertes. Aucun nouveau contrôle identique.",
           "reference": "documentation/r38i-prevol-interface.md"
+        },
+        {
+          "reason": "R38L : source PBF sauvegardée retrouvée, 7 paquets nouveaux scellés et 3 traces réelles liées; 8/8 contrôles de candidats de 2 boucles courtes, 22 restrictions union non résolues. Anciennes preuves et réserves maintenues.",
+          "reference": "documentation/r38l-source-v4-reelle.md"
         }
       ]
     },
@@ -110,17 +125,22 @@
         "documentation/r32k-registre-essais-terrain.md",
         "documentation/r38f-reprise-acquis-guidage.md",
         "old:h5d810/h6g3g6c32-tests.mjs",
-        "documentation/r38h-reprise-manoeuvres-v4.md"
+        "documentation/r38h-reprise-manoeuvres-v4.md",
+        "documentation/r38l-source-v4-reelle.md"
       ],
       "software": "BANC-OK — cache et moteur hors ligne",
       "android": "Cache hors connexion rapporté; guidage non prouvé",
       "terrain": "NON VALIDÉ — guidage intégré hors ligne",
-      "integration": "PARTIEL — adaptateur C45/V4 R38H testé sur fixtures; raccord écran, GPS et preuve du parcours réel restent à faire",
-      "next": "Réception à l'arrêt puis essai extérieur prêt si critères satisfaits.",
+      "integration": "PARTIEL — R38L identité réelle trace/graphe et candidats de 2 boucles courtes; le guidage, son/cache/Chrome exacts restent à intégrer.",
+      "next": "Lier une trace réelle adaptée au lieu du départ déclaré et au banc exact. Union 20 km non autorisée pour les directions; deux courtes candidates vérifiées géométriquement.",
       "updates": [
         {
           "reason": "R38H : source V4 exacte et ancien moteur C45 liés, 6/6 contrôles synthétiques; terrain non validé.",
           "reference": "documentation/r38h-reprise-manoeuvres-v4.md"
+        },
+        {
+          "reason": "R38L : source PBF sauvegardée retrouvée, 7 paquets nouveaux scellés et 3 traces réelles liées; 8/8 contrôles de candidats de 2 boucles courtes, 22 restrictions union non résolues. Anciennes preuves et réserves maintenues.",
+          "reference": "documentation/r38l-source-v4-reelle.md"
         }
       ]
     },
@@ -185,13 +205,14 @@
         "documentation/r29g-restrictions-transitions-source.md",
         "documentation/r32q-raccordement-v4.md",
         "documentation/r38h-reprise-manoeuvres-v4.md",
-        "documentation/r38i-prevol-interface.md"
+        "documentation/r38i-prevol-interface.md",
+        "documentation/r38l-source-v4-reelle.md"
       ],
-      "software": "BANC-OK — candidats et contraintes; couverture non certifiée",
+      "software": "BANC-OK — reconstitution V4 réelle R38L : 7 fenêtres, 17 746 arcs, 20 restrictions compilées, 22 non résolues; source départementale incomplète.",
       "android": "Non documenté",
       "terrain": "NON VALIDÉ — couverture réelle et manœuvres",
-      "integration": "PARTIEL — adaptateur C45/V4 R38H testé sur fixtures; raccord écran, GPS et preuve du parcours réel restent à faire",
-      "next": "Récupérer ou reconstruire avec preuve les paquets V4 et lier le parcours exact; octets non retrouvés dans les copies ouvertes R38I, sans invalider R29/R38H.",
+      "integration": "PARTIEL — nouvelle source réelle R38L reconstruite, identité de 3 traces candidates validée; 16 paquets historiques non récupérés; couverture/réception non validées.",
+      "next": "7 paquets réutilisables, 2 fenêtres sans restriction non résolue; ne pas utiliser l’union pour les directions. Relier une trace et un banc exacts.",
       "updates": [
         {
           "reason": "R38H : source V4 exacte et ancien moteur C45 liés, 6/6 contrôles synthétiques; terrain non validé.",
@@ -200,6 +221,10 @@
         {
           "reason": "R38I : manifeste et résultats antérieurs préservés; source brute non obtenue dans les copies ouvertes. Aucun nouveau contrôle identique.",
           "reference": "documentation/r38i-prevol-interface.md"
+        },
+        {
+          "reason": "R38L : source PBF sauvegardée retrouvée, 7 paquets nouveaux scellés et 3 traces réelles liées; 8/8 contrôles de candidats de 2 boucles courtes, 22 restrictions union non résolues. Anciennes preuves et réserves maintenues.",
+          "reference": "documentation/r38l-source-v4-reelle.md"
         }
       ]
     },
@@ -210,13 +235,20 @@
       "references": [
         "documentation/r29o-boucles-v4.md",
         "documentation/r29r-recherche-boucles-depart-v4.md",
-        "documentation/r29a5-test-multi-controles.md"
+        "documentation/r29a5-test-multi-controles.md",
+        "documentation/r38l-source-v4-reelle.md"
       ],
-      "software": "BANC-OK — boucles candidates",
+      "software": "BANC-OK — générateur V4 réutilisé sur source réelle : une boucle de 20,623 km et deux boucles courtes de 5,965/5,775 km candidates.",
       "android": "Préparation de boucle déclarée, cache vérifié",
       "terrain": "PARTIEL — R29A5 trajet choisi non suivi",
       "integration": "À INTÉGRER — préparation et navigation liées",
-      "next": "Utiliser parcours connu, ne pas refaire le générateur."
+      "next": "Choisir ultérieurement un scénario avec départ effectivement accessible; aucune boucle imposée, pas de nouveau générateur.",
+      "updates": [
+        {
+          "reason": "R38L : source PBF sauvegardée retrouvée, 7 paquets nouveaux scellés et 3 traces réelles liées; 8/8 contrôles de candidats de 2 boucles courtes, 22 restrictions union non résolues. Anciennes preuves et réserves maintenues.",
+          "reference": "documentation/r38l-source-v4-reelle.md"
+        }
+      ]
     },
     {
       "id": "BLE-01",
@@ -803,6 +835,44 @@
         "documentation/r38k-banc-candidat-local.md"
       ],
       "next": "Conserver l'historique append-only dans tous les cas de test."
+    },
+    {
+      "event": "J-0018",
+      "decision": "SOURCE-V4-02",
+      "date": "2026-12-23",
+      "stage": "DECIDE",
+      "origin": "R38L",
+      "summary": "Réextraire à partir du PBF déjà sauvegardé et des 7 rectangles C64; ne pas confondre ce nouveau jeu avec les 16 paquets historiques. Ne publier aucune coordonnée privée.",
+      "references": [
+        "documentation/r38l-source-v4-reelle.md"
+      ],
+      "next": "Vérifier identité et références, sceller le nouveau jeu sans reclassification V3."
+    },
+    {
+      "event": "J-0019",
+      "decision": "SOURCE-V4-02",
+      "date": "2026-12-23",
+      "stage": "IMPLEMENTE",
+      "origin": "R38L",
+      "summary": "Extraction PBF raw/zlib des identités et relations; strict refus 9 nœuds manquants, dérogation descriptive bornée avec 5 ways entiers omis et défaut consigné. Règle de guidage intacte.",
+      "references": [
+        "supplement/r38l-pbf-source.py",
+        "documentation/r38l-source-v4-reelle.md"
+      ],
+      "next": "Reconstruction V4, contrôle indépendant de géométrie, puis recherches existantes."
+    },
+    {
+      "event": "J-0020",
+      "decision": "SOURCE-V4-02",
+      "date": "2026-12-23",
+      "stage": "VALIDE",
+      "origin": "R38L",
+      "summary": "6/6 tests extracteur, 6 voies/86 sommets concordants GDAL, sept paquets scellés, trois traces exactes candidates, 8/8 manœuvres réelles géométriquement corroborées sur deux boucles courtes. L’union refuse manœuvres (22 restrictions non résolues). Ni GPS, cache réel, voix ni terrain validés.",
+      "references": [
+        "supplement/r38l-manoeuvre-reference.mjs",
+        "documentation/r38l-source-v4-reelle.md"
+      ],
+      "next": "Intégrer uniquement le scénario exact vérifié au banc; conserver blocages et consentement terrain."
     }
   ]
 }

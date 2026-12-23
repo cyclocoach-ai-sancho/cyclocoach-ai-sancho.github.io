@@ -14,7 +14,7 @@
         "NAV-08"
       ],
       "decision": "INTEGRATE",
-      "delta": "Lier anciens moteurs historiques et nouveau banc au parcours réel préparé, cache exact, vérification des manœuvres, écran et priorité audio. Un seul mode réel choisi."
+      "delta": "R38L : 2 boucles candidates réelles courtes, 8/8 manœuvres géométriquement corroborées; 3 ambiguïtés gardées silencieuses; boucle union 20 km interdite de manœuvres. Raccorder GPS/écran/voix exacts et vérifier une trace adaptée au départ déclaré."
     },
     {
       "ids": [
@@ -22,7 +22,7 @@
         "MAP-02"
       ],
       "decision": "INTEGRATE",
-      "delta": "Acquis V4 R29N–T conservés; paquets bruts non obtenus R38I. Récupérer ou reconstruire avec preuve avant de lier le trajet exact; pas de nouveau moteur de boucle."
+      "delta": "Source PBF restaurée depuis fichiers sauvés, 7 nouveaux paquets V4 (pas anciens 16), manifeste exact et 17 746 arcs, 22 restrictions union non résolues; 2 fenêtres candidates sans restriction non résolue. Données privées, régénération reproductible."
     },
     {
       "ids": [
@@ -68,6 +68,7 @@
   "evidence": [
     "documentation/r38i-prevol-interface.md",
     "documentation/r38j-raccord-prevol-audio.md",
-    "documentation/r38k-banc-candidat-local.md"
+    "documentation/r38k-banc-candidat-local.md",
+    "documentation/r38l-source-v4-reelle.md"
   ]
 }

@@ -1,6 +1,6 @@
 # CycloCoach AI — registre permanent des acquis
 
-Dernière mise à jour : 2026-12-23 · R38K · NON-ACTIVE
+Dernière mise à jour : 2026-12-23 · R38L · NON-ACTIVE
 
 Première cartographie fonctionnelle. Les preuves individuelles non relues ne sont pas déclarées validées. Toutes les réserves A27 restent ouvertes.
 Index mécanique du dépôt de travail courant; références historiques ciblées R38F, catalogue historique complet à rapprocher par lots.
@@ -10,9 +10,6 @@ Références : [règles de reprise](../AGENTS.md) · [plan en cours](plan.json) 
 
 ## Journal des décisions récentes
 
-- 2026-12-23 — J-0008 · DECIDE — Réutiliser R38E dans un écran à une action principale et confirmations à l’arrêt, interruption séparée; aucun accès matériel automatique. Suite : Raccorder la vue à la machine existante. ([documentation/r38i-prevol-interface.md](../documentation/r38i-prevol-interface.md))
-- 2026-12-23 — J-0009 · IMPLEMENTE — Composant DOM prévol facultatif Dura/repli capteurs créé; attente de terminaison attestée, mesures absentes explicitement indisponibles. Suite : Raccorder aux adaptateurs matériels et à l’écran roulant. ([native-activity/r38/preflight-view.mjs](../native-activity/r38/preflight-view.mjs) ; [documentation/r38i-prevol-interface.md](../documentation/r38i-prevol-interface.md))
-- 2026-12-23 — J-0010 · VALIDE — 5/5 tests ciblés du composant réussis avec harnais DOM simulé; aucun test Android, aucune connexion matérielle ni autorisation de sortie. Suite : Ne pas répéter sans delta; intégration matérielle à vérifier. ([native-activity/r38/preflight-view.test.mjs](../native-activity/r38/preflight-view.test.mjs) ; [documentation/r38i-prevol-interface.md](../documentation/r38i-prevol-interface.md))
 - 2026-12-23 — J-0011 · DECIDE — Raccorder R38E/I, R34P et R38D à une seule source du recorder existant; renforcer la terminaison native et préserver les écrans gelés. Suite : Assembler sans nouvelle acquisition ni autorisation de départ. ([documentation/r38j-raccord-prevol-audio.md](../documentation/r38j-raccord-prevol-audio.md))
 - 2026-12-23 — J-0012 · IMPLEMENTE — Composition R38J, dérivé R34P attendant les promesses natives, adaptateurs d’étude, mesures permanentes et bandeau réellement rendu par DOM. Suite : Relier les dépendances à l’hôte terrain exact. ([native-activity/r38/field-assembly.mjs](../native-activity/r38/field-assembly.mjs) ; [documentation/r38j-raccord-prevol-audio.md](../documentation/r38j-raccord-prevol-audio.md))
 - 2026-12-23 — J-0013 · VALIDE — 8/8 contrôles simulés ciblés réussis. Harnais Chrome impossible à démarrer localement : exécutable manquant, rendu Chrome et Android non qualifiés. Suite : Ne pas rejouer le delta isolé sans changement; exécuter harnais réel puis réception sur le banc exact. ([native-activity/r38/field-assembly.test.mjs](../native-activity/r38/field-assembly.test.mjs) ; [documentation/r38j-raccord-prevol-audio.md](../documentation/r38j-raccord-prevol-audio.md))
@@ -20,6 +17,9 @@ Références : [règles de reprise](../AGENTS.md) · [plan en cours](plan.json) 
 - 2026-12-23 — J-0015 · IMPLEMENTE — Banc R38K assemblé avec garde loopback, entrée publique refusée, verrou unique, son/prévol guidés, bilan de visibilité/audition et cache dédié. Suite : Contrôler le manifeste et conserver les anciens bancs inchangés. ([native-activity/banc-r38k/ui.mjs](../native-activity/banc-r38k/ui.mjs) ; [documentation/r38k-banc-candidat-local.md](../documentation/r38k-banc-candidat-local.md))
 - 2026-12-23 — J-0016 · VALIDE — 26 tests ciblés réussis; 11 contrôles hôte/manifeste repassés après ajustement final du bilan. Manifeste exact 150 ressources, ancien gel intact; ni réception Android, ni cache réel, ni guidage actif validés. Suite : Rendu Chrome et données V4 réelles à vérifier; aucune livraison intermédiaire. ([native-activity/banc-r38k/host-assembly.test.mjs](../native-activity/banc-r38k/host-assembly.test.mjs) ; [documentation/r38k-banc-candidat-local.md](../documentation/r38k-banc-candidat-local.md))
 - 2026-12-23 — J-0017 · VALIDE — Le scénario positif de test du registre remplaçait un historique désormais renseigné. Fixture corrigée pour ajouter une entrée; test négatif explicite ajouté. 10/10 contrôles réussis, validateur et règle inchangés. Suite : Conserver l'historique append-only dans tous les cas de test. ([project-ledger/verify.test.mjs](../project-ledger/verify.test.mjs) ; [documentation/r38k-banc-candidat-local.md](../documentation/r38k-banc-candidat-local.md))
+- 2026-12-23 — J-0018 · DECIDE — Réextraire à partir du PBF déjà sauvegardé et des 7 rectangles C64; ne pas confondre ce nouveau jeu avec les 16 paquets historiques. Ne publier aucune coordonnée privée. Suite : Vérifier identité et références, sceller le nouveau jeu sans reclassification V3. ([documentation/r38l-source-v4-reelle.md](../documentation/r38l-source-v4-reelle.md))
+- 2026-12-23 — J-0019 · IMPLEMENTE — Extraction PBF raw/zlib des identités et relations; strict refus 9 nœuds manquants, dérogation descriptive bornée avec 5 ways entiers omis et défaut consigné. Règle de guidage intacte. Suite : Reconstruction V4, contrôle indépendant de géométrie, puis recherches existantes. ([supplement/r38l-pbf-source.py](../supplement/r38l-pbf-source.py) ; [documentation/r38l-source-v4-reelle.md](../documentation/r38l-source-v4-reelle.md))
+- 2026-12-23 — J-0020 · VALIDE — 6/6 tests extracteur, 6 voies/86 sommets concordants GDAL, sept paquets scellés, trois traces exactes candidates, 8/8 manœuvres réelles géométriquement corroborées sur deux boucles courtes. L’union refuse manœuvres (22 restrictions non résolues). Ni GPS, cache réel, voix ni terrain validés. Suite : Intégrer uniquement le scénario exact vérifié au banc; conserver blocages et consentement terrain. ([supplement/r38l-manoeuvre-reference.mjs](../supplement/r38l-manoeuvre-reference.mjs) ; [documentation/r38l-source-v4-reelle.md](../documentation/r38l-source-v4-reelle.md))
 
 Historique intégral conservé dans acquis.json. Les décisions, implémentations et validations ont des statuts distincts.
 
@@ -30,9 +30,9 @@ Sources historiques et résultats négatifs conservés. Une preuve simulée n’
 - Logiciel : BANC-OK — GPX, cache et scénario fictif
 - Android à l’arrêt : Réception du cache déclarée; parcours exact à vérifier
 - Terrain : PARTIEL — R29A5 observation, trajet non suivi
-- Intégration : À INTÉGRER — GPX sélectionné, carte et sens
-- Suite : Quatre modes et GPS téléphone préservés dans le candidat; Dura enregistreur seul, guidage actif à raccorder sur parcours exact.
-- Preuves : [documentation/r32k-registre-essais-terrain.md](../documentation/r32k-registre-essais-terrain.md) ; [documentation/r32j-protocole-terrain-integre.md](../documentation/r32j-protocole-terrain-integre.md) ; [h5d810/h6g3g6c453-tests.mjs](https://github.com/sancho-svg/cyclocoach-test/blob/c0c46fa4a9dd3cc8498b24d885c6a62827173ea0/h5d810/h6g3g6c453-tests.mjs) ; [documentation/r38k-banc-candidat-local.md](../documentation/r38k-banc-candidat-local.md)
+- Intégration : PARTIEL — R38L identité réelle trace/graphe et candidats de 2 boucles courtes; le guidage, son/cache/Chrome exacts restent à intégrer.
+- Suite : Lier une trace réelle adaptée au lieu du départ déclaré et au banc exact. Union 20 km non autorisée pour les directions; deux courtes candidates vérifiées géométriquement.
+- Preuves : [documentation/r32k-registre-essais-terrain.md](../documentation/r32k-registre-essais-terrain.md) ; [documentation/r32j-protocole-terrain-integre.md](../documentation/r32j-protocole-terrain-integre.md) ; [h5d810/h6g3g6c453-tests.mjs](https://github.com/sancho-svg/cyclocoach-test/blob/c0c46fa4a9dd3cc8498b24d885c6a62827173ea0/h5d810/h6g3g6c453-tests.mjs) ; [documentation/r38k-banc-candidat-local.md](../documentation/r38k-banc-candidat-local.md) ; [documentation/r38l-source-v4-reelle.md](../documentation/r38l-source-v4-reelle.md)
 
 ## NAV-02 — Position, cap, progression, distance restante (A27-07)
 
@@ -48,27 +48,27 @@ Sources historiques et résultats négatifs conservés. Une preuve simulée n’
 - Logiciel : BANC-OK — moteurs historiques; 163 contrôles ciblés regroupés R38F
 - Android à l’arrêt : Écoute sur contextes fictifs; intégration physique à vérifier
 - Terrain : NON VALIDÉ — R29A5 sans guidage
-- Intégration : PARTIEL — adaptateur C45/V4 R38H testé sur fixtures; raccord écran, GPS et preuve du parcours réel restent à faire
-- Suite : Pas de réécriture; contrôler le delta et tester audibilité.
-- Preuves : [h5d810/h6g3g6c26-tests.mjs](https://github.com/sancho-svg/cyclocoach-test/blob/c0c46fa4a9dd3cc8498b24d885c6a62827173ea0/h5d810/h6g3g6c26-tests.mjs) ; [h5d810/h6g3g6c453-tests.mjs](https://github.com/sancho-svg/cyclocoach-test/blob/c0c46fa4a9dd3cc8498b24d885c6a62827173ea0/h5d810/h6g3g6c453-tests.mjs) ; [documentation/r38f-reprise-acquis-guidage.md](../documentation/r38f-reprise-acquis-guidage.md) ; [documentation/r32m-hydratation-locale.md](../documentation/r32m-hydratation-locale.md) ; [documentation/r38h-reprise-manoeuvres-v4.md](../documentation/r38h-reprise-manoeuvres-v4.md)
+- Intégration : PARTIEL — R38L identité réelle trace/graphe et candidats de 2 boucles courtes; le guidage, son/cache/Chrome exacts restent à intégrer.
+- Suite : Lier une trace réelle adaptée au lieu du départ déclaré et au banc exact. Union 20 km non autorisée pour les directions; deux courtes candidates vérifiées géométriquement.
+- Preuves : [h5d810/h6g3g6c26-tests.mjs](https://github.com/sancho-svg/cyclocoach-test/blob/c0c46fa4a9dd3cc8498b24d885c6a62827173ea0/h5d810/h6g3g6c26-tests.mjs) ; [h5d810/h6g3g6c453-tests.mjs](https://github.com/sancho-svg/cyclocoach-test/blob/c0c46fa4a9dd3cc8498b24d885c6a62827173ea0/h5d810/h6g3g6c453-tests.mjs) ; [documentation/r38f-reprise-acquis-guidage.md](../documentation/r38f-reprise-acquis-guidage.md) ; [documentation/r32m-hydratation-locale.md](../documentation/r32m-hydratation-locale.md) ; [documentation/r38h-reprise-manoeuvres-v4.md](../documentation/r38h-reprise-manoeuvres-v4.md) ; [documentation/r38l-source-v4-reelle.md](../documentation/r38l-source-v4-reelle.md)
 
 ## NAV-04 — Flèche, anticipation, distance, zoom et rond-points (A27-07)
 
-- Logiciel : BANC-OK — intersection, précision et affichage logique
+- Logiciel : BANC-OK — R38H + R38L : 8/8 manœuvres intersection corroborées par GDAL/PROJ et transitions sur 2 boucles réelles, 3 ambiguïtés écartées.
 - Android à l’arrêt : Non documenté pour l'assemblage actuel
 - Terrain : NON VALIDÉ — instruction réelle non qualifiée
-- Intégration : PARTIEL — adaptateur C45/V4 R38H testé sur fixtures; raccord écran, GPS et preuve du parcours réel restent à faire
-- Suite : Récupérer ou reconstruire avec preuve les paquets V4 et lier le parcours exact; octets non retrouvés dans les copies ouvertes R38I, sans invalider R29/R38H.
-- Preuves : [h5d810/h6g3g6c28-tests.mjs](https://github.com/sancho-svg/cyclocoach-test/blob/c0c46fa4a9dd3cc8498b24d885c6a62827173ea0/h5d810/h6g3g6c28-tests.mjs) ; [h5d810/h6g3g6c453-tests.mjs](https://github.com/sancho-svg/cyclocoach-test/blob/c0c46fa4a9dd3cc8498b24d885c6a62827173ea0/h5d810/h6g3g6c453-tests.mjs) ; [documentation/r38f-reprise-acquis-guidage.md](../documentation/r38f-reprise-acquis-guidage.md) ; [documentation/r32n-navigation-observation.md](../documentation/r32n-navigation-observation.md) ; [documentation/r38h-reprise-manoeuvres-v4.md](../documentation/r38h-reprise-manoeuvres-v4.md) ; [documentation/r38i-prevol-interface.md](../documentation/r38i-prevol-interface.md)
+- Intégration : PARTIEL — preuves géométriques et topologiques réelles acquises sur deux traces courtes, pas de guidage actif ni réception terrain.
+- Suite : Raccorder candidates vérifiées à GPS, anticipation, affichage, arbitre vocal et écran exact. Ne pas qualifier les ambiguïtés ni les rond-points non vérifiés.
+- Preuves : [h5d810/h6g3g6c28-tests.mjs](https://github.com/sancho-svg/cyclocoach-test/blob/c0c46fa4a9dd3cc8498b24d885c6a62827173ea0/h5d810/h6g3g6c28-tests.mjs) ; [h5d810/h6g3g6c453-tests.mjs](https://github.com/sancho-svg/cyclocoach-test/blob/c0c46fa4a9dd3cc8498b24d885c6a62827173ea0/h5d810/h6g3g6c453-tests.mjs) ; [documentation/r38f-reprise-acquis-guidage.md](../documentation/r38f-reprise-acquis-guidage.md) ; [documentation/r32n-navigation-observation.md](../documentation/r32n-navigation-observation.md) ; [documentation/r38h-reprise-manoeuvres-v4.md](../documentation/r38h-reprise-manoeuvres-v4.md) ; [documentation/r38i-prevol-interface.md](../documentation/r38i-prevol-interface.md) ; [documentation/r38l-source-v4-reelle.md](../documentation/r38l-source-v4-reelle.md)
 
 ## NAV-05 — Guidage sans Internet (A27-07)
 
 - Logiciel : BANC-OK — cache et moteur hors ligne
 - Android à l’arrêt : Cache hors connexion rapporté; guidage non prouvé
 - Terrain : NON VALIDÉ — guidage intégré hors ligne
-- Intégration : PARTIEL — adaptateur C45/V4 R38H testé sur fixtures; raccord écran, GPS et preuve du parcours réel restent à faire
-- Suite : Réception à l'arrêt puis essai extérieur prêt si critères satisfaits.
-- Preuves : [documentation/r32k-registre-essais-terrain.md](../documentation/r32k-registre-essais-terrain.md) ; [documentation/r38f-reprise-acquis-guidage.md](../documentation/r38f-reprise-acquis-guidage.md) ; [h5d810/h6g3g6c32-tests.mjs](https://github.com/sancho-svg/cyclocoach-test/blob/c0c46fa4a9dd3cc8498b24d885c6a62827173ea0/h5d810/h6g3g6c32-tests.mjs) ; [documentation/r38h-reprise-manoeuvres-v4.md](../documentation/r38h-reprise-manoeuvres-v4.md)
+- Intégration : PARTIEL — R38L identité réelle trace/graphe et candidats de 2 boucles courtes; le guidage, son/cache/Chrome exacts restent à intégrer.
+- Suite : Lier une trace réelle adaptée au lieu du départ déclaré et au banc exact. Union 20 km non autorisée pour les directions; deux courtes candidates vérifiées géométriquement.
+- Preuves : [documentation/r32k-registre-essais-terrain.md](../documentation/r32k-registre-essais-terrain.md) ; [documentation/r38f-reprise-acquis-guidage.md](../documentation/r38f-reprise-acquis-guidage.md) ; [h5d810/h6g3g6c32-tests.mjs](https://github.com/sancho-svg/cyclocoach-test/blob/c0c46fa4a9dd3cc8498b24d885c6a62827173ea0/h5d810/h6g3g6c32-tests.mjs) ; [documentation/r38h-reprise-manoeuvres-v4.md](../documentation/r38h-reprise-manoeuvres-v4.md) ; [documentation/r38l-source-v4-reelle.md](../documentation/r38l-source-v4-reelle.md)
 
 ## NAV-06 — Écart, raccordement en ligne et retour à la trace (A27-07)
 
@@ -99,21 +99,21 @@ Sources historiques et résultats négatifs conservés. Une preuve simulée n’
 
 ## MAP-01 — Graphe V4, routes admissibles et restrictions orientées (A27-02)
 
-- Logiciel : BANC-OK — candidats et contraintes; couverture non certifiée
+- Logiciel : BANC-OK — reconstitution V4 réelle R38L : 7 fenêtres, 17 746 arcs, 20 restrictions compilées, 22 non résolues; source départementale incomplète.
 - Android à l’arrêt : Non documenté
 - Terrain : NON VALIDÉ — couverture réelle et manœuvres
-- Intégration : PARTIEL — adaptateur C45/V4 R38H testé sur fixtures; raccord écran, GPS et preuve du parcours réel restent à faire
-- Suite : Récupérer ou reconstruire avec preuve les paquets V4 et lier le parcours exact; octets non retrouvés dans les copies ouvertes R38I, sans invalider R29/R38H.
-- Preuves : [documentation/r29m-profil-routier-v4.md](../documentation/r29m-profil-routier-v4.md) ; [documentation/r29g-restrictions-transitions-source.md](../documentation/r29g-restrictions-transitions-source.md) ; [documentation/r32q-raccordement-v4.md](../documentation/r32q-raccordement-v4.md) ; [documentation/r38h-reprise-manoeuvres-v4.md](../documentation/r38h-reprise-manoeuvres-v4.md) ; [documentation/r38i-prevol-interface.md](../documentation/r38i-prevol-interface.md)
+- Intégration : PARTIEL — nouvelle source réelle R38L reconstruite, identité de 3 traces candidates validée; 16 paquets historiques non récupérés; couverture/réception non validées.
+- Suite : 7 paquets réutilisables, 2 fenêtres sans restriction non résolue; ne pas utiliser l’union pour les directions. Relier une trace et un banc exacts.
+- Preuves : [documentation/r29m-profil-routier-v4.md](../documentation/r29m-profil-routier-v4.md) ; [documentation/r29g-restrictions-transitions-source.md](../documentation/r29g-restrictions-transitions-source.md) ; [documentation/r32q-raccordement-v4.md](../documentation/r32q-raccordement-v4.md) ; [documentation/r38h-reprise-manoeuvres-v4.md](../documentation/r38h-reprise-manoeuvres-v4.md) ; [documentation/r38i-prevol-interface.md](../documentation/r38i-prevol-interface.md) ; [documentation/r38l-source-v4-reelle.md](../documentation/r38l-source-v4-reelle.md)
 
 ## MAP-02 — Génération de boucles et carte préparée (A27-02)
 
-- Logiciel : BANC-OK — boucles candidates
+- Logiciel : BANC-OK — générateur V4 réutilisé sur source réelle : une boucle de 20,623 km et deux boucles courtes de 5,965/5,775 km candidates.
 - Android à l’arrêt : Préparation de boucle déclarée, cache vérifié
 - Terrain : PARTIEL — R29A5 trajet choisi non suivi
 - Intégration : À INTÉGRER — préparation et navigation liées
-- Suite : Utiliser parcours connu, ne pas refaire le générateur.
-- Preuves : [documentation/r29o-boucles-v4.md](../documentation/r29o-boucles-v4.md) ; [documentation/r29r-recherche-boucles-depart-v4.md](../documentation/r29r-recherche-boucles-depart-v4.md) ; [documentation/r29a5-test-multi-controles.md](../documentation/r29a5-test-multi-controles.md)
+- Suite : Choisir ultérieurement un scénario avec départ effectivement accessible; aucune boucle imposée, pas de nouveau générateur.
+- Preuves : [documentation/r29o-boucles-v4.md](../documentation/r29o-boucles-v4.md) ; [documentation/r29r-recherche-boucles-depart-v4.md](../documentation/r29r-recherche-boucles-depart-v4.md) ; [documentation/r29a5-test-multi-controles.md](../documentation/r29a5-test-multi-controles.md) ; [documentation/r38l-source-v4-reelle.md](../documentation/r38l-source-v4-reelle.md)
 
 ## BLE-01 — FC directe Polar, mesure fraîche et affichage (A27-07)
 
