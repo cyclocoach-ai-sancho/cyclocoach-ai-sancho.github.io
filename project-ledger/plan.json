@@ -14,7 +14,7 @@
         "NAV-08"
       ],
       "decision": "INTEGRATE",
-      "delta": "R38L : 2 boucles candidates réelles courtes, 8/8 manœuvres géométriquement corroborées; 3 ambiguïtés gardées silencieuses; boucle union 20 km interdite de manœuvres. Raccorder GPS/écran/voix exacts et vérifier une trace adaptée au départ déclaré. R38M : 8/8 approches, 8/8 imminentes et 100 présentations sur 1059 fixes synthétiques le long de deux traces réelles. Liaison audio réelle, cache Chrome et réception encore requis. R38N : bibliothèque Antoine originale contrôlée, liaison de 16 clips au port audio unique simulé; intégrer le banc exact; navigateur physique non disponible. R38O : prévol direction simulé sur port unique intégré, aucun guidage roulage. Cache exact, réception navigateur en attente, lier scénario réel."
+      "delta": "R38L : 2 boucles candidates réelles courtes, 8/8 manœuvres géométriquement corroborées; 3 ambiguïtés gardées silencieuses; boucle union 20 km interdite de manœuvres. Raccorder GPS/écran/voix exacts et vérifier une trace adaptée au départ déclaré. R38M : 8/8 approches, 8/8 imminentes et 100 présentations sur 1059 fixes synthétiques le long de deux traces réelles. Liaison audio réelle, cache Chrome et réception encore requis. R38N : bibliothèque Antoine originale contrôlée, liaison de 16 clips au port audio unique simulé; intégrer le banc exact; navigateur physique non disponible. R38O : prévol direction simulé sur port unique intégré, aucun guidage roulage. Cache exact, réception navigateur en attente, lier scénario réel. Réception Chromium R38O obtenue : 151 ressources/cache hors ligne sur runner. Actifs privés, parcours et réception Android restent distincts."
     },
     {
       "ids": [
@@ -33,7 +33,7 @@
         "VOC-01"
       ],
       "decision": "INTEGRATE",
-      "delta": "Candidat local R38K monté sur un seul recorder/source et le port audio R38D/J; 150 ressources, 26 contrôles ciblés. Garde publique fermée. Rendu réel, cache réel et réception Android restent requis; bilan lisibilité/audition après STOP. R38M : textes catalogue et arbitrage C45 vérifiés en rejeu, clips réels non vérifiés. R38N : fichier privé original 152/152 intègre, 56 directions sélectionnables, clips et bip exercés en horloge simulée. Aucun octet vocal public. R38O : prévol voix et flèche intégré au banc local, bilan STOP, 12 contrôles et réception DOM/audio factices; aucun accès public ni réception physique."
+      "delta": "Candidat local R38K monté sur un seul recorder/source et le port audio R38D/J; 150 ressources, 26 contrôles ciblés. Garde publique fermée. Rendu réel, cache réel et réception Android restent requis; bilan lisibilité/audition après STOP. R38M : textes catalogue et arbitrage C45 vérifiés en rejeu, clips réels non vérifiés. R38N : fichier privé original 152/152 intègre, 56 directions sélectionnables, clips et bip exercés en horloge simulée. Aucun octet vocal public. R38O : prévol voix et flèche intégré au banc local, bilan STOP, 12 contrôles et réception DOM/audio factices; aucun accès public ni réception physique. Chromium réel, écran et Web Audio hydratation synthétique passés; pas de vrai clip direction joué dans Chrome."
     },
     {
       "ids": [
@@ -72,6 +72,7 @@
     "documentation/r38l-source-v4-reelle.md",
     "documentation/r38m-rejeu-guidage-reel.md",
     "documentation/r38n-voix-originale-rejeu.md",
-    "documentation/r38o-banc-son-affichage.md"
+    "documentation/r38o-banc-son-affichage.md",
+    "documentation/r38o-reception-chromium.md"
   ]
 }

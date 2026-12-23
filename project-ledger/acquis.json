@@ -160,13 +160,14 @@
         "documentation/r38h-reprise-manoeuvres-v4.md",
         "documentation/r38l-source-v4-reelle.md",
         "documentation/r38m-rejeu-guidage-reel.md",
-        "documentation/r38o-banc-son-affichage.md"
+        "documentation/r38o-banc-son-affichage.md",
+        "documentation/r38o-reception-chromium.md"
       ],
       "software": "BANC-OK — cache et moteur hors ligne",
       "android": "Cache hors connexion rapporté; guidage non prouvé",
       "terrain": "NON VALIDÉ — guidage intégré hors ligne",
-      "integration": "PARTIEL — R38O 151 ressources et cache dédié contrôlés statiquement; workflow Chrome ciblé préparé, aucune réception navigateur attestée.",
-      "next": "Recevoir résultat runner; vérifier hors ligne sur appareil avec sources réelles.",
+      "integration": "PARTIEL — R38O Chromium runner réel : 151 ressources, service worker réel, rechargement hors réseau et zéro appel réseau externe; pas de réception Android ni trace privée dans ce contrôle.",
+      "next": "Réception Android du banc exact et scénario parcours, sans conclure au guidage terrain.",
       "updates": [
         {
           "reason": "R38H : source V4 exacte et ancien moteur C45 liés, 6/6 contrôles synthétiques; terrain non validé.",
@@ -183,6 +184,10 @@
         {
           "reason": "R38O : banc local distinct, prévol direction à l’arrêt, 151 ressources, 12 contrôles de fermeture/assemblage et test privé vrai fichier sur DOM/audio factices; aucun retrait et aucun résultat matériel présumé.",
           "reference": "documentation/r38o-banc-son-affichage.md"
+        },
+        {
+          "reason": "R38O : résultat runner exact 51335008444/158591559588 relu dans logs; 16 tests et 5 contrôles Chromium réels réussis. Son synthétique, aucune preuve Android/terrain.",
+          "reference": "documentation/r38o-reception-chromium.md"
         }
       ]
     },
@@ -487,13 +492,14 @@
         "documentation/r38k-banc-candidat-local.md",
         "documentation/r38m-rejeu-guidage-reel.md",
         "documentation/r38n-voix-originale-rejeu.md",
-        "documentation/r38o-banc-son-affichage.md"
+        "documentation/r38o-banc-son-affichage.md",
+        "documentation/r38o-reception-chromium.md"
       ],
       "software": "BANC-OK — scènes fictives, temporisation et bip",
       "android": "Écoutes en intérieur; réception précise sur version actuelle à faire",
       "terrain": "PARTIEL — bips rapportés; voix intégrée non validée",
-      "integration": "PARTIEL — R38O prévol Hydratation + direction simulée, vrai fichier original lu une fois et port unique; déclaration distincte après fin technique; aucune preuve d’audibilité matérielle.",
-      "next": "Tester à l’arrêt la perception direction/bip puis hydratation réelle lors de la sortie.",
+      "integration": "PARTIEL — R38O Chromium Web Audio réel avec Hydratation synthétique, bandeau visible et valeurs synthétiques conservées; vrai fichier original vérifié séparément en rejeu factice.",
+      "next": "Réception locale du vrai fichier sur téléphone et audition à l’arrêt.",
       "updates": [
         {
           "reason": "R38J : composition prévol, verrou d’écoute jusqu’à terminaison effective, affichage direct et bandeau; 8/8 tests simulés; Chromium local absent, réception physique non validée.",
@@ -514,6 +520,10 @@
         {
           "reason": "R38O : banc local distinct, prévol direction à l’arrêt, 151 ressources, 12 contrôles de fermeture/assemblage et test privé vrai fichier sur DOM/audio factices; aucun retrait et aucun résultat matériel présumé.",
           "reference": "documentation/r38o-banc-son-affichage.md"
+        },
+        {
+          "reason": "R38O : résultat runner exact 51335008444/158591559588 relu dans logs; 16 tests et 5 contrôles Chromium réels réussis. Son synthétique, aucune preuve Android/terrain.",
+          "reference": "documentation/r38o-reception-chromium.md"
         }
       ]
     },
@@ -530,13 +540,14 @@
         "documentation/r38j-raccord-prevol-audio.md",
         "documentation/r38k-banc-candidat-local.md",
         "documentation/r38n-voix-originale-rejeu.md",
-        "documentation/r38o-banc-son-affichage.md"
+        "documentation/r38o-banc-son-affichage.md",
+        "documentation/r38o-reception-chromium.md"
       ],
       "software": "BANC-OK — scénarios et machine d'états",
       "android": "PARTIEL — anciennes difficultés bouton/écran déclarées",
       "terrain": "PARTIEL — lisibilité et présence capteurs à revoir",
-      "integration": "PARTIEL — R38O une seule action principale, prévol direction facultatif avec retour de perception; affichage chiffres FC/cadence conservé en DOM factice.",
-      "next": "Contrôle navigateur et réception téléphone avant tout lancement extérieur.",
+      "integration": "PARTIEL — R38O Chromium réel mobile simulé : une action principale, valeurs absentes tirets, bandeau visible gras avec chiffres synthétiques FC/cadence conservés.",
+      "next": "Réception Android et retours de lecture du cycliste; maintien des valeurs physiques à éprouver.",
       "updates": [
         {
           "reason": "R38I : liaison DOM R38E testée localement; aucune réception sur Android ni télémétrie sportive qualifiée.",
@@ -557,6 +568,10 @@
         {
           "reason": "R38O : banc local distinct, prévol direction à l’arrêt, 151 ressources, 12 contrôles de fermeture/assemblage et test privé vrai fichier sur DOM/audio factices; aucun retrait et aucun résultat matériel présumé.",
           "reference": "documentation/r38o-banc-son-affichage.md"
+        },
+        {
+          "reason": "R38O : résultat runner exact 51335008444/158591559588 relu dans logs; 16 tests et 5 contrôles Chromium réels réussis. Son synthétique, aucune preuve Android/terrain.",
+          "reference": "documentation/r38o-reception-chromium.md"
         }
       ]
     },
@@ -1072,6 +1087,19 @@
         "supplement/r38o-preview-private.mjs"
       ],
       "next": "Obtenir preuve navigateur puis compléter liaison parcours réel; accès public et départ encore fermés."
+    },
+    {
+      "event": "J-0030",
+      "decision": "BANC-INTEGRE-01",
+      "date": "2026-12-23",
+      "stage": "VALIDE",
+      "origin": "R38O",
+      "summary": "Workflow 51335008444 completed/success et logs job 158591559588 : 16/16 tests, 5 contrôles Chromium réel, 151 ressources, rechargement hors réseau, 0 requête externe, Web Audio synthétique et valeurs capteurs synthétiques. Aucun vrai clip directionnel dans Chromium ni Android.",
+      "references": [
+        "documentation/r38o-reception-chromium.md",
+        "supplement/r38o-browser-smoke.mjs"
+      ],
+      "next": "Lier scénario exact et préparer réception Android, sans autoriser la navigation terrain prématurément."
     }
   ]
 }
