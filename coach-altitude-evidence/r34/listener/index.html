@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="robots" content="noindex,nofollow">
+<title>CycloCoach AI — Écoute Bluetooth Dura</title><link rel="stylesheet" href="style.css"><script type="module" src="ui.mjs"></script>
+</head><body><main>
+<header><p class="brand">CycloCoach AI</p><h1>Écoute Bluetooth Dura</h1><p class="note">R34P · Banc indépendant à l'arrêt · Aucune consigne sportive</p></header>
+<section class="panel"><h2>Préparer le test</h2>
+<p>Ferme nRF Connect, allume le Dura et reste à l'arrêt. Sans navigation sur le Dura, lance une activité de test avec le chronomètre qui défile. Ne change pas le jumelage. Annule si un nouveau jumelage est proposé ou si le compteur est perturbé.</p>
+<label class="confirm"><input type="checkbox" id="confirm"><span>Je suis à l'arrêt et j'autorise l'écoute temporaire des trois canaux identifiés, sans envoi de commande métier.</span></label>
+<button id="start" type="button" disabled>Écouter le Dura pendant 45 s</button>
+<button id="stop" type="button" disabled>Arrêter et déconnecter</button>
+<p id="progress" role="status">En attente de ton autorisation.</p></section>
+<section class="panel" id="results" hidden><h2>Résultat</h2><p id="summary" class="summary"></p><ul id="channels"></ul>
+<p>Le nombre de notifications ne démontre ni leur signification ni la disponibilité de la pente, de la fréquence cardiaque, de la cadence ou de la vitesse.</p>
+<p>Après le diagnostic, termine l'activité de test et rétablis la pause automatique habituelle. N'importe pas ce test comme une sortie.</p></section>
+<p class="foot">Aucune donnée brute, identité d'appareil ni mesure sportive enregistrée. Aucun accès au GPS, au stockage de CycloCoach AI ou aux capteurs. Seules les métadonnées des notifications sont affichées, sans sauvegarde.</p>
+</main></body></html>
