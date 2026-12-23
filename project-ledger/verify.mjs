@@ -23,6 +23,20 @@ export function validate(data,plan,has=()=>true,prior=null){
       if(JSON.stringify(prev)!==JSON.stringify(now)&&(b.length<=a.length||!b.at(-1)?.reason||!b.at(-1)?.reference))errors.push(item.id+' modification sans motif/preuve ajoutés');
     }
   }
+  const journal=data.decision_journal;
+  if(!Array.isArray(journal)||!journal.length)errors.push('Journal des décisions absent');
+  const eventIds=new Set(),decisions=new Set();
+  for(const e of journal??[]){
+    if(!/^J-\d{4,}$/.test(e.event)||eventIds.has(e.event))errors.push('Événement de décision invalide ou dupliqué');
+    eventIds.add(e.event);
+    for(const k of ['decision','date','origin','summary','next'])if(typeof e[k]!=='string'||!e[k].trim())errors.push('Journal : champ manquant '+k);
+    if(!['DECIDE','IMPLEMENTE','VALIDE','REPORTE','REMPLACE'].includes(e.stage))errors.push('Journal : étape inconnue');
+    if(e.stage!=='DECIDE'&&!decisions.has(e.decision))errors.push('Journal : décision initiale manquante '+e.decision);
+    if(e.stage==='DECIDE')decisions.add(e.decision);
+    if(!e.references?.length||e.references.some(ref=>typeof ref!=='string'||ref.startsWith('/')||ref.includes('..')||!has(ref)))errors.push('Journal : référence manquante');
+  }
+  const oldJournal=prior?.decision_journal;
+  if(oldJournal&&JSON.stringify(oldJournal)!==JSON.stringify((journal??[]).slice(0,oldJournal.length)))errors.push('Historique des décisions modifié ou supprimé');
   for(const old of prior?.entries??[])if(!ids.has(old.id))errors.push('Acquis supprimé: '+old.id);
   for(let n=1;n<=10;n++)if(!domains.has('A27-'+String(n).padStart(2,'0')))errors.push('Réserve absente: '+n);
   if(!domains.has('D77'))errors.push('D77 absent');
@@ -39,6 +53,9 @@ export function render(data){const historic='https://github.com/'+data.current_s
   'Dernière mise à jour : '+data.updated+' · '+data.module+' · NON-ACTIVE',
   '',data.scope.qualification,data.scope.inventory,data.scope.remaining,'',
   'Références : [règles de reprise](../AGENTS.md) · [plan en cours](plan.json) · [index des preuves](INDEX.json) · [source canonique](acquis.json).','',
+  '## Journal des décisions récentes','',
+  ...(data.decision_journal??[]).slice(-10).flatMap(e=>['- '+e.date+' — '+e.event+' · '+e.stage+' — '+e.summary+' Suite : '+e.next+' ('+e.references.map(r=>'['+r+'](../'+r+')').join(' ; ')+')']),
+  '', 'Historique intégral conservé dans acquis.json. Les décisions, implémentations et validations ont des statuts distincts.','',
   'Sources historiques et résultats négatifs conservés. Une preuve simulée n’est jamais une preuve physique. Aucun statut général « application prête ».','',
   ...data.entries.flatMap(e=>['## '+e.id+' — '+e.feature+' ('+e.domain+')','','- Logiciel : '+e.software,'- Android à l’arrêt : '+e.android,'- Terrain : '+e.terrain,'- Intégration : '+e.integration,'- Suite : '+e.next,'- Preuves : '+e.references.map(r=>r.startsWith('old:')?'['+r.slice(4)+']('+historic+r.slice(4)+')':'['+r+'](../'+r+')').join(' ; '),''])
 ].join('\n')+'\n';}

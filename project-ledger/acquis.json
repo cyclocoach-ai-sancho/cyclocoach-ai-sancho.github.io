@@ -451,5 +451,44 @@
       "integration": "NON ACTIF — D75/D76",
       "next": "Aucun remplacement avant accord et validation; sauvegarde réversible."
     }
+  ],
+  "decision_journal": [
+    {
+      "event": "J-0001",
+      "decision": "CONTINUITE-01",
+      "date": "2026-12-23",
+      "stage": "DECIDE",
+      "origin": "discussion",
+      "summary": "Le registre est actualisé à chaque échange significatif, pas uniquement en fin de module. Décision, implémentation et validation sont enregistrées séparément.",
+      "references": [
+        "AGENTS.md"
+      ],
+      "next": "Appliquer au prochain échange et à toute évolution du projet."
+    },
+    {
+      "event": "J-0002",
+      "decision": "CONTINUITE-01",
+      "date": "2026-12-23",
+      "stage": "IMPLEMENTE",
+      "origin": "registre",
+      "summary": "Règle de mise à jour par échange et journal append-only ajoutés au registre; contrôle des références et de la continuité.",
+      "references": [
+        "AGENTS.md",
+        "project-ledger/verify.mjs"
+      ],
+      "next": "Tracer les décisions significatives au fil du travail."
+    },
+    {
+      "event": "J-0003",
+      "decision": "CONTINUITE-01",
+      "date": "2026-12-23",
+      "stage": "VALIDE",
+      "origin": "banc local",
+      "summary": "9/9 contrôles locaux réussis, dont refus de suppression du journal et de validation sans décision préalable. Validation structurelle du registre seulement.",
+      "references": [
+        "project-ledger/verify.test.mjs"
+      ],
+      "next": "Maintenir la règle dans chaque tour; les contrôles ne prouvent pas la capture automatique de tout échange."
+    }
   ]
 }

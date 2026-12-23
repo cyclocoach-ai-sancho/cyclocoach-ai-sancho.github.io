@@ -8,6 +8,14 @@ Cartographier par sous-fonction les anciens modules et preuves terrain non reli�
 
 Références : [règles de reprise](../AGENTS.md) · [plan en cours](plan.json) · [index des preuves](INDEX.json) · [source canonique](acquis.json).
 
+## Journal des décisions récentes
+
+- 2026-12-23 — J-0001 · DECIDE — Le registre est actualisé à chaque échange significatif, pas uniquement en fin de module. Décision, implémentation et validation sont enregistrées séparément. Suite : Appliquer au prochain échange et à toute évolution du projet. ([AGENTS.md](../AGENTS.md))
+- 2026-12-23 — J-0002 · IMPLEMENTE — Règle de mise à jour par échange et journal append-only ajoutés au registre; contrôle des références et de la continuité. Suite : Tracer les décisions significatives au fil du travail. ([AGENTS.md](../AGENTS.md) ; [project-ledger/verify.mjs](../project-ledger/verify.mjs))
+- 2026-12-23 — J-0003 · VALIDE — 9/9 contrôles locaux réussis, dont refus de suppression du journal et de validation sans décision préalable. Validation structurelle du registre seulement. Suite : Maintenir la règle dans chaque tour; les contrôles ne prouvent pas la capture automatique de tout échange. ([project-ledger/verify.test.mjs](../project-ledger/verify.test.mjs))
+
+Historique intégral conservé dans acquis.json. Les décisions, implémentations et validations ont des statuts distincts.
+
 Sources historiques et résultats négatifs conservés. Une preuve simulée n’est jamais une preuve physique. Aucun statut général « application prête ».
 
 ## NAV-01 — Préparation GPS et GPX original (A27-06)

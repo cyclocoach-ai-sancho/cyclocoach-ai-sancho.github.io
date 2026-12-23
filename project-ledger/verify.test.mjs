@@ -7,3 +7,6 @@ test('refuse une référence locale manquante',()=>assert.ok(validate(a,p,()=>fa
 test('refuse disponibilité sans preuve de réception',()=>{let q=structuredClone(p);q.ready=true;assert.ok(validate(a,q).some(x=>x.includes('prêt non étayée')));});
 test('refuse plan qui ignore les acquis',()=>{let q=structuredClone(p);q.items[0].ids.push('NAV-99');assert.ok(validate(a,q).some(x=>x.includes('sans acquis unique')));});
 test('autorise modification avec historique ajouté',()=>{let b=structuredClone(a);b.entries[0].next='Contrôle ciblé';b.entries[0].updates=[{reason:'Précision',reference:'documentation/r38f-reprise-acquis-guidage.md'}];assert.deepEqual(validate(b,p,()=>true,a),[]);});
+
+test('refuse la suppression d’une décision antérieure',()=>{let b=structuredClone(a);b.decision_journal=[];assert.ok(validate(b,p,()=>true,a).some(x=>x.includes('Historique des décisions')));});
+test('refuse validation sans décision initiale',()=>{let b=structuredClone(a);b.decision_journal.push({...b.decision_journal[0],event:'J-0002',decision:'ABSENTE',stage:'VALIDE'});assert.ok(validate(b,p).some(x=>x.includes('décision initiale manquante')));});
