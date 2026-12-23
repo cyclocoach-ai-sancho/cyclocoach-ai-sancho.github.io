@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "updated": "2026-12-23",
-  "module": "R38P",
+  "module": "R38Q",
   "current_source": {
     "repo": "cyclocoach-ai-sancho/cyclocoach-ai-sancho.github.io",
     "reviewed": "ccf02fec03bfb15e3ed7f64528a2a6f9c966aff6",
@@ -87,13 +87,14 @@
         "documentation/r38m-rejeu-guidage-reel.md",
         "documentation/r38n-voix-originale-rejeu.md",
         "documentation/r38o-banc-son-affichage.md",
-        "documentation/r38p-departure-declared.md"
+        "documentation/r38p-departure-declared.md",
+        "documentation/r38q-restriction-quarantine.md"
       ],
       "software": "BANC-OK — moteurs historiques; 163 contrôles ciblés regroupés R38F",
       "android": "Écoute sur contextes fictifs; intégration physique à vérifier",
       "terrain": "NON VALIDÉ — R29A5 sans guidage",
-      "integration": "PARTIEL — R38P trace adaptée à la rue déclarée liée exactement mais 6 restrictions non résolues : R38H garde son refus. Prévol vocal R38O conservé.",
-      "next": "Diagnostiquer les restrictions, ne pas annoncer un guidage sur cette trace sans porte de qualité.",
+      "integration": "PARTIEL — R38Q : six restrictions diagnostiquées, toutes voies membres effectivement exclues. Une alternative liée de 8,118 km reste à trois restrictions non résolues; R38H inchangé et refus maintenu.",
+      "next": "Traiter explicitement les restrictions sans les renommer résolues; poursuivre observation enrichie et réception Android.",
       "updates": [
         {
           "reason": "R38H : source V4 exacte et ancien moteur C45 liés, 6/6 contrôles synthétiques; terrain non validé.",
@@ -118,6 +119,10 @@
         {
           "reason": "R38P : départ de rue déclaré par cycliste (détail non publié), 6 boucles V4; trace 8,501 km liée mais restrictions locales non résolues, aucune activation.",
           "reference": "documentation/r38p-departure-declared.md"
+        },
+        {
+          "reason": "R38Q : audit exact et détour conservateur; aucune règle levée, aucun résultat terrain.",
+          "reference": "documentation/r38q-restriction-quarantine.md"
         }
       ]
     },
@@ -269,13 +274,14 @@
         "documentation/r38h-reprise-manoeuvres-v4.md",
         "documentation/r38i-prevol-interface.md",
         "documentation/r38l-source-v4-reelle.md",
-        "documentation/r38p-departure-declared.md"
+        "documentation/r38p-departure-declared.md",
+        "documentation/r38q-restriction-quarantine.md"
       ],
       "software": "BANC-OK — reconstitution V4 réelle R38L : 7 fenêtres, 17 746 arcs, 20 restrictions compilées, 22 non résolues; source départementale incomplète.",
       "android": "Non documenté",
       "terrain": "NON VALIDÉ — couverture réelle et manœuvres",
-      "integration": "PARTIEL — R38P enveloppe du parcours candidat entièrement dans rectangles conservés, 17 restrictions dont 11 compilées et 6 non résolues; aucune règle contournee.",
-      "next": "Diagnostiquer les six restrictions sans enlever relations ou rétablir routes exclues, vérifier données/signaux terrain.",
+      "integration": "PARTIEL — R38Q toutes voies membres des six relations présentes et quarantainées, minimum géométrique ~6 m. Union : retrait supplémentaire 246 arêtes à moins de 50 m des via connus; cinq enveloppes alternatives non couvertes.",
+      "next": "Conserver les restrictions et couvrir entièrement toute nouvelle enveloppe; aucune preuve de fermeture source.",
       "updates": [
         {
           "reason": "R38H : source V4 exacte et ancien moteur C45 liés, 6/6 contrôles synthétiques; terrain non validé.",
@@ -292,6 +298,10 @@
         {
           "reason": "R38P : départ de rue déclaré par cycliste (détail non publié), 6 boucles V4; trace 8,501 km liée mais restrictions locales non résolues, aucune activation.",
           "reference": "documentation/r38p-departure-declared.md"
+        },
+        {
+          "reason": "R38Q : audit exact et détour conservateur; aucune règle levée, aucun résultat terrain.",
+          "reference": "documentation/r38q-restriction-quarantine.md"
         }
       ]
     },
@@ -304,13 +314,14 @@
         "documentation/r29r-recherche-boucles-depart-v4.md",
         "documentation/r29a5-test-multi-controles.md",
         "documentation/r38l-source-v4-reelle.md",
-        "documentation/r38p-departure-declared.md"
+        "documentation/r38p-departure-declared.md",
+        "documentation/r38q-restriction-quarantine.md"
       ],
       "software": "BANC-OK — générateur V4 réutilisé sur source réelle : une boucle de 20,623 km et deux boucles courtes de 5,965/5,775 km candidates.",
       "android": "Préparation de boucle déclarée, cache vérifié",
       "terrain": "PARTIEL — R29A5 trajet choisi non suivi",
-      "integration": "PARTIEL — R38P six boucles de départ enracinées, choisie pour étude 8,501 km minimisant la longueur d’axes principaux. Trace et enveloppe privées.",
-      "next": "Réception GPS/route à l’arrêt; aucune prescription ni parcours imposé.",
+      "integration": "PARTIEL — R38Q six nouvelles boucles de départ sur graphe réduit; seule une enveloppe entièrement couverte (8,118 km, 3 restrictions non résolues). Aucun guidage autorisé.",
+      "next": "Vérifier une solution admissible et réception GPS à l’arrêt; observation enrichie si refus maintenu.",
       "updates": [
         {
           "reason": "R38L : source PBF sauvegardée retrouvée, 7 paquets nouveaux scellés et 3 traces réelles liées; 8/8 contrôles de candidats de 2 boucles courtes, 22 restrictions union non résolues. Anciennes preuves et réserves maintenues.",
@@ -319,6 +330,10 @@
         {
           "reason": "R38P : départ de rue déclaré par cycliste (détail non publié), 6 boucles V4; trace 8,501 km liée mais restrictions locales non résolues, aucune activation.",
           "reference": "documentation/r38p-departure-declared.md"
+        },
+        {
+          "reason": "R38Q : audit exact et détour conservateur; aucune règle levée, aucun résultat terrain.",
+          "reference": "documentation/r38q-restriction-quarantine.md"
         }
       ]
     },
@@ -1164,6 +1179,45 @@
         "supplement/r38p-departure-study.mjs"
       ],
       "next": "Diagnostiquer six restrictions, réutiliser la trace pour le scénario d’observation et vérifier le départ réel à l’arrêt."
+    },
+    {
+      "event": "J-0034",
+      "decision": "RESTRICTIONS-01",
+      "date": "2026-12-23",
+      "stage": "DECIDE",
+      "origin": "R38Q",
+      "summary": "Diagnostiquer les six restrictions sans modifier R38H; étudier un retrait supplémentaire à 50 m des via (choix technique non qualifié).",
+      "references": [
+        "documentation/r38q-restriction-quarantine.md",
+        "supplement/r38q-restriction-audit.mjs"
+      ],
+      "next": "Vérifier provenance, absence effective des voies membres et possibilités de boucle."
+    },
+    {
+      "event": "J-0035",
+      "decision": "RESTRICTIONS-01",
+      "date": "2026-12-23",
+      "stage": "IMPLEMENTE",
+      "origin": "R38Q",
+      "summary": "Script privé reproductible de classification, vérification de liaison, distances segment-segment et recherche V4 sur graphe réduit.",
+      "references": [
+        "documentation/r38q-restriction-quarantine.md",
+        "supplement/r38q-restriction-audit.mjs"
+      ],
+      "next": "Rejouer les données conservées et vérifier le verrou sur enveloppe entière."
+    },
+    {
+      "event": "J-0036",
+      "decision": "RESTRICTIONS-01",
+      "date": "2026-12-23",
+      "stage": "VALIDE",
+      "origin": "R38Q",
+      "summary": "Les 6 relations ont leurs membres-way et nœuds disponibles; 5 cas exclus par politique/sens et 1 no_u_turn sur voies distinctes (~164°). Toutes voies membres quarantainées. 6 nouvelles boucles; 5 enveloppes non couvertes, une 8,118 km liée avec 3 restrictions non résolues. Refus R38H maintenu.",
+      "references": [
+        "documentation/r38q-restriction-quarantine.md",
+        "supplement/r38q-restriction-audit.mjs"
+      ],
+      "next": "Traiter les cas explicitement avec preuves, sans lever le verrou par renommage; préserver scénario d’observation et réception Android."
     }
   ]
 }

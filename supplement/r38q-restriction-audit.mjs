@@ -1,0 +1,51 @@
+// Descriptive audit only. Never return an authorized route or relax V4/R38H.
+// Local input contains private geometry; output to stdout is aggregate only.
+import assert from 'node:assert/strict';
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
+import {join} from 'node:path';
+import {rebuildV4FromPacks,makePackV4,digestText,verifyPackV4} from '../coach-route-choice/policy-v4/pack-v4.mjs';
+import {buildSourceRoadGraph} from '../coach-route-choice/policy-v4/source-graph-v4.mjs';
+import {qualifyRoadV4} from '../coach-route-choice/policy-v4/road-policy-v4.mjs';
+import {generateDepartureLoopsV4} from '../coach-route-choice/policy-v4/departure-loops-v4.mjs';
+import {sealMapSetV4,installMapSetV4} from '../coach-route-choice/policy-v4/map-set-v4.mjs';
+import {revisionKeyV4} from '../coach-route-choice/policy-v4/map-catalog-v4.mjs';
+import {bindSelectedRouteWithSearchV4,selectedTraceDigestV4} from '../coach-route-forecast/session/r32q/source-binding.mjs';
+import {prepareDirectionalCandidatesV4} from '../coach-route-forecast/session/r38/directional-candidates.mjs';
+const key=e=>`${e.from}:${e.to}:${e.wayId}`;
+const guard={navigationAuthorized:false,sourceClosureProven:false,terrainValidated:false};
+const count=(xs,f)=>xs.reduce((a,x)=>(a[f(x)]=(a[f(x)]||0)+1,a),{});
+// Local tangent-plane distances, suitable for a short-distance descriptive
+// buffer only (not navigation, legal proof or precise road survey).
+function geometry(nodes){const n=nodes.values().next().value,scale=111195,cos=Math.cos(n.lat*Math.PI/180);return p=>[(p.lon-n.lon)*scale*cos,(p.lat-n.lat)*scale]}
+const sub=(a,b)=>a.map((v,i)=>v-b[i]);const dot=(a,b)=>a[0]*b[0]+a[1]*b[1];const cross=(a,b)=>a[0]*b[1]-a[1]*b[0];
+function pd(p,a,b){const v=sub(b,a),w=sub(p,a),l=dot(v,v),t=l?Math.max(0,Math.min(1,dot(w,v)/l)):0;return Math.hypot(w[0]-t*v[0],w[1]-t*v[1])}
+function sd(a,b,c,d){const v=sub(b,a),w=sub(d,c),det=cross(v,w),q=sub(c,a);if(Math.abs(det)>1e-8){const t=cross(q,w)/det,u=cross(q,v)/det;if(t>=0&&t<=1&&u>=0&&u<=1)return 0}return Math.min(pd(a,c,d),pd(b,c,d),pd(c,a,b),pd(d,a,b))}
+const polySegments=pts=>pts.length===1?[[pts[0],pts[0]]]:pts.slice(1).map((p,i)=>[pts[i],p]);
+function dist(segments,risks){let min=Infinity;for(const [a,b] of segments)for(const [c,d] of risks)min=Math.min(min,sd(a,b,c,d));return min}
+function audit(graph,source){const ways=new Map(source.ways.map(w=>[w.id,w])),xy=geometry(graph.nodes),before=buildSourceRoadGraph({...source,relations:[]}),reports=[];for(const r of source.relations){const one=buildSourceRoadGraph({...source,relations:[r]});if(!one.summary.unresolved)continue;
+ const reason=Object.keys(one.summary.unresolvedReasons)[0],members=r.members.filter(m=>m.type==='way'),ids=new Set(members.map(m=>m.ref)),present=members.every(m=>ways.has(m.ref)&&ways.get(m.ref).nodes.every(n=>graph.nodes.has(n))),from=r.members.filter(m=>m.type==='way'&&m.role==='from'),to=r.members.filter(m=>m.type==='way'&&m.role==='to'),via=r.members.filter(m=>m.role==='via');
+ const quarantined=!graph.edges.some(e=>ids.has(e.wayId));assert.ok(quarantined,'unresolved-member restored');
+ let classification='UNRESOLVED',angle=null,risks=[];
+ for(const v of via){const pts=v.type==='node'?[graph.nodes.get(v.ref)]:v.type==='way'?(ways.get(v.ref)?.nodes??[]).map(n=>graph.nodes.get(n)):[];if(pts.length&&pts.every(Boolean))risks.push(...polySegments(pts.map(xy)))}
+ if(present&&from.length===1&&to.length===1&&via.length===1&&r.members.length===3&&r.tags.type==='restriction'&&Object.keys(r.tags).every(k=>['type','restriction'].includes(k))){
+  const f=ways.get(from[0].ref),t=ways.get(to[0].ref),fq=qualifyRoadV4(f.tags),tq=qualifyRoadV4(t.tags),v=via[0];
+  if(!fq.direction)classification='FROM-EXCLUDED-BY-POLICY';
+  else if(r.tags.restriction.startsWith('no_')&&!tq.direction)classification='TO-EXCLUDED-BY-POLICY';
+  else if(v.type==='node'&&f.nodes.filter(x=>x===v.ref).length===1&&t.nodes.filter(x=>x===v.ref).length===1){
+   const incoming=before.edges.filter(e=>e.wayId===f.id&&e.to===v.ref),outgoing=before.edges.filter(e=>e.wayId===t.id&&e.from===v.ref);
+   if(!incoming.length&&((fq.direction==='forward'&&f.nodes[0]===v.ref)||(fq.direction==='reverse'&&f.nodes.at(-1)===v.ref)))classification='FROM-ONEWAY-NO-INCOMING';
+   else if(r.tags.restriction==='no_u_turn'&&f.id!==t.id&&incoming.length===1&&outgoing.length===1){const a=incoming[0],b=outgoing[0],u=sub(xy(graph.nodes.get(a.to)),xy(graph.nodes.get(a.from))),w=sub(xy(graph.nodes.get(b.to)),xy(graph.nodes.get(b.from)));angle=Math.acos(Math.max(-1,Math.min(1,dot(u,w)/Math.hypot(...u)/Math.hypot(...w))))*180/Math.PI;assert.equal(graph.transition(a,b),false);classification='DISTINCT-WAY-NO-U-TURN-QUARANTINED'}
+  }
+ }
+ reports.push({reason,classification,present,quarantined,angle,ids,risks});
+ }assert.equal(reports.length,graph.summary.unresolved);return {reports,xy}}
+async function bind(item,edges,pack){const manifest=await sealMapSetV4([pack]),expectedManifestSha=await digestText(manifest),rows=new Map(),catalog={async install(raw){const {meta}=await verifyPackV4(raw),revision=await revisionKeyV4(meta);rows.set(revision+':'+meta.id,{raw});return {revision,id:meta.id,alreadyPresent:false}},async readPack(rev,id){return rows.get(rev+':'+id)??null}};const installed=await installMapSetV4(catalog,manifest,async()=>pack,{expectedManifestSha,explicit:true}),expectedTraceSha=await selectedTraceDigestV4(item);const options={catalog,manifest,expectedManifestSha,expectedRevision:installed.revision,item,expectedTraceSha,source:'generated',selectedEdges:edges,explicit:true};const bound=await bindSelectedRouteWithSearchV4(options),direction=await prepareDirectionalCandidatesV4(options);assert.equal(bound.navigationAuthorized,false);assert.equal(direction.navigationAuthorized,false);return {bound,direction,manifest,expectedManifestSha,expectedRevision:installed.revision,expectedTraceSha}}
+const [candidatePath,loopsPath,packDir,rawPath,out]=process.argv.slice(2);assert.ok(out);await mkdir(out,{recursive:true});
+const d=JSON.parse(await readFile(candidatePath,'utf8'));assert.equal(await selectedTraceDigestV4(d.item),d.expectedTraceSha);const exact=await bind(d.item,d.selectedEdges,d.pack);assert.equal(exact.expectedManifestSha,d.expectedManifestSha);assert.equal(exact.expectedRevision,d.expectedRevision);assert.equal(exact.bound.status,'V4-TRACE-BOUND-CANDIDATE');assert.equal(exact.direction.status,'RESTRICTIONS-UNRESOLVED');
+const local=await rebuildV4FromPacks([d.pack],{includeSource:true}),a=audit(local.graph,local.source),segments=polySegments(d.item.segments[0].map(a.xy));for(const r of a.reports){assert.ok(r.present&&r.quarantined);assert.equal(d.selectedEdges.some(e=>r.ids.has(e.wayId)),false);assert.ok(r.risks.length)}
+const receipt=JSON.parse(await readFile(join(packDir,'receipt.json'),'utf8')),raw=JSON.parse(await readFile(rawPath,'utf8')),{graph,source}=await rebuildV4FromPacks(await Promise.all(receipt.packStats.map(p=>readFile(join(packDir,p.id+'.json'),'utf8'))),{includeSource:true});const u=audit(graph,source);const old=JSON.parse(await readFile(loopsPath,'utf8')).candidates,roots=[...new Set(old.map(c=>c.edges[0].from))];assert.equal(roots.length,3);const risks=u.reports.flatMap(r=>r.risks);assert.ok(u.reports.every(r=>r.risks.length),'missing restriction geometry');
+const margin=50,kept=graph.edges.filter(e=>dist([[u.xy(graph.nodes.get(e.from)),u.xy(graph.nodes.get(e.to))]],risks)>=margin),keys=new Set(kept.map(key)),filtered={...graph,edges:kept,transition:(a,b)=>!!a&&!!b&&keys.has(key(a))&&keys.has(key(b))&&graph.transition(a,b)};
+const candidates=[],rootResults=[];for(const n of roots){const result=generateDepartureLoopsV4(filtered,{departureNode:n,minKm:6,maxKm:15,targetKm:10,maxWork:3200000,maxAccessWork:500000,limit:2});rootResults.push({status:result.reason,count:result.candidates.length});for(const c of result.candidates){assert.ok(c.edges.every(e=>keys.has(key(e))));assert.ok(c.edges.slice(1).every((e,i)=>graph.transition(c.edges[i],e)));const item={type:'trace',segments:[[c.edges[0].from,...c.edges.map(e=>e.to)].map(id=>{const p=graph.nodes.get(id);return {lat:p.lat,lon:p.lon,ele:null}})]};candidates.push({...c,item})}}
+function covered(box){const [s,w,n,e]=box,xs=[w,e,...raw.boxes.flatMap(b=>[b[1],b[3]]).filter(x=>x>w&&x<e)].sort((a,b)=>a-b),ys=[s,n,...raw.boxes.flatMap(b=>[b[0],b[2]]).filter(y=>y>s&&y<n)].sort((a,b)=>a-b);for(let i=1;i<xs.length;i++)for(let j=1;j<ys.length;j++){const x=(xs[i]+xs[i-1])/2,y=(ys[j]+ys[j-1])/2;if(!raw.boxes.some(b=>y>=b[0]&&y<=b[2]&&x>=b[1]&&x<=b[3]))return false}return true}
+const alternatives=[];for(const c of candidates){const p=c.item.segments[0],lat=p.map(n=>n.lat),lon=p.map(n=>n.lon),bbox=[Math.min(...lat)-.002,Math.min(...lon)-.003,Math.max(...lat)+.002,Math.max(...lon)+.003];if(!covered(bbox)){alternatives.push({status:'ENVELOPE-NOT-COVERED'});continue}const pack=await makePackV4(raw,bbox,{id:'quarantine-alternative',source:'Saved source; bounded descriptive departure envelope; no closure proof'});const g=await rebuildV4FromPacks([pack]),b=await bind(c.item,c.edges,pack);alternatives.push({km:c.distanceKm,unresolved:g.graph.summary.unresolved,binding:b.bound.status,status:b.direction.status});if(!g.graph.summary.unresolved&&b.bound.matched){await writeFile(join(out,'alternate-private.json'),JSON.stringify({item:c.item,selectedEdges:c.edges,pack,manifest:b.manifest,expectedManifestSha:b.expectedManifestSha,expectedRevision:b.expectedRevision,expectedTraceSha:b.expectedTraceSha,...guard},null,2));break}}
+const result={schema:'R38Q-descriptive-quarantine-v1',local:{unresolved:a.reports.length,allMembersPresent:true,allMemberWaysQuarantined:true,selectedRouteUsesMemberWays:false,classes:count(a.reports,r=>r.classification),uTurnAngles:a.reports.filter(r=>r.angle!==null).map(r=>Math.round(r.angle)),minViaDistanceM:Math.round(Math.min(...a.reports.map(r=>dist(segments,r.risks)))),allWithin50M:a.reports.every(r=>dist(segments,r.risks)<50),strictStatus:exact.direction.status},union:{unresolved:u.reports.length,studyMarginM:margin,removedEdges:graph.edges.length-kept.length,rootResults,alternativeCount:candidates.length,alternatives},...guard};await writeFile(join(out,'receipt.json'),JSON.stringify(result,null,2));console.log(JSON.stringify(result,null,2));
