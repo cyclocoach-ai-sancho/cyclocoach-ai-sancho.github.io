@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "updated": "2026-12-23",
-  "module": "R38O",
+  "module": "R38P",
   "current_source": {
     "repo": "cyclocoach-ai-sancho/cyclocoach-ai-sancho.github.io",
     "reviewed": "ccf02fec03bfb15e3ed7f64528a2a6f9c966aff6",
@@ -23,13 +23,14 @@
         "documentation/r32j-protocole-terrain-integre.md",
         "old:h5d810/h6g3g6c453-tests.mjs",
         "documentation/r38k-banc-candidat-local.md",
-        "documentation/r38l-source-v4-reelle.md"
+        "documentation/r38l-source-v4-reelle.md",
+        "documentation/r38p-departure-declared.md"
       ],
       "software": "BANC-OK — GPX, cache et scénario fictif",
       "android": "Réception du cache déclarée; parcours exact à vérifier",
       "terrain": "PARTIEL — R29A5 observation, trajet non suivi",
-      "integration": "PARTIEL — R38L identité réelle trace/graphe et candidats de 2 boucles courtes; le guidage, son/cache/Chrome exacts restent à intégrer.",
-      "next": "Lier une trace réelle adaptée au lieu du départ déclaré et au banc exact. Union 20 km non autorisée pour les directions; deux courtes candidates vérifiées géométriquement.",
+      "integration": "PARTIEL — R38P rue de départ explicitement déclarée, 3 carrefours candidate, trace d’étude enracinée 8,501 km et liaison exacte 415 arêtes. Position précise inconnue.",
+      "next": "Préparer scénario depuis la rue déclarée en privé, confirmer GPS réel à l’arrêt; garder restrictions non résolues et absence de guidage.",
       "updates": [
         {
           "reason": "R38K : hôte distinct local uniquement, 150 ressources vérifiées statiquement; 26 contrôles ciblés réussis; aucune ouverture sur appareil ni fonction active.",
@@ -38,6 +39,10 @@
         {
           "reason": "R38L : source PBF sauvegardée retrouvée, 7 paquets nouveaux scellés et 3 traces réelles liées; 8/8 contrôles de candidats de 2 boucles courtes, 22 restrictions union non résolues. Anciennes preuves et réserves maintenues.",
           "reference": "documentation/r38l-source-v4-reelle.md"
+        },
+        {
+          "reason": "R38P : départ de rue déclaré par cycliste (détail non publié), 6 boucles V4; trace 8,501 km liée mais restrictions locales non résolues, aucune activation.",
+          "reference": "documentation/r38p-departure-declared.md"
         }
       ]
     },
@@ -49,17 +54,22 @@
         "documentation/r32l-cartographie-integree.md",
         "documentation/r32an-cap-natif-protocole-terrain.md",
         "documentation/r32c-qualite-essais-terrain.md",
-        "documentation/r38m-rejeu-guidage-reel.md"
+        "documentation/r38m-rejeu-guidage-reel.md",
+        "documentation/r38p-departure-declared.md"
       ],
       "software": "BANC-OK — cap natif simulé et projection",
       "android": "Réception de banc; acquisition physique distincte",
       "terrain": "PARTIEL — observation; pas de guidage validé",
-      "integration": "PARTIEL — R38M projection réellement exercée sur deux traces cartographiques exactes, 1 059 fixes synthétiques; garde fraîcheur et déplacement, pas de réception physique.",
-      "next": "Raccorder à l’acquisition unique du banc et à une trace appropriée; réception Android.",
+      "integration": "PARTIEL — R38P identité trace/graphe et départ-retour au même sommet candidat; pas de localisation physique ni appariement du départ réel.",
+      "next": "Corroborer le point de départ réel par GPS du téléphone, sans numéro présumé; observation durable puis comparaison.",
       "updates": [
         {
           "reason": "R38M : rejeu déterministe sur les deux fenêtres réelles R38L, pas d’activation ni de qualification terrain; anciennes preuves conservées.",
           "reference": "documentation/r38m-rejeu-guidage-reel.md"
+        },
+        {
+          "reason": "R38P : départ de rue déclaré par cycliste (détail non publié), 6 boucles V4; trace 8,501 km liée mais restrictions locales non résolues, aucune activation.",
+          "reference": "documentation/r38p-departure-declared.md"
         }
       ]
     },
@@ -76,13 +86,14 @@
         "documentation/r38l-source-v4-reelle.md",
         "documentation/r38m-rejeu-guidage-reel.md",
         "documentation/r38n-voix-originale-rejeu.md",
-        "documentation/r38o-banc-son-affichage.md"
+        "documentation/r38o-banc-son-affichage.md",
+        "documentation/r38p-departure-declared.md"
       ],
       "software": "BANC-OK — moteurs historiques; 163 contrôles ciblés regroupés R38F",
       "android": "Écoute sur contextes fictifs; intégration physique à vérifier",
       "terrain": "NON VALIDÉ — R29A5 sans guidage",
-      "integration": "PARTIEL — R38O simulation directionnelle à l’arrêt intégrée au même lecteur et bandeau que Hydratation, vrais WAV sur port factice; pas de consigne pendant roulage.",
-      "next": "Réception navigateur et appareil; lier scénario réel exact au guidage/registre sans confondre prévol et terrain.",
+      "integration": "PARTIEL — R38P trace adaptée à la rue déclarée liée exactement mais 6 restrictions non résolues : R38H garde son refus. Prévol vocal R38O conservé.",
+      "next": "Diagnostiquer les restrictions, ne pas annoncer un guidage sur cette trace sans porte de qualité.",
       "updates": [
         {
           "reason": "R38H : source V4 exacte et ancien moteur C45 liés, 6/6 contrôles synthétiques; terrain non validé.",
@@ -103,6 +114,10 @@
         {
           "reason": "R38O : banc local distinct, prévol direction à l’arrêt, 151 ressources, 12 contrôles de fermeture/assemblage et test privé vrai fichier sur DOM/audio factices; aucun retrait et aucun résultat matériel présumé.",
           "reference": "documentation/r38o-banc-son-affichage.md"
+        },
+        {
+          "reason": "R38P : départ de rue déclaré par cycliste (détail non publié), 6 boucles V4; trace 8,501 km liée mais restrictions locales non résolues, aucune activation.",
+          "reference": "documentation/r38p-departure-declared.md"
         }
       ]
     },
@@ -253,13 +268,14 @@
         "documentation/r32q-raccordement-v4.md",
         "documentation/r38h-reprise-manoeuvres-v4.md",
         "documentation/r38i-prevol-interface.md",
-        "documentation/r38l-source-v4-reelle.md"
+        "documentation/r38l-source-v4-reelle.md",
+        "documentation/r38p-departure-declared.md"
       ],
       "software": "BANC-OK — reconstitution V4 réelle R38L : 7 fenêtres, 17 746 arcs, 20 restrictions compilées, 22 non résolues; source départementale incomplète.",
       "android": "Non documenté",
       "terrain": "NON VALIDÉ — couverture réelle et manœuvres",
-      "integration": "PARTIEL — nouvelle source réelle R38L reconstruite, identité de 3 traces candidates validée; 16 paquets historiques non récupérés; couverture/réception non validées.",
-      "next": "7 paquets réutilisables, 2 fenêtres sans restriction non résolue; ne pas utiliser l’union pour les directions. Relier une trace et un banc exacts.",
+      "integration": "PARTIEL — R38P enveloppe du parcours candidat entièrement dans rectangles conservés, 17 restrictions dont 11 compilées et 6 non résolues; aucune règle contournee.",
+      "next": "Diagnostiquer les six restrictions sans enlever relations ou rétablir routes exclues, vérifier données/signaux terrain.",
       "updates": [
         {
           "reason": "R38H : source V4 exacte et ancien moteur C45 liés, 6/6 contrôles synthétiques; terrain non validé.",
@@ -272,6 +288,10 @@
         {
           "reason": "R38L : source PBF sauvegardée retrouvée, 7 paquets nouveaux scellés et 3 traces réelles liées; 8/8 contrôles de candidats de 2 boucles courtes, 22 restrictions union non résolues. Anciennes preuves et réserves maintenues.",
           "reference": "documentation/r38l-source-v4-reelle.md"
+        },
+        {
+          "reason": "R38P : départ de rue déclaré par cycliste (détail non publié), 6 boucles V4; trace 8,501 km liée mais restrictions locales non résolues, aucune activation.",
+          "reference": "documentation/r38p-departure-declared.md"
         }
       ]
     },
@@ -283,17 +303,22 @@
         "documentation/r29o-boucles-v4.md",
         "documentation/r29r-recherche-boucles-depart-v4.md",
         "documentation/r29a5-test-multi-controles.md",
-        "documentation/r38l-source-v4-reelle.md"
+        "documentation/r38l-source-v4-reelle.md",
+        "documentation/r38p-departure-declared.md"
       ],
       "software": "BANC-OK — générateur V4 réutilisé sur source réelle : une boucle de 20,623 km et deux boucles courtes de 5,965/5,775 km candidates.",
       "android": "Préparation de boucle déclarée, cache vérifié",
       "terrain": "PARTIEL — R29A5 trajet choisi non suivi",
-      "integration": "À INTÉGRER — préparation et navigation liées",
-      "next": "Choisir ultérieurement un scénario avec départ effectivement accessible; aucune boucle imposée, pas de nouveau générateur.",
+      "integration": "PARTIEL — R38P six boucles de départ enracinées, choisie pour étude 8,501 km minimisant la longueur d’axes principaux. Trace et enveloppe privées.",
+      "next": "Réception GPS/route à l’arrêt; aucune prescription ni parcours imposé.",
       "updates": [
         {
           "reason": "R38L : source PBF sauvegardée retrouvée, 7 paquets nouveaux scellés et 3 traces réelles liées; 8/8 contrôles de candidats de 2 boucles courtes, 22 restrictions union non résolues. Anciennes preuves et réserves maintenues.",
           "reference": "documentation/r38l-source-v4-reelle.md"
+        },
+        {
+          "reason": "R38P : départ de rue déclaré par cycliste (détail non publié), 6 boucles V4; trace 8,501 km liée mais restrictions locales non résolues, aucune activation.",
+          "reference": "documentation/r38p-departure-declared.md"
         }
       ]
     },
@@ -1100,6 +1125,45 @@
         "supplement/r38o-browser-smoke.mjs"
       ],
       "next": "Lier scénario exact et préparer réception Android, sans autoriser la navigation terrain prématurément."
+    },
+    {
+      "event": "J-0031",
+      "decision": "DEPART-DECLARE-01",
+      "date": "2026-12-23",
+      "stage": "DECIDE",
+      "origin": "R38P",
+      "summary": "Départ de rue explicitement déclaré pour le test du 25 décembre; conserver le lieu en privé, ne pas présumer un numéro ou imposer un départ différent.",
+      "references": [
+        "documentation/r38p-departure-declared.md",
+        "supplement/r38p-departure-study.mjs"
+      ],
+      "next": "Chercher la voie dans les données V4 existantes et préparer des boucles candidates enracinées."
+    },
+    {
+      "event": "J-0032",
+      "decision": "DEPART-DECLARE-01",
+      "date": "2026-12-23",
+      "stage": "IMPLEMENTE",
+      "origin": "R38P",
+      "summary": "Réutiliser le générateur de départ V4 et lier la meilleure boucle d’étude à une enveloppe entièrement couverte, exporter uniquement en privé.",
+      "references": [
+        "documentation/r38p-departure-declared.md",
+        "supplement/r38p-departure-study.mjs"
+      ],
+      "next": "Vérifier transitions et passer le verrou de direction non modifié."
+    },
+    {
+      "event": "J-0033",
+      "decision": "DEPART-DECLARE-01",
+      "date": "2026-12-23",
+      "stage": "VALIDE",
+      "origin": "R38P",
+      "summary": "Voie trouvée, 3 sommets candidats, 6 boucles; trace 8,501 km, 415 arêtes, 414 transitions exactes, 17 restrictions dont 6 non résolues. R38H refuse les directions. Pas de départ réel corroboré.",
+      "references": [
+        "documentation/r38p-departure-declared.md",
+        "supplement/r38p-departure-study.mjs"
+      ],
+      "next": "Diagnostiquer six restrictions, réutiliser la trace pour le scénario d’observation et vérifier le départ réel à l’arrêt."
     }
   ]
 }
