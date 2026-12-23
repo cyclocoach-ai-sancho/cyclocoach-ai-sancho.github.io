@@ -6,6 +6,33 @@ import {preparePersonalEdgeStudy} from '../r34/personal-edge-grade.mjs';
 import {makePackV4} from '../../coach-route-choice/policy-v4/pack-v4.mjs';
 import {point,gpx,makeTiff,makeManifest} from '../../coach-route-forecast/route-use-v4/fixtures.mjs';
 import {prepareGeoTiffTerrain} from '../../coach-route-forecast/route-use-v4/geotiff.mjs';
+// Node has no DOMParser. Test-only adapter for the exact XML emitted by the
+// existing gpx() fixture; never shipped to Chrome, never accepts arbitrary XML.
+// The real legacy parseGPX still performs its byte/count/coordinate checks.
+// These tests cover the profile consumer, not browser XML parser conformance.
+const ns='http://www.topografix.com/GPX/1/1';
+function fixtureNode(localName,children=[],attrs={},textContent=''){
+ return {localName,namespaceURI:ns,children,textContent,getAttribute:k=>attrs[k]??null};
+}
+class FixtureDOMParser {
+ parseFromString(xml,format){
+  assert.equal(format,'application/xml');
+  const root=xml.match(/^<gpx version="1\.1" xmlns="http:\/\/www\.topografix\.com\/GPX\/1\/1">([\s\S]*)<\/gpx>$/);
+  assert.ok(root,'expected only the GPX fixture grammar');
+  function parseChildren(body,re,convert){
+   const nodes=[];let end=0;
+   for(const m of body.matchAll(re)){assert.equal(m.index,end);nodes.push(convert(m));end=m.index+m[0].length}
+   assert.equal(end,body.length,'unconsumed fixture XML');return nodes;
+  }
+  const tracks=parseChildren(root[1],/<trk>([\s\S]*?)<\/trk>/g,t=>fixtureNode('trk',
+   parseChildren(t[1],/<trkseg>([\s\S]*?)<\/trkseg>/g,s=>fixtureNode('trkseg',
+    parseChildren(s[1],/<trkpt lat="([^"]+)" lon="([^"]+)">(?:<ele>([^<]+)<\/ele>)?<\/trkpt>/g,p=>fixtureNode('trkpt',
+     p[3]===undefined?[]:[fixtureNode('ele',[],{},p[3])],{lat:p[1],lon:p[2]}))))));
+  return {documentElement:fixtureNode('gpx',tracks,{version:'1.1'}),getElementsByTagNameNS:()=>[]};
+ }
+}
+const actualDOMParser=globalThis.DOMParser;
+if(!actualDOMParser){globalThis.DOMParser=FixtureDOMParser;test.after(()=>{delete globalThis.DOMParser})}
 const opt={mode:'TRAINING-GENERATED',explicit:true,routeId:'fixture',revision:'1'};
 const route=(slope=0)=>({type:'trace',segments:[[point(700000,6600000,100),point(700200,6600000,100+2*slope)]]});
 const ramp=()=>({type:'trace',segments:[[point(700000,6600000,100),point(700060,6600000,100),point(700100,6600000,102.2),point(700200,6600000,102.2)]]});

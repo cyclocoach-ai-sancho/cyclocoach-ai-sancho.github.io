@@ -55,3 +55,6 @@ D74/D75/D76 préservés.
 12 nouveaux tests, dont sources distinctes et masque personnel exact,
 rampe courte, trous, trace 150 km et refus FREE-GPS. Contrôle syntaxique
 local ; CI globale avec dépendances historiques exactes à contrôler.
+Le banc Node utilise un adaptateur DOM limité strictement aux fixtures GPX
+produites par le générateur existant ; il ne valide pas le parseur XML de
+Chrome. Le lecteur GPX historique reste inchangé.
