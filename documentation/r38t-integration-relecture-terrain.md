@@ -57,3 +57,16 @@ reste à raccorder si nécessaire. L'origine finale D76 ne change pas; ne pas
 contourner le verrou d'accès local en indiquant un lien public non fonctionnel.
 D63/D68/D69/D74/D75/D77 et A27 inchangés. Le module reste ouvert, aucun
 cahier/maître/audit partiel livré.
+
+## Réception Chromium obtenue — complément du même 23 décembre
+
+Run GitHub Actions **51345723262**, job **158628124300**, completed/success,
+logs relus : 15/15 tests, puis 5 contrôles Chromium réels : cache scellé (160
+ressources), rechargement hors réseau et consentement réinitialisé, rapport
+original de 12 rubriques, revue STOP hors réseau avec empreinte binaire du
+snapshot identique avant/après, refus fichier invalide et rapport conservé.
+Zéro requête externe. Journal entièrement synthétique de provenance DEVICE
+réservée au banc de test, aucune acquisition physique. Pas de voix de
+navigation jouée. Accès Android réel et ouverture publique distincts, non
+validés par ce contrôle. Référence du code exercé :
+`6ff6a4904e1b19f6eeb52bc90e57bc5385d17dee`.

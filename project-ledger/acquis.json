@@ -62,8 +62,8 @@
       "software": "BANC-OK — cap natif simulé et projection",
       "android": "Réception de banc; acquisition physique distincte",
       "terrain": "PARTIEL — observation; pas de guidage validé",
-      "integration": "PARTIEL — R38T revue GPS raccordée au rapport STOP; fichier privé unique et contrôle explicite à l’arrêt. 15/15 tests logiciels ciblés.",
-      "next": "Réception Chromium de la nouvelle version puis Android à l’arrêt; garder données physiques distinctes.",
+      "integration": "PARTIEL — R38T revue GPS raccordée au rapport STOP; fichier privé unique et contrôle explicite à l’arrêt. 15/15 tests logiciels ciblés. Réception Chromium R38T : cache hors réseau et revue STOP lecture seule vérifiés, 5 contrôles; aucune preuve physique.",
+      "next": "Préparer accès terrain non opérationnel et réception Android à l’arrêt; garder verrou R38H et conditions D63/D77.",
       "updates": [
         {
           "reason": "R38M : rejeu déterministe sur les deux fenêtres réelles R38L, pas d’activation ni de qualification terrain; anciennes preuves conservées.",
@@ -79,6 +79,10 @@
         },
         {
           "reason": "R38T : intégration relecture au banc local distinct, 160 ressources, 15/15 tests; navigateur en attente.",
+          "reference": "documentation/r38t-integration-relecture-terrain.md"
+        },
+        {
+          "reason": "R38T CI run 51345723262/job 158628124300 : 15/15 tests, 5 contrôles Chromium, cache 160 ressources, 0 requête externe, snapshot inchangé après revue et rejet. Fixture seulement.",
           "reference": "documentation/r38t-integration-relecture-terrain.md"
         }
       ]
@@ -106,8 +110,8 @@
       "software": "BANC-OK — moteurs historiques; 163 contrôles ciblés regroupés R38F",
       "android": "Écoute sur contextes fictifs; intégration physique à vérifier",
       "terrain": "NON VALIDÉ — R29A5 sans guidage",
-      "integration": "PARTIEL — R38T étude après STOP réellement raccordée à l’interface; fichier privé exact relu en simulation 5+5 intentions et 5 passages projetés. Verrou R38H inchangé.",
-      "next": "Obtenir réception navigateur intégrée; aucune instruction routière réelle tant que verrou non levé.",
+      "integration": "PARTIEL — R38T étude après STOP réellement raccordée à l’interface; fichier privé exact relu en simulation 5+5 intentions et 5 passages projetés. Verrou R38H inchangé. Réception Chromium R38T : cache hors réseau et revue STOP lecture seule vérifiés, 5 contrôles; aucune preuve physique.",
+      "next": "Préparer accès terrain non opérationnel et réception Android à l’arrêt; garder verrou R38H et conditions D63/D77.",
       "updates": [
         {
           "reason": "R38H : source V4 exacte et ancien moteur C45 liés, 6/6 contrôles synthétiques; terrain non validé.",
@@ -148,6 +152,10 @@
         {
           "reason": "R38T : intégration relecture au banc local distinct, 160 ressources, 15/15 tests; navigateur en attente.",
           "reference": "documentation/r38t-integration-relecture-terrain.md"
+        },
+        {
+          "reason": "R38T CI run 51345723262/job 158628124300 : 15/15 tests, 5 contrôles Chromium, cache 160 ressources, 0 requête externe, snapshot inchangé après revue et rejet. Fixture seulement.",
+          "reference": "documentation/r38t-integration-relecture-terrain.md"
         }
       ]
     },
@@ -172,8 +180,8 @@
       "software": "BANC-OK — R38H + R38L : 8/8 manœuvres intersection corroborées par GDAL/PROJ et transitions sur 2 boucles réelles, 3 ambiguïtés écartées.",
       "android": "Non documenté pour l'assemblage actuel",
       "terrain": "NON VALIDÉ — instruction réelle non qualifiée",
-      "integration": "PARTIEL — R38T réutilise écran/prévol et port audio R38O sans second source/recorder; rapport agrégé de comparaison sans son.",
-      "next": "Réception Chrome et Android, bilan lisibilité/audition après STOP.",
+      "integration": "PARTIEL — R38T réutilise écran/prévol et port audio R38O sans second source/recorder; rapport agrégé de comparaison sans son. Réception Chromium R38T : cache hors réseau et revue STOP lecture seule vérifiés, 5 contrôles; aucune preuve physique.",
+      "next": "Préparer accès terrain non opérationnel et réception Android à l’arrêt; garder verrou R38H et conditions D63/D77.",
       "updates": [
         {
           "reason": "R38H : source V4 exacte et ancien moteur C45 liés, 6/6 contrôles synthétiques; terrain non validé.",
@@ -205,6 +213,10 @@
         },
         {
           "reason": "R38T : intégration relecture au banc local distinct, 160 ressources, 15/15 tests; navigateur en attente.",
+          "reference": "documentation/r38t-integration-relecture-terrain.md"
+        },
+        {
+          "reason": "R38T CI run 51345723262/job 158628124300 : 15/15 tests, 5 contrôles Chromium, cache 160 ressources, 0 requête externe, snapshot inchangé après revue et rejet. Fixture seulement.",
           "reference": "documentation/r38t-integration-relecture-terrain.md"
         }
       ]
@@ -296,8 +308,8 @@
       "software": "BANC-OK — quatre modes simulés",
       "android": "Réception R32AE à l'arrêt avec fixtures, pas GPS/BLE physiques",
       "terrain": "NON VALIDÉ — quatre modes réels",
-      "integration": "PARTIEL — R38T option facultative au rapport STOP, lecture mémoire et bail, pas de remplacement de rapport ni liaison automatique au parcours.",
-      "next": "Vérifier navigateur du nouveau banc et relevé après sortie.",
+      "integration": "PARTIEL — R38T option facultative au rapport STOP, lecture mémoire et bail, pas de remplacement de rapport ni liaison automatique au parcours. Réception Chromium R38T : cache hors réseau et revue STOP lecture seule vérifiés, 5 contrôles; aucune preuve physique.",
+      "next": "Préparer accès terrain non opérationnel et réception Android à l’arrêt; garder verrou R38H et conditions D63/D77.",
       "updates": [
         {
           "reason": "R38K : hôte distinct local uniquement, 150 ressources vérifiées statiquement; 26 contrôles ciblés réussis; aucune ouverture sur appareil ni fonction active.",
@@ -309,6 +321,10 @@
         },
         {
           "reason": "R38T : intégration relecture au banc local distinct, 160 ressources, 15/15 tests; navigateur en attente.",
+          "reference": "documentation/r38t-integration-relecture-terrain.md"
+        },
+        {
+          "reason": "R38T CI run 51345723262/job 158628124300 : 15/15 tests, 5 contrôles Chromium, cache 160 ressources, 0 requête externe, snapshot inchangé après revue et rejet. Fixture seulement.",
           "reference": "documentation/r38t-integration-relecture-terrain.md"
         }
       ]
@@ -1414,6 +1430,19 @@
         "supplement/r38t-browser-reception.mjs"
       ],
       "next": "Vérifier résultat CI puis réception physique et disponibilité du test extérieur."
+    },
+    {
+      "event": "J-0046",
+      "decision": "REJEU-BANC-01",
+      "date": "2026-12-23",
+      "stage": "VALIDE",
+      "origin": "R38T",
+      "summary": "CI run 51345723262/job 158628124300 completed/success, logs relus : 15 tests, 5 contrôles Chromium réels, 160 ressources, rechargement hors ligne, rapport 12 rubriques, revue STOP et rejet fichier invalide avec empreinte binaire inchangée, 0 requête externe. Aucun Android physique, aucune direction sonore réelle.",
+      "references": [
+        "documentation/r38t-integration-relecture-terrain.md",
+        "supplement/r38t-browser-reception.mjs"
+      ],
+      "next": "Préparer ouverture dédiée au test et réception Android à l’arrêt sans activer le guidage ou livrer prématurément."
     }
   ]
 }
