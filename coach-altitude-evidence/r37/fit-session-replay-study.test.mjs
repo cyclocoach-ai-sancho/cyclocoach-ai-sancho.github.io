@@ -1,0 +1,7 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {replay,timerIntervals} from './fit-session-replay-study.mjs';
+const r=(time,more={})=>({time,distance:time*2,speed:7.2,hr:100,cadence:80,alt:10,lat:48,lon:0,...more});
+test('timer gaps are not filled; recorded distance and timer definitions distinct',()=>{let x=replay([r(0),r(1),r(2),r(10),r(11)], [{time:0,type:0},{time:2,type:4},{time:10,type:0},{time:11,type:4}]);assert.equal(x.elapsed,11);assert.equal(x.timerTotal,3);assert.equal(x.integralDistance,6);assert.equal(x.moving[.8],3);assert.equal(x.cumulativeDistance,22);});
+test('missing sensors and missing distance are not zeros',()=>{let x=replay([r(0,{hr:null,alt:null,cadence:null,distance:null}),r(1)]);assert.equal(x.hrMean,null);assert.equal(x.cadMean,null);assert.equal(x.ascent[1],null);assert.equal(x.cumulativeDistance,null);assert.equal(x.timerTotal,null);});
+test('zero cadence is separate from positive pedalling and distance reset rejected',()=>{let x=replay([r(0,{distance:3,cadence:0}),r(1,{distance:0,cadence:80})]);assert.equal(x.cadMean,40);assert.equal(x.cadPositiveMean,80);assert.equal(x.cumulativeDistance,null);});
+test('invalid timestamps and incomplete events refused',()=>{assert.throws(()=>replay([r(2),r(2)]));assert.equal(timerIntervals([{time:0,type:0}]),null);assert.equal(timerIntervals([{time:1,type:4}]),null);});
+test('no altitude gain artificially bridged across long gap',()=>{let x=replay([r(0,{alt:0}),r(1,{alt:0}),r(10,{alt:100}),r(11,{alt:100})]);assert.equal(x.ascent[0],0);});
