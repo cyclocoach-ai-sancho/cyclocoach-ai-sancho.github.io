@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "updated": "2026-12-23",
-  "module": "R38AA",
+  "updated": "2026-12-25",
+  "module": "R38AB",
   "current_source": {
     "repo": "cyclocoach-ai-sancho/cyclocoach-ai-sancho.github.io",
     "reviewed": "ccf02fec03bfb15e3ed7f64528a2a6f9c966aff6",
@@ -11,7 +11,7 @@
   "scope": {
     "inventory": "Index mécanique du dépôt de travail courant; références historiques ciblées R38F, catalogue historique complet à rapprocher par lots.",
     "qualification": "R38X/D78 : périmètre réalisable adopté explicitement par le cycliste; obligations improbables abandonnées, preuves historiques intactes. Les fonctions conservées restent soumises aux preuves et toutes les réserves A27 restent ouvertes. Aucun statut actif.",
-    "remaining": "Priorité D78 : intégration FIT/sauvegarde, GPS/capteurs/voix/ergonomie, navigation préparée puis coach personnalisé; reprendre seulement les fonctions conditionnelles sur preuves crédibles. Pas de recherches actives Dura live ou pente universelle. Lire D78 avant les sources historiques. Cahier V3.39 réédité exceptionnellement et sauvegardé à demande explicite ; lire D78 et la partie courante V3.39. Maître/audit à clôture R38. D79 confirmée par écrit, repère cadence informatif à intégrer en P2 après sortie et validation séparée de la plage; D78 inchangée. Cahier V3.40 remplace V3.39, exception documentaire demandée, maître/audit à clôture R38."
+    "remaining": "Priorité D78 : intégration FIT/sauvegarde, GPS/capteurs/voix/ergonomie, navigation préparée puis coach personnalisé; reprendre seulement les fonctions conditionnelles sur preuves crédibles. Pas de recherches actives Dura live ou pente universelle. Lire D78 avant les sources historiques. Cahier V3.39 réédité exceptionnellement et sauvegardé à demande explicite ; lire D78 et la partie courante V3.39. Maître/audit à clôture R38. D79 confirmée par écrit, repère cadence informatif à intégrer en P2 après sortie et validation séparée de la plage; D78 inchangée. Cahier V3.40 remplace V3.39, exception documentaire demandée, maître/audit à clôture R38. R38AB : retour terrain déclaré et D80 demande de versions utilisables progressives, priorité navigation réelle et écran intégré ; remplacer D69 uniquement pour livraisons validées. Aucun code ni mise en production, réédition complète à clôture."
   },
   "entries": [
     {
@@ -25,13 +25,14 @@
         "documentation/r38k-banc-candidat-local.md",
         "documentation/r38l-source-v4-reelle.md",
         "documentation/r38p-departure-declared.md",
-        "documentation/r38w-gel-protocole-vendredi.md"
+        "documentation/r38w-gel-protocole-vendredi.md",
+        "documentation/r38ab-retour-terrain-livraisons-progressives.md"
       ],
       "software": "BANC-OK — GPX, cache et scénario fictif",
       "android": "Réception du cache déclarée; parcours exact à vérifier",
-      "terrain": "PARTIEL — R29A5 observation, trajet non suivi",
+      "terrain": "PARTIEL — R29A5 observation ; R38V 25/12 : tracé visible déclaré, aucun guidage/confirmation de progression.",
       "integration": "PARTIEL — R38P rue de départ explicitement déclarée, 3 carrefours candidate, trace d’étude enracinée 8,501 km et liaison exacte 415 arêtes. Position précise inconnue.",
-      "next": "Préparer scénario depuis la rue déclarée en privé, confirmer GPS réel à l’arrêt; garder restrictions non résolues et absence de guidage. R38W : lien unique R38V retenu, fichiers privés facultatifs, réception réelle à l’arrêt avant START.",
+      "next": "Préserver GPX ; intégrer dans écran de référence, réception et scénario préparé.",
       "updates": [
         {
           "reason": "R38K : hôte distinct local uniquement, 150 ressources vérifiées statiquement; 26 contrôles ciblés réussis; aucune ouverture sur appareil ni fonction active.",
@@ -48,6 +49,10 @@
         {
           "reason": "R38W : version du banc et ressources privées gelées; preuve Android à l’arrêt encore requise.",
           "reference": "documentation/r38w-gel-protocole-vendredi.md"
+        },
+        {
+          "reason": "R38AB : retour déclaré R38V et demande de livraisons progressives ; anciens statuts et preuves préservés dans version précédente, aucun journal terrain reçu.",
+          "reference": "documentation/r38ab-retour-terrain-livraisons-progressives.md"
         }
       ]
     },
@@ -64,13 +69,14 @@
         "documentation/r38s-relecture-gps-apres-stop.md",
         "documentation/r38t-integration-relecture-terrain.md",
         "documentation/r38v-protocole-vendredi-observation.md",
-        "documentation/r38w-gel-protocole-vendredi.md"
+        "documentation/r38w-gel-protocole-vendredi.md",
+        "documentation/r38ab-retour-terrain-livraisons-progressives.md"
       ],
       "software": "BANC-OK — cap natif simulé et projection",
       "android": "Réception de banc; acquisition physique distincte",
-      "terrain": "PARTIEL — observation; pas de guidage validé",
+      "terrain": "PARTIEL — R38V 25/12 : tracé seul déclaré ; écran GPS complet non obtenu, cap/progression non confirmés.",
       "integration": "PARTIEL — R38T revue GPS raccordée au rapport STOP; fichier privé unique et contrôle explicite à l’arrêt. 15/15 tests logiciels ciblés. Réception Chromium R38T : cache hors réseau et revue STOP lecture seule vérifiés, 5 contrôles; aucune preuve physique.",
-      "next": "Préparer accès terrain non opérationnel et réception Android à l’arrêt; garder verrou R38H et conditions D63/D77. R38V : intégrer au protocole vendredi uniquement si réception exacte vérifiée; sinon R38U et non observé. R38V : candidat publié et cache Chrome distant vérifié; preuve matérielle distincte, R38U maintenu. R38W : lien unique R38V retenu, fichiers privés facultatifs, réception réelle à l’arrêt avant START.",
+      "next": "Priorité D80 : carte/position/cap/progression sur écran commun, preuve Android et terrain distinctes.",
       "updates": [
         {
           "reason": "R38M : rejeu déterministe sur les deux fenêtres réelles R38L, pas d’activation ni de qualification terrain; anciennes preuves conservées.",
@@ -103,6 +109,10 @@
         {
           "reason": "R38W : version du banc et ressources privées gelées; preuve Android à l’arrêt encore requise.",
           "reference": "documentation/r38w-gel-protocole-vendredi.md"
+        },
+        {
+          "reason": "R38AB : retour déclaré R38V et demande de livraisons progressives ; anciens statuts et preuves préservés dans version précédente, aucun journal terrain reçu.",
+          "reference": "documentation/r38ab-retour-terrain-livraisons-progressives.md"
         }
       ]
     },
@@ -125,13 +135,14 @@
         "documentation/r38r-manoeuvres-quarantine-study.md",
         "documentation/r38s-relecture-gps-apres-stop.md",
         "documentation/r38t-integration-relecture-terrain.md",
-        "documentation/r38w-gel-protocole-vendredi.md"
+        "documentation/r38w-gel-protocole-vendredi.md",
+        "documentation/r38ab-retour-terrain-livraisons-progressives.md"
       ],
       "software": "BANC-OK — moteurs historiques; 163 contrôles ciblés regroupés R38F",
       "android": "Écoute sur contextes fictifs; intégration physique à vérifier",
-      "terrain": "NON VALIDÉ — R29A5 sans guidage",
+      "terrain": "NON VALIDÉ — R38V 25/12 aucune direction écrite/vocale déclarée; guidage verrouillé.",
       "integration": "PARTIEL — R38T étude après STOP réellement raccordée à l’interface; fichier privé exact relu en simulation 5+5 intentions et 5 passages projetés. Verrou R38H inchangé. Réception Chromium R38T : cache hors réseau et revue STOP lecture seule vérifiés, 5 contrôles; aucune preuve physique.",
-      "next": "Préparer accès terrain non opérationnel et réception Android à l’arrêt; garder verrou R38H et conditions D63/D77. R38W : lien unique R38V retenu, fichiers privés facultatifs, réception réelle à l’arrêt avant START.",
+      "next": "Réutiliser moteur et voix, intégrer uniquement manœuvres vérifiées sur parcours préparé ; valider en assemblage.",
       "updates": [
         {
           "reason": "R38H : source V4 exacte et ancien moteur C45 liés, 6/6 contrôles synthétiques; terrain non validé.",
@@ -180,6 +191,10 @@
         {
           "reason": "R38W : version du banc et ressources privées gelées; preuve Android à l’arrêt encore requise.",
           "reference": "documentation/r38w-gel-protocole-vendredi.md"
+        },
+        {
+          "reason": "R38AB : retour déclaré R38V et demande de livraisons progressives ; anciens statuts et preuves préservés dans version précédente, aucun journal terrain reçu.",
+          "reference": "documentation/r38ab-retour-terrain-livraisons-progressives.md"
         }
       ]
     },
@@ -199,13 +214,14 @@
         "documentation/r38o-banc-son-affichage.md",
         "documentation/r38r-manoeuvres-quarantine-study.md",
         "documentation/r38s-relecture-gps-apres-stop.md",
-        "documentation/r38t-integration-relecture-terrain.md"
+        "documentation/r38t-integration-relecture-terrain.md",
+        "documentation/r38ab-retour-terrain-livraisons-progressives.md"
       ],
       "software": "BANC-OK — R38H + R38L : 8/8 manœuvres intersection corroborées par GDAL/PROJ et transitions sur 2 boucles réelles, 3 ambiguïtés écartées.",
       "android": "Non documenté pour l'assemblage actuel",
-      "terrain": "NON VALIDÉ — instruction réelle non qualifiée",
+      "terrain": "NON VALIDÉ — R38V 25/12 écran GPS plein écran attendu non obtenu, aucune annonce de changement de direction.",
       "integration": "PARTIEL — R38T réutilise écran/prévol et port audio R38O sans second source/recorder; rapport agrégé de comparaison sans son. Réception Chromium R38T : cache hors réseau et revue STOP lecture seule vérifiés, 5 contrôles; aucune preuve physique.",
-      "next": "Préparer accès terrain non opérationnel et réception Android à l’arrêt; garder verrou R38H et conditions D63/D77.",
+      "next": "Priorité D80 : écran plein écran, cap en haut, flèche, anticipation, distance; qualification des manœuvres distincte.",
       "updates": [
         {
           "reason": "R38H : source V4 exacte et ancien moteur C45 liés, 6/6 contrôles synthétiques; terrain non validé.",
@@ -242,6 +258,10 @@
         {
           "reason": "R38T CI run 51345723262/job 158628124300 : 15/15 tests, 5 contrôles Chromium, cache 160 ressources, 0 requête externe, snapshot inchangé après revue et rejet. Fixture seulement.",
           "reference": "documentation/r38t-integration-relecture-terrain.md"
+        },
+        {
+          "reason": "R38AB : retour déclaré R38V et demande de livraisons progressives ; anciens statuts et preuves préservés dans version précédente, aucun journal terrain reçu.",
+          "reference": "documentation/r38ab-retour-terrain-livraisons-progressives.md"
         }
       ]
     },
@@ -259,13 +279,14 @@
         "documentation/r38o-banc-son-affichage.md",
         "documentation/r38o-reception-chromium.md",
         "documentation/r38u-ouverture-test-dedie.md",
-        "documentation/r38w-gel-protocole-vendredi.md"
+        "documentation/r38w-gel-protocole-vendredi.md",
+        "documentation/r38ab-retour-terrain-livraisons-progressives.md"
       ],
       "software": "BANC-OK — cache et moteur hors ligne",
       "android": "Cache hors connexion rapporté; guidage non prouvé",
-      "terrain": "NON VALIDÉ — guidage intégré hors ligne",
+      "terrain": "NON VALIDÉ — R38V 25/12 aucun guidage intégré, hors connexion en roulage non corroboré par journal.",
       "integration": "PARTIEL — R38O Chromium runner réel : 151 ressources, service worker réel, rechargement hors réseau et zéro appel réseau externe; pas de réception Android ni trace privée dans ce contrôle.",
-      "next": "Réception Android du banc exact et scénario parcours, sans conclure au guidage terrain. R38U : réception HTTPS dédiée conditionnée par CI et preuve Android à l’arrêt; D76 inchangée. Publication Git main isolée vérifiée; disponibilité effective Pages et réception Android à vérifier. R38U Chrome distant : service Pages et cache confirmés, réception Android à l’arrêt à faire. R38W : lien unique R38V retenu, fichiers privés facultatifs, réception réelle à l’arrêt avant START.",
+      "next": "Cache et guidage sur corridor préparé à valider dans l'assemblage commun.",
       "updates": [
         {
           "reason": "R38H : source V4 exacte et ancien moteur C45 liés, 6/6 contrôles synthétiques; terrain non validé.",
@@ -302,6 +323,10 @@
         {
           "reason": "R38W : version du banc et ressources privées gelées; preuve Android à l’arrêt encore requise.",
           "reference": "documentation/r38w-gel-protocole-vendredi.md"
+        },
+        {
+          "reason": "R38AB : retour déclaré R38V et demande de livraisons progressives ; anciens statuts et preuves préservés dans version précédente, aucun journal terrain reçu.",
+          "reference": "documentation/r38ab-retour-terrain-livraisons-progressives.md"
         }
       ]
     },
@@ -730,13 +755,14 @@
         "documentation/r38o-banc-son-affichage.md",
         "documentation/r38o-reception-chromium.md",
         "documentation/r38v-protocole-vendredi-observation.md",
-        "documentation/r38w-gel-protocole-vendredi.md"
+        "documentation/r38w-gel-protocole-vendredi.md",
+        "documentation/r38ab-retour-terrain-livraisons-progressives.md"
       ],
       "software": "BANC-OK — scènes fictives, temporisation et bip",
       "android": "Écoutes en intérieur; réception précise sur version actuelle à faire",
-      "terrain": "PARTIEL — bips rapportés; voix intégrée non validée",
+      "terrain": "PARTIEL — anciens bips rapportés; voix Antoine non fonctionnelle à la préparation R38V déclarée le 25/12; récupération non confirmée.",
       "integration": "PARTIEL — R38O Chromium Web Audio réel avec Hydratation synthétique, bandeau visible et valeurs synthétiques conservées; vrai fichier original vérifié séparément en rejeu factice.",
-      "next": "Réception locale du vrai fichier sur téléphone et audition à l’arrêt. R38V : intégrer au protocole vendredi uniquement si réception exacte vérifiée; sinon R38U et non observé. R38V : candidat publié et cache Chrome distant vérifié; preuve matérielle distincte, R38U maintenu. R38W : lien unique R38V retenu, fichiers privés facultatifs, réception réelle à l’arrêt avant START.",
+      "next": "Réception physique des clips locaux, bip, rappel 10 min et arbitrage navigation dans écran commun.",
       "updates": [
         {
           "reason": "R38J : composition prévol, verrou d’écoute jusqu’à terminaison effective, affichage direct et bandeau; 8/8 tests simulés; Chromium local absent, réception physique non validée.",
@@ -773,6 +799,10 @@
         {
           "reason": "R38W : version du banc et ressources privées gelées; preuve Android à l’arrêt encore requise.",
           "reference": "documentation/r38w-gel-protocole-vendredi.md"
+        },
+        {
+          "reason": "R38AB : retour déclaré R38V et demande de livraisons progressives ; anciens statuts et preuves préservés dans version précédente, aucun journal terrain reçu.",
+          "reference": "documentation/r38ab-retour-terrain-livraisons-progressives.md"
         }
       ]
     },
@@ -793,13 +823,14 @@
         "documentation/r38o-reception-chromium.md",
         "documentation/r38u-ouverture-test-dedie.md",
         "documentation/r38v-protocole-vendredi-observation.md",
-        "documentation/r38w-gel-protocole-vendredi.md"
+        "documentation/r38w-gel-protocole-vendredi.md",
+        "documentation/r38ab-retour-terrain-livraisons-progressives.md"
       ],
       "software": "BANC-OK — scénarios et machine d'états",
       "android": "PARTIEL — anciennes difficultés bouton/écran déclarées",
-      "terrain": "PARTIEL — lisibilité et présence capteurs à revoir",
+      "terrain": "PARTIEL — R38V 25/12 interface GPS jugée insuffisante, absence de plein écran attendu déclarée; autres critères non observés.",
       "integration": "PARTIEL — R38O Chromium réel mobile simulé : une action principale, valeurs absentes tirets, bandeau visible gras avec chiffres synthétiques FC/cadence conservés.",
-      "next": "Réception Android et retours de lecture du cycliste; maintien des valeurs physiques à éprouver. R38U : réception HTTPS dédiée conditionnée par CI et preuve Android à l’arrêt; D76 inchangée. Publication Git main isolée vérifiée; disponibilité effective Pages et réception Android à vérifier. R38U Chrome distant : service Pages et cache confirmés, réception Android à l’arrêt à faire. R38V : intégrer au protocole vendredi uniquement si réception exacte vérifiée; sinon R38U et non observé. R38V : candidat publié et cache Chrome distant vérifié; preuve matérielle distincte, R38U maintenu. R38W : lien unique R38V retenu, fichiers privés facultatifs, réception réelle à l’arrêt avant START.",
+      "next": "Priorité D80 : ergonomie cycliste du tableau et carte réelle plein écran, tests de régression.",
       "updates": [
         {
           "reason": "R38I : liaison DOM R38E testée localement; aucune réception sur Android ni télémétrie sportive qualifiée.",
@@ -848,6 +879,10 @@
         {
           "reason": "R38W : version du banc et ressources privées gelées; preuve Android à l’arrêt encore requise.",
           "reference": "documentation/r38w-gel-protocole-vendredi.md"
+        },
+        {
+          "reason": "R38AB : retour déclaré R38V et demande de livraisons progressives ; anciens statuts et preuves préservés dans version précédente, aucun journal terrain reçu.",
+          "reference": "documentation/r38ab-retour-terrain-livraisons-progressives.md"
         }
       ]
     },
@@ -1041,13 +1076,14 @@
         "documentation/r38z-demande-repere-cadence-d79.md",
         "documentation/r38x-perimetre-realisable.md",
         "documentation/r38w-gel-protocole-vendredi.md",
-        "documentation/r38aa-d79-confirmee-cahier-v340.md"
+        "documentation/r38aa-d79-confirmee-cahier-v340.md",
+        "documentation/r38ab-retour-terrain-livraisons-progressives.md"
       ],
       "software": "DECIDE — D79 confirmée, aucune implémentation engagée",
       "android": "NON OBSERVÉ — future interface non livrée",
-      "terrain": "NON OBSERVÉ — repère absent du banc gelé vendredi",
+      "terrain": "NON OBSERVÉ — R38V 25/12 cadence cible absente déclarée, fonction D79 non implémentée.",
       "integration": "À INTÉGRER P2 après le 25 décembre — confirmation reçue, plage à valider séparément avant activation; absent du banc R38V",
-      "next": "Après sortie : rejouer FIT, proposer plage générale à valider par le cycliste, tester affichage seul et plafond avec braquet et circonférence étalonnés. D63 et SLP-03 reporté ; aucune correction/voix de cadence. Aucune nouvelle version ou manipulation avant vendredi.",
+      "next": "D79 repère général informatif après intégration du tableau et plage validée, préserver limites D63/D78.",
       "updates": [
         {
           "reason": "Demande explicite du cycliste, distincte de D78; aucune preuve d’implémentation, développement non autorisé avant confirmation écrite.",
@@ -1056,6 +1092,10 @@
         {
           "reason": "Confirmation écrite explicite de D79 et demande de V3.40. Aucune valeur personnelle ni preuve physique validée; travail P2 après sortie.",
           "reference": "documentation/r38aa-d79-confirmee-cahier-v340.md"
+        },
+        {
+          "reason": "R38AB : retour déclaré R38V et demande de livraisons progressives ; anciens statuts et preuves préservés dans version précédente, aucun journal terrain reçu.",
+          "reference": "documentation/r38ab-retour-terrain-livraisons-progressives.md"
         }
       ]
     }
@@ -1965,6 +2005,31 @@
         "documentation/r38z-demande-repere-cadence-d79.md"
       ],
       "next": "Vendredi banc R38V inchangé; mesurer les fonctions réellement disponibles. Après sortie P2 D79, valeurs à valider; réédition complète des trois documents à clôture R38."
+    },
+    {
+      "event": "J-0067",
+      "decision": "R38V-RETOUR-TERRAIN-DECLARE",
+      "date": "2026-12-25",
+      "stage": "DECIDE",
+      "origin": "R38AB retour du cycliste",
+      "summary": "Retour déclaré : tracé seul, absence d'écran GPS plein écran attendu, de directions écrites/vocales et de repère cadence ; Antoine non fonctionnelle au prévol, résolution non confirmée. Guidage et cadence cible étaient verrouillés/non développés ; inadéquation de l’essai. Autres résultats non observés, aucun journal analysé.",
+      "references": [
+        "documentation/r38ab-retour-terrain-livraisons-progressives.md",
+        "documentation/r38x-perimetre-realisable.md"
+      ],
+      "next": "Ne pas faire répéter R38V. Conserver constat négatif, exploiter seulement preuves réelles reçues, prioriser intégration navigation."
+    },
+    {
+      "event": "J-0068",
+      "decision": "D80-LIVRAISONS-PROGRESSIVES-DEMANDEES",
+      "date": "2026-12-25",
+      "stage": "DECIDE",
+      "origin": "R38AB demande du cycliste",
+      "summary": "Une seule application de référence évolutive, fonction validée intégrée et utilisable par versions progressives, priorité navigation cycliste plein écran ; remplacer le gel des livraisons intermédiaires D69 pour les incréments stables, non pour bancs expérimentaux. D68/D75/D76/D78/D79 et dossiers complets à clôture préservés.",
+      "references": [
+        "documentation/r38ab-retour-terrain-livraisons-progressives.md"
+      ],
+      "next": "Inventorier assemblage et origine stable avant mise en production ; premier delta écran/navigation préparée puis intégration progressive et non-régression. Aucun déploiement aujourd'hui."
     }
   ]
 }
