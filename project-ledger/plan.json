@@ -1,5 +1,5 @@
 {
-  "scope": "R38 — retour R38V, demande D80 de livraisons progressives et priorité GPS",
+  "scope": "R38 — D80 évolution de l’application d’origine, historique FIT préservé",
   "status": "NON-ACTIVE",
   "items": [
     {
@@ -60,7 +60,7 @@
         "STO-02"
       ],
       "decision": "REUSE",
-      "delta": "Préserver le rapport et FIT après STOP; comparaison réelle; pas de réinstallation/restauration courante."
+      "delta": "Préserver le rapport et FIT après STOP; comparaison réelle; pas de réinstallation/restauration courante. R38AC : cible prioritaire = application d’origine déjà utilisée pour FIT ; audit source et données, compatibilité et repli avant incrément, aucun nouveau lanceur imposé."
     },
     {
       "ids": [
@@ -77,7 +77,7 @@
         "STO-03"
       ],
       "decision": "INTEGRATE",
-      "delta": "D78 P1 : origine dédiée avant production, application Chrome installable; aucun changement aujourd’hui, D75/D76."
+      "delta": "D78 P1 : origine dédiée avant production, application Chrome installable; aucun changement aujourd’hui, D75/D76. R38AC : cible prioritaire = application d’origine déjà utilisée pour FIT ; audit source et données, compatibilité et repli avant incrément, aucun nouveau lanceur imposé."
     },
     {
       "ids": [
@@ -88,7 +88,7 @@
     }
   ],
   "ready": false,
-  "gate": "Banc intégré sur parcours exact; contrôles de guidage et cache; réception Android à l'arrêt; critères, version et preuve du delta. Aucun écart/coupure volontaire en circulation. Si échec, observation enrichie et noter le motif. R38U : origine HTTPS dédiée de test, CI synthétique et réception Android physique distinctes. R38V candidat vitesse GPS et inertie opt-in; 35 tests Node, Chromium en attente, R38U repli; pas de statut prêt. Résultat R38V : CI et service Pages/cache distant passés; réception Android/stationnaire, preuves matérielles et guidage toujours non validés. R38W : préparation bureau gelée, R38V lien vérifié et ressources privées disponibles; réception Android non acquise, guidage non prêt. Aucun test redondant. D78 : R38V inchangé, diagnostic Dura à ignorer, inertie non requise, cardiaque/cadence directs. Aucune relance de recherche abandonnée ni nouveau banc avant vendredi; clôture documentaire complète après retour. V3.39 cahier D78 sauvegardé par exception demandée, maître/audit et clôture R38 restent à venir. D79 : confirmation écrite acquise ; attendre retour du 25 avant travail P2, aucune nouvelle version ni modification du protocole gelé. Cahier V3.40 sauvegardé par exception demandée ; maître/audit à clôture R38. R38AB : retour négatif déclaré ; R38V ne vaut pas guidage réel. D80 : version de référence unique, régression, candidat intégré et preuves de réception avant promotion, origine et données D75/D76 ; pas de mise en production de ce registre.",
+  "gate": "Banc intégré sur parcours exact; contrôles de guidage et cache; réception Android à l'arrêt; critères, version et preuve du delta. Aucun écart/coupure volontaire en circulation. Si échec, observation enrichie et noter le motif. R38U : origine HTTPS dédiée de test, CI synthétique et réception Android physique distinctes. R38V candidat vitesse GPS et inertie opt-in; 35 tests Node, Chromium en attente, R38U repli; pas de statut prêt. Résultat R38V : CI et service Pages/cache distant passés; réception Android/stationnaire, preuves matérielles et guidage toujours non validés. R38W : préparation bureau gelée, R38V lien vérifié et ressources privées disponibles; réception Android non acquise, guidage non prêt. Aucun test redondant. D78 : R38V inchangé, diagnostic Dura à ignorer, inertie non requise, cardiaque/cadence directs. Aucune relance de recherche abandonnée ni nouveau banc avant vendredi; clôture documentaire complète après retour. V3.39 cahier D78 sauvegardé par exception demandée, maître/audit et clôture R38 restent à venir. D79 : confirmation écrite acquise ; attendre retour du 25 avant travail P2, aucune nouvelle version ni modification du protocole gelé. Cahier V3.40 sauvegardé par exception demandée ; maître/audit à clôture R38. R38AB : retour négatif déclaré ; R38V ne vaut pas guidage réel. D80 : version de référence unique, régression, candidat intégré et preuves de réception avant promotion, origine et données D75/D76 ; pas de mise en production de ce registre. R38AC : localiser précisément application installée, source, origine et schéma; sauvegarde externe récente vérifiée, compatibilité et repli avant promotion; jamais de remplacement/migration implicite.",
   "evidence": [
     "documentation/r38i-prevol-interface.md",
     "documentation/r38j-raccord-prevol-audio.md",
@@ -110,6 +110,7 @@
     "documentation/r38y-edition-cahier-d78.md",
     "documentation/r38z-demande-repere-cadence-d79.md",
     "documentation/r38aa-d79-confirmee-cahier-v340.md",
-    "documentation/r38ab-retour-terrain-livraisons-progressives.md"
+    "documentation/r38ab-retour-terrain-livraisons-progressives.md",
+    "documentation/r38ac-application-origine-historique-preserve.md"
   ]
 }

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "updated": "2026-12-25",
-  "module": "R38AB",
+  "module": "R38AC",
   "current_source": {
     "repo": "cyclocoach-ai-sancho/cyclocoach-ai-sancho.github.io",
     "reviewed": "ccf02fec03bfb15e3ed7f64528a2a6f9c966aff6",
@@ -11,7 +11,7 @@
   "scope": {
     "inventory": "Index mécanique du dépôt de travail courant; références historiques ciblées R38F, catalogue historique complet à rapprocher par lots.",
     "qualification": "R38X/D78 : périmètre réalisable adopté explicitement par le cycliste; obligations improbables abandonnées, preuves historiques intactes. Les fonctions conservées restent soumises aux preuves et toutes les réserves A27 restent ouvertes. Aucun statut actif.",
-    "remaining": "Priorité D78 : intégration FIT/sauvegarde, GPS/capteurs/voix/ergonomie, navigation préparée puis coach personnalisé; reprendre seulement les fonctions conditionnelles sur preuves crédibles. Pas de recherches actives Dura live ou pente universelle. Lire D78 avant les sources historiques. Cahier V3.39 réédité exceptionnellement et sauvegardé à demande explicite ; lire D78 et la partie courante V3.39. Maître/audit à clôture R38. D79 confirmée par écrit, repère cadence informatif à intégrer en P2 après sortie et validation séparée de la plage; D78 inchangée. Cahier V3.40 remplace V3.39, exception documentaire demandée, maître/audit à clôture R38. R38AB : retour terrain déclaré et D80 demande de versions utilisables progressives, priorité navigation réelle et écran intégré ; remplacer D69 uniquement pour livraisons validées. Aucun code ni mise en production, réédition complète à clôture."
+    "remaining": "Priorité D78 : intégration FIT/sauvegarde, GPS/capteurs/voix/ergonomie, navigation préparée puis coach personnalisé; reprendre seulement les fonctions conditionnelles sur preuves crédibles. Pas de recherches actives Dura live ou pente universelle. Lire D78 avant les sources historiques. Cahier V3.39 réédité exceptionnellement et sauvegardé à demande explicite ; lire D78 et la partie courante V3.39. Maître/audit à clôture R38. D79 confirmée par écrit, repère cadence informatif à intégrer en P2 après sortie et validation séparée de la plage; D78 inchangée. Cahier V3.40 remplace V3.39, exception documentaire demandée, maître/audit à clôture R38. R38AB : retour terrain déclaré et D80 demande de versions utilisables progressives, priorité navigation réelle et écran intégré ; remplacer D69 uniquement pour livraisons validées. Aucun code ni mise en production, réédition complète à clôture. R38AC : application d’origine déjà utilisée pour FIT = cible prioritaire de D80, identification technique et intégrité des données avant promotion ; aucune migration implicite."
   },
   "entries": [
     {
@@ -620,17 +620,22 @@
         "documentation/r32w-analyse-coach-rapprochement-fit.md",
         "documentation/r35-post-ride-review.md",
         "documentation/r37-live-fallback-research.md",
-        "documentation/r38k-banc-candidat-local.md"
+        "documentation/r38k-banc-candidat-local.md",
+        "documentation/r38ac-application-origine-historique-preserve.md"
       ],
       "software": "BANC-OK — analyse et rejeu réel de FIT historiques",
       "android": "Import et analyse historiques; pas de live",
       "terrain": "Sans objet pour calcul après STOP ; fichiers réels historiques",
       "integration": "À INTÉGRER — rapprochement d'identité + rapport",
-      "next": "Acquis du journal d’essai, namespace et opérations FIT préservés par copie exacte; réception du candidat à vérifier sans restauration courante.",
+      "next": "Acquis du journal d’essai, namespace et opérations FIT préservés par copie exacte; réception du candidat à vérifier sans restauration courante. R38AC : application d’origine utilisée en continu pour les FIT selon déclaration ; identifier installation/dépôt/version/base, préserver historique, compatibilité et copie externe vérifiée avant tout incrément; aucun remplacement implicite.",
       "updates": [
         {
           "reason": "R38K : hôte distinct local uniquement, 150 ressources vérifiées statiquement; 26 contrôles ciblés réussis; aucune ouverture sur appareil ni fonction active.",
           "reference": "documentation/r38k-banc-candidat-local.md"
+        },
+        {
+          "reason": "R38AC : précision explicite sur la cible D80, usage déclaré seulement ; aucune vérification des données ou mise à jour.",
+          "reference": "documentation/r38ac-application-origine-historique-preserve.md"
         }
       ]
     },
@@ -992,13 +997,14 @@
         "documentation/r32an-cap-natif-protocole-terrain.md",
         "documentation/r32aq-ecran-revue-terrain.md",
         "documentation/r38k-banc-candidat-local.md",
-        "documentation/r38u-ouverture-test-dedie.md"
+        "documentation/r38u-ouverture-test-dedie.md",
+        "documentation/r38ac-application-origine-historique-preserve.md"
       ],
       "software": "BANC-OK — reprise et relecture simulées",
       "android": "PARTIEL — contrôles sur téléphone; journal réel à revoir",
       "terrain": "NON VALIDÉ — reprise intégrée sur incident naturel",
       "integration": "À INTÉGRER — STOP, journal, aucun double writer",
-      "next": "Acquis du journal d’essai, namespace et opérations FIT préservés par copie exacte; réception du candidat à vérifier sans restauration courante. R38U : réception HTTPS dédiée conditionnée par CI et preuve Android à l’arrêt; D76 inchangée. Publication Git main isolée vérifiée; disponibilité effective Pages et réception Android à vérifier. R38U Chrome distant : service Pages et cache confirmés, réception Android à l’arrêt à faire.",
+      "next": "Acquis du journal d’essai, namespace et opérations FIT préservés par copie exacte; réception du candidat à vérifier sans restauration courante. R38U : réception HTTPS dédiée conditionnée par CI et preuve Android à l’arrêt; D76 inchangée. Publication Git main isolée vérifiée; disponibilité effective Pages et réception Android à vérifier. R38U Chrome distant : service Pages et cache confirmés, réception Android à l’arrêt à faire. R38AC : application d’origine utilisée en continu pour les FIT selon déclaration ; identifier installation/dépôt/version/base, préserver historique, compatibilité et copie externe vérifiée avant tout incrément; aucun remplacement implicite.",
       "updates": [
         {
           "reason": "R38K : hôte distinct local uniquement, 150 ressources vérifiées statiquement; 26 contrôles ciblés réussis; aucune ouverture sur appareil ni fonction active.",
@@ -1015,6 +1021,10 @@
         {
           "reason": "R38U : service Pages effectif vérifié en Chrome distant et cache 160 ressources, arrêt avant consentement. Réception Android distincte.",
           "reference": "documentation/r38u-ouverture-test-dedie.md"
+        },
+        {
+          "reason": "R38AC : précision explicite sur la cible D80, usage déclaré seulement ; aucune vérification des données ou mise à jour.",
+          "reference": "documentation/r38ac-application-origine-historique-preserve.md"
         }
       ]
     },
@@ -1025,13 +1035,20 @@
       "references": [
         "documentation/r31g3-retour-android.md",
         "documentation/r34-backup-freshness-bound.md",
-        "documentation/r32ah-sauvegardes-habituelles-terrain.md"
+        "documentation/r32ah-sauvegardes-habituelles-terrain.md",
+        "documentation/r38ac-application-origine-historique-preserve.md"
       ],
       "software": "BANC-OK — export et relecture isolée",
       "android": "OBSERVÉ — R31G2 succès rapporté, 9 enregistrements/7 bases",
       "terrain": "Sans objet pour restauration isolée",
       "integration": "PARTIEL — jamais restauration réelle sur installation courante",
-      "next": "Préserver copie externe, fraîcheur et secret; D75."
+      "next": "Préserver copie externe, fraîcheur et secret; D75. R38AC : application d’origine utilisée en continu pour les FIT selon déclaration ; identifier installation/dépôt/version/base, préserver historique, compatibilité et copie externe vérifiée avant tout incrément; aucun remplacement implicite.",
+      "updates": [
+        {
+          "reason": "R38AC : précision explicite sur la cible D80, usage déclaré seulement ; aucune vérification des données ou mise à jour.",
+          "reference": "documentation/r38ac-application-origine-historique-preserve.md"
+        }
+      ]
     },
     {
       "id": "STO-03",
@@ -1042,13 +1059,14 @@
         "documentation/r33h-installation-pwa.md",
         "README.md",
         "documentation/r38u-ouverture-test-dedie.md",
-        "documentation/r38w-gel-protocole-vendredi.md"
+        "documentation/r38w-gel-protocole-vendredi.md",
+        "documentation/r38ac-application-origine-historique-preserve.md"
       ],
       "software": "BANC-OK — études isolées, origine contrôlée",
       "android": "PARTIEL — PWA et origine de test, pas migration définitive",
       "terrain": "Sans objet",
       "integration": "NON ACTIF — D75/D76",
-      "next": "Aucun remplacement avant accord et validation; sauvegarde réversible. R38U : réception HTTPS dédiée conditionnée par CI et preuve Android à l’arrêt; D76 inchangée. Publication Git main isolée vérifiée; disponibilité effective Pages et réception Android à vérifier. R38U Chrome distant : service Pages et cache confirmés, réception Android à l’arrêt à faire. R38W : lien unique R38V retenu, fichiers privés facultatifs, réception réelle à l’arrêt avant START.",
+      "next": "Aucun remplacement avant accord et validation; sauvegarde réversible. R38U : réception HTTPS dédiée conditionnée par CI et preuve Android à l’arrêt; D76 inchangée. Publication Git main isolée vérifiée; disponibilité effective Pages et réception Android à vérifier. R38U Chrome distant : service Pages et cache confirmés, réception Android à l’arrêt à faire. R38W : lien unique R38V retenu, fichiers privés facultatifs, réception réelle à l’arrêt avant START. R38AC : application d’origine utilisée en continu pour les FIT selon déclaration ; identifier installation/dépôt/version/base, préserver historique, compatibilité et copie externe vérifiée avant tout incrément; aucun remplacement implicite.",
       "updates": [
         {
           "reason": "R38U : adresse de test dédiée distincte, fermeture et 15 contrôles Node; réception physique non validée.",
@@ -1065,6 +1083,10 @@
         {
           "reason": "R38W : version du banc et ressources privées gelées; preuve Android à l’arrêt encore requise.",
           "reference": "documentation/r38w-gel-protocole-vendredi.md"
+        },
+        {
+          "reason": "R38AC : précision explicite sur la cible D80, usage déclaré seulement ; aucune vérification des données ou mise à jour.",
+          "reference": "documentation/r38ac-application-origine-historique-preserve.md"
         }
       ]
     },
@@ -2030,6 +2052,20 @@
         "documentation/r38ab-retour-terrain-livraisons-progressives.md"
       ],
       "next": "Inventorier assemblage et origine stable avant mise en production ; premier delta écran/navigation préparée puis intégration progressive et non-régression. Aucun déploiement aujourd'hui."
+    },
+    {
+      "event": "J-0069",
+      "decision": "D80-APPLICATION-ORIGINE-PRIORITAIRE",
+      "date": "2026-12-25",
+      "stage": "DECIDE",
+      "origin": "R38AC clarification du cycliste",
+      "summary": "Application d’origine toujours présente sur l’accueil et utilisée pour importer les FIT (déclaration). Cible prioritaire des incréments D80 ; conserver identité, origine, historique, fonctions existantes et données. Identité technique exacte et compatibilité à vérifier ; aucune migration/désinstallation/effacement implicite.",
+      "references": [
+        "documentation/r38ac-application-origine-historique-preserve.md",
+        "documentation/r33h-installation-pwa.md",
+        "documentation/r33e-migration-telephone-unique.md"
+      ],
+      "next": "Identifier version et dépôt de l’application installée ; préserver sauvegarde externe vérifiée et non-régression FIT avant intégration du GPS. Aucun changement de production aujourd’hui."
     }
   ]
 }

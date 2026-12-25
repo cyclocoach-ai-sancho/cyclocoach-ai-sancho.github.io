@@ -1,0 +1,10 @@
+# R38AC — D80 : application d’origine et historique à préserver
+
+25/12/2026 · R38 ouvert · NON-ACTIVE · clarification explicite du cycliste.
+
+Le cycliste déclare posséder toujours l’application d’origine sur l’écran d’accueil Android et y importer les FIT de ses sorties. Il souhaite que cette application existante soit la référence évolutive de D80. Cette déclaration établit l’usage continu, pas son identité technique exacte, l’état des bases ni la compatibilité des versions.
+
+- Cible prioritaire : mise à jour de l’application existante, même identité PWA, même origine et adresse si techniquement compatible, même historique, aucune application parallèle imposée. L’origine proposée R33H n’est pas une décision de remplacement ; identifier entrée, manifest, worker, dépôt et version réellement utilisés avant modification. D75/D76 maintenues : aucune migration présumée, désinstallation, effacement ou restauration de test sur téléphone unique.
+- Avant première intégration : localiser la source exacte, inventorier fonctions actives, stores, original FIT, schéma et cache. Préparer copie externe chiffrée récente et vérifiée quand indispensable avec le cycliste ; une preuve historique ne présume pas sa fraîcheur. Tests de non-régression sur données fictives ou copie isolée autorisée ; préserver les originaux, identités, historique, préférences, déduplication et reprise. Aucun accès aux données personnelles ni action téléphone aujourd’hui.
+- Mise à jour réversible, version stable préservée si échec, aucune migration destructive. Si même identité/origine impossible, expliquer le blocage et proposer migration sûre, sans écraser installation source ni présumer accord. R38V n’est pas l’application de référence.
+- Conserver priorité GPS, D78/D79 et ajouter incréments validés dans l’assemblage existant après preuve de compatibilité et de non-régression FIT. Aucun code, déploiement, accès aux données ou qualification aujourd’hui. Cahier/maître/audit complets à clôture R38 ; précision D80, pas de nouveau numéro autonome.
